@@ -1,0 +1,37 @@
+#include <stdlib.h>
+#include <stdio.h>
+#define BIT(n) (1 << (n)) // () prevent precedence issues
+int main(){
+    int H = 0;
+    printf("H=%d\n", H);
+    H = H | 1;
+    printf("H|1=%d\n", H);
+    printf("0b101^0b10=%d\n", 0b101^0b10);
+    printf("0xF+1=%d\n", 0xF+1);
+    int k = 0xE;
+    printf("k=%d\n", k);
+    printf("Bit 3 of k is %d\n", (k >> 3) & 1);
+    printf("Bit 3 of k is %d\n", (k & 0b1000) >> 3);
+    k |= (1 << 3); 
+    printf("k=%d\n", k);
+    k &= ~(1 << 3); 
+    printf("k=%d\n", k);
+    k |= BIT(3); // set bit 3
+    k &= ~BIT(3); // clear bit 3
+    if (k & BIT(3)) { // check if bit 3 is set
+        printf("Bit 3 was set\n");
+    } else {
+        printf("Bit 3 was cleared\n");
+    }
+    int n = -1;
+printf("n=%d\n", n);
+printf("~n=%d\n", ~n);
+printf("n>>1=%d\n", n>>1);
+printf("n<<1=%d\n", n<<1);
+printf("(((unsigned int)n)>>1=%d\n", (((unsigned int)n)>>1));
+printf("(((unsigned int)n)<<1=%d\n", (((unsigned int)n)<<1));
+
+
+
+    return 0;
+}
