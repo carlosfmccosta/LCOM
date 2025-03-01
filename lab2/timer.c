@@ -33,10 +33,10 @@ void (timer_int_handler)() {
 
 int (timer_get_conf)(uint8_t timer, uint8_t *st) {
   uint8_t rbcommand= TIMER_RB_CMD | TIMER_RB_COUNT_ | TIMER_RB_SEL(timer);
-  sys_outb(TIMER_CTRL,rbcommand);
-  util_sys_inb(TIMER_0,st);
+  if(sys_outb(TIMER_CTRL,rbcommand)!=0) return 1;
+  if(util_sys_inb(TIMER_0+timer,st)!=0) return 1;
 
-  return 1;
+  return 0;
 }
 
 int (timer_display_conf)(uint8_t timer, uint8_t st,
