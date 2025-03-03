@@ -31,11 +31,18 @@ int main(int argc, char *argv[]) {
 
 int(timer_test_read_config)(uint8_t timer, enum timer_status_field field) {
 
-  timer_get_conf()
+  uint8_t conf;
 
-  printf("%s is not yet implemented!\n", __func__);
+  if (timer_get_conf(timer, &conf) != 0) {
+    printf("timer_get_conf error!\n");
+    return 1;
+  }
+  if (timer_display_conf(timer, conf, field) != 0) {
+    printf("timer_display_conf error!\n");
+    return 1;
+  }
+  return 0;
 
-  return 1;
 }
 
 int(timer_test_time_base)(uint8_t timer, uint32_t freq) {
