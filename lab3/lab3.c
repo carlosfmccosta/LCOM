@@ -1,6 +1,7 @@
 #include <lcom/lcf.h>
 
 #include <lcom/lab3.h>
+#include <keyboard.h>
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -29,11 +30,60 @@ int main(int argc, char *argv[]) {
   return 0;
 }
 
-int(kbd_test_scan)() {
-  /* To be completed by the students */
-  printf("%s is not yet implemented!\n", __func__);
+extern uint8_t scan_code;
 
-  return 1;
+int(kbd_test_scan)() {
+  int ipc_status;
+  message msg;
+
+  u_int8_t bit_no = 5;
+  int irq_set = BIT(bit_no);
+
+  uint8_t bytes[2];
+
+  if (kbd_subscribe_int(&bit_no)!=0) {
+    return 1;
+  }
+
+  while(scan_code != ESC_KEY) {
+    int r = driver_receive(ANY, &msg, &ipc_status);
+
+    if (r != 0) {
+      printf("driver_receive failed with: %d", r);
+      continue;
+    }
+    
+    //receive notifications
+    if(is_ipc_notify(ipc_status)) { /* received notification */
+      switch(_ENDPOINT_P(msg.m_source)) {
+        case HARDWARE:  /* hardware interrupt notification */
+          if (msg.m_notify.interrupts & irq_set) { /* subscribed interrupt */
+            kbd_int_handler(); //call interrupt handler
+            bytes[0] = scan_code; //store first byte
+            //check if it is a 2 byte scan code
+            int size = kbd_code_size(scan_code);
+            if (size == 2) {
+              kbd_int_handler(); //get second byte of code
+              bytes[1] = scan_code;
+            }
+
+            //check if it is a make or a break code
+            bool make = 
+
+            //print
+            kbd_print_scancode(make, size, bytes);
+          }
+          break;
+        default:
+          break; /* no other notifications expected: do nothing */
+      }
+    }
+  }
+  if (kbd_unsubscribe_int() != 0) {
+    return 1;
+  } 
+
+  return 0;
 }
 
 int(kbd_test_poll)() {
