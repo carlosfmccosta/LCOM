@@ -68,7 +68,7 @@ int(kbd_test_scan)() {
             }
 
             //check if it is a make or a break code
-            bool make = 
+            bool make = !((scan_code & BIT(7))>>7);
 
             //print
             kbd_print_scancode(make, size, bytes);

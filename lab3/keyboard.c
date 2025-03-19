@@ -32,9 +32,9 @@ int (kbd_read_scancode)() {
   while( 1 ) {
     util_sys_inb(KBD_CMD_WRT_ADDR, &stat); /* assuming it returns OK */
     /* loop while 8042 output buffer is empty */
-    if( stat & OBF ) {
+    if( stat & KBD_ST_OUTB ) {
       util_sys_inb(KBC_OUT_BUF, &scan_code); /* ass. it returns OK */
-      if ( (stat &(PARITY | TIMEOUT)) == 0 ) {
+      if ( (stat &(KBD_ST_PARE | KBD_ST_TIM)) == 0 ) {
         make = ((scan_code & BIT(7)) == BIT(7));
 
         return scan_code;
@@ -55,10 +55,3 @@ int (kbd_code_size)(uint8_t code) {
   return size;
 }
 
-bool (kbd_code_size)(uint8_t code) {
-  int size = 1;
-  if (code == FIRST_BYTE_SCANCODE) {
-    size = 2;
-  }
-  return size;
-}
