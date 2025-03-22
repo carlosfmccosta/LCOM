@@ -87,11 +87,44 @@ int(kbd_test_scan)() {
 }
 
 int(kbd_test_poll)() {
-  /* To be completed by the students */
-  printf("%s is not yet implemented!\n", __func__);
+  uint8_t status;
+  uint8_t data = 0;
+  uint8_t bytes[2];
+  uint8_t cmd = read_command_byte();
 
-  return 1;
+  while(data != ESC_KEY) {
+    //read status register
+    if (util_sys_inb(KBD_CMD_REG, &status)) {
+      printf("Error reading status");
+      return -1;
+    }
+    if (((status & KBD_ST_OUTB) == 1) && ((status & KBD_ST_AUXB) == 0)) {
+      if (util_sys_inb(KBC_OUT_BUF, &data)) {
+        printf("Error reading output buffer");
+        return -1;
+      }
+      bytes[0] = data; //store first byte
+      //check if it is a 2 byte scan code
+      int size = kbd_code_size(data);
+      if (size == 2) {
+        if (util_sys_inb(KBC_OUT_BUF, &data)) {
+          printf("Error reading output buffer");
+          return -1;
+        }
+        bytes[1] = data;
+      }
+
+      //check if it is a make or a break code
+      bool make = kbd_code_make(data);
+      //print
+      kbd_print_scancode(make, size, bytes);
+    }
+  }
+  //Set interrupts on
+  write_command_byte(cmd);
+  return 0;
 }
+
 
 int(kbd_test_timed_scan)(uint8_t n) {
   /* To be completed by the students */

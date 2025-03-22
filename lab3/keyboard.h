@@ -31,6 +31,9 @@ int(kbd_unsubscribe_int)();
 void (kbd_int_handler)();
 int (kbd_read_scancode)();
 int (kbd_code_size)(uint8_t code);
+bool (kbd_code_make)(uint8_t code);
+uint8_t (read_command_byte)();
+int (write_command_byte)(uint8_t cmd);
 
 
 #endif /* __KEYBOARD_H */

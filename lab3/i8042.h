@@ -44,7 +44,7 @@
 #define KBC_OUT_BUF 0x60      /**< @brief Keyboard Output Buffer*/
 
 /* Keyboard control */
-#define KBD_CMD_WRT_ADDR 0x64 /**< @brief Address to write all keyboard related commands*/
+#define KBD_CMD_REG 0x64 /**< @brief Address to write all keyboard related commands*/
 
 /* KBC Commands */
 #define KBD_RD_CMD  0x20      /**< @brief Returns Command Byte*/
@@ -70,5 +70,4 @@
 /**@}*/
 
 #endif /* _LCOM_I8042_H */
-
 
