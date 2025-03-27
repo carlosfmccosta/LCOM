@@ -2,7 +2,7 @@
 
 #include <lcom/lab3.h>
 #include <keyboard.h>
-
+#
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -31,6 +31,8 @@ int main(int argc, char *argv[]) {
 }
 
 extern uint8_t scan_code;
+
+extern int counter;
 
 int(kbd_test_scan)() {
   int ipc_status;
@@ -126,9 +128,62 @@ int(kbd_test_poll)() {
 }
 
 
-int(kbd_test_timed_scan)(uint8_t n) {
-  /* To be completed by the students */
-  printf("%s is not yet implemented!\n", __func__);
 
-  return 1;
+int(kbd_test_timed_scan)(uint8_t n) {
+  int ipc_status;
+  message msg;
+  u_int8_t no=2;
+  int irq_set_timer=BIT(no);
+  if(timer_subscribe_int(&no)!=0) return 1;
+
+  u_int8_t bit_no = 5;
+  int irq_set_kbd = BIT(bit_no);
+  uint8_t bytes[2];
+  if (kbd_subscribe_int(&bit_no)!=0) {
+    return 1;
+  }
+
+  while((scan_code != ESC_KEY) && (counter< n*60)){
+    int r = driver_receive(ANY, &msg, &ipc_status);
+    if ( r != 0 ) { 
+      printf("driver_receive failed with: %d", r);
+          continue;
+        }
+        if(is_ipc_notify(ipc_status)){
+          switch(_ENDPOINT_P(msg.m_source)){
+            case HARDWARE:
+            if(msg.m_notify.interrupts & irq_set_timer){
+              timer_int_handler();
+              if(counter%60==0){
+                timer_print_elapsed_time();
+              }
+            }
+            if (msg.m_notify.interrupts & irq_set_kbd) { /* subscribed interrupt */
+              kbd_int_handler(); //call interrupt handler
+              bytes[0] = scan_code; //store first byte
+              //check if it is a 2 byte scan code
+              int size = kbd_code_size(scan_code);
+              if (size == 2) {
+                kbd_int_handler(); //get second byte of code
+                bytes[1] = scan_code;
+              }
+  
+              //check if it is a make or a break code
+              bool make = !((scan_code & BIT(7))>>7);
+  
+              //print
+              kbd_print_scancode(make, size, bytes);
+              counter=0;
+            }
+            break;
+            default:
+             break;
+          }
+        }
+  }
+  if (kbd_unsubscribe_int() != 0 || timer_unsubscribe_int()!=0) {
+    return 1;
+  } 
+
+  return 0;
 }
