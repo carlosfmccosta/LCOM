@@ -53,16 +53,16 @@ int(timer_test_time_base)(uint8_t timer, uint32_t freq) {
   return 0;
 }
 
-extern uint8_t counter;
+extern int counter;
 
 int(timer_test_int)(uint8_t time) {
   int ipc_status;
   message msg;
-  uint8_t no=7;
-  uint8_t irq_set=BIT(no);
+  uint8_t no=2;
+  int irq_set=BIT(no);
   if(timer_subscribe_int(&no)!=0) return 1;
   
-  while(counter/60<time){
+  while(counter<time*60){
     int r = driver_receive(ANY, &msg, &ipc_status);
     if ( r != 0 ) { 
       printf("driver_receive failed with: %d", r);
@@ -71,7 +71,7 @@ int(timer_test_int)(uint8_t time) {
         if(is_ipc_notify(ipc_status)){
           switch(_ENDPOINT_P(msg.m_source)){
             case HARDWARE:
-            if(msg.m_notify.interrupts && irq_set){
+            if(msg.m_notify.interrupts & irq_set){
               timer_int_handler();
               if(counter%60==0){
                 timer_print_elapsed_time();

@@ -5,7 +5,7 @@
 
 #include "i8254.h"
 
-uint8_t counter=0;
+int counter=0;
 int hookid;
 
 int (timer_set_frequency)(uint8_t timer, uint32_t freq) {
