@@ -181,10 +181,105 @@ int (mouse_test_async)(uint8_t idle_time) {
   return 0;
 }
 
-int (mouse_test_gesture)(uint8_t x_len, uint8_t tolerance) {
-    /* To be completed */
-    printf("%s: under construction\n", __func__);
-    return 1;
+
+int (mouse_test_gesture)(uint8_t min_length, uint8_t tolerance) {
+  typedef enum {INIT, UP, DOWN, COMPLETE} state_t;
+  
+  state_t state = INIT;
+  int16_t total_x = 0, total_y = 0;
+  uint8_t bit_no = MOUSE_IRQ;
+  int ipc_status;
+  message msg;
+
+  if (mouse_nable_data_reporting() != 0) return 1;
+  if (mouse_subscribe_int(&bit_no) != 0) return 1;
+
+  uint32_t irq_set = BIT(bit_no);
+
+  while (state != COMPLETE) {
+      int r = driver_receive(ANY, &msg, &ipc_status);
+      if (r != 0) {
+          printf("driver_receive failed with: %d", r);
+          continue;
+      }
+
+      if (is_ipc_notify(ipc_status)) { 
+          switch (_ENDPOINT_P(msg.m_source)) {
+              case HARDWARE: {
+                  if (msg.m_notify.interrupts & irq_set) {
+                      mouse_ih();
+
+                      if (num_byte == 3) {
+                        mouse_print_packet(&pack);
+                          bool left_pressed = pack.lb;
+                          bool right_pressed = pack.rb;
+                          bool middle_pressed = pack.mb;
+
+                          switch (state) {
+                              case INIT:
+                                  // only pressing left button 
+                                  if (left_pressed && !right_pressed && !middle_pressed) {
+                                      state = UP;
+                                      total_x = 0;
+                                      total_y = 0;
+                                  }
+                                  break;
+
+                              case UP:
+                                  // left button was released 
+                                  if (!left_pressed && !right_pressed && !middle_pressed) {
+                                      if (total_x >= min_length && total_y > total_x) {
+                                          state = DOWN;
+                                          total_x = 0;
+                                          total_y = 0;
+                                      } else {
+                                          state = INIT;
+                                      }
+                                  }
+                                else if (right_pressed || middle_pressed ||
+                                           pack.delta_x < -tolerance || 
+                                           pack.delta_y > tolerance) {
+                                      state = INIT;
+                                  }
+                                  else {
+                                      total_x += abs(pack.delta_x);
+                                      total_y += abs(pack.delta_y);
+                                  }
+                                  break;
+
+                              case DOWN:
+                                  if (!right_pressed && !left_pressed && !middle_pressed) {
+                                      if (total_x >= min_length && total_y > total_x) {
+                                          state = COMPLETE;
+                                      } else {
+                                          state = INIT;
+                                      }
+                                  }
+                                  else if (left_pressed || middle_pressed ||
+                                           pack.delta_x < -tolerance || 
+                                           pack.delta_y < -tolerance) {
+                                      state = INIT;
+                                  }
+                                  else {
+                                      total_x += abs(pack.delta_x);
+                                      total_y += abs(pack.delta_y);
+                                  }
+                                  break;
+
+                              default:
+                                  break;
+                          }
+                      }
+                  }
+                  break;
+              }
+          }
+      }
+  }
+
+  mouse_unsubscribe_int();
+  mouse_disable_data_reporting();
+  return 0;
 }
 
 int (mouse_test_remote)(uint16_t period, uint8_t cnt) {

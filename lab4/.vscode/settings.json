@@ -7,7 +7,10 @@
   "editor.wordWrap": "bounded",
   "editor.wordWrapColumn": 100,
   "files.associations": {
-    "chrono": "c"
+    "chrono": "c",
+    "cmath": "c",
+    "complex": "c",
+    "cstdlib": "c"
   },
   "C_Cpp_Runner.cCompilerPath": "gcc",
   "C_Cpp_Runner.cppCompilerPath": "g++",

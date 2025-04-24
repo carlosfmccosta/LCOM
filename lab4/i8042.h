@@ -15,6 +15,7 @@
 #define MS_ENABLE_REPORTING 0xF4
 #define MS_DISABLE_REPORTING 0xF5
 #define KBC_WRITE_TO_MS 0xD4
+#define MS_ERROR 0xFC
 
 //https://www.eecg.utoronto.ca/~jayar/ece241_08F/AudioVideoCores/ps2/ps2.html
 

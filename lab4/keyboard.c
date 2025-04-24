@@ -33,7 +33,7 @@ int (kbd_read_scancode)(uint8_t *scan_code) {
   uint8_t stat;
   int retry = 5;
   //Read value from KBD OUT buffer
-  while( retry-- > 0) {
+  while( retry > 0) {
     if (util_sys_inb(KBD_CMD_REG, &stat)) {
       return 1;
     }
@@ -52,6 +52,7 @@ int (kbd_read_scancode)(uint8_t *scan_code) {
       }
     }
     tickdelay(micros_to_ticks(DELAY_US));
+    retry--;
   }
   return 0;
 }
@@ -72,7 +73,7 @@ bool (kbd_code_make)(uint8_t code) {
 uint8_t (read_byte)(uint8_t *data) {
   uint8_t stat;
   int retry = 5;
-  while( retry-- > 0 ) {
+  while( retry > 0 ) {
     if (util_sys_inb(KBD_CMD_REG, &stat)) {
       return 1;
     }
@@ -81,13 +82,14 @@ uint8_t (read_byte)(uint8_t *data) {
       if (util_sys_inb(KBC_OUT_BUF, data)) {
         return 1;
       }
-      if ( (stat &(ST_PARE | ST_TIM)) == 0 ) {
+      if ((stat &(ST_PARE | ST_TIM)) == 0 ) {
         return 0;
       } else {
         return 1;
       }
     }
     tickdelay(micros_to_ticks(DELAY_US));
+    retry --;
   }
   return 1;
 }
@@ -95,7 +97,7 @@ uint8_t (read_byte)(uint8_t *data) {
 int (write_byte)(uint8_t cmd, uint8_t dest) {
   uint8_t stat;
   int retry = 5;
-  while( retry-- > 0 ) {
+  while( retry > 0 ) {
     if (util_sys_inb(KBD_CMD_REG, &stat)) {
       return 1;
     }
@@ -105,9 +107,8 @@ int (write_byte)(uint8_t cmd, uint8_t dest) {
       return 0;
     }
     tickdelay(micros_to_ticks(DELAY_US));
+    retry--;
   }
   return 0;
 }
-
-
 

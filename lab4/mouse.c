@@ -82,7 +82,7 @@ int(mouse_write_cmd)(uint8_t cmd) {
       return 1;
     }
 
-    if (read_byte(&ack) != 0) {
+    if (util_sys_inb(KBC_OUT_BUF, &ack) != 0) {
       printf("Error: Failed to read acknowledgment for command\n");
       return 1; 
     }
