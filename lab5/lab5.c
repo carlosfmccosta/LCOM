@@ -44,16 +44,10 @@ int(video_test_rectangle)(uint16_t mode, uint16_t x, uint16_t y,
                           uint16_t width, uint16_t height, uint32_t color) {
   vg_init(mode);
 
-  int dy = 0;
-
-  while(dy < height) {
-    if (vg_draw_hline(x, y+dy, width, color)) {
-      printf("Error: drawing line\n");
-      return 1;
-    }
-    dy++;
+  if (vg_draw_rectangle(x, y, width, height, color)) {
+    printf("Error drawing rectangle.");
+    return 1;
   }
-  
   loop_keyboard();
 
   vg_exit();
@@ -61,27 +55,161 @@ int(video_test_rectangle)(uint16_t mode, uint16_t x, uint16_t y,
 }
 
 int(video_test_pattern)(uint16_t mode, uint8_t no_rectangles, uint32_t first, uint8_t step) {
-  /* To be completed */
-  printf("%s(0x%03x, %u, 0x%08x, %d): under construction\n", __func__,
-         mode, no_rectangles, first, step);
+  vg_init(mode);
 
-  return 1;
+  if (vg_draw_rectangles(no_rectangles, first, step)) {
+    printf("Error drawing rectangle.");
+    return 1;
+  }
+  loop_keyboard();
+
+  vg_exit();
+  return 0;
 }
 
 int(video_test_xpm)(xpm_map_t xpm, uint16_t x, uint16_t y) {
-  /* To be completed */
-  printf("%s(%8p, %u, %u): under construction\n", __func__, xpm, x, y);
+  vg_init(0x105);
+  xpm_image_t img;
 
-  return 1;
+  xpm_load(xpm, XPM_INDEXED, &img);
+  if (draw_xpm(img, x, y)) {
+    return 1;
+  }
+
+  loop_keyboard();
+
+  vg_exit();
+  return 0;
 }
 
-int(video_test_move)(xpm_map_t xpm, uint16_t xi, uint16_t yi, uint16_t xf, uint16_t yf,
-                     int16_t speed, uint8_t fr_rate) {
-  /* To be completed */
-  printf("%s(%8p, %u, %u, %u, %u, %d, %u): under construction\n",
-         __func__, xpm, xi, yi, xf, yf, speed, fr_rate);
+extern uint8_t scan_code;
+extern int counter;
 
-  return 1;
+int(video_test_move)(xpm_map_t xpm, uint16_t xi, uint16_t yi, uint16_t xf, uint16_t yf, int16_t speed, uint8_t fr_rate) {
+  vg_init(0x105);
+  xpm_image_t img;
+
+  xpm_load(xpm, XPM_INDEXED, &img);
+  int x = xi;
+  int y = yi;
+
+  int prevX = x;
+  int prevY = y;
+
+  int ipc_status;
+  message msg;
+
+  int size = 1;
+  bool first = true;
+
+  //timer
+  u_int8_t bit_no = 2;
+  int irq_set = BIT(bit_no);
+  if (timer_subscribe_int(&bit_no)!=0) {
+    return 1;
+  }
+
+  //Keyboard
+  u_int8_t bitno = 5;
+  int irq_set_k = BIT(bitno);
+  uint8_t bytes[2];
+  if (kbd_subscribe_int(&bitno)!=0) {
+    return 1;
+  }
+
+  while(scan_code != ESC_KEY) {
+    int r = driver_receive(ANY, &msg, &ipc_status);
+
+    if (r != 0) {
+      printf("driver_receive failed with: %d", r);
+      continue;
+    }
+    
+    //receive notifications
+    if(is_ipc_notify(ipc_status)) { /* received notification */
+      switch(_ENDPOINT_P(msg.m_source)) {
+        case HARDWARE:  /* hardware interrupt notification */
+          if (msg.m_notify.interrupts & irq_set) { /* subscribed interrupt */
+            if (counter == 60/fr_rate && speed > 0) {
+              vg_draw_rectangle(prevX, prevY, img.width, img.height, 0);
+              if (draw_xpm(img, x, y)) {
+                return 1;
+              }
+
+              prevX = x;
+              prevY = y;
+
+              if (xi != xf) {
+                if (x+speed > xf) {
+                  x = xf;
+                } else {
+                  x += speed;
+                }
+              } else {
+                if (y+speed > yf) {
+                  y = yf;
+                } else {
+                  y += speed;
+                }
+              }
+              counter = 0;
+            } else if (speed < 0 && counter == 60/fr_rate * abs(speed)) {
+              vg_draw_rectangle(prevX, prevY, img.width, img.height, 0);
+              if (draw_xpm(img, x, y)) {
+                return 1;
+              }
+
+              prevX = x;
+              prevY = y;
+
+              if (xi != xf) {
+                if (x+1 >= xf) {
+                  x = xf;
+                } else {
+                  x++;
+                }
+              } else {
+                if (y+1 >= yf) {
+                  y = yf;
+                } else {
+                  y++;
+                }
+              }
+              counter = 0;
+            }
+            timer_int_handler();
+          }
+          if (msg.m_notify.interrupts & irq_set_k) {
+            kbd_int_handler(); //call interrupt handler
+            if (first) {
+              bytes[0] = scan_code; //store first byte
+              //check if it is a 2 byte scan code
+              size = kbd_code_size(scan_code);
+              first = false;
+            }
+            if (size == 2 && !first) {
+              bytes[1] = scan_code;
+            } else {
+              first = true;
+            }
+
+            if (scan_code == ESC_KEY) {
+              break;
+            }
+          }
+          break;
+        default:
+          break; /* no other notifications expected: do nothing */
+      }
+    }
+  }
+
+  if (kbd_unsubscribe_int() != 0 || timer_unsubscribe_int() != 0) {
+    return 1;
+  }
+
+  vg_exit();
+  return 0;
 }
 
 int(video_test_controller)() {
