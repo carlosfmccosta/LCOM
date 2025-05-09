@@ -1,0 +1,26 @@
+# name of the program (Minix service)
+PROG=proj
+
+# files to compile
+.PATH: ${.CURDIR}/controller/
+.PATH: ${.CURDIR}/controller/KBD/
+.PATH: ${.CURDIR}/controller/KBD/keyboard
+.PATH: ${.CURDIR}/controller/KBD/mouse
+.PATH: ${.CURDIR}/controller/timer
+.PATH: ${.CURDIR}/controller/video_gr
+.PATH: ${.CURDIR}/model/
+.PATH: ${.CURDIR}/view/
+
+# source code files to be compiled
+SRCS = mouse.c utils.c video_gr.c keyboard.c timer.c
+
+# additional compilation flags
+# "-Wall -Wextra -Werror -I . -std=c11 -Wno-unused-parameter" are already set
+CFLAGS += -pedantic
+
+# list of library dependencies (for Lab 2, only LCF library)
+DPADD += ${LIBLCF}
+LDADD += -llcf
+
+# include LCOM's makefile that does all the "heavy lifting"
+.include <minix.lcom.mk>
