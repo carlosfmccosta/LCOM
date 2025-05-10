@@ -3,16 +3,16 @@ PROG=proj
 
 # files to compile
 .PATH: ${.CURDIR}/controller/
-.PATH: ${.CURDIR}/controller/KBD/
-.PATH: ${.CURDIR}/controller/KBD/keyboard
-.PATH: ${.CURDIR}/controller/KBD/mouse
+.PATH: ${.CURDIR}/controller/KBC/
+.PATH: ${.CURDIR}/controller/KBC/keyboard
+.PATH: ${.CURDIR}/controller/KBC/mouse
 .PATH: ${.CURDIR}/controller/timer
 .PATH: ${.CURDIR}/controller/video_gr
 .PATH: ${.CURDIR}/model/
 .PATH: ${.CURDIR}/view/
 
 # source code files to be compiled
-SRCS = mouse.c utils.c video_gr.c keyboard.c timer.c
+SRCS = mouse.c utils.c video_gr.c keyboard.c timer.c sprite.c main.c state.c 
 
 # additional compilation flags
 # "-Wall -Wextra -Werror -I . -std=c11 -Wno-unused-parameter" are already set

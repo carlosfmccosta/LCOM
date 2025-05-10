@@ -1,6 +1,6 @@
 #include <lcom/lcf.h>
-#include <mouse.h>
-#include <keyboard.h>
+#include "mouse.h"
+#include "../keyboard/keyboard.h"
 
 int hook_id_mouse;
 struct packet pack;

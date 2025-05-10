@@ -3,7 +3,7 @@
 
 #include <stdbool.h>
 #include <stdint.h>
-#include <i8042.h>
+#include "../i8042.h"
 
 /** @defgroup mouse mouse
  * @{

@@ -1,0 +1,36 @@
+@lcflib.a:2019, lcf_start
+  proj_main_loop(argc, argv)
+> proj_main_loop(0, [NULL])
+  @main.c:37, proj_main_loop
+    vg_init(0x115)
+  > vg_init(0x115)
+    @/home/lcom/labs/proj/src/controller/video_gr/video_gr.c:24, vg_init
+      vbe_get_mode_info(mode, &vmi_p)
+    > vbe_get_mode_info(0x115, addr: 0xeffff558)
+    < vbe_get_mode_info(0x115, addr: 0xeffff558 [0xe0000000, 800x600, 8:8:8 (24) <1.37329 MiB>]) -> (ret: 0)
+    @/home/lcom/labs/proj/src/controller/video_gr/video_gr.c:63, vg_init
+      sys_privctl(SELF, SYS_PRIV_ADD_MEM, &mr)
+    > sys_privctl(SELF, SYS_PRIV_ADD_MEM, addr: 0xeffff550 [0xe0000000 - 0xe015f900 <1.37329 MiB>])
+    < sys_privctl(SELF, SYS_PRIV_ADD_MEM, &mr) -> (ret: 0)
+    @/home/lcom/labs/proj/src/controller/video_gr/video_gr.c:68, vg_init
+      vm_map_phys(SELF, (void *)mr.mr_base, vram_size)
+    < vm_map_phys(SELF, addr: 0xe0000000, 1.37329 MiB) -> (ret: 0xef89b000)
+    @/home/lcom/labs/proj/src/controller/video_gr/video_gr.c:82, vg_init
+      sys_int86(&r86)
+    > sys_int86(addr: 0xeffff658 [AX: 4f02, BX: 4115, CX: 0000, DX: 0000, ES: 0000, DI: 0000])
+    < sys_int86(addr: 0xeffff658 [AX: 004f, BX: 4115, CX: 0000, DX: 0000, ES: 0000, DI: 0000]) -> (ret: 0)
+  < vg_init(0x115) -> (ret: 0xef89b000)
+  @/home/lcom/labs/proj/src/model//sprite.c:14, create_sprite
+    xpm_load(pic, XPM_8_8_8_8, &img)
+  > xpm_load(addr: 0xeffff75c, XPM_8_8_8_8, addr: 0xeffff718)
+  < xpm_load(addr: 0xeffff75c, XPM_8_8_8_8, addr: 0xeffff718 [INVALID_XPM]) -> (ret: 0x0)
+  @/home/lcom/labs/proj/src/controller/video_gr/video_gr.c:95, vg_draw_pixel
+    printf("Error: x and y out of range\n")
+    "Error: x and y out of range"
+  @main.c:74, proj_main_loop
+    printf("ah")
+    "ah"
+  @main.c:76, proj_main_loop
+    vg_exit()
+  < vg_exit() -> (ret: 0)
+< proj_main_loop(0, [NULL]) -> (ret: 1)

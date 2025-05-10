@@ -1,5 +1,5 @@
 #include <lcom/lcf.h>
-#include <video_gr.h>
+#include "video_gr.h"
 
 static void *video_mem; /* Address to which VRAM is mapped */
 static unsigned hres; /* Frame horizontal resolution */

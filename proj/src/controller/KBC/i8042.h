@@ -11,7 +11,11 @@
 
 /* Mouse */
 #define MS_ACKNOWLEDGE 0xFA
+#define MS_NACKNOWLEDGE 0xFE
 #define MS_ENABLE_REPORTING 0xF4
+#define MS_DISABLE_REPORTING 0xF5
+#define KBC_WRITE_TO_MS 0xD4
+
 
 //https://www.eecg.utoronto.ca/~jayar/ece241_08F/AudioVideoCores/ps2/ps2.html
 

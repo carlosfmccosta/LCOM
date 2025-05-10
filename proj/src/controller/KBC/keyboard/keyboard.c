@@ -1,5 +1,5 @@
 #include <lcom/lcf.h>
-#include <keyboard.h>
+#include "keyboard.h"
 
 int hook_id;
 uint8_t scan_code;

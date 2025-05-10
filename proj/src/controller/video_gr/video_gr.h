@@ -3,7 +3,7 @@
 
 #include <stdbool.h>
 #include <stdint.h>
-#include <keyboard.h>
+#include "controller/KBC/keyboard/keyboard.h"
 
 /** @defgroup video video
  * @{
