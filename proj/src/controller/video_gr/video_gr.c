@@ -173,11 +173,13 @@ int (vg_draw_rectangles)(uint8_t no_rectangles, uint32_t first, uint8_t step) {
   }
   return 0;
 }
+
 int draw_xpm(xpm_image_t img, uint16_t x, uint16_t y) {
   int dy = y;
   int dx = x;
   uint8_t *bytes = img.bytes;
   int size = (int)(x + img.width - bytes_per_pixel);
+  
   for (int i = 0; i < (int)img.size; i++) {
     if (vg_draw_pixel(dx, dy, *(bytes))) {
       return 1;

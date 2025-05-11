@@ -34,49 +34,51 @@ int main(int argc, char *argv[]) {
 }
 
 int (proj_main_loop)(int argc, char *argv[]) {
-    vg_init(0x115);
+  //Set Graphics Mode
+  vg_init(0x105);
     
-   
-static xpm_row_t const xpm[] = {
-  "32 13 4",
-  "  0",
-  "x 2",
-  "o 14",
-  "+ 4",
-  "                                ",
-  "              xxx               ",
-  "            xxxxxxx             ",
-  "         xxxxxx+xxxxxx          ",
-  "      xxxxxxx+++++xxxxxxx       ",
-  "    xxxxxxx+++++++++xxxxxxx     ",
-  "    xxxxxxx+++++++++xxxxxxx     ",
-  "      xxxxxxx+++++xxxxxxx       ",
-  "         xxxxxx+xxxxxx          ",
-  "          ooxxxxxxxoo           ",
-  "       ooo           ooo        ",
-  "     ooo               ooo      ",
-  "   ooo                   ooo    "};
+  static const char * xpm[] = {
+    "32 13 4",
+    "  0",
+    "x 2",
+    "o 14",
+    "+ 4",
+    "                                ",
+    "              xxx               ",
+    "            xxxxxxx             ",
+    "         xxxxxx+xxxxxx          ",
+    "      xxxxxxx+++++xxxxxxx       ",
+    "    xxxxxxx+++++++++xxxxxxx     ",
+    "    xxxxxxx+++++++++xxxxxxx     ",
+    "      xxxxxxx+++++xxxxxxx       ",
+    "         xxxxxx+xxxxxx          ",
+    "          ooxxxxxxxoo           ",
+    "       ooo           ooo        ",
+    "     ooo               ooo      ",
+    "   ooo                   ooo    "};
 
 
-
-
-
+  xpm_map_t my_xpm = xpm;
     
-    sprite_t *sp = create_sprite((xpm_map_t) xpm, 5, 5);
-    if (sp == NULL) {
-        vg_exit();
-        return 1;
-    }
-    
-    if (draw_sprite(sp)) {
-        destroy_sprite(sp);
-        vg_exit();
-        return 1;
-    } 
-        
-    
-    loop_keyboard();
+  sprite_t* sp = create_sprite(my_xpm, 10, 10);
+  if (sp == NULL) { /* Error Creating Sprite */ 
+    vg_exit();
+    printf("\x1b[0;31mError creating Sprite!\x1b[0m");
+    return 1;
+  }
+  
+  if (draw_sprite(sp)) { /* Error Drawing Sprite */ 
     destroy_sprite(sp);
     vg_exit();
-    return 0;
+    printf("\x1b[0;31mError drawing Sprite!\x1b[0m\n");
+    return 1;
+  }  
+  
+  loop_keyboard();
+
+  /* Clean up */
+  destroy_sprite(sp);
+  vg_exit();
+  printf("\x1b[32mProgram Executed with success!\x1b[0m");
+  return 0;
 }
