@@ -122,7 +122,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
   }
 
 
-  while(get_scan_code() != ESC_KEY) {
+  while(!(bytes[0] == ESC_KEY  && size == 1)) {
     int r = driver_receive(ANY, &msg, &ipc_status);
 
     if (r != 0) {
