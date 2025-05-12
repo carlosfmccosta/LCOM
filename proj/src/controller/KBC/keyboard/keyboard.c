@@ -2,8 +2,6 @@
 #include "keyboard.h"
 
 int hook_id;
-uint8_t scan_code;
-bool make;
 
 int (kbd_subscribe_int)(uint8_t *bit_no) {
   hook_id = *bit_no;

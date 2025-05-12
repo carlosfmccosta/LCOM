@@ -102,7 +102,6 @@ int (vg_draw_pixel)(uint16_t x, uint16_t y, uint32_t color) {
   return 0;
 }
 
-
 int (vg_draw_hline)(uint16_t x, uint16_t y, uint16_t len, uint32_t color) {
   if (x+len > hres) {
     printf("Error: len is too big\n");
@@ -249,3 +248,7 @@ int (loop_keyboard)() {
   } 
   return 0;
 }
+
+unsigned int get_hres() { return hres; }
+unsigned int get_vres() { return vres; }
+unsigned int get_bytes_per_pixel() { return bytes_per_pixel; }
