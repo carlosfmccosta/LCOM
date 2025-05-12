@@ -5,10 +5,8 @@
 
 #include <lcom/lcf.h>
 
-typedef struct {
-    uint16_t x, y;
-    xpm_image_t img;
-} sprite_t;
+struct sprite;
+typedef struct sprite sprite_t;
 
 sprite_t* create_sprite(xpm_map_t pic, uint16_t x, uint16_t y);
 

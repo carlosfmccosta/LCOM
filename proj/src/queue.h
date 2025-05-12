@@ -7,12 +7,8 @@
 /**
  * @brief Structure representing a circular queue.
  */
-typedef struct {
-    int *buf;  /**< Pointer to array storing queue elements. */
-    int in, out; /**< Indices pointed by buf for inserting and removing elements. */
-    int size; /**< Size of the queue. */
-    int count; /**< Number of elements currently in the queue. */
-} queue_t;
+struct queue;
+typedef struct queue queue_t;
 
 /**
  * @brief Creates a new queue.

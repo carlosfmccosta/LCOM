@@ -114,7 +114,7 @@ int(mouse_nable_data_reporting)() {
     printf("Error enabling data reporting.\n");
     return 1;
   }
-  printf("Mouse data reporting enabled.\n");
+  //printf("Mouse data reporting enabled.\n");
   return 0;
 }
 
@@ -124,7 +124,7 @@ int(mouse_disable_data_reporting)() {
     printf("\x1b[0;31mError: disabling data reporting.\n\x1b[0m");
     return 1;
   }
-  printf("Mouse data reporting disabled.\n");
+  //printf("Mouse data reporting disabled.\n");
   return 0;
 }
 

@@ -1,5 +1,12 @@
 #include "queue.h"
 
+struct queue {
+    int *buf;  /**< Pointer to array storing queue elements. */
+    int in, out; /**< Indices pointed by buf for inserting and removing elements. */
+    int size; /**< Size of the queue. */
+    int count; /**< Number of elements currently in the queue. */
+};
+
 queue_t *new_queue(unsigned int size) {
   queue_t *q = (queue_t *)malloc(sizeof(queue_t));
   if( q == NULL ) {
@@ -43,9 +50,6 @@ int put_queue(queue_t *q, int n) {
   }
 
   //Update queue
-  /*q->buf[q->in] = n;
-  q->in = (q->in + 1) % q->size;
-  q->count++;*/
   q->buf[q->in++] = n;
   q->count++;
   adjust_queue(q);
@@ -57,7 +61,7 @@ int get_queue(queue_t *q, int *p) {
   if( q->count != 0 ) {
     *p = q->buf[q->out++];
     q->count--;
-    adjust_queue(q); //q->out = (q->out + 1) % q->size;
+    adjust_queue(q);
     return 0;
   }
   return -1;

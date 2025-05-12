@@ -1,5 +1,10 @@
 #include "sprite.h"
 
+struct sprite {
+    uint16_t x, y;
+    xpm_image_t img;
+};
+
 sprite_t* create_sprite(xpm_map_t pic, uint16_t x, uint16_t y){
     sprite_t *sp = (sprite_t*) malloc(sizeof(sprite_t));
     if (sp == NULL) { /* Check if malloc worked correctly */
