@@ -64,6 +64,8 @@ int cleanup() {
 int (proj_main_loop)(int argc, char *argv[]) {
   //Set Graphics Mode
   vg_init(0x105);
+
+  //Create an event queue
     
   static const char * xpm[] = {
     "32 13 4",

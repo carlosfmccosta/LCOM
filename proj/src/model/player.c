@@ -1,35 +1,70 @@
 #include "player.h"
 #include "../controller/video_gr/video_gr.h"
 
-void player_init(Player *player, int16_t start_x, int16_t start_y, uint16_t width, uint16_t height, uint32_t color) {
-    player->x = start_x;
-    player->y = start_y;
-    player->width = width;
-    player->height = height;
-    player->color = color;
+struct player {
+    sprite_t *sprite;
+    // int speed;
+};
+
+player_t* player_init(int16_t start_x, int16_t start_y) {
+    xpm_map_t my_xpm = xpm;
+    sprite_t* sp = create_sprite(my_xpm, start_x, start_y);
+    if (sp == NULL) { /* Error Creating Sprite */ 
+        return NULL;
+    }
+
+    player_t *player = (player_t*) malloc(sizeof(player_t));
+    if (player == NULL) { /* Error Creating player */ 
+        free(sp);
+        return NULL;
+    }
+
+    player->sprite = sp;
+    return player;
 }
 
-void player_move(Player *player, int16_t dx, int16_t dy) {
-    player->x += dx;
-    player->y += dy;
+void player_move(player_t *player, int16_t dx, int16_t dy) {
+    position_t *pos = get_sprite_pos(player->sprite);
+    pos->x += dx;
+    pos->y += dy;
 }
 
-void player_draw(const Player *player) {
-    vg_draw_rectangle(player->x, player->y, player->width, player->height, player->color);
+int player_draw(const player_t *player) {
+    if (draw_sprite(player->sprite)){
+        return 1;
+    }
+    return 0; 
+}
+
+//Getters
+uint16_t get_player_width(player_t *player) {
+    return get_sprite_width(player->sprite);
+}
+
+uint16_t get_player_height(player_t *player) {
+    return get_sprite_height(player->sprite);
+}
+
+position_t * get_player_pos(player_t *player) {
+    return get_sprite_pos(player->sprite);
 }
 
 // Function to keep player within screen boundaries
-void player_check_bounds(Player *player, unsigned int screen_width, unsigned int screen_height) {
-    if (player->x < 0) {
-        player->x = 0;
+void player_check_bounds(player_t *player, unsigned int screen_width, unsigned int screen_height) {
+    uint16_t width = get_player_width(player);
+    uint16_t height = get_player_height(player);
+    position_t *pos = get_player_pos(player);
+
+    if (pos->x < 0) {
+        pos->x = 0;
     }
-    if (player->y < 0) {
-        player->y = 0;
+    if (pos->y < 0) {
+        pos->y = 0;
     }
-    if (player->x + player->width > (int16_t)screen_width) {
-        player->x = screen_width - player->width;
+    if (pos->x + width > (int16_t)screen_width) {
+        pos->x = screen_width - width;
     }
-    if (player->y + player->height > (int16_t)screen_height) {
-        player->y = screen_height - player->height;
+    if (pos->y + height > (int16_t)screen_height) {
+        pos->y = screen_height - height;
     }
 }

@@ -1,3 +1,1 @@
-Mouse data reporting enabled.
-Mouse data reporting disabled.
 [32mProgram executed with success![0m

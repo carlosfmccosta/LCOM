@@ -1,23 +1,43 @@
-#ifndef PLAYER_H
-#define PLAYER_H
+#ifndef __PLAYER_H
+#define __PLAYER_H
 
 #include <stdint.h>
 #include <stdbool.h>
+#include "sprite.h"
 
-typedef struct {
-    int16_t x;
-    int16_t y;
-    uint16_t width;
-    uint16_t height;
-    uint32_t color;
-    // int speed;
-} Player;
+struct player;
+typedef struct player player_t;
 
-void player_init(Player *player, int16_t start_x, int16_t start_y, uint16_t width, uint16_t height, uint32_t color);
-void player_move(Player *player, int16_t dx, int16_t dy);
-void player_draw(const Player *player); 
+//XPM here for now
+static const char * xpm[] = {
+    "32 13 4",
+    "  0",
+    "x 2",
+    "o 14",
+    "+ 4",
+    "                                ",
+    "              xxx               ",
+    "            xxxxxxx             ",
+    "         xxxxxx+xxxxxx          ",
+    "      xxxxxxx+++++xxxxxxx       ",
+    "    xxxxxxx+++++++++xxxxxxx     ",
+    "    xxxxxxx+++++++++xxxxxxx     ",
+    "      xxxxxxx+++++xxxxxxx       ",
+    "         xxxxxx+xxxxxx          ",
+    "          ooxxxxxxxoo           ",
+    "       ooo           ooo        ",
+    "     ooo               ooo      ",
+    "   ooo                   ooo    "};
+
+player_t* player_init(int16_t start_x, int16_t start_y);
+void player_move(player_t *player, int16_t dx, int16_t dy);
+int player_draw(const player_t *player); 
 
 // Function to check boundaries 
-void player_check_bounds(Player *player, unsigned int screen_width, unsigned int screen_height);
+void player_check_bounds(player_t *player, unsigned int screen_width, unsigned int screen_height);
 
-#endif
+uint16_t get_player_width(player_t *player);
+uint16_t get_player_height(player_t *player);
+position_t * get_player_pos(player_t *player);
+
+#endif //__PLAYER_H
