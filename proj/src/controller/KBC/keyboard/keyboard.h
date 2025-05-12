@@ -11,9 +11,6 @@
  * Functions for using the i8042 keyboards
  */
 
- extern uint8_t scan_code;
- extern bool make;
-
 /**
  * @brief Subscribes and enables Keyboard interrupts
  *

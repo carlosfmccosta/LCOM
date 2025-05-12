@@ -20,5 +20,4 @@ void player_draw(const Player *player);
 // Function to check boundaries 
 void player_check_bounds(Player *player, unsigned int screen_width, unsigned int screen_height);
 
-
 #endif

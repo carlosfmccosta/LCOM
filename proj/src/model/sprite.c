@@ -1,6 +1,6 @@
 #include "sprite.h"
 
-sprite_t* (create_sprite)(xpm_map_t pic, uint16_t x, uint16_t y){
+sprite_t* create_sprite(xpm_map_t pic, uint16_t x, uint16_t y){
     sprite_t *sp = (sprite_t*) malloc(sizeof(sprite_t));
     if (sp == NULL) { /* Check if malloc worked correctly */
         return NULL;
@@ -21,7 +21,7 @@ sprite_t* (create_sprite)(xpm_map_t pic, uint16_t x, uint16_t y){
     return sp;
 }
 
-void (destroy_sprite)(sprite_t *sp) {
+void destroy_sprite(sprite_t *sp) {
     if (sp == NULL) return;
 
     if (sp->img.bytes != NULL) {
@@ -32,7 +32,7 @@ void (destroy_sprite)(sprite_t *sp) {
     free(sp);
 }
 
-int (draw_sprite)(sprite_t *sp){
+int draw_sprite(sprite_t *sp){
     if (draw_xpm(sp->img, sp->x, sp->y)){
         return 1;
     }

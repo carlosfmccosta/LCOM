@@ -1,6 +1,8 @@
 #include <lcom/lcf.h>
 #include "keyboard.h"
 
+uint8_t scan_code;
+bool make;
 int hook_id;
 
 int (kbd_subscribe_int)(uint8_t *bit_no) {

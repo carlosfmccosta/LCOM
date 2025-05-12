@@ -1,5 +1,5 @@
 #include "player.h"
-#include "../video_gr/video_gr.h"
+#include "../controller/video_gr/video_gr.h"
 
 void player_init(Player *player, int16_t start_x, int16_t start_y, uint16_t width, uint16_t height, uint32_t color) {
     player->x = start_x;
