@@ -12,7 +12,7 @@ PROG=proj
 .PATH: ${.CURDIR}/view/
 
 # source code files to be compiled
-SRCS = mouse.c utils.c video_gr.c keyboard.c timer.c sprite.c main.c state.c player.c
+SRCS = mouse.c utils.c video_gr.c keyboard.c timer.c sprite.c main.c state.c player.c queue.c
 
 # additional compilation flags
 # "-Wall -Wextra -Werror -I . -std=c11 -Wno-unused-parameter" are already set
