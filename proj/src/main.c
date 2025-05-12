@@ -75,9 +75,9 @@ int (proj_main_loop)(int argc, char *argv[]) {
   vg_init(0x105);
 
   //Create an event queue
-  queue_t *q = new_queue(3, sizeof(event_t*));
-  unsigned h_res = 800;
-  unsigned v_res = 800;
+  queue_t *q = new_queue(10, sizeof(event_t*));
+  unsigned h_res = get_hres();
+  unsigned v_res = get_vres();
 
   //Create and draw player att center
   player_t * player = player_init(h_res/2, v_res/2);
@@ -91,7 +91,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
     vg_exit();
     printf("\x1b[0;31mError drawing player\x1b[0m\n");
     return 1;
-  }
+  } 
 
   /* Interruptions */  
   int ipc_status;
@@ -241,7 +241,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
                 //FAILED TO CREATE EVENT
                 //?????????????
               }
-          }
+        }
           break;
         default:
           break; /* no other notifications expected: do nothing */
