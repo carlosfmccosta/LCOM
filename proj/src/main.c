@@ -73,8 +73,77 @@ int (proj_main_loop)(int argc, char *argv[]) {
     printf("\x1b[0;31mError drawing Sprite!\x1b[0m\n");
     return 1;
   }  
-  
-  loop_keyboard();
+
+  /* Interruptions */  
+  int ipc_status;
+  message msg;
+
+  int size = 1;
+  bool first = true;
+
+  //timer
+  u_int8_t bit_no = 2;
+  int irq_set = BIT(bit_no);
+  if (timer_subscribe_int(&bit_no)!=0) {
+    destroy_sprite(sp);
+    vg_exit();
+    printf("\x1b[0;31mError usubscribing timer\x1b[0m\n");
+    return 1;
+  }
+
+  //Keyboard
+  u_int8_t bitno = 5;
+  int irq_set_k = BIT(bitno);
+  uint8_t bytes[2];
+  if (kbd_subscribe_int(&bitno)!=0) {
+    destroy_sprite(sp);
+    vg_exit();
+    printf("\x1b[0;31mError subscribing keyboard\x1b[0m\n");
+    return 1;
+  }
+
+  while(get_scan_code() != ESC_KEY) {
+    int r = driver_receive(ANY, &msg, &ipc_status);
+
+    if (r != 0) {
+      printf("driver_receive failed with: %d", r);
+      continue;
+    }
+    
+    //receive notifications
+    if(is_ipc_notify(ipc_status)) { /* received notification */
+      switch(_ENDPOINT_P(msg.m_source)) {
+        case HARDWARE:  /* hardware interrupt notification */
+          if (msg.m_notify.interrupts & irq_set) { /* subscribed interrupt */
+            timer_int_handler();
+          }
+          if (msg.m_notify.interrupts & irq_set_k) {
+            kbd_int_handler(); //call interrupt handler
+            if (first) {
+              bytes[0] = get_scan_code(); //store first byte
+              //check if it is a 2 byte scan code
+              size = kbd_code_size(get_scan_code());
+              first = false;
+            }
+            if (size == 2 && !first) {
+              bytes[1] = get_scan_code();
+            } else {
+              first = true;
+            }
+          }
+          break;
+        default:
+          break; /* no other notifications expected: do nothing */
+      }
+    }
+  }
+
+  if (kbd_unsubscribe_int() != 0 || timer_unsubscribe_int() != 0) {
+    destroy_sprite(sp);
+    vg_exit();
+    printf("\x1b[0;31mError unsubscribing keyboard or timer\x1b[0m\n");
+    return 1;
+  }
 
   /* Clean up */
   destroy_sprite(sp);

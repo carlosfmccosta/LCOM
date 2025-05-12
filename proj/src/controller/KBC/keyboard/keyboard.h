@@ -35,6 +35,8 @@ bool (kbd_code_make)(uint8_t code);
 uint8_t (read_byte)(uint8_t *data);
 int (write_byte)(uint8_t cmd, uint8_t dest);
 
+uint8_t (get_scan_code)();
+
 
 #endif /* __KEYBOARD_H */
 

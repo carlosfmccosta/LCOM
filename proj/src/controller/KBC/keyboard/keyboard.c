@@ -112,3 +112,7 @@ int (write_byte)(uint8_t cmd, uint8_t dest) {
   return 0;
 }
 
+uint8_t (get_scan_code)() {
+  return scan_code;
+}
+
