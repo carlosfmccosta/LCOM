@@ -11,6 +11,8 @@
     "lcf.h": "c",
     "video_gr.h": "c",
     "stdbool.h": "c",
-    "queue.h": "c"
+    "queue.h": "c",
+    "keyboard.h": "c",
+    "mouse.h": "c"
   },
 }

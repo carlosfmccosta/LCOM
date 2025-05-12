@@ -1,7 +1,7 @@
 @lcflib.a:2019, lcf_start
   proj_main_loop(argc, argv)
 > proj_main_loop(0, [NULL])
-  @main.c:66, proj_main_loop
+  @main.c:68, proj_main_loop
     vg_init(0x105)
   > vg_init(0x105)
     @/home/lcom/labs/proj/src/controller/video_gr/video_gr.c:24, vg_init
@@ -22,20 +22,20 @@
   < vg_init(0x105) -> (ret: 0xef93b000)
   @/home/lcom/labs/proj/src/model//sprite.c:15, create_sprite
     xpm_load(pic, XPM_INDEXED, &img)
-  > xpm_load(addr: 0x823083c, XPM_INDEXED, addr: 0xeffff6e8)
-  < xpm_load(addr: 0x823083c, XPM_INDEXED, addr: 0xeffff6e8 [32x13 : 416 bytes]) -> (ret: 0x8253000)
-  @main.c:94, proj_main_loop
+  > xpm_load(addr: 0x823081c, XPM_INDEXED, addr: 0xeffff6e8)
+  < xpm_load(addr: 0x823081c, XPM_INDEXED, addr: 0xeffff6e8 [32x13 : 416 bytes]) -> (ret: 0x8253000)
+  @main.c:97, proj_main_loop
     timer_subscribe_int(&bit_no)
   > timer_subscribe_int(addr: 0xeffff75f [2])
     @/home/lcom/labs/proj/src/controller/timer/timer.c:70, timer_subscribe_int
       sys_irqsetpolicy(TIMER0_IRQ, IRQ_REENABLE, &hookid)
-    > sys_irqsetpolicy(0, 1, addr: 0x824d2e8 [2])
-    < sys_irqsetpolicy(0, 1, addr: 0x824d2e8 [10]) -> (ret: 0)
+    > sys_irqsetpolicy(0, 1, addr: 0x824d2c8 [2])
+    < sys_irqsetpolicy(0, 1, addr: 0x824d2c8 [10]) -> (ret: 0)
   < timer_subscribe_int(addr: 0xeffff75f [2]) -> (ret: 0)
   @/home/lcom/labs/proj/src/controller/KBC/keyboard/keyboard.c:10, kbd_subscribe_int
     sys_irqsetpolicy(KBD_IRQ, IRQ_REENABLE|IRQ_EXCLUSIVE, &hook_id)
-  > sys_irqsetpolicy(1, 3, addr: 0x824d2e4 [5])
-  < sys_irqsetpolicy(1, 3, addr: 0x824d2e4 [11]) -> (ret: 0)
+  > sys_irqsetpolicy(1, 3, addr: 0x824d2c4 [5])
+  < sys_irqsetpolicy(1, 3, addr: 0x824d2c4 [11]) -> (ret: 0)
   @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
     sys_inb(port, &res)
   > sys_inb(0x64, addr: 0xeffff6ac)
@@ -56,27 +56,27 @@
   < sys_inb(0x60, addr: 0xeffff6d8 [0xfa = 0b11111010])
   @/home/lcom/labs/proj/src/controller/KBC/mouse/mouse.c:12, mouse_subscribe_int
     sys_irqsetpolicy(MOUSE_IRQ, IRQ_REENABLE|IRQ_EXCLUSIVE, &hook_id_mouse)
-  > sys_irqsetpolicy(12, 3, addr: 0x824d2c0 [3])
-  < sys_irqsetpolicy(12, 3, addr: 0x824d2c0 [12]) -> (ret: 0)
-  @main.c:126, proj_main_loop
+  > sys_irqsetpolicy(12, 3, addr: 0x824d2a0 [3])
+  < sys_irqsetpolicy(12, 3, addr: 0x824d2a0 [12]) -> (ret: 0)
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000100000]>)
@@ -88,2781 +88,1075 @@
     sys_inb(port, &res)
   > sys_inb(0x60, addr: 0xeffff6e8)
   < sys_inb(0x60, addr: 0xeffff6e8 [0x9c = 0b10011100])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xfc = 0b11111100])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xfd = 0b11111101])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x38 = 0b00111000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xfc = 0b11111100])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xff = 0b11111111])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xfe = 0b11111110])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
-    timer_int_handler()
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xfd = 0b11111101])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xfe = 0b11111110])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xff = 0b11111111])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xff = 0b11111111])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xff = 0b11111111])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xfe = 0b11111110])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
-    timer_int_handler()
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xff = 0b11111111])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xff = 0b11111111])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xfc = 0b11111100])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x02 = 0b00000010])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xfe = 0b11111110])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xfe = 0b11111110])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xfc = 0b11111100])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x02 = 0b00000010])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001100]>)
-  @main.c:139, proj_main_loop
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xfe = 0b11111110])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xfe = 0b11111110])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xfd = 0b11111101])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x02 = 0b00000010])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001100]>)
-  @main.c:139, proj_main_loop
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xfe = 0b11111110])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xff = 0b11111111])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xfe = 0b11111110])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xff = 0b11111111])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xff = 0b11111111])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xff = 0b11111111])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xff = 0b11111111])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xff = 0b11111111])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xff = 0b11111111])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001100]>)
-  @main.c:139, proj_main_loop
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x18 = 0b00011000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0xfe = 0b11111110])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x08 = 0b00001000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x08 = 0b00001000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x08 = 0b00001000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x08 = 0b00001000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x02 = 0b00000010])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x08 = 0b00001000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001100]>)
-  @main.c:139, proj_main_loop
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x02 = 0b00000010])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x08 = 0b00001000])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x02 = 0b00000010])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x08 = 0b00001000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x08 = 0b00001000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x08 = 0b00001000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x08 = 0b00001000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x08 = 0b00001000])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001100]>)
-  @main.c:139, proj_main_loop
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x08 = 0b00001000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x00 = 0b00000000])
-  @main.c:126, proj_main_loop
-    driver_receive(ANY, &msg, &ipc_status)
-  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
-  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000001000]>)
-  @main.c:160, proj_main_loop
-    mouse_ih()
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x64, addr: 0xeffff640)
-    < sys_inb(0x64, addr: 0xeffff640 [0x3d = 0b00111101])
-    @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
-      sys_inb(port, &res)
-    > sys_inb(0x60, addr: 0xeffff640)
-    < sys_inb(0x60, addr: 0xeffff640 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000100000]>)
@@ -2874,25 +1168,43 @@
     sys_inb(port, &res)
   > sys_inb(0x60, addr: 0xeffff6e8)
   < sys_inb(0x60, addr: 0xeffff6e8 [0x01 = 0b00000001])
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
-  @main.c:139, proj_main_loop
+  @main.c:142, proj_main_loop
     timer_int_handler()
-  @main.c:126, proj_main_loop
+  @main.c:129, proj_main_loop
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
+  @main.c:142, proj_main_loop
+    timer_int_handler()
+  @main.c:129, proj_main_loop
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
+  @main.c:142, proj_main_loop
+    timer_int_handler()
+  @main.c:129, proj_main_loop
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000100]>)
+  @main.c:142, proj_main_loop
+    timer_int_handler()
+  @main.c:129, proj_main_loop
     driver_receive(ANY, &msg, &ipc_status)
   > driver_receive(ANY, addr: 0xeffff760, addr: 0xeffff7a8)
   < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000100000]>)
@@ -2904,23 +1216,23 @@
     sys_inb(port, &res)
   > sys_inb(0x60, addr: 0xeffff6e8)
   < sys_inb(0x60, addr: 0xeffff6e8 [0x81 = 0b10000001])
-  @main.c:39, cleanup
+  @main.c:41, cleanup
     vg_exit()
   < vg_exit() -> (ret: 0)
   @/home/lcom/labs/proj/src/controller/KBC/keyboard/keyboard.c:18, kbd_unsubscribe_int
     sys_irqrmpolicy(&hook_id)
-  > sys_irqrmpolicy(addr: 0x824d2e4 [11])
-  < sys_irqrmpolicy(addr: 0x824d2e4 [11]) -> (ret: 0)
-  @main.c:46, cleanup
+  > sys_irqrmpolicy(addr: 0x824d2c4 [11])
+  < sys_irqrmpolicy(addr: 0x824d2c4 [11]) -> (ret: 0)
+  @main.c:48, cleanup
     timer_unsubscribe_int()
     @/home/lcom/labs/proj/src/controller/timer/timer.c:78, timer_unsubscribe_int
       sys_irqrmpolicy(&hookid)
-    > sys_irqrmpolicy(addr: 0x824d2e8 [10])
-    < sys_irqrmpolicy(addr: 0x824d2e8 [10]) -> (ret: 0)
+    > sys_irqrmpolicy(addr: 0x824d2c8 [10])
+    < sys_irqrmpolicy(addr: 0x824d2c8 [10]) -> (ret: 0)
   @/home/lcom/labs/proj/src/controller/KBC/mouse/mouse.c:20, mouse_unsubscribe_int
     sys_irqrmpolicy(&hook_id_mouse)
-  > sys_irqrmpolicy(addr: 0x824d2c0 [12])
-  < sys_irqrmpolicy(addr: 0x824d2c0 [12]) -> (ret: 0)
+  > sys_irqrmpolicy(addr: 0x824d2a0 [12])
+  < sys_irqrmpolicy(addr: 0x824d2a0 [12]) -> (ret: 0)
   @/home/lcom/labs/proj/src/controller//utils.c:27, util_sys_inb
     sys_inb(port, &res)
   > sys_inb(0x64, addr: 0xeffff68c)
@@ -2939,7 +1251,7 @@
     sys_inb(port, &res)
   > sys_inb(0x60, addr: 0xeffff6b8)
   < sys_inb(0x60, addr: 0xeffff6b8 [0xfa = 0b11111010])
-  @main.c:176, proj_main_loop
+  @main.c:181, proj_main_loop
     printf("\x1b[32mProgram executed with success!\x1b[0m")
     "[32mProgram executed with success![0m"
 < proj_main_loop(0, [NULL]) -> (ret: 0)

@@ -6,6 +6,8 @@
 #include "controller/timer/timer.h"
 #include "controller/video_gr/video_gr.h"
 #include "model/player.h"
+#include "queue.h"
+#include "controller/event.h"
 
 // Any header files included below this line should have been created by you
 
@@ -66,7 +68,8 @@ int (proj_main_loop)(int argc, char *argv[]) {
   vg_init(0x105);
 
   //Create an event queue
-    
+  //queue_t *q = new_queue(3, sizeof(event_t*));
+
   //Create and draw player
   player_t * player = player_init(20, 20);
   if (player == NULL) {
@@ -148,8 +151,10 @@ int (proj_main_loop)(int argc, char *argv[]) {
               size = kbd_code_size(get_scan_code());
               first = false;
             }
+
             if (size == 2 && !first) {
               bytes[1] = get_scan_code();
+              first = true;
             } else {
               first = true;
             }

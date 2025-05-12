@@ -62,26 +62,4 @@ int put_queue(queue_t *q, void *elem);
  */
 int get_queue(queue_t *q, void *elem);
 
-/**
- * @brief Adjusts queue indices to ensure they remain within valid bounds.
- *
- * This function ensures that the `in` and `out` indices remain within 
- * the size limit of the circular queue by applying modular arithmetic.
- *
- * @param q Pointer to the queue structure.
- */
-static void adjust_queue(queue_t *q);
-
-
-/**
- * @brief Resizes the queue dynamically to accommodate more elements.
- *
- * This function doubles the queue size, reallocating memory accordingly.
- * If successful, it moves existing elements and updates metadata.
- *
- * @param q Pointer to the queue structure.
- * @return 0 on success, -1 if memory allocation fails.
- */
-static int resize_queue(queue_t *q);
-
 #endif // QUEUE_H

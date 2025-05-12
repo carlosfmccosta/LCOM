@@ -8,6 +8,53 @@ struct queue {
     int elem_size; /**< Size of each element */
 };
 
+//_________________________________________
+//PRIVATE FUNCTIONS
+//_________________________________________
+
+/**
+ * @brief Adjusts queue indices to ensure they remain within valid bounds.
+ *
+ * This function ensures that the `in` and `out` indices remain within 
+ * the size limit of the circular queue by applying modular arithmetic.
+ *
+ * @param q Pointer to the queue structure.
+ */
+static void adjust_queue(queue_t *q) {
+  q->in %= q->size;
+  q->out %= q->size;
+}
+
+/**
+ * @brief Resizes the queue dynamically to accommodate more elements.
+ *
+ * This function doubles the queue size, reallocating memory accordingly.
+ * If successful, it moves existing elements and updates metadata.
+ *
+ * @param q Pointer to the queue structure.
+ * @return 0 on success, -1 if memory allocation fails.
+ */
+static int resize_queue(queue_t *q) {
+  //Get more space for queue
+  int *p = (int *)realloc(q->buf, 2*(q->size)*sizeof(int));
+  if( p == NULL ) {
+    return -1;
+  }
+
+  //Move existing elements
+  q->buf = p;
+  memcpy((char*)q->buf + q->size * q->elem_size, q->buf, q->in * q->elem_size);
+
+  //Adjust queue data
+  q->in += q->size;
+  q->size *= 2;
+  return 0;
+}
+
+//_________________________________________
+//PUBLIC FUNCTIONS
+//_________________________________________
+
 queue_t *new_queue(unsigned int size, int elem_size) {
   queue_t *q = (queue_t *)malloc(sizeof(queue_t));
   if( q == NULL ) {
@@ -74,26 +121,4 @@ int get_queue(queue_t *q, void *elem) {
     return 0;
   }
   return -1;
-}
-
-static void adjust_queue(queue_t *q) {
-  q->in %= q->size;
-  q->out %= q->size;
-}
-
-static int resize_queue(queue_t *q) {
-  //Get more space for queue
-  int *p = (int *)realloc(q->buf, 2*(q->size)*sizeof(int));
-  if( p == NULL ) {
-    return -1;
-  }
-
-  //Move existing elements
-  q->buf = p;
-  memcpy((char*)q->buf + q->size * q->elem_size, q->buf, q->in * q->elem_size);
-
-  //Adjust queue data
-  q->in += q->size;
-  q->size *= 2;
-  return 0;
 }
