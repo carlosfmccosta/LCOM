@@ -66,8 +66,7 @@ int (kbd_code_size)(uint8_t code) {
 }
 
 bool (kbd_code_make)(uint8_t code) {
-  bool make = !((code & BIT(7))>>7);
-  return make;
+  return !(code & BIT(7));
 }
 
 uint8_t (read_byte)(uint8_t *data) {

@@ -73,8 +73,12 @@
 
 
 /* Keyboard Keys */
-#define ESC_KEY 0x81          /**< @brief Escape key*/
-
+#define ESC_KEY         0x81
+#define BREAK_CODE_BIT  BIT(7)        /**< @brief Escape key*/
+#define KEY_W   0x11
+#define KEY_A   0x1E
+#define KEY_S   0x1F
+#define KEY_D   0x20
 
 #define FIRST_BYTE_SCANCODE 0xE0 /**< @brief first*/
 

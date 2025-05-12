@@ -1,46 +1,45 @@
 #include <lcom/lcf.h>
+#include <lcom/liblm.h>
+#include <lcom/vbe.h>
+#include <machine/int86.h>
+#include <sys/mman.h>
+#include <stdlib.h>
+#include <string.h>
 #include "video_gr.h"
 
-static void *video_mem; /* Address to which VRAM is mapped */
-static unsigned hres; /* Frame horizontal resolution */
-static unsigned vres; /* Frame vertical resolution */
+/* Static variables */
+static void *video_mem;        /* Address to which VRAM is mapped */
+static uint8_t *back_buffer;     /* Pointer to the secondary buffer */
+static unsigned hres;          /* Frame horizontal resolution */
+static unsigned vres;          /* Frame vertical resolution */
 static unsigned bytes_per_pixel;
 static unsigned bits_per_pixel;
-
+static size_t vram_size;       /* Size of VRAM (and back buffer) */
 enum color_mode c_mode;
-uint8_t redMaskSize;         /* size of direct color red mask in bits */
-uint8_t redFieldPosition;    /* bit position of lsb of red mask */
-uint8_t greenMaskSize;       /* size of direct color green mask in bits */
-uint8_t greenFieldPosition;  /* bit position of lsb of green mask */
-uint8_t blueMaskSize;        /* size of direct color blue mask in bits */
-uint8_t blueFieldPosition;   /* bit position of lsb of blue mask */
 
-extern uint8_t scan_code;
+static uint8_t redMaskSize;
+static uint8_t redFieldPosition;
+static uint8_t greenMaskSize;
+static uint8_t greenFieldPosition;
+static uint8_t blueMaskSize;
+static uint8_t blueFieldPosition;
+
 
 void* (vg_init)(uint16_t mode) {
-  reg86_t r86;
-
   vbe_mode_info_t vmi_p;
-  vbe_get_mode_info(mode, &vmi_p);
+  if (vbe_get_mode_info(mode, &vmi_p) != 0) {
+      printf("vg_init: vbe_get_mode_info failed for mode 0x%X\n", mode);
+      return NULL;
+  }
 
-  struct minix_mem_range mr;
-  unsigned int vram_base;  /* VRAM's physical addresss */
-  unsigned int vram_size;  /* VRAM's size, but you can use the frame-buffer size, instead */
-  int r;	
-
-  //Set number of bits per pixel and bytes_per_pixel
-  bytes_per_pixel = (vmi_p.BitsPerPixel+7)/8;
-  bits_per_pixel = vmi_p.BitsPerPixel;
-
-  /* Use VBE function 0x01 to initialize vram_base and vram_size */
-  vram_base = vmi_p.PhysBasePtr;
-  vram_size = vmi_p.XResolution * vmi_p.YResolution * bytes_per_pixel;
-
-  //Get the resolution
+  // Store mode information
   hres = vmi_p.XResolution;
   vres = vmi_p.YResolution;
+  bits_per_pixel = vmi_p.BitsPerPixel;
+  bytes_per_pixel = (bits_per_pixel + 7) / 8;
+  vram_size = hres * vres * bytes_per_pixel;
 
-  //Get the color mode
+  // Store color information
   switch (bytes_per_pixel) {
     case 1:
       c_mode = INDEXED;
@@ -56,145 +55,154 @@ void* (vg_init)(uint16_t mode) {
       break;
   }
 
-  /* Allow memory mapping */
-  mr.mr_base = (phys_bytes) vram_base;	
-  mr.mr_limit = mr.mr_base + vram_size;  
+  // Map VRAM
+  struct minix_mem_range mr;
+  mr.mr_base = (phys_bytes) vmi_p.PhysBasePtr;
+  mr.mr_limit = mr.mr_base + vram_size;
 
-  if( OK != (r = sys_privctl(SELF, SYS_PRIV_ADD_MEM, &mr))) {
-    panic("sys_privctl (ADD_MEM) failed: %d\n", r);
+  int r;
+  if (OK != (r = sys_privctl(SELF, SYS_PRIV_ADD_MEM, &mr))) {
+      panic("vg_init: sys_privctl (ADD_MEM) failed: %d\n", r);
   }
-
-  /* Map memory */
   video_mem = vm_map_phys(SELF, (void *)mr.mr_base, vram_size);
-
-  if(video_mem == MAP_FAILED) {
-    panic("Couldn't map video memory\n");
+  if (video_mem == MAP_FAILED) {
+      panic("vg_init: Couldn't map video memory");
   }
 
-  /* Specify the appropriate register values */
-  memset(&r86, 0, sizeof(r86));	/* zero the structure */
-
-  r86.intno = 0x10; 
-  r86.ax = 0x4F02;    
-  r86.bx = (1<<14)|mode;   
-  
-  /* Make the BIOS call */
-  if( sys_int86(&r86) != OK ) {
-    printf("\tvg_exit(): sys_int86() failed \n");
-    return NULL;
+  // Allocate Back Buffer
+  back_buffer = (uint8_t*) malloc(vram_size);
+  if (back_buffer == NULL) {
+      vm_unmap_phys(SELF, video_mem, vram_size); // Clean up VRAM mapping
+      printf("Error: Failed to allocate back buffer\n");
+      return NULL;
   }
+  memset(back_buffer, 0, vram_size); // Initialize back buffer (e.g., to black)
 
-  return video_mem;
+  // Set Video Mode using BIOS call
+  reg86_t r86;
+  memset(&r86, 0, sizeof(r86));
+  r86.intno = 0x10;      
+  r86.ax = 0x4F02; 
+  r86.bx = (1<<14)|mode; 
+  if (sys_int86(&r86) != OK) {
+      free(back_buffer); // Clean up back buffer
+      vm_unmap_phys(SELF, video_mem, vram_size); // Clean up VRAM mapping
+      printf("vg_init: sys_int86() failed to set mode 0x%X\n", mode);
+      return NULL;
+  }
+  if (r86.al != 0x4F || r86.ah != 0x00) {
+       free(back_buffer);
+       vm_unmap_phys(SELF, video_mem, vram_size);
+       printf("vg_init: VBE set mode failed (AL=0x%X, AH=0x%X)\n", r86.al, r86.ah);
+       return NULL;
+   }
+
+
+  printf("Graphics mode 0x%X set (%ux%u, %u bpp)\n", mode, hres, vres, bits_per_pixel);
+  return video_mem; // Return pointer to VRAM (though drawing is to back_buffer)
 }
 
+// Draws a pixel on the BACK BUFFER
 int (vg_draw_pixel)(uint16_t x, uint16_t y, uint32_t color) {
-  uint8_t *ptr;
-  ptr = video_mem;
+  if (back_buffer == NULL) return 1;
+  if (x >= hres || y >= vres) return 1; // Out of bounds (or return 0 to just ignore)
 
-  if (x >= hres || y >= vres) {
-    printf("Error: x and y out of range\n");
-    return 1;
-  }
-
-  ptr = (ptr + (y * hres + x) * bytes_per_pixel);
-  memcpy(ptr, &color, bytes_per_pixel);
+  uint8_t *pixel_ptr = back_buffer + (y * hres + x) * bytes_per_pixel;
+  memcpy(pixel_ptr, &color, bytes_per_pixel);
 
   return 0;
 }
 
+// Draws a horizontal line on the BACK BUFFER
 int (vg_draw_hline)(uint16_t x, uint16_t y, uint16_t len, uint32_t color) {
-  if (x+len > hres) {
-    printf("Error: len is too big\n");
-    return 1;
-  }
+    if (back_buffer == NULL) return 1;
+    if (y >= vres || x >= hres) return 1; // Check start point is valid
 
-  uint16_t dx = 0;
-  while(dx < len) {
-    if (vg_draw_pixel(x+dx, y, color)) {
-      printf("Error: x and y out of range\n");
-      return 1;
+    // Clamp length to screen bounds
+    if (x + len > hres) {
+        if (hres <= x) return 0; // Started off-screen horizontally
+        len = hres - x;
     }
-    dx++;
-  }
-  return 0;
+
+    uint8_t *line_ptr = back_buffer + (y * hres + x) * bytes_per_pixel;
+    for (uint16_t i = 0; i < len; ++i) {
+        memcpy(line_ptr, &color, bytes_per_pixel);
+        line_ptr += bytes_per_pixel;
+    }
+    return 0;
 }
 
+// Draws a filled rectangle on the BACK BUFFER
 int(vg_draw_rectangle)(uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint32_t color) {
-  int dy = 0;
+    if (back_buffer == NULL) return 1;
+    if (x >= hres || y >= vres) return 0; 
 
-  while(dy < height) {
-    if (vg_draw_hline(x, y+dy, width, color)) {
-      printf("Error: drawing line\n");
-      return 1;
+    uint16_t y_end = y + height;
+    if (y_end > vres) {
+        if (vres <= y) return 0; 
+        height = vres - y;
     }
-    dy++;
-  }
-  return 0;
+
+    for (uint16_t row = y; row < y + height; ++row) {
+        vg_draw_hline(x, row, width, color);
+    }
+    return 0;
 }
 
-int (vg_draw_rectangles)(uint8_t no_rectangles, uint32_t first, uint8_t step) {
-  uint16_t width = hres / no_rectangles;
-  uint16_t heigth = vres / no_rectangles;
-  
-  if (c_mode == DIRECT) {
-    uint8_t f_red = ((first >> redFieldPosition) << (32 - redMaskSize)) >> (32 - redMaskSize);
-    uint8_t f_green = ((first >> greenFieldPosition) << (32 - greenMaskSize)) >> (32 - greenMaskSize);
-    uint8_t f_blue = ((first >> blueFieldPosition) << (32 - blueMaskSize)) >> (32 - blueMaskSize);
+// Fills the ENTIRE BACK BUFFER with a color
+int vg_fill(uint32_t color) {
+    if (back_buffer == NULL) return 1;
 
-    for (int row = 0; row < no_rectangles; row++) {
-      for (int col = 0; col < no_rectangles; col++) {
-        uint8_t red = (f_red + col * step) % (1 << redMaskSize);
-	      uint8_t green = (f_green + row * step) % (1 << greenMaskSize);
-	      uint8_t blue = (f_blue + (col + row) * step) % (1 << blueMaskSize);
-
-        int32_t color = (red << redFieldPosition) | (blue << blueFieldPosition) | (green << greenFieldPosition);
-        if (vg_draw_rectangle(col*width, row*heigth, width, heigth, color)) {
-          printf("Error drawing rectangles.\n");
-          return 1;
-        }
-      }
+    if (bytes_per_pixel == 1) {
+        memset(back_buffer, (uint8_t)color, vram_size);
+    } else if (bytes_per_pixel == 2 && (color & 0xFF) == ((color >> 8) & 0xFF)) {
+         memset(back_buffer, (uint8_t)color, vram_size);
     }
-
-  } else if (c_mode == INDEXED) {
-    for (int row = 0; row < no_rectangles; row++) {
-      for (int col = 0; col < no_rectangles; col++) {
-        int32_t color = (first + (row * no_rectangles + col) * step) % (1 << bits_per_pixel);
-
-        if (vg_draw_rectangle(col*width, row*heigth, width, heigth, color)) {
-          printf("Error drawing rectangles.\n");
-          return 1;
+    else {
+        // Generic pixel-by-pixel fill
+        uint8_t *ptr = back_buffer;
+        size_t total_pixels = hres * vres;
+        for (size_t i = 0; i < total_pixels; ++i) {
+            memcpy(ptr, &color, bytes_per_pixel);
+            ptr += bytes_per_pixel;
         }
-      }
     }
-  } else {
-    printf("Error\n");
-    return 1;
-  }
-  return 0;
+    return 0;
 }
 
+// Copies the BACK BUFFER to VRAM
+void vg_copy_buffer() {
+    if (video_mem != NULL && back_buffer != NULL) {
+        memcpy(video_mem, back_buffer, vram_size);
+    }
+}
+
+// Draws an XPM on the BACK BUFFER
 int (draw_xpm)(xpm_image_t img, uint16_t x, uint16_t y) {
-  int dy = y;
-  int dx = x;
-  uint8_t *bytes = img.bytes;
-  int size = (int)(x + img.width - bytes_per_pixel);
-  
-  for (int i = 0; i < (int)img.size; i++) {
-    if (vg_draw_pixel(dx, dy, *(bytes))) {
-      return 1;
-    }
+    if (img.bytes == NULL || img.width == 0 || img.height == 0 || back_buffer == NULL) return 1;
 
-    if (dx == size) {
-      dx = x;
-      dy += bytes_per_pixel;
-    } else {
-      dx += bytes_per_pixel;
+    for (uint16_t row = 0; row < img.height; ++row) {
+        for (uint16_t col = 0; col < img.width; ++col) {
+            uint16_t target_x = x + col;
+            uint16_t target_y = y + row;
+
+            if (target_x < hres && target_y < vres) {
+                size_t index = (row * img.width + col) * bytes_per_pixel;
+                uint32_t color = 0;
+
+                if (index + bytes_per_pixel <= img.size) {
+                    memcpy(&color, img.bytes + index, bytes_per_pixel);
+                } else {
+                    continue;
+                }
+                vg_draw_pixel(target_x, target_y, color);
+            }
+        }
     }
-    bytes++;
-  }
-  return 0;
+    return 0;
 }
 
-unsigned int get_hres() { return hres; }
-unsigned int get_vres() { return vres; }
+unsigned int get_h_res() { return hres; }
+unsigned int get_v_res() { return vres; }
 unsigned int get_bytes_per_pixel() { return bytes_per_pixel; }
+

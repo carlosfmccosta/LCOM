@@ -10,6 +10,14 @@
 #include "controller/event.h"
 
 // Any header files included below this line should have been created by you
+static bool w_pressed = false;
+static bool a_pressed = false;
+static bool s_pressed = false;
+static bool d_pressed = false;
+static bool game_running = true; 
+const int player_speed = 5; 
+
+
 
 int main(int argc, char *argv[]) {
   // sets the language of LCF messages (can be either EN-US or PT-PT)
@@ -69,9 +77,11 @@ int (proj_main_loop)(int argc, char *argv[]) {
 
   //Create an event queue
   queue_t *q = new_queue(3, sizeof(event_t*));
+  unsigned h_res = 800;
+  unsigned v_res = 800;
 
-  //Create and draw player
-  player_t * player = player_init(20, 20);
+  //Create and draw player att center
+  player_t * player = player_init(h_res/2, v_res/2);
   if (player == NULL) {
     vg_exit();
     printf("\x1b[0;31mError creating player\x1b[0m\n");
@@ -100,7 +110,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
   //Keyboard
   u_int8_t bitno = 5;
   int irq_set_k = BIT(bitno);
-  bool first = true;
+  //bool first = true;
   struct key k;
   if (kbd_subscribe_int(&bitno)!=0) {
     cleanup();
@@ -123,7 +133,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
   }
 
 
-  while(!(k.bytes[0] == ESC_KEY  && k.size == 1)) {
+  while(game_running) {
     int r = driver_receive(ANY, &msg, &ipc_status);
 
     if (r != 0) {
@@ -137,51 +147,88 @@ int (proj_main_loop)(int argc, char *argv[]) {
         case HARDWARE:  /* hardware interrupt notification */
           //TIMER
           if (msg.m_notify.interrupts & irq_set_t) {
-            timer_int_handler();
+            timer_int_handler(); // Increment timer counter
 
             while(is_not_empty_queue(q)) {
               event_t *e = create_empty_event();
-              if (e == NULL || get_queue(q, e)) { /* Failed to create e or getting e from queue */
-
-                //DECIDE WHAT TO DO
-                //??????????????
-
-              } else { /* Aquired Element */
-                handle_event(e);
+              if (e == NULL || get_queue(q, e)) {
+                 // Handle error or break/continue
+                 printf("Error handling queue\n");
+                 if (e) free(e); // Free if allocated but get failed
+                 break;
+              } else {
+                handle_event(e); // Process mouse events etc.
+                free(e); // Free the event container after handling
               }
             }
+            int16_t dx = 0;
+            int16_t dy = 0;
+
+            if (w_pressed) dy -= player_speed;
+            if (s_pressed) dy += player_speed;
+            if (a_pressed) dx -= player_speed;
+            if (d_pressed) dx += player_speed;
+
+            if (dx != 0 || dy != 0) {
+                player_move(player, dx, dy);
+                player_check_bounds(player, h_res, v_res);
+            }
+            vg_fill(0); 
+            player_draw(player); 
+            // vg_draw_other_elements(); // Draw background, UI, enemies etc. here
+
+            vg_copy_buffer(); // Update the screen
           }
 
           //KEYBOARD
           if (msg.m_notify.interrupts & irq_set_k) {
-            kbd_int_handler(); //call interrupt handler
-            if (first) {
-              k.bytes[0] = get_scan_code(); //store first byte
-              //check if it is a 2 byte scan code
-              k.size = kbd_code_size(get_scan_code());
-              first = false;
-            } else {
-              if (k.size == 2) {
-                k.bytes[1] = get_scan_code();
+            kbd_int_handler(); // Read scancode byte
+            uint8_t current_scancode_byte = get_scan_code();
 
-                event_t *e = new_keyboard_event(k);
-                if (e != NULL) {
-                  put_queue(q, e);
-                } else {
-                  //FAILED TO CREATE EVENT
-                  //?????????????
+            if (current_scancode_byte == 0) continue; // Error reading
+
+            if (kbd_code_size(current_scancode_byte) == 2) {
+                k.bytes[0] = current_scancode_byte;
+                k.size = 2; // Expecting second byte
+            } else {
+                uint8_t final_byte = current_scancode_byte; // The actual byte received (make or break)
+
+                if (k.size == 2) { // This is the second byte of a 2-byte code
+                    k.bytes[1] = current_scancode_byte;
+                    
+                } else { 
+                    k.bytes[0] = current_scancode_byte;
+                    k.size = 1;
                 }
-              }
-              first = true;
-            }
-            if (k.size != 2) {
-              event_t *e = new_keyboard_event(k);
-              if (e != NULL) {
-                put_queue(q, e);
-              } else {
-                //FAILED TO CREATE EVENT
-                //?????????????
-              }
+
+                bool is_make = kbd_code_make(final_byte);
+                uint8_t key_code_for_state = final_byte & ~BREAK_CODE_BIT;
+
+                if (final_byte == ESC_KEY) { 
+                    printf("ESC Break code (0x81) received! Setting game_running to false.\n");
+                    game_running = false;
+                } else {
+                    switch (key_code_for_state) { // Use make-code equivalent for WASD checks
+                        case KEY_W: 
+                            w_pressed = is_make;
+                            break;
+                        case KEY_A: 
+                            a_pressed = is_make;
+                            break;
+                        case KEY_S: 
+                            s_pressed = is_make;
+                            break;
+                        case KEY_D: 
+                            d_pressed = is_make;
+                            break;
+                        default:
+                            break;
+                    }
+                }
+
+                k.size = 0;
+                k.bytes[0] = 0;
+                k.bytes[1] = 0;
             }
           }
 
