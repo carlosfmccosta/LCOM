@@ -15,7 +15,6 @@ static bool a_pressed = false;
 static bool s_pressed = false;
 static bool d_pressed = false;
 static bool game_running = true; 
-const int player_speed = 5; 
 
 
 
@@ -164,10 +163,10 @@ int (proj_main_loop)(int argc, char *argv[]) {
             int16_t dx = 0;
             int16_t dy = 0;
 
-            if (w_pressed) dy -= player_speed;
-            if (s_pressed) dy += player_speed;
-            if (a_pressed) dx -= player_speed;
-            if (d_pressed) dx += player_speed;
+            if (w_pressed) dy -= PLAYER_SPEED;
+            if (s_pressed) dy += PLAYER_SPEED;
+            if (a_pressed) dx -= PLAYER_SPEED;
+            if (d_pressed) dx += PLAYER_SPEED;
 
             if (dx != 0 || dy != 0) {
                 player_move(player, dx, dy);

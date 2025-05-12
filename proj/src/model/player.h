@@ -7,7 +7,7 @@
 
 struct player;
 typedef struct player player_t;
-
+#define PLAYER_SPEED 5
 //XPM here for now
 static const char * xpm[] = {
     "32 13 4",
