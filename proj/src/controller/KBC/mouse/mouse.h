@@ -34,5 +34,7 @@ int(mouse_write_cmd)(uint8_t cmd);
 void(mouse_ih)();
 void(handle_buttons)(struct packet pack);
 
+struct packet get_mouse_packet();
+
 
 #endif /* __MOUSE_H  */

@@ -141,3 +141,7 @@ void(handle_buttons)(struct packet pack) {
     btn = MOUSE_MOV;
   }
 }
+
+struct packet get_mouse_packet() {
+  return pack;
+}

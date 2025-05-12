@@ -68,7 +68,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
   vg_init(0x105);
 
   //Create an event queue
-  //queue_t *q = new_queue(3, sizeof(event_t*));
+  queue_t *q = new_queue(3, sizeof(event_t*));
 
   //Create and draw player
   player_t * player = player_init(20, 20);
@@ -88,9 +88,6 @@ int (proj_main_loop)(int argc, char *argv[]) {
   int ipc_status;
   message msg;
 
-  int size = 1;
-  bool first = true;
-
   //timer
   u_int8_t bit_no = 2;
   int irq_set_t = BIT(bit_no);
@@ -103,7 +100,8 @@ int (proj_main_loop)(int argc, char *argv[]) {
   //Keyboard
   u_int8_t bitno = 5;
   int irq_set_k = BIT(bitno);
-  uint8_t bytes[2];
+  bool first = true;
+  struct key k;
   if (kbd_subscribe_int(&bitno)!=0) {
     cleanup();
     printf("\x1b[0;31mError subscribing keyboard\x1b[0m\n");
@@ -125,7 +123,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
   }
 
 
-  while(!(bytes[0] == ESC_KEY  && size == 1)) {
+  while(!(k.bytes[0] == ESC_KEY  && k.size == 1)) {
     int r = driver_receive(ANY, &msg, &ipc_status);
 
     if (r != 0) {
@@ -140,27 +138,63 @@ int (proj_main_loop)(int argc, char *argv[]) {
           //TIMER
           if (msg.m_notify.interrupts & irq_set_t) {
             timer_int_handler();
+
+            while(is_not_empty_queue(q)) {
+              event_t *e = create_empty_event();
+              if (e == NULL || get_queue(q, e)) { /* Failed to create e or getting e from queue */
+
+                //DECIDE WHAT TO DO
+                //??????????????
+
+              } else { /* Aquired Element */
+                handle_event(e);
+              }
+            }
           }
 
           //KEYBOARD
           if (msg.m_notify.interrupts & irq_set_k) {
             kbd_int_handler(); //call interrupt handler
             if (first) {
-              bytes[0] = get_scan_code(); //store first byte
+              k.bytes[0] = get_scan_code(); //store first byte
               //check if it is a 2 byte scan code
-              size = kbd_code_size(get_scan_code());
+              k.size = kbd_code_size(get_scan_code());
               first = false;
             } else {
-              if (size == 2) {
-                bytes[1] = get_scan_code();
+              if (k.size == 2) {
+                k.bytes[1] = get_scan_code();
+
+                event_t *e = new_keyboard_event(k);
+                if (e != NULL) {
+                  put_queue(q, e);
+                } else {
+                  //FAILED TO CREATE EVENT
+                  //?????????????
+                }
               }
               first = true;
+            }
+            if (k.size != 2) {
+              event_t *e = new_keyboard_event(k);
+              if (e != NULL) {
+                put_queue(q, e);
+              } else {
+                //FAILED TO CREATE EVENT
+                //?????????????
+              }
             }
           }
 
           //MOUSE
           if (msg.m_notify.interrupts & irq_set_m) {
             mouse_ih();
+            event_t *e = new_mouse_event(get_mouse_packet());
+              if (e != NULL) {
+                put_queue(q, e);
+              } else {
+                //FAILED TO CREATE EVENT
+                //?????????????
+              }
           }
           break;
         default:

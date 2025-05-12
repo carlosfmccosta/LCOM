@@ -11,6 +11,11 @@
  * Functions for using the i8042 keyboards
  */
 
+  struct key {
+    uint8_t bytes[2];
+    int size;
+  };
+
 /**
  * @brief Subscribes and enables Keyboard interrupts
  *
