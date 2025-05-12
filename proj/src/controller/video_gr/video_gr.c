@@ -195,60 +195,6 @@ int (draw_xpm)(xpm_image_t img, uint16_t x, uint16_t y) {
   return 0;
 }
 
-int (loop_keyboard)() {
-  int ipc_status;
-  message msg;
-
-  u_int8_t bit_no = 5;
-  int irq_set = BIT(bit_no);
-
-  bool first = true;
-  int size = 1;
-
-  uint8_t bytes[2];
-
-  if (kbd_subscribe_int(&bit_no)!=0) {
-    return 1;
-  }
-
-  while(!(bytes[0] == ESC_KEY  && size == 1)) {
-    int r = driver_receive(ANY, &msg, &ipc_status);
-
-    if (r != 0) {
-      printf("driver_receive failed with: %d", r);
-      continue;
-    }
-    
-    //receive notifications
-    if(is_ipc_notify(ipc_status)) { /* received notification */
-      switch(_ENDPOINT_P(msg.m_source)) {
-        case HARDWARE:  /* hardware interrupt notification */
-          if (msg.m_notify.interrupts & irq_set) { /* subscribed interrupt */
-            kbd_int_handler(); //call interrupt handler
-            if (first) {
-              bytes[0] = get_scan_code(); //store first byte
-              //check if it is a 2 byte scan code
-              size = kbd_code_size(get_scan_code());
-              first = false;
-            } else {
-              if (size == 2) {
-                bytes[1] = get_scan_code();
-              }
-              first = true;
-            }
-          }
-          break;
-        default:
-          break; /* no other notifications expected: do nothing */
-      }
-    }
-  }
-  if (kbd_unsubscribe_int() != 0) {
-    return 1;
-  } 
-  return 0;
-}
-
 unsigned int get_hres() { return hres; }
 unsigned int get_vres() { return vres; }
 unsigned int get_bytes_per_pixel() { return bytes_per_pixel; }
