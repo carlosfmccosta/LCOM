@@ -211,7 +211,7 @@ int (loop_keyboard)() {
     return 1;
   }
 
-  while(scan_code != ESC_KEY) {
+  while(!(bytes[0] == ESC_KEY  && size == 1)) {
     int r = driver_receive(ANY, &msg, &ipc_status);
 
     if (r != 0) {
@@ -226,14 +226,14 @@ int (loop_keyboard)() {
           if (msg.m_notify.interrupts & irq_set) { /* subscribed interrupt */
             kbd_int_handler(); //call interrupt handler
             if (first) {
-              bytes[0] = scan_code; //store first byte
+              bytes[0] = get_scan_code(); //store first byte
               //check if it is a 2 byte scan code
-              size = kbd_code_size(scan_code);
+              size = kbd_code_size(get_scan_code());
               first = false;
-            }
-            if (size == 2 && !first) {
-              bytes[1] = scan_code;
             } else {
+              if (size == 2) {
+                bytes[1] = get_scan_code();
+              }
               first = true;
             }
           }

@@ -150,12 +150,10 @@ int (proj_main_loop)(int argc, char *argv[]) {
               //check if it is a 2 byte scan code
               size = kbd_code_size(get_scan_code());
               first = false;
-            }
-
-            if (size == 2 && !first) {
-              bytes[1] = get_scan_code();
-              first = true;
             } else {
+              if (size == 2) {
+                bytes[1] = get_scan_code();
+              }
               first = true;
             }
           }
