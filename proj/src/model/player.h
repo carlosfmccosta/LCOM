@@ -30,6 +30,8 @@ static const char * xpm[] = {
     "   ooo                   ooo    "};
 
 player_t* player_init(int16_t start_x, int16_t start_y);
+void destroy_player(player_t *player);
+
 void player_move(player_t *player, int16_t dx, int16_t dy);
 int player_draw(const player_t *player); 
 

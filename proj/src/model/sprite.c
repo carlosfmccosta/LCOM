@@ -42,6 +42,11 @@ void destroy_sprite(sprite_t *sp) {
         sp->img.bytes = NULL;
     }
 
+    if (sp->pos != NULL) {
+        free(sp->pos);
+        sp->pos = NULL;
+    }
+
     free(sp);
 }
 

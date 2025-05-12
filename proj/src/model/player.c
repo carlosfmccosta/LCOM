@@ -23,6 +23,11 @@ player_t* player_init(int16_t start_x, int16_t start_y) {
     return player;
 }
 
+void destroy_player(player_t *player) {
+    destroy_sprite(player->sprite);
+    free(player);
+}
+
 void player_move(player_t *player, int16_t dx, int16_t dy) {
     position_t *pos = get_sprite_pos(player->sprite);
     pos->x += dx;

@@ -5,7 +5,7 @@
 #include "controller/KBC/mouse/mouse.h"
 #include "controller/timer/timer.h"
 #include "controller/video_gr/video_gr.h"
-#include "model/sprite.h"
+#include "model/player.h"
 
 // Any header files included below this line should have been created by you
 
@@ -67,42 +67,19 @@ int (proj_main_loop)(int argc, char *argv[]) {
 
   //Create an event queue
     
-  static const char * xpm[] = {
-    "32 13 4",
-    "  0",
-    "x 2",
-    "o 14",
-    "+ 4",
-    "                                ",
-    "              xxx               ",
-    "            xxxxxxx             ",
-    "         xxxxxx+xxxxxx          ",
-    "      xxxxxxx+++++xxxxxxx       ",
-    "    xxxxxxx+++++++++xxxxxxx     ",
-    "    xxxxxxx+++++++++xxxxxxx     ",
-    "      xxxxxxx+++++xxxxxxx       ",
-    "         xxxxxx+xxxxxx          ",
-    "          ooxxxxxxxoo           ",
-    "       ooo           ooo        ",
-    "     ooo               ooo      ",
-    "   ooo                   ooo    "};
-
-
-  xpm_map_t my_xpm = xpm;
-    
-  sprite_t* sp = create_sprite(my_xpm, 10, 10);
-  if (sp == NULL) { /* Error Creating Sprite */ 
+  //Create and draw player
+  player_t * player = player_init(20, 20);
+  if (player == NULL) {
     vg_exit();
-    printf("\x1b[0;31mError creating Sprite!\x1b[0m");
+    printf("\x1b[0;31mError creating player\x1b[0m\n");
     return 1;
   }
-  
-  if (draw_sprite(sp)) { /* Error Drawing Sprite */ 
-    destroy_sprite(sp);
+
+  if (player_draw(player)) {
     vg_exit();
-    printf("\x1b[0;31mError drawing Sprite!\x1b[0m\n");
+    printf("\x1b[0;31mError drawing player\x1b[0m\n");
     return 1;
-  }  
+  }
 
   /* Interruptions */  
   int ipc_status;
@@ -190,7 +167,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
   }
 
   /* Cleanup */
-  destroy_sprite(sp);
+  destroy_player(player);
   if (cleanup()) {
     printf("\x1b[0;31mProgram execution Failed\x1b[0m\n");
     return 1;
