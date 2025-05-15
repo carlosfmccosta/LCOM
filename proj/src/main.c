@@ -69,7 +69,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
   vg_init(0x105);
 
   //Create an event queue
-  queue_t *q = new_queue(10, sizeof(event_t*));
+  queue_t *q = new_queue(10, sizeof(event_t));
 
   unsigned h_res = get_hres();
   unsigned v_res = get_vres();

@@ -13,8 +13,11 @@ typedef enum {
     EVENT_MOUSE
 } event_type;
 
-struct event;
-typedef struct event event_t;
+typedef struct {
+  event_type type;       /**< Keyboard key */
+  struct packet * pack;  /**< Mouse key */
+  struct key * k;        /**< Keyboard key */
+}event_t;
 
 event_t * new_mouse_event(struct packet * pack);
 event_t *new_keyboard_event(struct key * k);

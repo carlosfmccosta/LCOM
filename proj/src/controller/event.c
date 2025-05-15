@@ -1,11 +1,5 @@
 #include "event.h"
 
-struct event {
-  event_type type;     /**< Keyboard key */
-  struct packet * pack;  /**< Mouse key */
-  struct key * k;        /**< Keyboard key */
-};
-
 int handle_event(event_t * e, player_t * player) {
   //Write logic to handle event
   if (e->type == EVENT_KEYBOARD) {
@@ -16,9 +10,13 @@ int handle_event(event_t * e, player_t * player) {
 
 int handle_keyboard_event(event_t * e, player_t * player) {
   printf("Event\n");
-  printf("Key0%d\n", e->k->bytes[0]);
-  printf("Key1%d\n", e->k->bytes[1]);
-  printf("Size%d\n", e->k->size);
+  if (e->k == NULL) {
+    printf("Error");
+  } else {
+    printf("Key0%d\n", e->k->bytes[0]);
+    printf("Key1%d\n", e->k->bytes[1]);
+    printf("Size%d\n", e->k->size);
+  }
   uint8_t final_byte = e->k->size==2 ? e->k->bytes[1] : e->k->bytes[0];
   uint8_t key_code_for_state = final_byte & (~BREAK_CODE_BIT);
 
@@ -76,6 +74,12 @@ event_t *new_keyboard_event(struct key * k) {
   event->type = EVENT_KEYBOARD;
 
   // Copy key
+  /*event->k = (struct key *)malloc(sizeof(struct key));
+  if (!event->k) {
+    free(event);
+    return NULL;
+  }
+  *(event->k) = *k;*/
   event->k = k;
 
   return event;
