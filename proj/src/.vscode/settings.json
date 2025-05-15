@@ -13,6 +13,10 @@
     "stdbool.h": "c",
     "queue.h": "c",
     "keyboard.h": "c",
-    "mouse.h": "c"
+    "mouse.h": "c",
+    "stdint.h": "c",
+    "memory": "c",
+    "utility": "c",
+    "player.h": "c"
   },
 }
