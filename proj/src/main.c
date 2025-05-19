@@ -8,6 +8,7 @@
 #include <model/player.h>
 #include <queue.h>
 #include <controller/event.h>
+#include "model/cursor.h"
 
 // Any header files included below this line should have been created by you
 
@@ -81,6 +82,18 @@ int (proj_main_loop)(int argc, char *argv[]) {
     printf("\x1b[0;31mError creating player\x1b[0m\n");
     return 1;
   }
+  extern int num_byte; // num_byte from mouse.c
+
+
+  sprite_t* cursor_sprite = create_sprite(xpm, h_res / 4, v_res / 4); //TODO: CHANGE CURSOR
+  if (cursor_sprite == NULL) {
+    destroy_player(player);
+    vg_exit(); 
+    printf("\x1b[0;31mError creating cursor sprite\x1b[0m\n");
+    return 1;
+  }
+  position_t *cursor_pos = get_sprite_pos(cursor_sprite);
+
 
   if (player_draw(player)) {
     vg_exit();
@@ -93,7 +106,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
   message msg;
 
   //timer
-  u_int8_t bit_no = 2;
+  uint8_t bit_no = 2;
   int irq_set_t = BIT(bit_no);
   if (timer_subscribe_int(&bit_no)!=0) {
     cleanup();
@@ -102,9 +115,12 @@ int (proj_main_loop)(int argc, char *argv[]) {
   }
 
   //Keyboard
-  u_int8_t bitno = 5;
+  uint8_t bitno = 5;
   int irq_set_k = BIT(bitno);
   struct key k;
+  k.size = 0; 
+  k.bytes[0] = 0;
+  k.bytes[1] = 0;
   uint8_t current_scancode_byte = 0;
   if (kbd_subscribe_int(&bitno)!=0) {
     cleanup();
@@ -126,6 +142,9 @@ int (proj_main_loop)(int argc, char *argv[]) {
     return 1;
   }
 
+  uint8_t kbd_scancode_bytes[2];
+  int kbd_scancode_idx = 0;
+
 
   while(current_scancode_byte != ESC_KEY) {
     int r = driver_receive(ANY, &msg, &ipc_status);
@@ -144,20 +163,27 @@ int (proj_main_loop)(int argc, char *argv[]) {
             timer_int_handler(); // Increment timer counter
 
             while(is_not_empty_queue(q)) {
-              event_t *e = create_empty_event();
-              if (e == NULL || get_queue(q, e)) {
-                 // Handle error or break/continue
-                 printf("Error handling queue\n");
-                 if (e) free(e); // Free if allocated but get failed
-                 break;
-              } else {
-                handle_event(e, player);
-                free(e); // Free the event container after handling
+              event_t dequeued_event; 
+              if (get_queue(q, &dequeued_event) != 0) {
+                 printf("Error getting event from queue or queue empty.\n");
+                 break; 
+              }
+              
+              handle_event(&dequeued_event, player);
+
+              if (dequeued_event.k) {
+                free(dequeued_event.k);
+                dequeued_event.k = NULL;
+              }
+              if (dequeued_event.pack) {
+                free(dequeued_event.pack);
+                dequeued_event.pack = NULL;
               }
             }
 
             vg_fill(0);
             player_draw(player); 
+            draw_sprite(cursor_sprite); // Draw the cursor
             // vg_draw_other_elements(); // Draw background, UI, enemies etc. here
 
             vg_copy_buffer(); // Update the screen
@@ -166,42 +192,66 @@ int (proj_main_loop)(int argc, char *argv[]) {
           //KEYBOARD
           if (msg.m_notify.interrupts & irq_set_k) {
             kbd_int_handler(); // Read scancode byte
-            current_scancode_byte = get_scan_code();
+            uint8_t read_byte = get_scan_code();
+            current_scancode_byte = read_byte; 
 
-            if (current_scancode_byte == 0) continue; // Error reading
+            if (read_byte == 0) continue; 
 
-            if (kbd_code_size(current_scancode_byte) == 2) {
-                k.bytes[0] = current_scancode_byte;
-                k.size = 2; // Expecting second byte
-            } else {
-                if (k.size == 2) { // This is the second byte of a 2-byte code
-                  k.bytes[1] = current_scancode_byte;
+            if (kbd_scancode_idx == 0) { 
+                kbd_scancode_bytes[0] = read_byte;
+                if (read_byte == FIRST_BYTE_SCANCODE) {
+                    kbd_scancode_idx = 1; 
                 } else { 
-                  k.bytes[0] = current_scancode_byte;
-                  k.size = 1;
+                    k.bytes[0] = kbd_scancode_bytes[0];
+                    k.bytes[1] = 0;
+                    k.size = 1;
+                    kbd_scancode_idx = 0; 
+
+                    event_t *e = new_keyboard_event(&k);
+                    if (e) {
+                        if(put_queue(q, e) != 0) { if(e->k) free(e->k); free(e); } 
+                        else { free(e); } 
+                    }
                 }
+            } else { 
+                kbd_scancode_bytes[1] = read_byte;
+                k.bytes[0] = kbd_scancode_bytes[0];
+                k.bytes[1] = kbd_scancode_bytes[1];
+                k.size = 2;
+                kbd_scancode_idx = 0; 
 
                 event_t *e = new_keyboard_event(&k);
-                if (e != NULL) {
-                  put_queue(q, e);
-                } else {
-                  //FAILED TO CREATE EVENT
-                  //?????????????
+                if (e) {
+                    if(put_queue(q, e) != 0) { if(e->k) free(e->k); free(e); }
+                    else { free(e); }
                 }
             }
           }
 
           //MOUSE
           if (msg.m_notify.interrupts & irq_set_m) {
-            mouse_ih();
-            struct packet pack = get_mouse_packet();
-            
-            event_t *e = new_mouse_event(&pack);
-            if (e != NULL) {
-              put_queue(q, e);
-            } else {
-              //FAILED TO CREATE EVENT
-              //?????????????
+            mouse_ih(); 
+            if (num_byte == 3) { 
+              struct packet current_mouse_pack = get_mouse_packet(); 
+
+              cursor_pos->x += current_mouse_pack.delta_x;
+              cursor_pos->y -= current_mouse_pack.delta_y; 
+
+              unsigned int c_width = get_sprite_width(cursor_sprite);
+              unsigned int c_height = get_sprite_height(cursor_sprite);
+
+              if (cursor_pos->x < 0) cursor_pos->x = 0;
+              if (cursor_pos->y < 0) cursor_pos->y = 0;
+              if (cursor_pos->x + c_width > h_res) cursor_pos->x = h_res - c_width;
+              if (cursor_pos->y + c_height > v_res) cursor_pos->y = v_res - c_height;
+
+              event_t *e = new_mouse_event(&current_mouse_pack);
+              if (e) {
+                  if(put_queue(q, e) != 0) { if(e->pack) free(e->pack); free(e); }
+                  else { free(e); } 
+              }
+              
+              num_byte = 0; 
             }
         }
           break;
@@ -213,6 +263,17 @@ int (proj_main_loop)(int argc, char *argv[]) {
 
   /* Cleanup */
   destroy_player(player);
+  destroy_sprite(cursor_sprite);
+
+  while(is_not_empty_queue(q)) {
+      event_t event_data;
+      if (get_queue(q, &event_data) == 0) { 
+          if (event_data.k) free(event_data.k);
+          if (event_data.pack) free(event_data.pack);
+      }
+  }
+  delete_queue(q);
+
   if (cleanup()) {
     printf("\x1b[0;31mProgram execution Failed\x1b[0m\n");
     return 1;

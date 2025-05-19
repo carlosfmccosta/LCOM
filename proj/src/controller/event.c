@@ -36,7 +36,7 @@ int handle_keyboard_event(event_t * e, player_t * player) {
       break;
     case KEY_S: 
       printf("S\n");
-      dx -= PLAYER_SPEED;
+      dy += PLAYER_SPEED;
       break;
     case KEY_D: 
       printf("D\n");
@@ -64,38 +64,36 @@ event_t *create_empty_event() {
 }
 
 
-event_t *new_keyboard_event(struct key * k) {
-  event_t *event = (event_t *)malloc(sizeof(event_t));
-  if (!event) {
-    return NULL;
-  }
+event_t *new_keyboard_event(struct key *k) {
+    event_t *event = (event_t *)malloc(sizeof(event_t));
+    if (!event) {
+        return NULL;
+    }
+    event->type = EVENT_KEYBOARD;
 
-  // Set event type
-  event->type = EVENT_KEYBOARD;
+    event->k = (struct key *)malloc(sizeof(struct key)); 
+    if (!event->k) {
+        free(event);
+        return NULL;
+    }
+    *(event->k) = *k; 
 
-  // Copy key
-  /*event->k = (struct key *)malloc(sizeof(struct key));
-  if (!event->k) {
-    free(event);
-    return NULL;
-  }
-  *(event->k) = *k;*/
-  event->k = k;
-
-  return event;
+    return event;
 }
 
-event_t * new_mouse_event(struct packet * pack) {
-  event_t *event = (event_t *)malloc(sizeof(event_t));
-  if (!event) {
-    return NULL;
-  }
+event_t *new_mouse_event(struct packet *pack) {
+    event_t *event = (event_t *)malloc(sizeof(event_t));
+    if (!event) {
+        return NULL;
+    }
+    event->type = EVENT_MOUSE;
 
-  // Set event type
-  event->type = EVENT_MOUSE;
+    event->pack = (struct packet *)malloc(sizeof(struct packet)); 
+    if (!event->pack) {
+        free(event);
+        return NULL;
+    }
+    *(event->pack) = *pack; 
 
-  // Copy packet
-  event->pack = pack;
-
-  return event;
+    return event;
 }

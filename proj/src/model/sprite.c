@@ -62,9 +62,9 @@ position_t* get_sprite_pos(sprite_t *sp) {
 }
 
 uint16_t get_sprite_height(sprite_t *sp) {
-    return sp->img.width;
+    return sp->img.height;
 }
 
 uint16_t get_sprite_width(sprite_t *sp) {
-    return sp->img.height;
+    return sp->img.width;
 }

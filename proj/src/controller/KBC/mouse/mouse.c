@@ -69,6 +69,7 @@ void(mouse_ih)() {
 int(mouse_write_cmd)(uint8_t cmd) {
   int attempts = 5; // Retry attempts
   uint8_t ack;
+  uint8_t temp_byte; // For flushing
 
   while (attempts > 0) {
     // Tell KBC we want to write to the mouse
@@ -83,27 +84,49 @@ int(mouse_write_cmd)(uint8_t cmd) {
       return 1;
     }
 
-    if (util_sys_inb(KBC_OUT_BUF, &ack) != 0) {
-      printf("Error: Failed to read acknowledgment for command\n");
-      return 1; 
+    int flush_attempts = 5; // Try to read a few times with delay
+    uint8_t stat_check;
+    while (flush_attempts > 0) {
+        if (util_sys_inb(KBD_CMD_REG, &stat_check) != 0) {
+            break;
+        }
+        if (stat_check & ST_OUTB) { 
+            if (util_sys_inb(KBC_OUT_BUF, &temp_byte) != 0) {
+                break;
+            }
+            
+        } else {
+            break;
+        }
+        tickdelay(micros_to_ticks(DELAY_US / 10)); 
+        flush_attempts--;
     }
 
-    if (ack == MS_ACKNOWLEDGE) {
-      return 0; 
+    tickdelay(micros_to_ticks(DELAY_US)); 
+
+    if (util_sys_inb(KBC_OUT_BUF, &ack) != 0) {
+      printf("Error: Failed to read acknowledgment for command\n");
+      return 1;
+    }
+
+    if (ack == MS_ACKNOWLEDGE) { 
+      return 0;
     } else if (ack == MS_NACKNOWLEDGE) {
       printf("Info: Received NACK (0xFE) for command\n");
       attempts--;
       tickdelay(micros_to_ticks(DELAY_US));
-      continue; 
-    } else if (ack == KBC_ERROR) {
+      continue;
+    } else if (ack == KBC_ERROR) { 
       printf("Error: Received ERROR (0xFC) for command\n");
-      return 1; 
+      return 1;
     } else {
       printf("Warning: Received unexpected byte instead of ACK\n");
-      return 1;
+      attempts--;
+      tickdelay(micros_to_ticks(DELAY_US));
+      
+      if (attempts == 0) return 1; 
+      else continue; 
     }
-
-    tickdelay(micros_to_ticks(DELAY_US)); 
   }
    printf("Error: Failed to get ACK for command\n");
   return 1; // Failed after retries
