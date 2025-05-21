@@ -6,9 +6,9 @@
 #include "sprite.h"
 
 static const char * cursor_xpm[] = {
-    "5 5 2 1",
-    "  c None",    
-    ". c #FFFFFF", 
+    "5 5 2",
+    "  0",    
+    ". 1", 
     "  .  ",
     "  .  ",
     ".....",

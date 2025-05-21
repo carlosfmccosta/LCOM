@@ -9,8 +9,12 @@
 #include <queue.h>
 #include <controller/event.h>
 #include "model/cursor.h"
+#include "view/view.h"
 
-// Any header files included below this line should have been created by you
+
+extern int counter;
+
+uint8_t secs=0,mins=0,hours=0;
 
 
 int main(int argc, char *argv[]) {
@@ -85,7 +89,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
   extern int num_byte; // num_byte from mouse.c
 
 
-  sprite_t* cursor_sprite = create_sprite(xpm, h_res / 4, v_res / 4); //TODO: CHANGE CURSOR
+  sprite_t* cursor_sprite = create_sprite(cursor_xpm, h_res / 4, v_res / 4); //TODO: CHANGE CURSOR
   if (cursor_sprite == NULL) {
     destroy_player(player);
     vg_exit(); 
@@ -162,6 +166,22 @@ int (proj_main_loop)(int argc, char *argv[]) {
           if (msg.m_notify.interrupts & irq_set_t) {
             timer_int_handler(); // Increment timer counter
 
+            if(counter%60==0){
+              secs++;
+            }
+
+            if(secs==60){
+              mins++;
+              secs=0;
+            }
+
+            if(mins==60){
+              hours++;
+              mins=0;
+            }
+
+            
+
             while(is_not_empty_queue(q)) {
               event_t dequeued_event; 
               if (get_queue(q, &dequeued_event) != 0) {
@@ -183,6 +203,12 @@ int (proj_main_loop)(int argc, char *argv[]) {
 
             vg_fill(0);
             player_draw(player); 
+            if (draw_timer(hours,mins, secs,h_res/4, v_res / 2)){
+              destroy_player(player);
+              destroy_sprite(cursor_sprite);
+              vg_exit(); 
+              printf("no");
+            };
             draw_sprite(cursor_sprite); // Draw the cursor
             // vg_draw_other_elements(); // Draw background, UI, enemies etc. here
 
