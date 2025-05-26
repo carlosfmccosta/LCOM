@@ -19,8 +19,10 @@
 
 //Assets
 #include "assets/cursor.h"
+#include "assets/ammo.h" 
 
-#define MAX_BULLETS 50
+
+#define MAX_BULLETS 50 
 
 //Global vars
 extern int counter;
@@ -28,7 +30,20 @@ extern int enemies;
 uint8_t secs = 0, mins = 0,hours = 0;
 bullet_t* bullets[MAX_BULLETS];
 bool mouse_left_button_previously_pressed = false;
+bool mouse_right_button_previously_pressed = false; 
 
+// --- Reloading and Ammo Globals ---
+#define MAX_AMMO_IN_MAGAZINE 3
+#define RELOAD_DURATION_SECONDS 1 // Reload takes 1 second
+int current_ammo_in_magazine = MAX_AMMO_IN_MAGAZINE;
+bool is_reloading = false;
+int reload_timer_ticks = 0; 
+
+sprite_t* ammo_display_sprite = NULL; 
+
+
+// Forward declaration for collision check if it's in this file
+static bool check_collision(sprite_t* sp1, sprite_t* sp2);
 
 
 int main(int argc, char *argv[]) {
@@ -79,8 +94,36 @@ int cleanup() {
     printf("\x1b[0;31mError disabling mouse.\x1b[0m\n");
     status = 1;
   }
+  
+  if (ammo_display_sprite) { 
+      destroy_sprite(ammo_display_sprite);
+      ammo_display_sprite = NULL;
+  }
 
   return status;
+}
+
+static bool check_collision(sprite_t* sp1, sprite_t* sp2) {
+    if (!sp1 || !sp2) return false;
+
+    position_t* pos1 = get_sprite_pos(sp1);
+    uint16_t w1 = get_sprite_width(sp1);
+    uint16_t h1 = get_sprite_height(sp1);
+
+    position_t* pos2 = get_sprite_pos(sp2);
+    uint16_t w2 = get_sprite_width(sp2);
+    uint16_t h2 = get_sprite_height(sp2);
+
+    // Check if one rectangle is on the left side of the other
+    if (pos1->x + w1 < pos2->x || pos2->x + w2 < pos1->x) {
+        return false;
+    }
+    // Check if one rectangle is above the other
+    if (pos1->y + h1 < pos2->y || pos2->y + h2 < pos1->y) {
+        return false;
+    }
+    // If none of the above, they are colliding
+    return true;
 }
 
 int (proj_main_loop)(int argc, char *argv[]) {
@@ -118,7 +161,10 @@ int (proj_main_loop)(int argc, char *argv[]) {
   /******* ENEMIES *******/
   /***********************/
   enemy_t* enemy[MAX_ENEMIES];
- if (create_enemies(enemy, h_res/2, v_res/4, INITIAL_ENEMIES)){
+  
+  for(int i=0; i<MAX_ENEMIES; ++i) enemy[i] = NULL; 
+
+ if (create_enemies(enemy, h_res/3, v_res/4, INITIAL_ENEMIES)){
     destroy_player(player);
     vg_exit();
     printf("\x1b[0;31mError creating enemy\x1b[0m\n");
@@ -129,7 +175,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
   /***** HEALTH BAR ******/
   /***********************/
   xpm_map_t h_bar_arr[1] = {heart_xpm};
-  sprite_t* h_bar = create_sprite(h_bar_arr, 1, 0, 20);
+  sprite_t* h_bar = create_sprite(h_bar_arr, 1, 10, 20); 
   if (h_bar == NULL) {
     destroy_player(player);
     destroy_enemies(enemy);
@@ -145,6 +191,8 @@ int (proj_main_loop)(int argc, char *argv[]) {
   sprite_t* cursor_sprite = create_sprite(cursor_arr, 1, h_res / 4, v_res / 4);
   if (cursor_sprite == NULL) {
     destroy_player(player);
+    destroy_enemies(enemy);
+    destroy_sprite(h_bar);
     vg_exit(); 
     printf("\x1b[0;31mError creating cursor sprite\x1b[0m\n");
     return 1;
@@ -157,40 +205,48 @@ int (proj_main_loop)(int argc, char *argv[]) {
   draw_timer_t * ts = create_timer(5, 5);
   if (ts == NULL) {
     destroy_player(player);
+    destroy_enemies(enemy);
+    destroy_sprite(h_bar);
     destroy_sprite(cursor_sprite);
     vg_exit();
     printf("\x1b[0;31mError creating timer\x1b[0m\n");
     return 1;
   }
 
-  //Draw Player
-  if (player_draw(player)) {
+  // --- Create Ammo Display Sprite ---
+  xpm_map_t ammo_xpm_map[1] = {ammo_xpm}; 
+  ammo_display_sprite = create_sprite(ammo_xpm_map, 1, 0, 0); 
+  if (!ammo_display_sprite) {
+    destroy_player(player);
+    destroy_enemies(enemy);
+    destroy_sprite(h_bar);
+    destroy_sprite(cursor_sprite);
+    destroy_timer(ts);
     vg_exit();
-    printf("\x1b[0;31mError drawing player\x1b[0m\n");
+    printf("Error creating ammo display sprite\n");
     return 1;
-  } 
+  }
 
   /* Interruptions */  
   int ipc_status;
   message msg;
-  uint8_t bit_no = 2; 
-  int irq_set_t = BIT(bit_no);
-  if (timer_subscribe_int(&bit_no)!=0) {
-    cleanup();
-    printf("\x1b[0;31mError usubscribing timer\x1b[0m\n");
+  uint8_t bit_no_timer = 2;
+  int irq_set_t = BIT(bit_no_timer);
+  if (timer_subscribe_int(&bit_no_timer)!=0) {
+    printf("\x1b[0;31mError subscribing timer\x1b[0m\n"); // Corrected typo
     return 1;
   }
 
   //Keyboard
-  uint8_t bitno = 5;
-  int irq_set_k = BIT(bitno);
+  uint8_t bit_no_kbd = 5; 
+  int irq_set_k = BIT(bit_no_kbd);
   struct key k;
   k.size = 0; 
   k.bytes[0] = 0;
   k.bytes[1] = 0;
   uint8_t current_scancode_byte = 0;
-  if (kbd_subscribe_int(&bitno)!=0) {
-    cleanup();
+  if (kbd_subscribe_int(&bit_no_kbd)!=0) {
+    // cleanup();
     printf("\x1b[0;31mError subscribing keyboard\x1b[0m\n");
     return 1;
   }
@@ -198,13 +254,13 @@ int (proj_main_loop)(int argc, char *argv[]) {
   //Mouse
   uint8_t bit_no_mouse = 3;
   if (mouse_nable_data_reporting() != 0) {
-    cleanup();
+    // cleanup();
     printf("\x1b[0;31mError failed to enable mouse data reporting.\x1b[0m\n");
     return 1;
   }
-  int irq_set_m = BIT(bit_no_mouse);
-  if (mouse_subscribe_int(&bit_no_mouse)) {
-    cleanup();
+  int irq_set_m = BIT(bit_no_mouse); 
+  if (mouse_subscribe_int(&bit_no_mouse)) { 
+    // cleanup();
     printf("\x1b[0;31mError subscribing mouse.\x1b[0m\n");
     return 1;
   }
@@ -212,7 +268,13 @@ int (proj_main_loop)(int argc, char *argv[]) {
   uint8_t kbd_scancode_bytes[2];
   int kbd_scancode_idx = 0;
 
+  // Initialize ammo and reload state
+  current_ammo_in_magazine = MAX_AMMO_IN_MAGAZINE;
+  is_reloading = false;
+  reload_timer_ticks = 0;
   mouse_left_button_previously_pressed = false; 
+  mouse_right_button_previously_pressed = false;
+
 
   while(current_scancode_byte != ESC_KEY) {
     int r = driver_receive(ANY, &msg, &ipc_status);
@@ -229,6 +291,17 @@ int (proj_main_loop)(int argc, char *argv[]) {
           //TIMER
           if (msg.m_notify.interrupts & irq_set_t) {
             timer_int_handler(); // Increment timer counter
+
+            // --- RELOAD TIMER LOGIC ---
+            if (is_reloading) {
+                reload_timer_ticks++;
+                if (reload_timer_ticks >= RELOAD_DURATION_SECONDS * 60) {
+                    current_ammo_in_magazine = MAX_AMMO_IN_MAGAZINE;
+                    is_reloading = false;
+                    reload_timer_ticks = 0;
+                }
+            }
+            // --- END RELOAD TIMER LOGIC ---
 
             // --- ENEMY UPDATE LOGIC ---
             if(counter%60==0){
@@ -250,9 +323,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
               mins++;
               secs = 0;
             }
-            // --- END ENEMY UPDATE LOGIC ---
-
-            if (mins == 60) { //Update Hours 
+            if (mins >= 60) {
               hours++;
               mins = 0;
             }
@@ -260,31 +331,52 @@ int (proj_main_loop)(int argc, char *argv[]) {
             // --- EVENT HANDLING LOGIC ---
             while(is_not_empty_queue(q)) {
               event_t dequeued_event; 
-              if (get_queue(q, &dequeued_event) != 0) {
-                 // printf("Error getting event from queue or queue empty.\n"); // Debug
+              if (get_queue(q, &dequeued_event) == 0) { // Check return value of get_queue
+                 handle_event(&dequeued_event, player); 
+                 if (dequeued_event.k) { free(dequeued_event.k); }
+                 if (dequeued_event.pack) { free(dequeued_event.pack); }
+              } else {
                  break; 
               }
-              handle_event(&dequeued_event, player); 
-              if (dequeued_event.k) { free(dequeued_event.k); }
-              if (dequeued_event.pack) { free(dequeued_event.pack); }
             }
             // --- END EVENT HANDLING LOGIC ---
 
 
             // --- BULLET UPDATE LOGIC ---
             for (int i = 0; i < MAX_BULLETS; ++i) {
-                if (bullets[i] != NULL) {
+                if (bullets[i] != NULL) { // Check for NULL before accessing active
                     if (bullets[i]->active) {
                         bullet_move(bullets[i]);
                         bullet_check_bounds_deactivate(bullets[i], h_res, v_res);
                     }
-                    if (!bullets[i]->active) { // Bullet became inactive (off-screen or hit)
-                        destroy_bullet(bullets[i]);
-                        bullets[i] = NULL;
-                    }
                 }
             }
             // --- END BULLET UPDATE LOGIC ---
+
+            // --- COLLISION DETECTION LOGIC ---
+            for (int i = 0; i < MAX_BULLETS; ++i) {
+                if (bullets[i] != NULL && bullets[i]->active) {
+                    for (int j = 0; j < enemies; ++j) { // 'enemies' is the global count from enemy.c
+                        if (enemy[j] != NULL && enemy[j]->active) { // Check enemy[j] is not NULL
+                            if (check_collision(bullets[i]->sprite, enemy[j]->sprite)) {
+                                bullets[i]->active = false; 
+                                enemy[j]->active = false;   
+                            }
+                        }
+                    }
+                }
+            }
+            // --- END COLLISION DETECTION LOGIC ---
+
+            // --- POST-COLLISION BULLET CLEANUP ---
+            for (int i = 0; i < MAX_BULLETS; ++i) {
+                if (bullets[i] != NULL && !bullets[i]->active) {
+                    destroy_bullet(bullets[i]);
+                    bullets[i] = NULL;
+                }
+            }
+            // --- END POST-COLLISION BULLET CLEANUP ---
+
 
             // --- DRAWING PHASE ---
             vg_fill(0); 
@@ -297,6 +389,25 @@ int (proj_main_loop)(int argc, char *argv[]) {
               destroy_enemies(enemy);
               cleanup();
               printf("\x1b[0;31mError drawing health bar\x1b[0m\n");
+            }
+
+            if (ammo_display_sprite) { 
+                position_t* ammo_sprite_pos = get_sprite_pos(ammo_display_sprite);
+                
+                sprite_t* health_sprite_ref = h_bar; 
+                position_t* health_bar_initial_pos = get_sprite_pos(health_sprite_ref); 
+                uint16_t health_sprite_h = get_sprite_height(health_sprite_ref);
+
+                uint16_t ammo_w = get_sprite_width(ammo_display_sprite);
+                uint16_t ammo_spacing = 2; 
+                
+                ammo_sprite_pos->y = health_bar_initial_pos->y + health_sprite_h + 5; 
+
+                for (int i = 0; i < current_ammo_in_magazine; ++i) {
+                    // Use the health_bar_initial_pos->x which is consistently 10
+                    ammo_sprite_pos->x = health_bar_initial_pos->x + (i * (ammo_w + ammo_spacing));
+                    if (draw_sprite(ammo_display_sprite)) { return 1; }
+                }
             }
 
             if (player_draw(player)) { 
@@ -349,7 +460,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
             }
 
             vg_copy_buffer(); 
-          }
+          } // End of Timer interrupt
 
           //KEYBOARD INTERRUPT
           if (msg.m_notify.interrupts & irq_set_k) {
@@ -385,10 +496,10 @@ int (proj_main_loop)(int argc, char *argv[]) {
                 event_t *e = new_keyboard_event(&k);
                 if (e) {
                     if(put_queue(q, e) != 0) { if(e->k) free(e->k); free(e); }
-                    else { free(e); }
+                    else { if(e->k) free(e->k); free(e); }
                 }
             }
-          }
+          } 
 
           //MOUSE INTERRUPT
           if (msg.m_notify.interrupts & irq_set_m) {
@@ -409,53 +520,71 @@ int (proj_main_loop)(int argc, char *argv[]) {
               if ((unsigned)cursor_pos->x + c_width > h_res) cursor_pos->x = h_res - c_width;
               if ((unsigned)cursor_pos->y + c_height > v_res) cursor_pos->y = v_res - c_height;
 
-              // --- BULLET FIRING LOGIC ---
-              bool mouse_left_button_currently_pressed = current_mouse_pack.lb;
-              if (mouse_left_button_currently_pressed && !mouse_left_button_previously_pressed) {
-                  // Left button was just pressed, try to fire a bullet
-                  for (int i = 0; i < MAX_BULLETS; ++i) {
-                      if (bullets[i] == NULL) { // Find an empty slot for a new bullet
-                          position_t *player_pos = get_player_pos(player);
-                          uint16_t player_width = get_player_width(player);
-                          uint16_t player_height = get_player_height(player);
-                          
-                          // Calculate player center (bullet origin)
-                          int16_t bullet_start_x = player_pos->x + player_width / 2;
-                          int16_t bullet_start_y = player_pos->y + player_height / 2;
-                          
-                          // Calculate cursor center (bullet target)
-                          int16_t bullet_target_x = cursor_pos->x + c_width / 2;
-                          int16_t bullet_target_y = cursor_pos->y + c_height / 2;
+              bool lb_current = current_mouse_pack.lb;
+              bool rb_current = current_mouse_pack.rb;
 
-                          bullets[i] = bullet_init(bullet_start_x, bullet_start_y, bullet_target_x, bullet_target_y);
-                          break; 
+              // --- BULLET FIRING LOGIC (LEFT CLICK) ---
+              if (lb_current && !mouse_left_button_previously_pressed) {
+                  if (current_ammo_in_magazine > 0 && !is_reloading) {
+                      for (int i = 0; i < MAX_BULLETS; ++i) {
+                          if (bullets[i] == NULL) { // Find an empty slot for a new bullet
+                              position_t *player_pos = get_player_pos(player);
+                              uint16_t player_width = get_player_width(player);
+                              uint16_t player_height = get_player_height(player);
+                              
+                              int16_t bullet_start_x = player_pos->x + player_width / 2;
+                              int16_t bullet_start_y = player_pos->y + player_height / 2;
+                              
+                              int16_t bullet_target_x = cursor_pos->x + c_width / 2;
+                              int16_t bullet_target_y = cursor_pos->y + c_height / 2;
+
+                              bullets[i] = bullet_init(bullet_start_x, bullet_start_y, bullet_target_x, bullet_target_y);
+                              current_ammo_in_magazine--;
+                              break; 
+                          }
                       }
+                  } else if (current_ammo_in_magazine == 0 && !is_reloading) {
                   }
               }
-              mouse_left_button_previously_pressed = mouse_left_button_currently_pressed;
+              mouse_left_button_previously_pressed = lb_current;
               // --- END BULLET FIRING LOGIC ---
+
+              // --- RELOAD LOGIC (RIGHT CLICK) ---
+              if (rb_current && !mouse_right_button_previously_pressed) {
+                  if (!is_reloading && current_ammo_in_magazine < MAX_AMMO_IN_MAGAZINE) {
+                      is_reloading = true;
+                      reload_timer_ticks = 0; 
+                  }
+              }
+              mouse_right_button_previously_pressed = rb_current;
+              // --- END RELOAD LOGIC ---
               
               // Queue mouse event (if needed for other things)
               event_t *e = new_mouse_event(&current_mouse_pack);
               if (e) {
-                  // Same memory management pattern as keyboard events from your original code
                   if(put_queue(q, e) != 0) { if(e->pack) free(e->pack); free(e); }
-                  else { free(e); } 
+                  else { if(e->pack) free(e->pack); free(e); } 
               }
             }
-          }
+          } // End Mouse Interrupt
           break; // End of HARDWARE case
         default:
           break; 
       }
     }
-  }
+  } // End of while loop
 
   /* Cleanup */
   destroy_player(player);
   destroy_sprite(cursor_sprite);
+  destroy_sprite(h_bar);
   destroy_timer(ts);
-  destroy_enemies(enemy);
+  destroy_enemies(enemy); 
+  if (ammo_display_sprite) { 
+      destroy_sprite(ammo_display_sprite);
+      ammo_display_sprite = NULL;
+  }
+
 
   // Destroy any active bullets
   for (int i = 0; i < MAX_BULLETS; ++i) {

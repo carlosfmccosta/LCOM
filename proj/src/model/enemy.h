@@ -7,12 +7,15 @@
 #include "assets/enemy_sprite.h"
 
 struct enemy;
-typedef struct enemy enemy_t;
+typedef struct enemy { 
+    sprite_t *sprite;
+    bool active;      
+} enemy_t;
 
 #define ENEMY_SPEED 5
 #define INITIAL_ENEMIES 5
 #define ADD_ENEMIES 3
-#define MAX_ENEMIES 15
+#define MAX_ENEMIES 150
 
 enemy_t* enemy_init(int16_t start_x, int16_t start_y);
 void destroy_enemy(enemy_t *enemy);
@@ -20,7 +23,6 @@ void destroy_enemy(enemy_t *enemy);
 void enemy_move(enemy_t *enemy);
 int enemy_draw(const enemy_t *enemy); 
 
-// Function to check boundaries 
 void enemy_check_bounds(enemy_t *enemy, unsigned int screen_width, unsigned int screen_height);
 
 uint16_t get_enemy_width(enemy_t *enemy);
