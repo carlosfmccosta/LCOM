@@ -11,9 +11,9 @@ typedef struct wall wall_t;
 
 //XPM here for now
 // é só um retângulo branco, mais tarde podemos mudar se se justificar
-static const char * xpm[] = {
+static const char * wall_xpm[] = {
     "32 13 1",
-    "w c #FFFFFF",
+    "w 15",
     "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
     "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
     "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",

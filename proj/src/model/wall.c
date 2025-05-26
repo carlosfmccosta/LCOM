@@ -6,14 +6,14 @@ struct wall {
 };
 
 wall_t* wall_init(int16_t start_x, int16_t start_y) {
-    xpm_map_t my_xpm = xpm;
+    xpm_map_t my_xpm = wall_xpm;
     sprite_t* sp = create_sprite(my_xpm, start_x, start_y);
     if (sp == NULL) { /* Error Creating Sprite */ 
         return NULL;
     }
 
     wall_t *wall = (wall_t*) malloc(sizeof(wall_t));
-    if (wall == NULL) { /* Error Creating player */ 
+    if (wall == NULL) { /* Error Creating wall */ 
         free(sp);
         return NULL;
     }
