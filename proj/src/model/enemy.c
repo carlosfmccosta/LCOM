@@ -1,6 +1,4 @@
 #include "enemy.h"
-#include "player.h"
-#include "../controller/video_gr/video_gr.h"
 
 struct enemy {
     sprite_t *sprite;
@@ -9,7 +7,7 @@ struct enemy {
 int enemies = 0;
 
 enemy_t* enemy_init(int16_t start_x, int16_t start_y) {
-    xpm_map_t my_xpm[1] = {xpm};
+    xpm_map_t my_xpm[1] = {enemy_xpm};
     sprite_t* sp = create_sprite(my_xpm, 1, start_x, start_y);
     if (sp == NULL) { /* Error Creating Sprite */ 
         return NULL;

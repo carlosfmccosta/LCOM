@@ -4,34 +4,15 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "sprite.h"
+#include "assets/enemy_sprite.h"
 
 struct enemy;
 typedef struct enemy enemy_t;
+
 #define ENEMY_SPEED 5
 #define INITIAL_ENEMIES 5
 #define ADD_ENEMIES 3
 #define MAX_ENEMIES 15
-
-//XPM here for now
-static const char * enemy_xpm[] = {
-      "32 13 4",
-    "  0",
-    "x 2",
-    "o 25",
-    "+ 3",
-    "                                ",
-    "              xxx               ",
-    "            xxxxxxx             ",
-    "         xxxxxx+xxxxxx          ",
-    "      xxxxxxx+++++xxxxxxx       ",
-    "    xxxxxxx+++++++++xxxxxxx     ",
-    "    xxxxxxx+++++++++xxxxxxx     ",
-    "      xxxxxxx+++++xxxxxxx       ",
-    "         xxxxxx+xxxxxx          ",
-    "          ooxxxxxxxoo           ",
-    "       ooo           ooo        ",
-    "     ooo               ooo      ",
-    "   ooo                   ooo    "};
 
 enemy_t* enemy_init(int16_t start_x, int16_t start_y);
 void destroy_enemy(enemy_t *enemy);
@@ -50,4 +31,4 @@ void move_enemies(enemy_t** enemy,unsigned int screen_width, unsigned int screen
 int draw_enemies(enemy_t** enemy);
 void destroy_enemies(enemy_t** enemy);
 
-#endif 
+#endif //_ENEMY_H_
