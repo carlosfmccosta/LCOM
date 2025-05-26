@@ -10,12 +10,15 @@
 #include <controller/event.h>
 #include "model/cursor.h"
 #include "view/draw_timer.h"
+#include <model/bullet.h>
 
 
 extern int counter;
 
 uint8_t secs=0,mins=0,hours=0;
-
+#define MAX_BULLETS 50
+bullet_t* bullets[MAX_BULLETS];
+bool mouse_left_button_previously_pressed = false;
 
 int main(int argc, char *argv[]) {
   // sets the language of LCF messages (can be either EN-US or PT-PT)
@@ -23,11 +26,11 @@ int main(int argc, char *argv[]) {
 
   // enables to log function invocations that are being "wrapped" by LCF
   // [comment this out if you don't want/need it]
-  lcf_trace_calls("/home/lcom/labs/proj/trace.txt");
+  lcf_trace_calls("/home/lcom/labs/grupo_2leic13_3/proj/src/trace.txt");
 
   // enables to save the output of printf function calls on a file
   // [comment this out if you don't want/need it]
-  lcf_log_output("/home/lcom/labs/proj/output.txt");
+  lcf_log_output("/home/lcom/labs/grupo_2leic13_3/proj/src/output.txt");
 
   // handles control over to LCF
   // [LCF handles command line arguments and invokes the right function]
@@ -84,6 +87,13 @@ int (proj_main_loop)(int argc, char *argv[]) {
   extern int num_byte; // num_byte from mouse.c
 
   /***********************/
+  /******* Bullets *******/
+  /***********************/
+  for (int i = 0; i < MAX_BULLETS; ++i) {
+    bullets[i] = NULL;
+  }
+
+  /***********************/
   /******* PLAYER ********/
   /***********************/
   player_t * player = player_init(h_res/2, v_res/2);
@@ -128,9 +138,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
   /* Interruptions */  
   int ipc_status;
   message msg;
-
-  //timer
-  uint8_t bit_no = 2;
+  uint8_t bit_no = 2; 
   int irq_set_t = BIT(bit_no);
   if (timer_subscribe_int(&bit_no)!=0) {
     cleanup();
@@ -169,6 +177,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
   uint8_t kbd_scancode_bytes[2];
   int kbd_scancode_idx = 0;
 
+  mouse_left_button_previously_pressed = false; 
 
   while(current_scancode_byte != ESC_KEY) {
     int r = driver_receive(ANY, &msg, &ipc_status);
@@ -205,37 +214,71 @@ int (proj_main_loop)(int argc, char *argv[]) {
             while(is_not_empty_queue(q)) {
               event_t dequeued_event; 
               if (get_queue(q, &dequeued_event) != 0) {
-                 printf("Error getting event from queue or queue empty.\n");
+                 // printf("Error getting event from queue or queue empty.\n"); // Debug
                  break; 
               }
-              
-              handle_event(&dequeued_event, player);
-
-              if (dequeued_event.k) {
-                free(dequeued_event.k);
-                dequeued_event.k = NULL;
-              }
-              if (dequeued_event.pack) {
-                free(dequeued_event.pack);
-                dequeued_event.pack = NULL;
-              }
+              handle_event(&dequeued_event, player); 
+              if (dequeued_event.k) { free(dequeued_event.k); }
+              if (dequeued_event.pack) { free(dequeued_event.pack); }
             }
 
-            vg_fill(0);
-            player_draw(player); 
-            if (draw_timer(ts, hours, mins, secs,h_res/4, v_res / 2)) {
+            // --- BULLET UPDATE LOGIC ---
+            for (int i = 0; i < MAX_BULLETS; ++i) {
+                if (bullets[i] != NULL) {
+                    if (bullets[i]->active) {
+                        bullet_move(bullets[i]);
+                        bullet_check_bounds_deactivate(bullets[i], h_res, v_res);
+                    }
+                    if (!bullets[i]->active) { // Bullet became inactive (off-screen or hit)
+                        destroy_bullet(bullets[i]);
+                        bullets[i] = NULL;
+                    }
+                }
+            }
+            // --- END BULLET UPDATE LOGIC ---
+
+            // --- DRAWING PHASE ---
+            vg_fill(0); 
+
+            if (player_draw(player) != 0) { 
               destroy_player(player);
               destroy_sprite(cursor_sprite);
-              vg_exit(); 
-              printf("no");
-            };
-            draw_sprite(cursor_sprite); // Draw the cursor
-            // vg_draw_other_elements(); // Draw background, UI, enemies etc. here
+              destroy_timer(ts);
+              vg_exit();
+              cleanup();
+              printf("\x1b[0;31mError drawing player\x1b[0m\n");
+              return 1;
+            }
+             
+            // Draw bullets
+            for (int i = 0; i < MAX_BULLETS; ++i) {
+                if (bullets[i] != NULL && bullets[i]->active) {
+                    bullet_draw(bullets[i]);
+                }
+            }
 
-            vg_copy_buffer(); // Update the screen
+            if (draw_timer(ts, hours, mins, secs, 10, 10)) {
+              destroy_player(player);
+              destroy_sprite(cursor_sprite);
+              destroy_timer(ts);
+              vg_exit();
+              cleanup();
+              printf("\x1b[0;31mError drawing timer\x1b[0m\n");
+            };
+
+            if (draw_sprite(cursor_sprite)) {
+              destroy_player(player);
+              destroy_sprite(cursor_sprite);
+              destroy_timer(ts);
+              vg_exit();
+              cleanup();
+              printf("\x1b[0;31mError drawing cursor\x1b[0m\n");
+            }
+
+            vg_copy_buffer(); 
           }
 
-          //KEYBOARD
+          //KEYBOARD INTERRUPT
           if (msg.m_notify.interrupts & irq_set_k) {
             kbd_int_handler(); // Read scancode byte
             uint8_t read_byte = get_scan_code();
@@ -274,35 +317,63 @@ int (proj_main_loop)(int argc, char *argv[]) {
             }
           }
 
-          //MOUSE
+          //MOUSE INTERRUPT
           if (msg.m_notify.interrupts & irq_set_m) {
             mouse_ih(); 
             if (num_byte == 3) { 
               struct packet current_mouse_pack = get_mouse_packet(); 
+              num_byte = 0; // Reset for next packet
 
+              // Update cursor position
               cursor_pos->x += current_mouse_pack.delta_x;
               cursor_pos->y -= current_mouse_pack.delta_y; 
 
-              unsigned int c_width = get_sprite_width(cursor_sprite);
-              unsigned int c_height = get_sprite_height(cursor_sprite);
-
+              // Cursor boundary checks
+              uint16_t c_width = get_sprite_width(cursor_sprite);
+              uint16_t c_height = get_sprite_height(cursor_sprite);
               if (cursor_pos->x < 0) cursor_pos->x = 0;
               if (cursor_pos->y < 0) cursor_pos->y = 0;
-              if (cursor_pos->x + c_width > h_res) cursor_pos->x = h_res - c_width;
-              if (cursor_pos->y + c_height > v_res) cursor_pos->y = v_res - c_height;
+              if ((unsigned)cursor_pos->x + c_width > h_res) cursor_pos->x = h_res - c_width;
+              if ((unsigned)cursor_pos->y + c_height > v_res) cursor_pos->y = v_res - c_height;
 
+              // --- BULLET FIRING LOGIC ---
+              bool mouse_left_button_currently_pressed = current_mouse_pack.lb;
+              if (mouse_left_button_currently_pressed && !mouse_left_button_previously_pressed) {
+                  // Left button was just pressed, try to fire a bullet
+                  for (int i = 0; i < MAX_BULLETS; ++i) {
+                      if (bullets[i] == NULL) { // Find an empty slot for a new bullet
+                          position_t *player_pos = get_player_pos(player);
+                          uint16_t player_width = get_player_width(player);
+                          uint16_t player_height = get_player_height(player);
+                          
+                          // Calculate player center (bullet origin)
+                          int16_t bullet_start_x = player_pos->x + player_width / 2;
+                          int16_t bullet_start_y = player_pos->y + player_height / 2;
+                          
+                          // Calculate cursor center (bullet target)
+                          int16_t bullet_target_x = cursor_pos->x + c_width / 2;
+                          int16_t bullet_target_y = cursor_pos->y + c_height / 2;
+
+                          bullets[i] = bullet_init(bullet_start_x, bullet_start_y, bullet_target_x, bullet_target_y);
+                          break; 
+                      }
+                  }
+              }
+              mouse_left_button_previously_pressed = mouse_left_button_currently_pressed;
+              // --- END BULLET FIRING LOGIC ---
+              
+              // Queue mouse event (if needed for other things)
               event_t *e = new_mouse_event(&current_mouse_pack);
               if (e) {
+                  // Same memory management pattern as keyboard events from your original code
                   if(put_queue(q, e) != 0) { if(e->pack) free(e->pack); free(e); }
                   else { free(e); } 
               }
-              
-              num_byte = 0; 
             }
-        }
-          break;
+          }
+          break; // End of HARDWARE case
         default:
-          break; /* no other notifications expected: do nothing */
+          break; 
       }
     }
   }
@@ -312,6 +383,15 @@ int (proj_main_loop)(int argc, char *argv[]) {
   destroy_sprite(cursor_sprite);
   destroy_timer(ts);
 
+  // Destroy any active bullets
+  for (int i = 0; i < MAX_BULLETS; ++i) {
+      if (bullets[i] != NULL) {
+          destroy_bullet(bullets[i]);
+          bullets[i] = NULL;
+      }
+  }
+
+  // Cleanup event queue (free any remaining events and the queue itself)
   while(is_not_empty_queue(q)) {
       event_t event_data;
       if (get_queue(q, &event_data) == 0) { 

@@ -9,21 +9,11 @@ int handle_event(event_t * e, player_t * player) {
 }
 
 int handle_keyboard_event(event_t * e, player_t * player) {
-  printf("Event\n");
-  if (e->k == NULL) {
-    printf("Error");
-  } else {
-    printf("Key0%d\n", e->k->bytes[0]);
-    printf("Key1%d\n", e->k->bytes[1]);
-    printf("Size%d\n", e->k->size);
-  }
   uint8_t final_byte = e->k->size==2 ? e->k->bytes[1] : e->k->bytes[0];
   uint8_t key_code_for_state = final_byte & (~BREAK_CODE_BIT);
 
   int16_t dx = 0;
   int16_t dy = 0;
-
-  printf("%d\n", key_code_for_state);
 
   switch (key_code_for_state) {
     case KEY_W: 
@@ -47,7 +37,6 @@ int handle_keyboard_event(event_t * e, player_t * player) {
   }
 
   if (dx != 0 || dy != 0) {
-    printf("Moving Player.\n");
     player_move(player, dx, dy);
     player_check_bounds(player, get_hres(), get_vres());
   }
