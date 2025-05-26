@@ -21,7 +21,8 @@
     "__locale": "c",
     "sprite.h": "c",
     "view.h": "c",
-    "locale": "c"
+    "locale": "c",
+    "ios": "c"
   },
   "makefile.configureOnOpen": true,
 }

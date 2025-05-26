@@ -1,10 +1,10 @@
 #include "sprite.h"
 
 struct sprite {
-    position_t* pos;
-    unsigned int curr;
-    unsigned int size;
-    xpm_image_t* imgs;
+    position_t* pos;       /**< Pointer to the sprite's position (x, y). */
+    unsigned int curr;     /**< Current animation image index. */
+    unsigned int size;     /**< Number of animation frames. */
+    xpm_image_t* imgs;     /**< Array of loaded XPM images. */
 };
 
 /* Constructor */
