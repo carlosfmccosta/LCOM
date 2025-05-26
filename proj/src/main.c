@@ -11,14 +11,21 @@
 #include "assets/cursor.h"
 #include "view/draw_timer.h"
 #include <model/bullet.h>
+#include <model/enemy.h>
 
 
 extern int counter;
+
+extern int enemies;
 
 uint8_t secs=0,mins=0,hours=0;
 #define MAX_BULLETS 50
 bullet_t* bullets[MAX_BULLETS];
 bool mouse_left_button_previously_pressed = false;
+
+
+
+
 
 int main(int argc, char *argv[]) {
   // sets the language of LCF messages (can be either EN-US or PT-PT)
@@ -102,6 +109,17 @@ int (proj_main_loop)(int argc, char *argv[]) {
     printf("\x1b[0;31mError creating player\x1b[0m\n");
     return 1;
   }
+
+  /***********************/
+  /******* ENEMIES *******/
+  /***********************/
+  enemy_t* enemy[MAX_ENEMIES];
+ if (create_enemies(enemy, h_res/2, v_res/4, INITIAL_ENEMIES)){
+    destroy_player(player);
+    vg_exit();
+    printf("\x1b[0;31mError creating enemy\x1b[0m\n");
+    return 1;
+ }
 
   /***********************/
   /******* CURSOR ********/
@@ -195,11 +213,23 @@ int (proj_main_loop)(int argc, char *argv[]) {
           if (msg.m_notify.interrupts & irq_set_t) {
             timer_int_handler(); // Increment timer counter
 
+            
+            
+
             if(counter%60==0){
+              move_enemies(enemy,h_res, v_res);
               secs++;
             }
 
             if(secs==60){
+              if(enemies<MAX_ENEMIES){if (create_enemies(enemy, h_res/4, v_res/2, ADD_ENEMIES)){
+                  destroy_player(player);
+                  destroy_sprite(cursor_sprite);
+                  destroy_enemies(enemy);
+                  vg_exit();
+                  printf("\x1b[0;31mError creating more enemy\x1b[0m\n");
+                  return 1;
+                }}
               mins++;
               secs=0;
             }
@@ -222,6 +252,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
               if (dequeued_event.pack) { free(dequeued_event.pack); }
             }
 
+
             // --- BULLET UPDATE LOGIC ---
             for (int i = 0; i < MAX_BULLETS; ++i) {
                 if (bullets[i] != NULL) {
@@ -240,13 +271,25 @@ int (proj_main_loop)(int argc, char *argv[]) {
             // --- DRAWING PHASE ---
             vg_fill(0); 
 
-            if (player_draw(player) != 0) { 
+            if (player_draw(player)) { 
               destroy_player(player);
               destroy_sprite(cursor_sprite);
               destroy_timer(ts);
+              destroy_enemies(enemy);
               vg_exit();
               cleanup();
               printf("\x1b[0;31mError drawing player\x1b[0m\n");
+              return 1;
+            }
+
+            if (draw_enemies(enemy)) {
+              destroy_player(player);
+              destroy_sprite(cursor_sprite);
+              destroy_timer(ts);
+              destroy_enemies(enemy);
+              vg_exit();
+              cleanup();
+              printf("\x1b[0;31mError drawing enemies\x1b[0m\n");
               return 1;
             }
              
@@ -260,6 +303,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
             if (draw_timer(ts, hours, mins, secs, 10, 10)) {
               destroy_player(player);
               destroy_sprite(cursor_sprite);
+              destroy_enemies(enemy);
               destroy_timer(ts);
               vg_exit();
               cleanup();
@@ -270,6 +314,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
               destroy_player(player);
               destroy_sprite(cursor_sprite);
               destroy_timer(ts);
+              destroy_enemies(enemy);
               vg_exit();
               cleanup();
               printf("\x1b[0;31mError drawing cursor\x1b[0m\n");
@@ -382,6 +427,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
   destroy_player(player);
   destroy_sprite(cursor_sprite);
   destroy_timer(ts);
+  destroy_enemies(enemy);
 
   // Destroy any active bullets
   for (int i = 0; i < MAX_BULLETS; ++i) {
