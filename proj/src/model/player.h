@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "sprite.h"
+#include "assets/player_sprite.h"
 
 struct player;
 typedef struct player player_t;

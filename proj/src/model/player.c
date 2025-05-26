@@ -1,9 +1,7 @@
 #include "player.h"
-#include "../controller/video_gr/video_gr.h"
 
 struct player {
     sprite_t *sprite;
-    // int speed;
 };
 
 player_t* player_init(int16_t start_x, int16_t start_y) {
