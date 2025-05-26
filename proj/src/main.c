@@ -10,11 +10,18 @@
 #include <controller/event.h>
 #include "model/cursor.h"
 #include "view/view.h"
+#include <model/enemy.h>
 
 
 extern int counter;
 
+extern int enemies;
+
 uint8_t secs=0,mins=0,hours=0;
+
+
+
+
 
 
 int main(int argc, char *argv[]) {
@@ -88,8 +95,17 @@ int (proj_main_loop)(int argc, char *argv[]) {
   }
   extern int num_byte; // num_byte from mouse.c
 
+  enemy_t* enemy[MAX_ENEMIES];
 
-  sprite_t* cursor_sprite = create_sprite(cursor_xpm, h_res / 4, v_res / 4); //TODO: CHANGE CURSOR
+ if (create_enemies(enemy, h_res/2, v_res/4, INITIAL_ENEMIES)){
+    destroy_player(player);
+    vg_exit();
+    printf("\x1b[0;31mError creating enemy\x1b[0m\n");
+    return 1;
+ }
+
+ 
+ sprite_t* cursor_sprite = create_sprite(cursor_xpm, h_res / 4, v_res / 4); //TODO: CHANGE CURSOR
   if (cursor_sprite == NULL) {
     destroy_player(player);
     vg_exit(); 
@@ -166,11 +182,23 @@ int (proj_main_loop)(int argc, char *argv[]) {
           if (msg.m_notify.interrupts & irq_set_t) {
             timer_int_handler(); // Increment timer counter
 
+            
+            
+
             if(counter%60==0){
+              move_enemies(enemy,h_res, v_res);
               secs++;
             }
 
             if(secs==60){
+              if(enemies<MAX_ENEMIES){if (create_enemies(enemy, h_res/4, v_res/2, ADD_ENEMIES)){
+                  destroy_player(player);
+                  destroy_sprite(cursor_sprite);
+                  destroy_enemies(enemy);
+                  vg_exit();
+                  printf("\x1b[0;31mError creating more enemy\x1b[0m\n");
+                  return 1;
+                }}
               mins++;
               secs=0;
             }
@@ -203,14 +231,17 @@ int (proj_main_loop)(int argc, char *argv[]) {
 
             vg_fill(0);
             player_draw(player); 
+            draw_enemies(enemy);
+            
             if (draw_timer(hours,mins, secs,h_res/4, v_res / 2)){
               destroy_player(player);
               destroy_sprite(cursor_sprite);
+              destroy_enemies(enemy);
               vg_exit(); 
               printf("no");
             };
             draw_sprite(cursor_sprite); // Draw the cursor
-            // vg_draw_other_elements(); // Draw background, UI, enemies etc. here
+            //vg_draw_other_elements(); // Draw background, UI, enemies etc. here
 
             vg_copy_buffer(); // Update the screen
           }
@@ -290,6 +321,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
   /* Cleanup */
   destroy_player(player);
   destroy_sprite(cursor_sprite);
+  destroy_enemies(enemy);
 
   while(is_not_empty_queue(q)) {
       event_t event_data;
