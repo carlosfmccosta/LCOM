@@ -55,6 +55,10 @@ position_t * get_player_pos(player_t *player) {
     return get_sprite_pos(player->sprite);
 }
 
+unsigned int get_player_health(player_t *player) {
+    return player->health;
+}
+
 // Function to keep player within screen boundaries
 void player_check_bounds(player_t *player, unsigned int screen_width, unsigned int screen_height) {
     uint16_t width = get_player_width(player);

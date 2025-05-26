@@ -4,9 +4,9 @@
 #include <lcom/lcf.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "assets/heart.h"
 #include "model/sprite.h"
+#include "assets/heart.h"
 
+int draw_health_bar(unsigned int health, sprite_t* h_bar);
 
-
-#endif
+#endif //__HEALTH_BAR_H

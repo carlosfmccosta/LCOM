@@ -1,29 +1,33 @@
 #include <lcom/lcf.h>
 #include <stdint.h>
 #include <stdio.h>
+
+//Drivers
 #include <controller/KBC/keyboard/keyboard.h>
 #include <controller/KBC/mouse/mouse.h>
 #include <controller/timer/timer.h>
 #include <controller/video_gr/video_gr.h>
-#include <model/player.h>
-#include <queue.h>
+
+//Others
 #include <controller/event.h>
-#include "assets/cursor.h"
+#include <model/player.h>
 #include "view/draw_timer.h"
 #include <model/bullet.h>
 #include <model/enemy.h>
+#include <queue.h>
+#include "view/healt_bar.h"
 
+//Assets
+#include "assets/cursor.h"
 
-extern int counter;
-
-extern int enemies;
-
-uint8_t secs=0,mins=0,hours=0;
 #define MAX_BULLETS 50
+
+//Global vars
+extern int counter;
+extern int enemies;
+uint8_t secs = 0, mins = 0,hours = 0;
 bullet_t* bullets[MAX_BULLETS];
 bool mouse_left_button_previously_pressed = false;
-
-
 
 
 
@@ -122,6 +126,19 @@ int (proj_main_loop)(int argc, char *argv[]) {
  }
 
   /***********************/
+  /***** HEALTH BAR ******/
+  /***********************/
+  xpm_map_t h_bar_arr[1] = {heart_xpm};
+  sprite_t* h_bar = create_sprite(h_bar_arr, 1, 0, 20);
+  if (h_bar == NULL) {
+    destroy_player(player);
+    destroy_enemies(enemy);
+    vg_exit(); 
+    printf("\x1b[0;31mError creating health bar sprite\x1b[0m\n");
+    return 1;
+  }
+
+  /***********************/
   /******* CURSOR ********/
   /***********************/
   xpm_map_t cursor_arr[1] = {cursor_xpm};
@@ -213,9 +230,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
           if (msg.m_notify.interrupts & irq_set_t) {
             timer_int_handler(); // Increment timer counter
 
-            
-            
-
+            // --- ENEMY UPDATE LOGIC ---
             if(counter%60==0){
               move_enemies(enemy,h_res, v_res);
               secs++;
@@ -226,21 +241,23 @@ int (proj_main_loop)(int argc, char *argv[]) {
                   destroy_player(player);
                   destroy_sprite(cursor_sprite);
                   destroy_enemies(enemy);
-                  vg_exit();
-                  printf("\x1b[0;31mError creating more enemy\x1b[0m\n");
+                  destroy_timer(ts);
+                  cleanup();
+                  printf("\x1b[0;31mError creating another enemy\x1b[0m\n");
                   return 1;
                 }}
+              
               mins++;
-              secs=0;
+              secs = 0;
             }
+            // --- END ENEMY UPDATE LOGIC ---
 
-            if(mins==60){
+            if (mins == 60) { //Update Hours 
               hours++;
-              mins=0;
+              mins = 0;
             }
 
-            
-
+            // --- EVENT HANDLING LOGIC ---
             while(is_not_empty_queue(q)) {
               event_t dequeued_event; 
               if (get_queue(q, &dequeued_event) != 0) {
@@ -251,6 +268,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
               if (dequeued_event.k) { free(dequeued_event.k); }
               if (dequeued_event.pack) { free(dequeued_event.pack); }
             }
+            // --- END EVENT HANDLING LOGIC ---
 
 
             // --- BULLET UPDATE LOGIC ---
@@ -271,12 +289,22 @@ int (proj_main_loop)(int argc, char *argv[]) {
             // --- DRAWING PHASE ---
             vg_fill(0); 
 
+            if (draw_health_bar(get_player_health(player), h_bar)) {
+              destroy_player(player);
+              destroy_sprite(cursor_sprite);
+              destroy_sprite(h_bar);
+              destroy_timer(ts);
+              destroy_enemies(enemy);
+              cleanup();
+              printf("\x1b[0;31mError drawing health bar\x1b[0m\n");
+            }
+
             if (player_draw(player)) { 
               destroy_player(player);
               destroy_sprite(cursor_sprite);
+              destroy_sprite(h_bar);
               destroy_timer(ts);
               destroy_enemies(enemy);
-              vg_exit();
               cleanup();
               printf("\x1b[0;31mError drawing player\x1b[0m\n");
               return 1;
@@ -285,9 +313,9 @@ int (proj_main_loop)(int argc, char *argv[]) {
             if (draw_enemies(enemy)) {
               destroy_player(player);
               destroy_sprite(cursor_sprite);
+              destroy_sprite(h_bar);
               destroy_timer(ts);
               destroy_enemies(enemy);
-              vg_exit();
               cleanup();
               printf("\x1b[0;31mError drawing enemies\x1b[0m\n");
               return 1;
@@ -303,9 +331,9 @@ int (proj_main_loop)(int argc, char *argv[]) {
             if (draw_timer(ts, hours, mins, secs, 10, 10)) {
               destroy_player(player);
               destroy_sprite(cursor_sprite);
+              destroy_sprite(h_bar);
               destroy_enemies(enemy);
               destroy_timer(ts);
-              vg_exit();
               cleanup();
               printf("\x1b[0;31mError drawing timer\x1b[0m\n");
             };
@@ -313,9 +341,9 @@ int (proj_main_loop)(int argc, char *argv[]) {
             if (draw_sprite(cursor_sprite)) {
               destroy_player(player);
               destroy_sprite(cursor_sprite);
+              destroy_sprite(h_bar);
               destroy_timer(ts);
               destroy_enemies(enemy);
-              vg_exit();
               cleanup();
               printf("\x1b[0;31mError drawing cursor\x1b[0m\n");
             }

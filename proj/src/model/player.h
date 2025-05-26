@@ -22,5 +22,6 @@ void player_check_bounds(player_t *player, unsigned int screen_width, unsigned i
 uint16_t get_player_width(player_t *player);
 uint16_t get_player_height(player_t *player);
 position_t * get_player_pos(player_t *player);
+unsigned int get_player_health(player_t *player);
 
 #endif //__PLAYER_H

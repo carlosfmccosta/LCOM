@@ -23,7 +23,8 @@
     "view.h": "c",
     "locale": "c",
     "ios": "c",
-    "draw_timer.h": "c"
+    "draw_timer.h": "c",
+    "event.h": "c"
   },
   "makefile.configureOnOpen": true,
 }
