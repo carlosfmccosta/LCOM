@@ -195,6 +195,11 @@ int (draw_xpm)(xpm_image_t img, uint16_t x, uint16_t y) {
                 } else {
                     continue;
                 }
+
+                if (color == 0) { //Skip black
+                    continue;
+                }
+
                 vg_draw_pixel(target_x, target_y, color);
             }
         }
