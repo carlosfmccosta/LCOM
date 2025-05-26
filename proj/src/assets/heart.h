@@ -28,4 +28,4 @@ static const char * heart_xpm[] = {
   "               xx               "
 };
 
-#endif
+#endif //__HEART_H

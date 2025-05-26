@@ -7,12 +7,12 @@
 
 /**
  * @file sprite.h
- * @brief Functions and data structures for creating and managing animated sprites.
+ * @brief Functions and data structures for creating and managing sprites.
  */
 
  /**
   * @struct sprite
-  * @brief Represents an animated sprite, including its position, animation images, and current state.
+  * @brief Represents a sprite, including its position, animation images, and current state.
   *
   * Contains position information, an array of loaded XPM images, 
   * the current frame index, and the total number of images.

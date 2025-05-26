@@ -2,6 +2,7 @@
 
 struct player {
     sprite_t *sprite;
+    unsigned int health;
 };
 
 player_t* player_init(int16_t start_x, int16_t start_y) {
@@ -19,6 +20,7 @@ player_t* player_init(int16_t start_x, int16_t start_y) {
     }
 
     player->sprite = sp;
+    player->health = 3;
     return player;
 }
 

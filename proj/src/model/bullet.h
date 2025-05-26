@@ -4,7 +4,8 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "sprite.h"     
-#include "position.h"   
+#include "position.h"
+#include "assets/bullet_asset.h"
 
 #define BULLET_SPEED 5 
 
@@ -13,18 +14,6 @@ typedef struct {
   int16_t vx, vy;   
   bool active;      
 } bullet_t;
-
-
-static const char *bullet_xpm[] = {
-    "5 5 2",
-    "  0",    
-    ". 5", 
-    "  .  ",
-    " ... ",
-    ".....",
-    " ... ",
-    "  .  "
-};
 
 /**
  * @brief Initializes a new bullet.

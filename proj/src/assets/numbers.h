@@ -1,5 +1,5 @@
-#ifndef _NUMBERS_H_
-#define _NUMBERS_H_
+#ifndef __NUMBERS_H
+#define __NUMBERS_H
 
 static const char *zero[] = {
     "5 7 2",
@@ -144,4 +144,4 @@ static const char *pontos[]={
     "     "
 };
 
-#endif
+#endif //__NUMBERS_H

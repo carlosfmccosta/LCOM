@@ -205,4 +205,3 @@ int (draw_xpm)(xpm_image_t img, uint16_t x, uint16_t y) {
 unsigned int get_hres() { return hres; }
 unsigned int get_vres() { return vres; }
 unsigned int get_bytes_per_pixel() { return bytes_per_pixel; }
-

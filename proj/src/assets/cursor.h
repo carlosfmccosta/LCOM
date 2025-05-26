@@ -12,4 +12,4 @@ static const char * cursor_xpm[] = {
     "  .  "
 };
 
-#endif
+#endif //__CURSOR_H

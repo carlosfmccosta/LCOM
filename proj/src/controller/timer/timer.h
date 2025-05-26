@@ -19,6 +19,4 @@ void (timer_int_handler)();
 
 int (timer_display_conf)(uint8_t timer, uint8_t st, enum timer_status_field field);
 
-
-
-#endif
+#endif //_LCOM_TIMER_H_

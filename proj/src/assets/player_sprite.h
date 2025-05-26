@@ -22,4 +22,4 @@ static const char * xpm[] = {
     "   ooo                   ooo    "
 };
 
-#endif
+#endif //__PLAYER_SPRITE_H
