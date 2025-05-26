@@ -4,7 +4,7 @@
 #include <lcom/lcf.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "model/numbers.h"
+#include "assets/numbers.h"
 #include "model/sprite.h"
 
 /** 

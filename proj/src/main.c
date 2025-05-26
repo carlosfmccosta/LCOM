@@ -8,7 +8,7 @@
 #include <model/player.h>
 #include <queue.h>
 #include <controller/event.h>
-#include "model/cursor.h"
+#include "assets/cursor.h"
 #include "view/draw_timer.h"
 #include <model/bullet.h>
 

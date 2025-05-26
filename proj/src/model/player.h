@@ -9,27 +9,6 @@ struct player;
 typedef struct player player_t;
 #define PLAYER_SPEED 5
 
-//XPM here for now
-static const char * xpm[] = {
-    "32 13 4",
-    "  0",
-    "x 2",
-    "o 14",
-    "+ 4",
-    "                                ",
-    "              xxx               ",
-    "            xxxxxxx             ",
-    "         xxxxxx+xxxxxx          ",
-    "      xxxxxxx+++++xxxxxxx       ",
-    "    xxxxxxx+++++++++xxxxxxx     ",
-    "    xxxxxxx+++++++++xxxxxxx     ",
-    "      xxxxxxx+++++xxxxxxx       ",
-    "         xxxxxx+xxxxxx          ",
-    "          ooxxxxxxxoo           ",
-    "       ooo           ooo        ",
-    "     ooo               ooo      ",
-    "   ooo                   ooo    "};
-
 player_t* player_init(int16_t start_x, int16_t start_y);
 void destroy_player(player_t *player);
 
