@@ -10,7 +10,7 @@ static const char *zero[] = {
     
         "5 7 2",
         "  0",
-        ". 1",
+        ". 22",
         ".....",
         ".   .",
         ".   .",
@@ -22,7 +22,7 @@ static const char *zero[] = {
     static const char *um[] = { 
         "5 7 2",
         "  0",
-        ". 1",
+        ". 22",
         "  .  ",
         " ..  ",
         "  .  ",
@@ -34,7 +34,7 @@ static const char *zero[] = {
     static const char *dois[]={ 
         "5 7 2",
         "  0",
-        ". 1",
+        ". 22",
         ".....",
         "    .",
         "    .",
@@ -46,7 +46,7 @@ static const char *zero[] = {
     static const char *tres[]={ 
         "5 7 2",
         "  0",
-        ". 1",
+        ". 22",
         ".....",
         "    .",
         "    .",
@@ -58,7 +58,7 @@ static const char *zero[] = {
     static const char *quatro[]={ 
        "5 7 2",
         "  0",
-        ". 1",
+        ". 22",
         ".   .",
         ".   .",
         ".   .",
@@ -70,7 +70,7 @@ static const char *zero[] = {
     static const char *cinco[]={ 
        "5 7 2",
         "  0",
-        ". 1",
+        ". 22",
         ".....",
         ".    ",
         ".    ",
@@ -82,7 +82,7 @@ static const char *zero[] = {
     static const char *seis[]={ 
         "5 7 2",
         "  0",
-        ". 1",
+        ". 22",
         ".....",
         ".    ",
         ".    ",
@@ -94,7 +94,7 @@ static const char *zero[] = {
     static const char *sete[]={ 
         "5 7 2",
         "  0",
-        ". 1",
+        ". 22",
         ".....",
         "    .",
         "    .",
@@ -106,7 +106,7 @@ static const char *zero[] = {
     static const char *oito[]={ 
        "5 7 2",
         "  0",
-        ". 1",
+        ". 22",
         ".....",
         ".   .",
         ".   .",
@@ -118,7 +118,7 @@ static const char *zero[] = {
     static const char *nove[]={ 
        "5 7 2",
         "  0",
-        ". 1",
+        ". 22",
         ".....",
         ".   .",
         ".   .",
@@ -130,7 +130,7 @@ static const char *zero[] = {
     static const char *pontos[]={ 
         "5 7 2",
         "  0",
-        ". 1",
+        ". 22",
         "     ",
         "  .  ",
         "  .  ",

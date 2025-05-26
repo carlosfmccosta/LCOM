@@ -9,7 +9,7 @@
 #include <queue.h>
 #include <controller/event.h>
 #include "model/cursor.h"
-#include "view/view.h"
+#include "view/draw_timer.h"
 
 
 extern int counter;
@@ -76,20 +76,28 @@ int (proj_main_loop)(int argc, char *argv[]) {
   //Create an event queue
   queue_t *q = new_queue(10, sizeof(event_t));
 
+  //Dimensions of screen
   unsigned h_res = get_hres();
   unsigned v_res = get_vres();
 
-  //Create and draw player att center
+
+  extern int num_byte; // num_byte from mouse.c
+
+  /***********************/
+  /******* PLAYER ********/
+  /***********************/
   player_t * player = player_init(h_res/2, v_res/2);
   if (player == NULL) {
     vg_exit();
     printf("\x1b[0;31mError creating player\x1b[0m\n");
     return 1;
   }
-  extern int num_byte; // num_byte from mouse.c
 
-
-  sprite_t* cursor_sprite = create_sprite(cursor_xpm, h_res / 4, v_res / 4); //TODO: CHANGE CURSOR
+  /***********************/
+  /******* CURSOR ********/
+  /***********************/
+  xpm_map_t cursor_arr[1] = {cursor_xpm};
+  sprite_t* cursor_sprite = create_sprite(cursor_arr, 1, h_res / 4, v_res / 4);
   if (cursor_sprite == NULL) {
     destroy_player(player);
     vg_exit(); 
@@ -98,7 +106,19 @@ int (proj_main_loop)(int argc, char *argv[]) {
   }
   position_t *cursor_pos = get_sprite_pos(cursor_sprite);
 
+  /***********************/
+  /******** TIMER ********/
+  /***********************/
+  draw_timer_t * ts = create_timer(5, 5);
+  if (ts == NULL) {
+    destroy_player(player);
+    destroy_sprite(cursor_sprite);
+    vg_exit();
+    printf("\x1b[0;31mError creating timer\x1b[0m\n");
+    return 1;
+  }
 
+  //Draw Player
   if (player_draw(player)) {
     vg_exit();
     printf("\x1b[0;31mError drawing player\x1b[0m\n");
@@ -203,7 +223,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
 
             vg_fill(0);
             player_draw(player); 
-            if (draw_timer(hours,mins, secs,h_res/4, v_res / 2)){
+            if (draw_timer(ts, hours, mins, secs,h_res/4, v_res / 2)) {
               destroy_player(player);
               destroy_sprite(cursor_sprite);
               vg_exit(); 
@@ -290,6 +310,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
   /* Cleanup */
   destroy_player(player);
   destroy_sprite(cursor_sprite);
+  destroy_timer(ts);
 
   while(is_not_empty_queue(q)) {
       event_t event_data;

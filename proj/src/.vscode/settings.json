@@ -17,6 +17,11 @@
     "stdint.h": "c",
     "memory": "c",
     "utility": "c",
-    "player.h": "c"
+    "player.h": "c",
+    "__locale": "c",
+    "sprite.h": "c",
+    "view.h": "c",
+    "locale": "c"
   },
+  "makefile.configureOnOpen": true,
 }
