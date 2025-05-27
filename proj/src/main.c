@@ -15,7 +15,7 @@
 #include <model/bullet.h>
 #include <model/enemy.h>
 #include <queue.h>
-#include "view/healt_bar.h"
+#include "view/health_bar.h"
 
 //Assets
 #include "assets/cursor.h"

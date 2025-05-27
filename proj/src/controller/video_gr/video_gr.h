@@ -27,7 +27,7 @@ int (vg_draw_rectangles)(uint8_t no_rectangles, uint32_t first, uint8_t step);
 int (vg_fill)(uint32_t color);
 
 void (vg_copy_buffer)();
-int (draw_xpm)(xpm_image_t img, uint16_t x, uint16_t y);
+int (draw_xpm)(xpm_image_t img, uint16_t x, uint16_t y, bool flip);
 
 unsigned int get_hres();
 unsigned int get_vres();

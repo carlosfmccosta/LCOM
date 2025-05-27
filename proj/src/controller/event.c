@@ -16,20 +16,16 @@ int handle_keyboard_event(event_t * e, player_t * player) {
   int16_t dy = 0;
 
   switch (key_code_for_state) {
-    case KEY_W: 
-      printf("W\n");
+    case KEY_W:
       dy -= PLAYER_SPEED;
       break;
     case KEY_A: 
-      printf("A\n");
       dx -= PLAYER_SPEED;
       break;
     case KEY_S: 
-      printf("S\n");
       dy += PLAYER_SPEED;
       break;
     case KEY_D: 
-      printf("D\n");
       dx += PLAYER_SPEED;
       break;
     default:

@@ -1,8 +1,9 @@
 #include "menu.h"
 
 struct menu {
-  text* title;
-  sprite* backgroud;
+  text_t* title;
+  sprite_t* option;
+  sprite_t* backgroud;
   menu_entry_t **entries;
   unsigned int curr;
   unsigned int size;

@@ -3,7 +3,8 @@
 struct sprite {
     position_t* pos;       /**< Pointer to the sprite's position (x, y). */
     unsigned int curr;     /**< Current animation image index. */
-    unsigned int size;     /**< Number of animation frames. */
+    unsigned int size;     /**< Number of animation images. */
+    bool flip;             /**< Boolean to keep track of the direction. */
     xpm_image_t* imgs;     /**< Array of loaded XPM images. */
 };
 
@@ -53,6 +54,7 @@ sprite_t* create_sprite(xpm_map_t pics[], unsigned int size, uint16_t x, uint16_
     sp->pos->y = y;
     sp->curr = 0;
     sp->size = size;
+    sp->flip = false;
 
     return sp;
 }
@@ -75,7 +77,7 @@ int draw_sprite(const sprite_t* sp) {
     if (!sp || sp->curr >= sp->size) {
         return 1;
     } 
-    return draw_xpm(sp->imgs[sp->curr], sp->pos->x, sp->pos->y);
+    return draw_xpm(sp->imgs[sp->curr], sp->pos->x, sp->pos->y, sp->flip);
 }
 
 int draw_sprite_animate(sprite_t* sp) {
@@ -83,14 +85,17 @@ int draw_sprite_animate(sprite_t* sp) {
         return 1;
     }
 
-    int ret = draw_xpm(sp->imgs[sp->curr], sp->pos->x, sp->pos->y);
+    // Draw the current frame
+    int ret = draw_xpm(sp->imgs[sp->curr], sp->pos->x, sp->pos->y, sp->flip);
 
-    //Update Curr
     sp->curr++;
-    if (sp->curr >= sp->size)
+    if (sp->curr >= sp->size) {
         sp->curr = 0;
+    }
+
     return ret;
 }
+
 
 /* Getters */
 position_t* get_sprite_pos(sprite_t* sp) {
@@ -116,4 +121,8 @@ unsigned int get_sprite_size(sprite_t* sp) {
 /* Setters */
 void set_sprite_curr(sprite_t* sp, unsigned int curr) {
     sp->curr = curr;
+}
+
+void set_sprite_flip(sprite_t* sp, bool flip) {
+    sp->flip = flip;
 }

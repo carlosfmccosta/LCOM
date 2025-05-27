@@ -105,4 +105,6 @@ unsigned int get_sprite_size(sprite_t* sp);
  */
 void set_sprite_curr(sprite_t* sp, unsigned int curr);
 
+void set_sprite_flip(sprite_t* sp, bool flip);
+
 #endif //__SPRITE_H

@@ -4,11 +4,20 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "sprite.h"
-#include "assets/player_sprite.h"
+#include "assets/player/walk.h"
+#include "assets/player/idle.h"
+#include "assets/player/shoot.h"
 
 struct player;
 typedef struct player player_t;
+
 #define PLAYER_SPEED 5
+
+typedef enum {
+    A_WALK,
+    A_SHOOT,
+    A_IDLE
+} action;
 
 player_t* player_init(int16_t start_x, int16_t start_y);
 void destroy_player(player_t *player);

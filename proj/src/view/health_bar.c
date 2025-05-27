@@ -1,4 +1,4 @@
-#include "healt_bar.h"
+#include "health_bar.h"
 
 int draw_health_bar(unsigned int health, sprite_t* h_bar) {
   const uint16_t spacing = 30;

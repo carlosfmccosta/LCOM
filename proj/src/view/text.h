@@ -1,7 +1,7 @@
 #ifndef __TEXT_H
 #define __TEXT_H
 
-#include "sprite.h"
+#include "model/sprite.h"
 
 struct text;
 typedef struct text text_t;

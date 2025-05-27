@@ -1,11 +1,11 @@
 #ifndef __MENU_ENTRY_H
 #define __MENU_ENTRY_H
 
-#include "sprite.h"
+#include "model/sprite.h"
+#include "text.h"
 
 typedef struct {
-  text* option;
-  sprite* bg;
+  text_t* option;
   void (*func)();
 } menu_entry_t;
 

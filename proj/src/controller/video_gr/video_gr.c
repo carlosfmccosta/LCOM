@@ -178,7 +178,7 @@ void vg_copy_buffer() {
 }
 
 // Draws an XPM on the BACK BUFFER
-int (draw_xpm)(xpm_image_t img, uint16_t x, uint16_t y) {
+int draw_xpm(xpm_image_t img, uint16_t x, uint16_t y, bool flip) {
     if (img.bytes == NULL || img.width == 0 || img.height == 0 || back_buffer == NULL) return 1;
 
     for (uint16_t row = 0; row < img.height; ++row) {
@@ -186,8 +186,11 @@ int (draw_xpm)(xpm_image_t img, uint16_t x, uint16_t y) {
             uint16_t target_x = x + col;
             uint16_t target_y = y + row;
 
+            // Calculate source column
+            uint16_t src_col = flip ? (img.width - 1 - col) : col;
+
             if (target_x < hres && target_y < vres) {
-                size_t index = (row * img.width + col) * bytes_per_pixel;
+                size_t index = (row * img.width + src_col) * bytes_per_pixel;
                 uint32_t color = 0;
 
                 if (index + bytes_per_pixel <= img.size) {
@@ -196,7 +199,7 @@ int (draw_xpm)(xpm_image_t img, uint16_t x, uint16_t y) {
                     continue;
                 }
 
-                if (color == 0) { //Skip black
+                if (color == 0) { // Skip black
                     continue;
                 }
 
@@ -206,6 +209,7 @@ int (draw_xpm)(xpm_image_t img, uint16_t x, uint16_t y) {
     }
     return 0;
 }
+
 
 unsigned int get_hres() { return hres; }
 unsigned int get_vres() { return vres; }
