@@ -78,3 +78,7 @@ void player_check_bounds(player_t *player, unsigned int screen_width, unsigned i
         pos->y = screen_height - height;
     }
 }
+
+sprite_t* get_player_sprite(player_t *player) {
+    return player->sprite;
+}

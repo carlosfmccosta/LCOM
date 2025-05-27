@@ -350,7 +350,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
             while(is_not_empty_queue(q)) {
               event_t dequeued_event; 
               if (get_queue(q, &dequeued_event) == 0) { // Check return value of get_queue
-                 handle_event(&dequeued_event, player); 
+                 handle_event(&dequeued_event, player, wall_arr); 
                  if (dequeued_event.k) { free(dequeued_event.k); }
                  if (dequeued_event.pack) { free(dequeued_event.pack); }
               } else {
@@ -379,6 +379,9 @@ int (proj_main_loop)(int argc, char *argv[]) {
                             if (check_collision(bullets[i]->sprite, enemy[j]->sprite)) {
                                 bullets[i]->active = false; 
                                 enemy[j]->active = false;   
+                            }
+                            if (collides_with_any_wall(bullets[i]->sprite, &wall_arr)) {
+                                bullets[i]->active = false; 
                             }
                         }
                     }

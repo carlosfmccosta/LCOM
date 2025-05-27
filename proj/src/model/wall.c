@@ -53,26 +53,39 @@ position_t * get_wall_pos(wall_t *wall) {
     return get_sprite_pos(wall->sprite);
 }
 
-// Function to keep player within screen boundaries
-void wall_check_bounds(wall_t *wall, unsigned int screen_width, unsigned int screen_height) {
-    uint16_t width = get_wall_width(wall);
-    uint16_t height = get_wall_height(wall);
-    position_t *pos = get_wall_pos(wall);
-
-    if (pos->x < 0) {
-        pos->x = 0;
-    }
-    if (pos->y < 0) {
-        pos->y = 0;
-    }
-    if (pos->x + width > (int16_t)screen_width) {
-        pos->x = screen_width - width;
-    }
-    if (pos->y + height > (int16_t)screen_height) {
-        pos->y = screen_height - height;
-    }
+sprite_t* get_wall_sprite(wall_t *wall) {
+    return wall->sprite;
 }
 
+
+
+bool collides_with_any_wall(sprite_t* sp, wall_array_t* wall_arr) {
+    for (int i = 0; i < wall_arr->count; ++i) {
+        sprite_t* wall_sprite = get_wall_sprite(wall_arr->walls[i]);
+        
+        if (!sp || !wall_sprite) continue;
+
+        position_t* pos1 = get_sprite_pos(sp);
+        uint16_t w1 = get_sprite_width(sp);
+        uint16_t h1 = get_sprite_height(sp);
+
+        position_t* pos2 = get_sprite_pos(wall_sprite);
+        uint16_t w2 = get_sprite_width(wall_sprite);
+        uint16_t h2 = get_sprite_height(wall_sprite);
+
+        // Check if one rectangle is on the left side of the other
+        if (pos1->x + w1 < pos2->x || pos2->x + w2 < pos1->x) {
+            continue; // No collision on this axis
+        }
+        // Check if one rectangle is above the other
+        if (pos1->y + h1 < pos2->y || pos2->y + h2 < pos1->y) {
+            continue;
+        }
+        // If none of the above, they are colliding
+        return true;
+    }
+    return false;
+}
 
 
 
