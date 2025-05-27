@@ -83,7 +83,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
   printf("\x1b[32mResolution: %ux%u\x1b[0m\n", h_res, v_res);
 
   // Load level 1 walls
-  wall_array_t wall_arr = load_walls_from_array(level1, LEVEL1_ROWS, 32, 13);
+  wall_array_t wall_arr = load_walls_from_array(level1, LEVEL1_ROWS, 13, 13);
 
   // Draw static walls ONCE to the back buffer
   vg_fill(0);

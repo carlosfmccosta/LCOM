@@ -17,21 +17,22 @@ typedef struct {
 //XPM here for now
 // é só um retângulo branco, mais tarde podemos mudar se se justificar
 static const char * wall_xpm[] = {
-    "32 13 1",
+    "13 13 1",
     "w 15",
-    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+    "wwwwwwwwwwwww",
+    "wwwwwwwwwwwww",
+    "wwwwwwwwwwwww",
+    "wwwwwwwwwwwww",
+    "wwwwwwwwwwwww",
+    "wwwwwwwwwwwww",
+    "wwwwwwwwwwwww",
+    "wwwwwwwwwwwww",
+    "wwwwwwwwwwwww",
+    "wwwwwwwwwwwww",
+    "wwwwwwwwwwwww",
+    "wwwwwwwwwwwww",
+    "wwwwwwwwwwwww"
+    
 };
 
 wall_t* wall_init(int16_t start_x, int16_t start_y);
