@@ -6,6 +6,7 @@
 #include <controller/timer/timer.h>
 #include <controller/video_gr/video_gr.h>
 #include <model/player.h>
+#include <model/wall.h>
 #include <queue.h>
 #include <controller/event.h>
 #include "model/cursor.h"
@@ -78,6 +79,24 @@ int (proj_main_loop)(int argc, char *argv[]) {
 
   unsigned h_res = get_hres();
   unsigned v_res = get_vres();
+
+  printf("\x1b[32mResolution: %ux%u\x1b[0m\n", h_res, v_res);
+
+  // Load level 1 walls
+  wall_array_t wall_arr = load_walls_from_array(level1, LEVEL1_ROWS, 32, 13);
+
+  // Draw static walls ONCE to the back buffer
+  vg_fill(0);
+  for (int i = 0; i < wall_arr.count; ++i) {
+      wall_draw(wall_arr.walls[i]);
+  }
+
+  uint8_t *background_buffer = malloc(get_vram_size());
+  if (!background_buffer) {
+    printf("Failed to allocate background buffer\n");
+    return 1;
+  }
+  memcpy(background_buffer, get_back_buffer(), get_vram_size());
 
   //Create and draw player att center
   player_t * player = player_init(h_res/2, v_res/2);
@@ -201,7 +220,8 @@ int (proj_main_loop)(int argc, char *argv[]) {
               }
             }
 
-            vg_fill(0);
+            //vg_fill(0);
+            memcpy(get_back_buffer(), background_buffer, get_vram_size());
             player_draw(player); 
             if (draw_timer(hours,mins, secs,h_res/4, v_res / 2)){
               destroy_player(player);
@@ -290,6 +310,9 @@ int (proj_main_loop)(int argc, char *argv[]) {
   /* Cleanup */
   destroy_player(player);
   destroy_sprite(cursor_sprite);
+
+  for (int i = 0; i < wall_arr.count; ++i) destroy_wall(wall_arr.walls[i]);
+  free(wall_arr.walls);
 
   while(is_not_empty_queue(q)) {
       event_t event_data;

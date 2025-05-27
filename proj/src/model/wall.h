@@ -2,11 +2,16 @@
 #define __WALL_H
 
 #include <stdint.h>
+#include <stdio.h>
 #include <stdbool.h>
 #include "sprite.h"
 
 struct wall;
 typedef struct wall wall_t;
+typedef struct {
+    wall_t **walls;
+    int count;
+} wall_array_t;
 
 
 //XPM here for now
@@ -40,5 +45,10 @@ void wall_check_bounds(wall_t *wall, unsigned int screen_width, unsigned int scr
 uint16_t get_wall_width(wall_t *wall);
 uint16_t get_wall_height(wall_t *wall);
 position_t * get_wall_pos(wall_t *wall);
+
+extern const char *level1[];
+extern const int LEVEL1_ROWS;
+wall_array_t load_walls_from_array(const char **level, int rows, int tile_width, int tile_height);
+
 
 #endif //__WALL_H

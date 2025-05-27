@@ -5,6 +5,11 @@ struct wall {
     sprite_t *sprite;
 };
 
+
+
+
+
+
 wall_t* wall_init(int16_t start_x, int16_t start_y) {
     xpm_map_t my_xpm = wall_xpm;
     sprite_t* sp = create_sprite(my_xpm, start_x, start_y);
@@ -66,4 +71,86 @@ void wall_check_bounds(wall_t *wall, unsigned int screen_width, unsigned int scr
     if (pos->y + height > (int16_t)screen_height) {
         pos->y = screen_height - height;
     }
+}
+
+
+
+
+const char *level1[] = {
+    "################################",
+    "#                              #",
+    "#   ####     ####     #  #     #",
+    "#   #  #        #     #  #     #",
+    "#   #  #     ####     ####     #",
+    "#                              #",
+    "#     ##  ##         ######    #",
+    "#     #    #         #    #    #",
+    "#     ######         ##  ##    #",
+    "#                              #",
+    "#   #######   ###   #######    #",
+    "#   #     #   # #   #     #    #",
+    "#   ####  #   # #   #  ####    #",
+    "#                              #",
+    "#   ##   ##          ##   ##   #",
+    "#    #   #            #   #    #",
+    "#   ##   ##          ##   ##   #",
+    "#                              #",
+    "#    #######   #######         #",
+    "#                              #",
+    "#    #######   #######         #",
+    "#                              #",
+    "#   #  #     ####     #  #     #",
+    "#   #  #                 #     #",
+    "#   #  #     ####     ####     #",
+    "#                              #",
+    "#     ######         #    #    #",
+    "#     #    #         #    #    #",
+    "#     #    #         ######    #",
+    "#                              #",
+    "#   #######################    #",
+    "#                              #",
+    "#   #######################    #",
+    "#                              #",
+    "#   ##   ##          ##   ##   #",
+    "#    #   #            #   #    #",
+    "#   ##   ##          ##   ##   #",
+    "#                              #",
+    "#    #######   #######         #",
+    "#    #               #         #",
+    "#    #######   #######         #",
+    "#                              #",
+    "#   ####     ####        #     #",
+    "#   #                    #     #",
+    "#   #                 ####     #",
+    "#                              #",
+    "#     ######         ######    #",
+    "#     #                   #    #",
+    "#     ######         ######    #",
+    "#                              #",
+    "#   #######   ###   #     #    #",
+    "#   #     #   # #   #     #    #",
+    "#   #     #         #######    #",
+    "#                              #",
+    "#   ##   ##          ##   ##   #",
+    "#    #   #            #   #    #",
+    "#   ##   ##          ##   ##   #",
+    "#                              #",
+    "#                              #",
+    "################################"
+};
+const int LEVEL1_ROWS = sizeof(level1) / sizeof(level1[0]);
+
+wall_array_t load_walls_from_array(const char **level, int rows, int tile_width, int tile_height) {
+    int max_walls = rows * strlen(level[0]);
+    wall_t **walls = malloc(max_walls * sizeof(wall_t*));
+    int wall_count = 0;
+    for (int y = 0; y < rows; ++y) {
+        for (int x = 0; level[y][x] != '\0'; ++x) {
+            if (level[y][x] == '#') {
+                wall_t *wall = wall_init(x * tile_width, y * tile_height);
+                if (wall) walls[wall_count++] = wall;
+            }
+        }
+    }
+    return (wall_array_t){walls, wall_count};
 }
