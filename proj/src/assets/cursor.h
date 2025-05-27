@@ -1,14 +1,10 @@
 #ifndef __CURSOR_H
 #define __CURSOR_H
 
-#include <stdint.h>
-#include <stdbool.h>
-#include "sprite.h"
-
 static const char * cursor_xpm[] = {
     "5 5 2",
     "  0",    
-    ". 1", 
+    ". 20", 
     "  .  ",
     "  .  ",
     ".....",
@@ -16,4 +12,4 @@ static const char * cursor_xpm[] = {
     "  .  "
 };
 
-#endif
+#endif //__CURSOR_H

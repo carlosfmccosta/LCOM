@@ -10,14 +10,14 @@
  */
 
 #define TIMER_FREQ 1193182 /**< @brief clock frequency for timer in PC and AT */
-#define TIMER0_IRQ 0 /**< @brief Timer 0 IRQ line */
+#define TIMER0_IRQ 0       /**< @brief Timer 0 IRQ line */
 
 /* I/O port addresses */
 
-#define TIMER_0    0x40 /**< @brief Timer 0 count register */
-#define TIMER_1    0x41 /**< @brief Timer 1 count register */
-#define TIMER_2    0x42 /**< @brief Timer 2 count register */
-#define TIMER_CTRL 0x43 /**< @brief Control register */
+#define TIMER_0    0x40   /**< @brief Timer 0 count register */
+#define TIMER_1    0x41   /**< @brief Timer 1 count register */
+#define TIMER_2    0x42   /**< @brief Timer 2 count register */
+#define TIMER_CTRL 0x43   /**< @brief Control register */
 #define SPEAKER_CTRL 0x61 /**< @brief Register for speaker control  */
 
 /* Timer control */

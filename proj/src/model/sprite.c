@@ -1,70 +1,119 @@
 #include "sprite.h"
 
 struct sprite {
-    position_t* pos;
-    xpm_image_t img;
+    position_t* pos;       /**< Pointer to the sprite's position (x, y). */
+    unsigned int curr;     /**< Current animation image index. */
+    unsigned int size;     /**< Number of animation frames. */
+    xpm_image_t* imgs;     /**< Array of loaded XPM images. */
 };
 
-sprite_t* create_sprite(xpm_map_t pic, uint16_t x, uint16_t y){
-    sprite_t *sp = (sprite_t*) malloc(sizeof(sprite_t));
-    if (sp == NULL) { /* Check if malloc worked correctly */
+/* Constructor */
+sprite_t* create_sprite(xpm_map_t pics[], unsigned int size, uint16_t x, uint16_t y) {
+    if (size == 0) return NULL;
+
+    /* Create the new sprite object */
+    sprite_t* sp = malloc(sizeof(sprite_t));
+    if (!sp) {
         return NULL;
     }
 
-    xpm_image_t img;
-    uint8_t* sprite_data = xpm_load(pic, XPM_INDEXED, &img);
-    if (sprite_data == NULL) { /* Check if xpm_load worked correctly */
+    /* Define the position */
+    position_t* pos = malloc(sizeof(position_t));
+    if (!pos) {
         free(sp);
         return NULL;
     }
 
-    position_t *pos = (position_t*) malloc(sizeof(position_t));
-    if (pos == NULL) { /* Check if malloc worked correctly */
+    /* Get the XPMs */
+    xpm_image_t* imgs_local = malloc(size * sizeof(xpm_image_t));
+    if (!imgs_local) {
+        free(pos);
         free(sp);
-        free(sprite_data);
         return NULL;
     }
-    pos->x = x;
-    pos->y = y;
-    
-    /* Add the data to sprite */
+
+    for (unsigned int i = 0; i < size; i++) {
+        uint8_t* sprite_data = xpm_load(pics[i], XPM_INDEXED, &imgs_local[i]);
+        if (!sprite_data) {
+            for (unsigned int j = 0; j < i; j++) {
+                free(imgs_local[j].bytes);
+            }
+            free(imgs_local);
+            free(pos);
+            free(sp);
+            return NULL;
+        }
+        imgs_local[i].bytes = sprite_data;
+    }
+
+    /* Assign Data to sprite */
+    sp->imgs = imgs_local;
     sp->pos = pos;
-    sp->img = img;
+    sp->pos->x = x;
+    sp->pos->y = y;
+    sp->curr = 0;
+    sp->size = size;
 
     return sp;
 }
 
-void destroy_sprite(sprite_t *sp) {
-    if (sp == NULL) return;
+/* Destructor */
+void destroy_sprite(sprite_t* sp) {
+    if (!sp) return;
 
-    if (sp->img.bytes != NULL) {
-        free(sp->img.bytes);
-        sp->img.bytes = NULL;
+    for (unsigned int i = 0; i < sp->size; i++) {
+        free(sp->imgs[i].bytes);
     }
 
-    if (sp->pos != NULL) {
-        free(sp->pos);
-        sp->pos = NULL;
-    }
-
+    free(sp->pos);
+    free(sp->imgs);
     free(sp);
 }
 
-int draw_sprite(const sprite_t *sp){
-    if (draw_xpm(sp->img, sp->pos->x, sp->pos->y)){
+/* Methods */
+int draw_sprite(const sprite_t* sp) {
+    if (!sp || sp->curr >= sp->size) {
         return 1;
-    }
-    return 0;
+    } 
+    return draw_xpm(sp->imgs[sp->curr], sp->pos->x, sp->pos->y);
 }
 
-position_t* get_sprite_pos(sprite_t *sp) {
+int draw_sprite_animate(sprite_t* sp) {
+    if (sp == NULL) {
+        return 1;
+    }
+
+    int ret = draw_xpm(sp->imgs[sp->curr], sp->pos->x, sp->pos->y);
+
+    //Update Curr
+    sp->curr++;
+    if (sp->curr >= sp->size)
+        sp->curr = 0;
+    return ret;
+}
+
+/* Getters */
+position_t* get_sprite_pos(sprite_t* sp) {
     return sp->pos;
 }
 
-uint16_t get_sprite_height(sprite_t *sp) {
-    return sp->img.height;
+uint16_t get_sprite_height(sprite_t* sp) {
+    return sp->imgs[sp->curr].height;
 }
 
-uint16_t get_sprite_width(sprite_t *sp) {
-    return sp->img.width;
+uint16_t get_sprite_width(sprite_t* sp) {
+    return sp->imgs[sp->curr].width;
+}
+
+unsigned int get_sprite_curr(sprite_t* sp) {
+    return sp->curr;
+}
+
+unsigned int get_sprite_size(sprite_t* sp) {
+    return sp->size;
+}
+
+/* Setters */
+void set_sprite_curr(sprite_t* sp, unsigned int curr) {
+    sp->curr = curr;
 }

@@ -1,14 +1,14 @@
 #include "player.h"
-#include "../controller/video_gr/video_gr.h"
 
 struct player {
     sprite_t *sprite;
-    // int speed;
+    unsigned int health;
 };
 
 player_t* player_init(int16_t start_x, int16_t start_y) {
-    xpm_map_t my_xpm = xpm;
-    sprite_t* sp = create_sprite(my_xpm, start_x, start_y);
+    xpm_map_t player_xpm[1] = {xpm};
+
+    sprite_t* sp = create_sprite(player_xpm, 1, start_x, start_y);
     if (sp == NULL) { /* Error Creating Sprite */ 
         return NULL;
     }
@@ -20,6 +20,7 @@ player_t* player_init(int16_t start_x, int16_t start_y) {
     }
 
     player->sprite = sp;
+    player->health = 3;
     return player;
 }
 
@@ -52,6 +53,10 @@ uint16_t get_player_height(player_t *player) {
 
 position_t * get_player_pos(player_t *player) {
     return get_sprite_pos(player->sprite);
+}
+
+unsigned int get_player_health(player_t *player) {
+    return player->health;
 }
 
 // Function to keep player within screen boundaries
