@@ -323,7 +323,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
 
             // --- ENEMY UPDATE LOGIC ---
             if(counter%60==0){
-              move_enemies(enemy,h_res, v_res);
+              move_enemies(enemy,h_res, v_res, &wall_arr);
               secs++;
             }
 

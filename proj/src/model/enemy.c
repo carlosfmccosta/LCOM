@@ -29,12 +29,21 @@ void destroy_enemy(enemy_t *enemy) {
     }
 }
 
-void enemy_move(enemy_t *enemy) {
+void enemy_move(enemy_t *enemy, wall_array_t *wall_arr) {
     int rd_x = (rand() % (3) + (-1)) * 5;
     int  rd_y = (rand() % (3) + (-1)) * 5;
     position_t *pos = get_sprite_pos(enemy->sprite);
+
+    int16_t old_x = pos->x;
+    int16_t old_y = pos->y;
+
     pos->x += (int16_t)rd_x;
     pos->y += (int16_t)rd_y;
+
+    if (collides_with_any_wall(enemy->sprite, wall_arr)) {
+        pos->x = old_x;
+        pos->y = old_y;
+    }
 }
 
 int enemy_draw(const enemy_t *enemy) {
@@ -115,10 +124,10 @@ int draw_enemies(enemy_t** enemy_arr){
     return 0;
 }
 
-void move_enemies(enemy_t** enemy_arr,unsigned int screen_width, unsigned int screen_height) {
+void move_enemies(enemy_t** enemy_arr,unsigned int screen_width, unsigned int screen_height, wall_array_t *wall_arr) {
     for (int j = 0; j < enemies; j++) { 
         if(enemy_arr[j] != NULL && enemy_arr[j]->active) { 
-            enemy_move(enemy_arr[j]);
+            enemy_move(enemy_arr[j], wall_arr);
             enemy_check_bounds(enemy_arr[j], screen_width, screen_height);
         }
     }
