@@ -1,9 +1,5 @@
 #include "enemy.h"
 
-struct enemy {
-    sprite_t *sprite;
-};
-
 int enemies = 0;
 
 enemy_t* enemy_init(int16_t start_x, int16_t start_y) {
@@ -20,12 +16,17 @@ enemy_t* enemy_init(int16_t start_x, int16_t start_y) {
     }
 
     enemy->sprite = sp;
+    enemy->active = true;
     return enemy;
 }
 
 void destroy_enemy(enemy_t *enemy) {
-    destroy_sprite(enemy->sprite);
-    free(enemy);
+    if (enemy != NULL) { 
+        if (enemy->sprite != NULL) {
+            destroy_sprite(enemy->sprite);
+        }
+        free(enemy);
+    }
 }
 
 void enemy_move(enemy_t *enemy) {
@@ -76,40 +77,50 @@ void enemy_check_bounds(enemy_t *enemy, unsigned int screen_width, unsigned int 
     }
 }
 
-int create_enemies(enemy_t** enemy, int start_x, int start_y, int num) {
+int create_enemies(enemy_t** enemy_arr, int start_x, int start_y, int num) {
   int spacing = 50;
   
-
   for (int i = 0; i < num; i++) {
-    int x = start_x + (i * spacing);
-    int y = start_y + (i * spacing);
+    if (enemies >= MAX_ENEMIES) break; 
 
-    enemy[enemies] = enemy_init(x, y);
-    if (enemy[enemies] == NULL) {
-      for (int j = 0; j < enemies; j++) destroy_enemy(enemy[j]);
-      printf("\x1b[0;31mError creating enemy %d\x1b[0m\n", i);
-      return 1;
+    int x = start_x + (i * spacing); 
+    int y = start_y; 
+
+    enemy_arr[enemies] = enemy_init(x, y); 
+    if (enemy_arr[enemies] == NULL) {
+      printf("\x1b[0;31mError creating enemy %d\x1b[0m\n", enemies);
+      return 1; 
     }
-
     enemies++;
   }
-
   return 0;
 }
 
-void destroy_enemies(enemy_t** enemy) {
-        for (int j = 0; j < enemies; j++) destroy_enemy(enemy[j]);
+void destroy_enemies(enemy_t** enemy_arr) {
+    for (int j = 0; j < enemies; j++) { 
+        if (enemy_arr[j] != NULL) {
+            destroy_enemy(enemy_arr[j]);
+            enemy_arr[j] = NULL; 
+        }
+    }
+    enemies = 0; 
 }
 
-int draw_enemies(enemy_t** enemy){
-    for (int j = 0; j < enemies; j++){
-        if(enemy_draw(enemy[j])) return 1;
+int draw_enemies(enemy_t** enemy_arr){
+    for (int j = 0; j < enemies; j++){ 
+        if(enemy_arr[j] != NULL && enemy_arr[j]->active) { 
+            if(enemy_draw(enemy_arr[j])) return 1;
+        }
     }
     return 0;
 }
 
-void move_enemies(enemy_t** enemy,unsigned int screen_width, unsigned int screen_height) {
-        for (int j = 0; j < enemies; j++) enemy_move(enemy[j]);
-        for (int j = 0; j < enemies; j++) enemy_check_bounds(enemy[j], screen_width, screen_height);
+void move_enemies(enemy_t** enemy_arr,unsigned int screen_width, unsigned int screen_height) {
+    for (int j = 0; j < enemies; j++) { 
+        if(enemy_arr[j] != NULL && enemy_arr[j]->active) { 
+            enemy_move(enemy_arr[j]);
+            enemy_check_bounds(enemy_arr[j], screen_width, screen_height);
+        }
+    }
 }
 
