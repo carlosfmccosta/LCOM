@@ -505,10 +505,15 @@ int (proj_main_loop)(int argc, char *argv[]) {
                 k.size = 2;
                 kbd_scancode_idx = 0; 
 
+                //Qeueu Keyboard Event
                 event_t *e = new_keyboard_event(&k);
                 if (e) {
-                    if(put_queue(q, e) != 0) { if(e->k) free(e->k); free(e); }
-                    else { if(e->k) free(e->k); free(e); }
+                  if(put_queue(q, e) != 0) { 
+                    if(e->k) {
+                      free(e->k); 
+                      free(e); 
+                    }
+                  }
                 }
             }
           } 
@@ -535,8 +540,12 @@ int (proj_main_loop)(int argc, char *argv[]) {
               // Queue mouse event (if needed for other things)
               event_t *e = new_mouse_event(&current_mouse_pack, prev_btn);
               if (e) {
-                  if(put_queue(q, e) != 0) { if(e->pack) free(e->pack); free(e); }
-                  else { if(e->pack) free(e->pack); free(e); } 
+                if(put_queue(q, e) != 0) { 
+                  if (e->pack) { 
+                    free(e->pack); 
+                    free(e); 
+                  }
+                }
               }
 
               //Set new previous

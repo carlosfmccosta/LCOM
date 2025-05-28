@@ -45,7 +45,7 @@ bullet_t* bullet_init(int16_t start_x, int16_t start_y, int16_t target_x, int16_
             bullet->vy = (dy > 0) ? 1 : -1;
         }
     }
-
+    
     return bullet;
 }
 
@@ -56,6 +56,7 @@ void destroy_bullet(bullet_t *bullet) {
         }
         free(bullet);
     }
+    printf("Bullet destroyed\n");
 }
 
 void bullet_move(bullet_t *bullet) {

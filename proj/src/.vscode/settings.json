@@ -27,7 +27,8 @@
     "event.h": "c",
     "cursor.h": "c",
     "health_bar.h": "c",
-    "ammo.h": "c"
+    "ammo.h": "c",
+    "walk.h": "c"
   },
   "makefile.configureOnOpen": true,
 }
