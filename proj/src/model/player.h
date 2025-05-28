@@ -26,6 +26,7 @@ void destroy_player(player_t *player);
 
 void player_move(player_t *player, int16_t dx, int16_t dy);
 int player_draw(player_t *player); 
+int draw_player_sprite(sprite_t *sp);
 
 // Function to check boundaries 
 void player_check_bounds(player_t *player, unsigned int screen_width, unsigned int screen_height);

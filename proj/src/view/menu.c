@@ -1,45 +1,160 @@
 #include "menu.h"
 
 struct menu {
-  text_t* title;
-  sprite_t* option;
-  sprite_t* backgroud;
-  menu_entry_t **entries;
-  unsigned int curr;
-  unsigned int size;
+  text_t* text;                 /**< Text sprite to draw text. */
+  sprite_t* option;             /**< Background for each option. */
+  sprite_t* background;         /**< Background sprite for the menu. */
+  const char* title;            /**< Title of the menu. */
+  const char** options;         /**< Array of strings representing the options. */
+  void (**callbacks)(void);     /**< Array of function pointers for each option. */
+  uint16_t opt_vertical_offset; /**< Vertical offset for option placement. */
+  uint16_t x_pos;               /**< Horizontal position for all options. */
+  position_t* pos_title;        /**< Position of the title. */
+  unsigned int opt;             /**< Currently selected option. */
+  unsigned int size;            /**< Total options in the menu. */
 };
 
-menu_t* create_menu(const char *title, unsigned int size, menu_entry_t **entries) {
-    if (size <= 0 || !entries) {
-      return NULL;
-    }
+menu_t* create_menu(const char *title_str, const char **options, void (**func)(void), unsigned int size, uint16_t h_res, uint16_t v_res) {
+  if (!title_str || !options || !func || size == 0) {
+    return NULL;
+  }
 
-    menu_t* menu = (menu_t *)malloc(sizeof(menu_t));
-    if (!menu) {
-      return NULL;
-    }
+  menu_t* menu = malloc(sizeof(menu_t));
+  if (!menu) {
+    return NULL;
+  }
 
-    menu->title = strdup(title);
-    if (!menu->title) {
-      free(menu);
-      return NULL;
-    }
+  xpm_map_t opt_xpms[1] = {menu_option};
+  sprite_t* opt = create_sprite(opt_xpms, 1, 0, 0);
+  if (!opt) {
+    free(menu);
+    return NULL;
+  }
 
-    menu->entries = (menu_entry_t **)malloc(sizeof(menu_entry_t *));
-    if (!menu->entries) {
-      free(menu->title);
-      free(menu);
-      return NULL;
-    }
+  text_t* text = create_text(0, 0);
+  if (!text) {
+    destroy_sprite(opt);
+    free(menu);
+    return NULL;
+  }
 
-    menu->curr = 0;
-    menu->size = size;
+  sprite_t* sp = get_text_sprite(text);
+  unsigned int char_width = get_sprite_width(sp);
 
-    for (unsigned int i = 0; i < size; i++) {
-      menu->entries[i] = entries[i];
-    }
+  // Calculate title width in pixels
+  unsigned int title_len = 0;
+  for (const char* p = title_str; *p != '\0'; p++) {
+    title_len++;
+  }
 
-    return menu;
+  unsigned int total_width = title_len * char_width + (title_len - 1);
+  int x = (h_res - total_width) / 2;
+  int y = v_res / 10;
+
+  // Set calculated position
+  position_t* pos = get_sprite_pos(sp);
+  pos->x = x;
+  pos->y = y;
+
+  // Assign menu fields
+  menu->text = text;
+  menu->pos_title = pos;
+  menu->option = opt;
+  menu->background = NULL;
+  menu->options = options;
+  menu->callbacks = func;
+  menu->opt = 0;
+  menu->size = size;
+  menu->title = title_str;
+  menu->opt_vertical_offset = get_sprite_height(opt) + 10;
+
+  return menu;
 }
 
-void destroy_menu();
+void change_menu_opt(menu_t *menu, unsigned int opt) {
+  menu->opt = opt;
+}
+
+void destroy_menu(menu_t *menu) {
+  if (!menu){
+    return;
+  }
+
+  if (menu->text){
+    destroy_text(menu->text);
+  }
+
+  if (menu->option){
+    destroy_sprite(menu->option);
+  }
+
+  if (menu->background){
+    destroy_sprite(menu->background);
+  }
+
+  if (menu->title) {
+    free((void*)menu->title);
+  }
+
+  if (menu->options) {
+    for (unsigned int i = 0; i < menu->size; i++) {
+      if (menu->options[i]) {
+        free((void*)menu->options[i]);
+      }
+    }
+    free(menu->options);
+  }
+
+  if (menu->callbacks) {
+    free(menu->callbacks);
+  }
+
+  free(menu);
+}
+
+void draw_menu(menu_t* menu) {
+  if (!menu){
+    return;
+  }
+
+  //Draw bg
+  if (menu->background) {
+    draw_sprite(menu->background);
+  }
+
+  sprite_t* text_sprite = get_text_sprite(menu->text);
+
+  // Draw title
+  position_t* text_pos = get_sprite_pos(text_sprite);
+  text_pos->x = menu->pos_title->x;
+  text_pos->y = menu->pos_title->y;
+  draw_text(menu->text, menu->title);
+
+  // Draw each option
+  for (unsigned int i = 0; i < menu->size; i++) {
+    int opt_y = (menu->pos_title->y) + (i + 1) * menu->opt_vertical_offset;
+
+    // Draw options
+    position_t* opt_pos = get_sprite_pos(menu->option);
+    opt_pos->x = menu->x_pos;
+    opt_pos->y = opt_y;
+    draw_sprite(menu->option);
+
+    // Draw the text
+    unsigned int option_width = get_sprite_width(menu->option);
+
+    unsigned int char_width = get_sprite_width(text_sprite);
+    unsigned int text_len = strlen(menu->options[i]);
+    unsigned int text_width = text_len * char_width;
+
+    int text_x = menu->x_pos + (option_width - text_width) / 2;
+    int text_y = opt_y;
+
+    position_t* text_pos = get_sprite_pos(text_sprite);
+    text_pos->x = text_x;
+    text_pos->y = text_y;
+
+    draw_text(menu->text, menu->options[i]);
+  }
+}
+

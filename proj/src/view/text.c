@@ -56,3 +56,6 @@ int draw_text(text_t* text, const char* str) {
   return 0;
 }
 
+sprite_t* get_text_sprite(text_t *text) {
+  return text->sp;
+}

@@ -4,8 +4,8 @@
 static const char *ammo_xpm[] = {
   "10 16 3",      
   "  0",          
-  "B 1",          
-  "H 2",          
+  "B 7",          
+  "H 14",          
   "   BBBB   ",
   "  BHHHHB  ",
   " BHHHHHHB ",

@@ -73,10 +73,13 @@ void destroy_sprite(sprite_t* sp) {
 }
 
 /* Methods */
-int draw_sprite(const sprite_t* sp) {
-    if (!sp || sp->curr >= sp->size) {
+int draw_sprite(sprite_t* sp) {
+    if (!sp) {
         return 1;
     } 
+    if (sp->curr >= sp->size) {
+        sp->curr = 0;
+    }
     return draw_xpm(sp->imgs[sp->curr], sp->pos->x, sp->pos->y, sp->flip);
 }
 
