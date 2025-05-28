@@ -369,10 +369,10 @@ int (proj_main_loop)(int argc, char *argv[]) {
                                 bullets[i]->active = false; 
                                 enemy[j]->active = false;   
                             }
-                            if (collides_with_any_wall(bullets[i]->sprite, &wall_arr)) {
-                                bullets[i]->active = false; 
-                            }
                         }
+                    }
+                    if (collides_with_any_wall(bullets[i]->sprite, &wall_arr)) {
+                        bullets[i]->active = false; 
                     }
                 }
             }
