@@ -33,4 +33,7 @@ unsigned int get_hres();
 unsigned int get_vres();
 unsigned int get_bytes_per_pixel();
 
+uint8_t* get_back_buffer();
+size_t get_vram_size();
+
 #endif /* __VIDEO_GR_H */

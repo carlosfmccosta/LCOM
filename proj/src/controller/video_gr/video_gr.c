@@ -214,3 +214,11 @@ int draw_xpm(xpm_image_t img, uint16_t x, uint16_t y, bool flip) {
 unsigned int get_hres() { return hres; }
 unsigned int get_vres() { return vres; }
 unsigned int get_bytes_per_pixel() { return bytes_per_pixel; }
+
+uint8_t* get_back_buffer() {
+    return back_buffer;
+}
+
+size_t get_vram_size() {
+    return vram_size;
+}

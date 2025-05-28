@@ -1,14 +1,14 @@
 #include "event.h"
 
-int handle_event(event_t * e, player_t * player) {
+int handle_event(event_t * e, player_t * player, wall_array_t wall_arr) {
   //Write logic to handle event
   if (e->type == EVENT_KEYBOARD) {
-    handle_keyboard_event(e, player);
+    handle_keyboard_event(e, player, wall_arr);
   }
   return 0;
 }
 
-int handle_keyboard_event(event_t * e, player_t * player) {
+int handle_keyboard_event(event_t * e, player_t * player, wall_array_t wall_arr) {
   uint8_t final_byte = e->k->size==2 ? e->k->bytes[1] : e->k->bytes[0];
   uint8_t key_code_for_state = final_byte & (~BREAK_CODE_BIT);
 
@@ -33,8 +33,14 @@ int handle_keyboard_event(event_t * e, player_t * player) {
   }
 
   if (dx != 0 || dy != 0) {
+    position_t *pos = get_player_pos(player);
+    int16_t old_x = pos->x, old_y = pos->y;
     player_move(player, dx, dy);
     player_check_bounds(player, get_hres(), get_vres());
+    if (collides_with_any_wall(get_player_sprite(player), &wall_arr)) {
+        pos->x = old_x;
+        pos->y = old_y;
+}
   }
   return 0;
 }
