@@ -60,39 +60,38 @@ int handle_mouse_event(event_t * e, player_t * player, sprite_t * cursor, bullet
   //Player
   bool is_reloading = get_player_is_reloading(player);
   unsigned int current_ammo_in_magazine = get_player_current_ammo_in_magazine(player);
+  position_t *player_pos = get_player_pos(player);
 
   //Cursor
   position_t * cursor_pos = get_sprite_pos(cursor);
   uint16_t c_width = get_sprite_width(cursor);
   uint16_t c_height = get_sprite_height(cursor);
 
-  // --- BULLET FIRING LOGIC (LEFT CLICK) ---
-  if (lb_current && !mouse_left_button_previously_pressed) {
-      if (current_ammo_in_magazine > 0 && !is_reloading) {
-          for (int i = 0; i < MAX_BULLETS; ++i) {
-              if (bullets[i] == NULL) { // Find an empty slot for a new bullet
-                  position_t *player_pos = get_player_pos(player);
-                  //uint16_t player_width = get_player_width(player);
-                  //uint16_t player_height = get_player_height(player);
-                  
-                  int16_t bullet_start_x = player_pos->x;
-                  int16_t bullet_start_y = player_pos->y;
-                  
-                  int16_t bullet_target_x = cursor_pos->x + c_width / 2;
-                  int16_t bullet_target_y = cursor_pos->y + c_height / 2;
+  if (lb_current && !mouse_left_button_previously_pressed) {//BULLET FIRING LOGIC (LEFT CLICK)
+    if (current_ammo_in_magazine > 0 && !is_reloading) {
+      for (int i = 0; i < MAX_BULLETS; ++i) {
+        if (bullets[i] == NULL) { // Find an empty slot for a new bullet          
+          int16_t bullet_start_x = player_pos->x;
+          int16_t bullet_start_y = player_pos->y;
+          
+          int16_t bullet_target_x = cursor_pos->x + c_width / 2;
+          int16_t bullet_target_y = cursor_pos->y + c_height / 2;
 
-                  bullets[i] = bullet_init(bullet_start_x, bullet_start_y, bullet_target_x, bullet_target_y);
-                  set_player_current_ammo_in_magazine(player, current_ammo_in_magazine-1);
-                  break; 
-              }
+          bullets[i] = bullet_init(bullet_start_x, bullet_start_y, bullet_target_x, bullet_target_y);
+          set_player_current_ammo_in_magazine(player, current_ammo_in_magazine-1);
+
+          set_player_act(player, A_SHOOT);
+
+          if (cursor_pos->x + c_width / 2 < player_pos->x) {
+            set_player_flip(player, true);
+          } else {
+            set_player_flip(player, false);
           }
-      } else if (current_ammo_in_magazine == 0 && !is_reloading) {
+          break; 
+        }
       }
-  }
-  // --- END BULLET FIRING LOGIC ---
-
-  // --- RELOAD LOGIC (RIGHT CLICK) ---
-  if (rb_current && !mouse_right_button_previously_pressed) {
+    } // --- END BULLET FIRING LOGIC ---
+  } else if (rb_current && !mouse_right_button_previously_pressed) { //RELOAD LOGIC (RIGHT CLICK)
       if (!is_reloading && current_ammo_in_magazine < MAX_AMMO_IN_MAGAZINE) {
           set_player_is_reloading(player, true);
           reload_timer_ticks = 0; 

@@ -25,7 +25,7 @@ player_t* player_init(int16_t start_x, int16_t start_y);
 void destroy_player(player_t *player);
 
 void player_move(player_t *player, int16_t dx, int16_t dy);
-int player_draw(const player_t *player); 
+int player_draw(player_t *player); 
 
 // Function to check boundaries 
 void player_check_bounds(player_t *player, unsigned int screen_width, unsigned int screen_height);
@@ -39,5 +39,7 @@ bool get_player_is_reloading(player_t *player);
 void set_player_is_reloading(player_t *player, bool is_reloading);
 unsigned int get_player_current_ammo_in_magazine(player_t *player);
 void set_player_current_ammo_in_magazine(player_t *player, unsigned int ammo);
+void set_player_act(player_t *player, action act);
+void set_player_flip(player_t *player, bool flip);
 
 #endif //__PLAYER_H

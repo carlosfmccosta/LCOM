@@ -56,7 +56,6 @@ void destroy_bullet(bullet_t *bullet) {
         }
         free(bullet);
     }
-    printf("Bullet destroyed\n");
 }
 
 void bullet_move(bullet_t *bullet) {

@@ -84,15 +84,14 @@ int draw_sprite_animate(sprite_t* sp) {
     if (sp == NULL) {
         return 1;
     }
+    if (sp->curr >= sp->size) {
+        sp->curr = 0;
+    }
 
     // Draw the current frame
     int ret = draw_xpm(sp->imgs[sp->curr], sp->pos->x, sp->pos->y, sp->flip);
 
     sp->curr++;
-    if (sp->curr >= sp->size) {
-        sp->curr = 0;
-    }
-
     return ret;
 }
 

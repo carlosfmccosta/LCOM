@@ -29,9 +29,9 @@ player_t* player_init(int16_t start_x, int16_t start_y) {
     }
 
     //Create Shoot
-    xpm_map_t shoot_xpm[1] = {shoot8};
+    xpm_map_t shoot_xpm[5] = {shoot5, shoot6, shoot7, shoot8, shoot9};
 
-    sprite_t* shoot = create_sprite(shoot_xpm, 1, start_x, start_y);
+    sprite_t* shoot = create_sprite(shoot_xpm, 5, start_x, start_y);
     if (idle == NULL) { /* Error Creating Sprite */ 
         free(walk);
         free(idle);
@@ -89,12 +89,19 @@ void player_move(player_t *player, int16_t dx, int16_t dy) {
     }
 }
 
-int player_draw(const player_t *player) {
+int player_draw(player_t *player) {
     if (player->act == A_IDLE) {
         if (draw_sprite_animate(player->idle)){
             return 1;
         }
     } else if (player->act == A_SHOOT) {
+        unsigned int curr = get_sprite_curr(player->shoot);
+        unsigned int size = get_sprite_size(player->shoot);
+        if (size == curr) {
+            player->act = A_IDLE;
+            draw_sprite_animate(player->idle);
+            set_sprite_curr(player->shoot, 0);
+        }
         if (draw_sprite_animate(player->shoot)){
             return 1;
         }
@@ -185,4 +192,13 @@ unsigned int get_player_current_ammo_in_magazine(player_t *player) {
 
 void set_player_current_ammo_in_magazine(player_t *player, unsigned int ammo) {
     player->current_ammo_in_magazine = ammo;
+}
+
+void set_player_act(player_t *player, action act) {
+    player->act = act;
+}
+
+void set_player_flip(player_t *player, bool flip) {
+    set_sprite_flip(player->idle, flip);
+    set_sprite_flip(player->shoot, flip);
 }

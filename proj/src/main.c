@@ -520,7 +520,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
 
           //MOUSE INTERRUPT
           if (msg.m_notify.interrupts & irq_set_m) {
-            mouse_ih(); 
+            mouse_ih();
             if (num_byte == 3) {
               struct packet current_mouse_pack = get_mouse_packet(); 
               num_byte = 0; // Reset for next packet
