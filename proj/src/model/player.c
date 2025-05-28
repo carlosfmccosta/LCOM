@@ -66,27 +66,20 @@ void destroy_player(player_t *player) {
 }
 
 void player_move(player_t *player, int16_t dx, int16_t dy) {
-    position_t *pw = get_sprite_pos(player->walk);
-    pw->x += dx;
-    pw->y += dy;
+    position_t *pos = get_player_pos(player);
 
-    position_t *ps = get_sprite_pos(player->shoot);
-    ps->x += dx;
-    ps->y += dy;
-
-    position_t *pi = get_sprite_pos(player->idle);
-    pi->x += dx;
-    pi->y += dy;
+    uint16_t x = pos->x, y = pos->y;
+    set_player_pos(player, x + dx, y + dy);
 
     if (dx > 0 || dy > 0) {
         set_sprite_flip(player->idle, false);
-        set_sprite_flip(player->shoot, false);
         set_sprite_flip(player->walk, false);
     } else if (dx < 0 || dy < 0) {
         set_sprite_flip(player->idle, true);
-        set_sprite_flip(player->shoot, true);
         set_sprite_flip(player->walk, true);
     }
+
+    set_player_act(player, A_WALK);
 }
 
 int player_draw(player_t *player) {
@@ -198,7 +191,39 @@ void set_player_act(player_t *player, action act) {
     player->act = act;
 }
 
-void set_player_flip(player_t *player, bool flip) {
+void set_player_flip_on_shoot(player_t *player, bool flip) {
     set_sprite_flip(player->idle, flip);
     set_sprite_flip(player->shoot, flip);
+}
+
+void set_player_idle(player_t *player) {
+    if (player->act == A_SHOOT) {
+        unsigned int curr = get_sprite_curr(player->shoot);
+        unsigned int size = get_sprite_size(player->shoot);
+        if (size == curr) {
+            player->act = A_IDLE;
+            set_sprite_curr(player->shoot, 0);
+        }
+    } else if (player->act == A_WALK) {
+        unsigned int curr = get_sprite_curr(player->walk);
+        unsigned int size = get_sprite_size(player->walk);
+        if (size == curr) {
+            player->act = A_IDLE;
+            set_sprite_curr(player->walk, 0);
+        }
+    }
+}
+
+void set_player_pos(player_t *player, uint16_t x, uint16_t y) {
+    position_t *pw = get_sprite_pos(player->walk);
+    pw->x = x;
+    pw->y = y;
+
+    position_t *ps = get_sprite_pos(player->shoot);
+    ps->x = x;
+    ps->y = y;
+
+    position_t *pi = get_sprite_pos(player->idle);
+    pi->x = x;
+    pi->y = y;
 }

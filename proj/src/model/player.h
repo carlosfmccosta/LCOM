@@ -40,6 +40,9 @@ void set_player_is_reloading(player_t *player, bool is_reloading);
 unsigned int get_player_current_ammo_in_magazine(player_t *player);
 void set_player_current_ammo_in_magazine(player_t *player, unsigned int ammo);
 void set_player_act(player_t *player, action act);
-void set_player_flip(player_t *player, bool flip);
+void set_player_flip_on_shoot(player_t *player, bool flip);
+
+void set_player_idle(player_t *player);
+void set_player_pos(player_t *player, uint16_t x, uint16_t y);
 
 #endif //__PLAYER_H

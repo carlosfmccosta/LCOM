@@ -339,51 +339,59 @@ int (proj_main_loop)(int argc, char *argv[]) {
             while(is_not_empty_queue(q)) {
               event_t dequeued_event; 
               if (get_queue(q, &dequeued_event) == 0) { // Check return value of get_queue
-                 handle_event(&dequeued_event, player, wall_arr, cursor_sprite, bullets); 
-                 if (dequeued_event.k) { free(dequeued_event.k); }
-                 if (dequeued_event.pack) { free(dequeued_event.pack); }
+                handle_event(&dequeued_event, player, wall_arr, cursor_sprite, bullets); 
+                if (dequeued_event.k) { 
+                  free(dequeued_event.k); 
+                }
+                if (dequeued_event.pack) { 
+                  free(dequeued_event.pack); 
+                }
               } else {
-                 break; 
+                break; 
               }
+            }
+
+            if (is_empty_queue(q)) { //Nothing Pressed/Moved
+              set_player_idle(player);
             }
             // --- END EVENT HANDLING LOGIC ---
 
 
             // --- BULLET UPDATE LOGIC ---
             for (int i = 0; i < MAX_BULLETS; ++i) {
-                if (bullets[i] != NULL) { // Check for NULL before accessing active
-                    if (bullets[i]->active) {
-                        bullet_move(bullets[i]);
-                        bullet_check_bounds_deactivate(bullets[i], h_res, v_res);
-                    }
+              if (bullets[i] != NULL) { // Check for NULL before accessing active
+                if (bullets[i]->active) {
+                  bullet_move(bullets[i]);
+                  bullet_check_bounds_deactivate(bullets[i], h_res, v_res);
                 }
+              }
             }
             // --- END BULLET UPDATE LOGIC ---
 
             // --- COLLISION DETECTION LOGIC ---
             for (int i = 0; i < MAX_BULLETS; ++i) {
-                if (bullets[i] != NULL && bullets[i]->active) {
-                    for (int j = 0; j < enemies; ++j) { // 'enemies' is the global count from enemy.c
-                        if (enemy[j] != NULL && enemy[j]->active) { // Check enemy[j] is not NULL
-                            if (check_collision(bullets[i]->sprite, enemy[j]->sprite)) {
-                                bullets[i]->active = false; 
-                                enemy[j]->active = false;   
-                            }
-                            if (collides_with_any_wall(bullets[i]->sprite, &wall_arr)) {
-                                bullets[i]->active = false; 
-                            }
-                        }
+              if (bullets[i] != NULL && bullets[i]->active) {
+                for (int j = 0; j < enemies; ++j) { //'enemies' is the global count from enemy.c
+                  if (enemy[j] != NULL && enemy[j]->active) { // Check enemy[j] is not NULL
+                    if (check_collision(bullets[i]->sprite, enemy[j]->sprite)) {
+                      bullets[i]->active = false; 
+                      enemy[j]->active = false;   
                     }
+                    if (collides_with_any_wall(bullets[i]->sprite, &wall_arr)) {
+                      bullets[i]->active = false; 
+                    }
+                  }
                 }
+              }
             }
             // --- END COLLISION DETECTION LOGIC ---
 
             // --- POST-COLLISION BULLET CLEANUP ---
             for (int i = 0; i < MAX_BULLETS; ++i) {
-                if (bullets[i] != NULL && !bullets[i]->active) {
-                    destroy_bullet(bullets[i]);
-                    bullets[i] = NULL;
-                }
+              if (bullets[i] != NULL && !bullets[i]->active) {
+                destroy_bullet(bullets[i]);
+                bullets[i] = NULL;
+              }
             }
             // --- END POST-COLLISION BULLET CLEANUP ---
 
@@ -417,8 +425,10 @@ int (proj_main_loop)(int argc, char *argv[]) {
                 ammo_sprite_pos->y = health_bar_initial_pos->y + health_sprite_h + 5; 
 
                 for (unsigned int i = 0; i < get_player_current_ammo_in_magazine(player); ++i) {
-                    ammo_sprite_pos->x = health_bar_initial_pos->x + (i * (ammo_w + ammo_spacing));
-                    if (draw_sprite(ammo_display_sprite)) { return 1; }
+                  ammo_sprite_pos->x = health_bar_initial_pos->x + (i * (ammo_w + ammo_spacing));
+                  if (draw_sprite(ammo_display_sprite)) { 
+                    return 1; 
+                  }
                 }
             }
 
@@ -483,38 +493,42 @@ int (proj_main_loop)(int argc, char *argv[]) {
             if (read_byte == 0) continue; 
 
             if (kbd_scancode_idx == 0) { 
-                kbd_scancode_bytes[0] = read_byte;
-                if (read_byte == FIRST_BYTE_SCANCODE) {
-                    kbd_scancode_idx = 1; 
-                } else { 
-                    k.bytes[0] = kbd_scancode_bytes[0];
-                    k.bytes[1] = 0;
-                    k.size = 1;
-                    kbd_scancode_idx = 0; 
-
-                    event_t *e = new_keyboard_event(&k);
-                    if (e) {
-                        if(put_queue(q, e) != 0) { if(e->k) free(e->k); free(e); } 
-                        else { free(e); } 
-                    }
-                }
-            } else { 
-                kbd_scancode_bytes[1] = read_byte;
+              kbd_scancode_bytes[0] = read_byte;
+              if (read_byte == FIRST_BYTE_SCANCODE) {
+                kbd_scancode_idx = 1; 
+              } else { 
                 k.bytes[0] = kbd_scancode_bytes[0];
-                k.bytes[1] = kbd_scancode_bytes[1];
-                k.size = 2;
+                k.bytes[1] = 0;
+                k.size = 1;
                 kbd_scancode_idx = 0; 
 
-                //Qeueu Keyboard Event
                 event_t *e = new_keyboard_event(&k);
                 if (e) {
                   if(put_queue(q, e) != 0) { 
                     if(e->k) {
                       free(e->k); 
-                      free(e); 
+                      free(e);
                     }
+                  } 
+                }
+              }
+            } else { 
+              kbd_scancode_bytes[1] = read_byte;
+              k.bytes[0] = kbd_scancode_bytes[0];
+              k.bytes[1] = kbd_scancode_bytes[1];
+              k.size = 2;
+              kbd_scancode_idx = 0; 
+
+              //Qeueu Keyboard Event
+              event_t *e = new_keyboard_event(&k);
+              if (e) {
+                if(put_queue(q, e) != 0) { 
+                  if(e->k) {
+                    free(e->k); 
+                    free(e); 
                   }
                 }
+              }
             }
           } 
 
@@ -574,17 +588,17 @@ int (proj_main_loop)(int argc, char *argv[]) {
   destroy_timer(ts);
   destroy_enemies(enemy); 
   if (ammo_display_sprite) { 
-      destroy_sprite(ammo_display_sprite);
-      ammo_display_sprite = NULL;
+    destroy_sprite(ammo_display_sprite);
+    ammo_display_sprite = NULL;
   }
 
 
   // Destroy any active bullets
   for (int i = 0; i < MAX_BULLETS; ++i) {
-      if (bullets[i] != NULL) {
-          destroy_bullet(bullets[i]);
-          bullets[i] = NULL;
-      }
+    if (bullets[i] != NULL) {
+      destroy_bullet(bullets[i]);
+      bullets[i] = NULL;
+    }
   }
 
   // Cleanup event queue (free any remaining events and the queue itself)
@@ -592,11 +606,11 @@ int (proj_main_loop)(int argc, char *argv[]) {
   free(wall_arr.walls);
 
   while(is_not_empty_queue(q)) {
-      event_t event_data;
-      if (get_queue(q, &event_data) == 0) { 
-          if (event_data.k) free(event_data.k);
-          if (event_data.pack) free(event_data.pack);
-      }
+    event_t event_data;
+    if (get_queue(q, &event_data) == 0) { 
+      if (event_data.k) free(event_data.k);
+      if (event_data.pack) free(event_data.pack);
+    }
   }
   delete_queue(q);
 

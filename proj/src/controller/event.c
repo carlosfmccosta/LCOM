@@ -42,9 +42,10 @@ int handle_keyboard_event(event_t * e, player_t * player, wall_array_t wall_arr)
     player_move(player, dx, dy);
     player_check_bounds(player, get_hres(), get_vres());
     if (collides_with_any_wall(get_player_sprite(player), &wall_arr)) {
-        pos->x = old_x;
-        pos->y = old_y;
-}
+      set_player_pos(player, old_x, old_y);
+    }
+  } else { //No Move/Invalid Press
+    set_player_idle(player);
   }
   return 0;
 }
@@ -83,9 +84,9 @@ int handle_mouse_event(event_t * e, player_t * player, sprite_t * cursor, bullet
           set_player_act(player, A_SHOOT);
 
           if (cursor_pos->x + c_width / 2 < player_pos->x) {
-            set_player_flip(player, true);
+            set_player_flip_on_shoot(player, true);
           } else {
-            set_player_flip(player, false);
+            set_player_flip_on_shoot(player, false);
           }
           break; 
         }
@@ -96,6 +97,8 @@ int handle_mouse_event(event_t * e, player_t * player, sprite_t * cursor, bullet
           set_player_is_reloading(player, true);
           reload_timer_ticks = 0; 
       }
+  } else { //Invalid Press
+    set_player_idle(player);
   }
   // --- END RELOAD LOGIC ---
 
