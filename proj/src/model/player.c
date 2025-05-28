@@ -31,9 +31,9 @@ player_t* player_init(int16_t start_x, int16_t start_y) {
     }
 
     //Create Shoot
-    xpm_map_t shoot_xpm[9] = {shoot1, shoot2, shoot3, shoot4, shoot5, shoot6, shoot7, shoot8, shoot9};
+    xpm_map_t shoot_xpm[12] = {shoot1, shoot2, shoot3, shoot4, shoot5, shoot6, shoot7, shoot8, shoot9, shoot10, shoot11, shoot12};
 
-    sprite_t* shoot = create_sprite(shoot_xpm, 9, start_x, start_y);
+    sprite_t* shoot = create_sprite(shoot_xpm, 12, start_x, start_y);
     if (idle == NULL) { /* Error Creating Sprite */ 
         free(walk);
         free(idle);
