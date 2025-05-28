@@ -72,11 +72,11 @@ int handle_mouse_event(event_t * e, player_t * player, sprite_t * cursor, bullet
           for (int i = 0; i < MAX_BULLETS; ++i) {
               if (bullets[i] == NULL) { // Find an empty slot for a new bullet
                   position_t *player_pos = get_player_pos(player);
-                  uint16_t player_width = get_player_width(player);
-                  uint16_t player_height = get_player_height(player);
+                  //uint16_t player_width = get_player_width(player);
+                  //uint16_t player_height = get_player_height(player);
                   
-                  int16_t bullet_start_x = player_pos->x + player_width / 2;
-                  int16_t bullet_start_y = player_pos->y + player_height / 2;
+                  int16_t bullet_start_x = player_pos->x;
+                  int16_t bullet_start_y = player_pos->y;
                   
                   int16_t bullet_target_x = cursor_pos->x + c_width / 2;
                   int16_t bullet_target_y = cursor_pos->y + c_height / 2;
