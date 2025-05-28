@@ -370,19 +370,19 @@ int (proj_main_loop)(int argc, char *argv[]) {
 
             // --- COLLISION DETECTION LOGIC ---
             for (int i = 0; i < MAX_BULLETS; ++i) {
-              if (bullets[i] != NULL && bullets[i]->active) {
-                for (int j = 0; j < enemies; ++j) { //'enemies' is the global count from enemy.c
-                  if (enemy[j] != NULL && enemy[j]->active) { // Check enemy[j] is not NULL
-                    if (check_collision(bullets[i]->sprite, enemy[j]->sprite)) {
-                      bullets[i]->active = false; 
-                      enemy[j]->active = false;   
+                if (bullets[i] != NULL && bullets[i]->active) {
+                    for (int j = 0; j < enemies; ++j) { // 'enemies' is the global count from enemy.c
+                        if (enemy[j] != NULL && enemy[j]->active) { // Check enemy[j] is not NULL
+                            if (check_collision(bullets[i]->sprite, enemy[j]->sprite)) {
+                                bullets[i]->active = false; 
+                                enemy[j]->active = false;   
+                            }
+                        }
                     }
                     if (collides_with_any_wall(bullets[i]->sprite, &wall_arr)) {
-                      bullets[i]->active = false; 
+                        bullets[i]->active = false; 
                     }
-                  }
                 }
-              }
             }
             // --- END COLLISION DETECTION LOGIC ---
 
