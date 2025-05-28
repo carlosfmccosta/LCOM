@@ -5,6 +5,8 @@ struct player {
     sprite_t *walk;
     sprite_t *idle;
     sprite_t *shoot;
+    bool is_reloading;
+    unsigned int current_ammo_in_magazine;
     unsigned int health;
 };
 
@@ -50,6 +52,9 @@ player_t* player_init(int16_t start_x, int16_t start_y) {
     player->shoot = shoot;
     player->health = 3;
     player->act = A_IDLE;
+    player->is_reloading = false;
+    player->current_ammo_in_magazine = MAX_AMMO_IN_MAGAZINE;
+
     return player;
 }
 
@@ -157,5 +162,27 @@ void player_check_bounds(player_t *player, unsigned int screen_width, unsigned i
 }
 
 sprite_t* get_player_sprite(player_t *player) {
-    return player->sprite;
+    if (player->act == A_IDLE) {
+        return player->idle;
+    } else if (player->act == A_SHOOT) {
+        return player->shoot;
+    } else {
+        return player->walk;
+    }
+}
+
+bool get_player_is_reloading(player_t *player) {
+    return player->is_reloading;
+}
+
+void set_player_is_reloading(player_t *player, bool is_reloading) {
+    player->is_reloading = is_reloading;
+}
+
+unsigned int get_player_current_ammo_in_magazine(player_t *player) {
+    return player->current_ammo_in_magazine;
+}
+
+void set_player_current_ammo_in_magazine(player_t *player, unsigned int ammo) {
+    player->current_ammo_in_magazine = ammo;
 }

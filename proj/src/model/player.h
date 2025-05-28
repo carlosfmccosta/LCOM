@@ -12,6 +12,8 @@ struct player;
 typedef struct player player_t;
 
 #define PLAYER_SPEED 5
+#define MAX_BULLETS 50
+#define MAX_AMMO_IN_MAGAZINE 3
 
 typedef enum {
     A_WALK,
@@ -33,5 +35,9 @@ uint16_t get_player_height(player_t *player);
 position_t * get_player_pos(player_t *player);
 unsigned int get_player_health(player_t *player);
 sprite_t* get_player_sprite(player_t *player);
+bool get_player_is_reloading(player_t *player);
+void set_player_is_reloading(player_t *player, bool is_reloading);
+unsigned int get_player_current_ammo_in_magazine(player_t *player);
+void set_player_current_ammo_in_magazine(player_t *player, unsigned int ammo);
 
 #endif //__PLAYER_H

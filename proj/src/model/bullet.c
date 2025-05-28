@@ -13,14 +13,12 @@ bullet_t* bullet_init(int16_t start_x, int16_t start_y, int16_t target_x, int16_
     xpm_map_t bullets[1] = {bullet_xpm};
     sprite_t* sp = create_sprite(bullets, 1, initial_sprite_x, initial_sprite_y);
     if (sp == NULL) {
-        // printf("Error creating bullet sprite\n"); // Optional debug
         return NULL;
     }
 
     bullet_t *bullet = (bullet_t*) malloc(sizeof(bullet_t));
     if (bullet == NULL) {
         destroy_sprite(sp);
-        // printf("Error allocating memory for bullet\n"); // Optional debug
         return NULL;
     }
 

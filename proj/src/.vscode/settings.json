@@ -24,7 +24,10 @@
     "locale": "c",
     "ios": "c",
     "draw_timer.h": "c",
-    "event.h": "c"
+    "event.h": "c",
+    "cursor.h": "c",
+    "health_bar.h": "c",
+    "ammo.h": "c"
   },
   "makefile.configureOnOpen": true,
 }

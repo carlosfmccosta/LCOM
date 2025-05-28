@@ -22,23 +22,15 @@
 #include "assets/cursor.h"
 #include "assets/ammo.h" 
 
-
-#define MAX_BULLETS 50 
-
 //Global vars
 extern int counter;
 extern int enemies;
 uint8_t secs = 0, mins = 0,hours = 0;
 bullet_t* bullets[MAX_BULLETS];
-bool mouse_left_button_previously_pressed = false;
-bool mouse_right_button_previously_pressed = false; 
 
 // --- Reloading and Ammo Globals ---
-#define MAX_AMMO_IN_MAGAZINE 3
-#define RELOAD_DURATION_SECONDS 1 // Reload takes 1 second
-int current_ammo_in_magazine = MAX_AMMO_IN_MAGAZINE;
-bool is_reloading = false;
-int reload_timer_ticks = 0; 
+#define RELOAD_DURATION_SECONDS 1
+int reload_timer_ticks = 0;
 
 sprite_t* ammo_display_sprite = NULL; 
 
@@ -271,6 +263,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
 
   //Mouse
   uint8_t bit_no_mouse = 3;
+  unsigned int prev_btn = 0;
   if (mouse_nable_data_reporting() != 0) {
     // cleanup();
     printf("\x1b[0;31mError failed to enable mouse data reporting.\x1b[0m\n");
@@ -287,11 +280,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
   int kbd_scancode_idx = 0;
 
   // Initialize ammo and reload state
-  current_ammo_in_magazine = MAX_AMMO_IN_MAGAZINE;
-  is_reloading = false;
   reload_timer_ticks = 0;
-  mouse_left_button_previously_pressed = false; 
-  mouse_right_button_previously_pressed = false;
 
 
   while(current_scancode_byte != ESC_KEY) {
@@ -311,11 +300,11 @@ int (proj_main_loop)(int argc, char *argv[]) {
             timer_int_handler(); // Increment timer counter
 
             // --- RELOAD TIMER LOGIC ---
-            if (is_reloading) {
+            if (get_player_is_reloading(player)) {
                 reload_timer_ticks++;
                 if (reload_timer_ticks >= RELOAD_DURATION_SECONDS * 60) {
-                    current_ammo_in_magazine = MAX_AMMO_IN_MAGAZINE;
-                    is_reloading = false;
+                    set_player_current_ammo_in_magazine(player, MAX_AMMO_IN_MAGAZINE);
+                    set_player_is_reloading(player, false);
                     reload_timer_ticks = 0;
                 }
             }
@@ -350,7 +339,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
             while(is_not_empty_queue(q)) {
               event_t dequeued_event; 
               if (get_queue(q, &dequeued_event) == 0) { // Check return value of get_queue
-                 handle_event(&dequeued_event, player, wall_arr); 
+                 handle_event(&dequeued_event, player, wall_arr, cursor_sprite, bullets); 
                  if (dequeued_event.k) { free(dequeued_event.k); }
                  if (dequeued_event.pack) { free(dequeued_event.pack); }
               } else {
@@ -400,7 +389,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
 
 
             // --- DRAWING PHASE ---
-            vg_fill(0); 
+            //vg_fill(0); 
 
             // Walls
             memcpy(get_back_buffer(), background_buffer, get_vram_size());
@@ -427,8 +416,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
                 
                 ammo_sprite_pos->y = health_bar_initial_pos->y + health_sprite_h + 5; 
 
-                for (int i = 0; i < current_ammo_in_magazine; ++i) {
-                    // Use the health_bar_initial_pos->x which is consistently 10
+                for (unsigned int i = 0; i < get_player_current_ammo_in_magazine(player); ++i) {
                     ammo_sprite_pos->x = health_bar_initial_pos->x + (i * (ammo_w + ammo_spacing));
                     if (draw_sprite(ammo_display_sprite)) { return 1; }
                 }
@@ -458,9 +446,9 @@ int (proj_main_loop)(int argc, char *argv[]) {
              
             // Draw bullets
             for (int i = 0; i < MAX_BULLETS; ++i) {
-                if (bullets[i] != NULL && bullets[i]->active) {
-                    bullet_draw(bullets[i]);
-                }
+              if (bullets[i] != NULL && bullets[i]->active) {
+                bullet_draw(bullets[i]);
+              }
             }
 
             if (draw_timer(ts, hours, mins, secs, 10, 10)) {
@@ -528,7 +516,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
           //MOUSE INTERRUPT
           if (msg.m_notify.interrupts & irq_set_m) {
             mouse_ih(); 
-            if (num_byte == 3) { 
+            if (num_byte == 3) {
               struct packet current_mouse_pack = get_mouse_packet(); 
               num_byte = 0; // Reset for next packet
 
@@ -543,51 +531,23 @@ int (proj_main_loop)(int argc, char *argv[]) {
               if (cursor_pos->y < 0) cursor_pos->y = 0;
               if ((unsigned)cursor_pos->x + c_width > h_res) cursor_pos->x = h_res - c_width;
               if ((unsigned)cursor_pos->y + c_height > v_res) cursor_pos->y = v_res - c_height;
-
-              bool lb_current = current_mouse_pack.lb;
-              bool rb_current = current_mouse_pack.rb;
-
-              // --- BULLET FIRING LOGIC (LEFT CLICK) ---
-              if (lb_current && !mouse_left_button_previously_pressed) {
-                  if (current_ammo_in_magazine > 0 && !is_reloading) {
-                      for (int i = 0; i < MAX_BULLETS; ++i) {
-                          if (bullets[i] == NULL) { // Find an empty slot for a new bullet
-                              position_t *player_pos = get_player_pos(player);
-                              uint16_t player_width = get_player_width(player);
-                              uint16_t player_height = get_player_height(player);
-                              
-                              int16_t bullet_start_x = player_pos->x + player_width / 2;
-                              int16_t bullet_start_y = player_pos->y + player_height / 2;
-                              
-                              int16_t bullet_target_x = cursor_pos->x + c_width / 2;
-                              int16_t bullet_target_y = cursor_pos->y + c_height / 2;
-
-                              bullets[i] = bullet_init(bullet_start_x, bullet_start_y, bullet_target_x, bullet_target_y);
-                              current_ammo_in_magazine--;
-                              break; 
-                          }
-                      }
-                  } else if (current_ammo_in_magazine == 0 && !is_reloading) {
-                  }
-              }
-              mouse_left_button_previously_pressed = lb_current;
-              // --- END BULLET FIRING LOGIC ---
-
-              // --- RELOAD LOGIC (RIGHT CLICK) ---
-              if (rb_current && !mouse_right_button_previously_pressed) {
-                  if (!is_reloading && current_ammo_in_magazine < MAX_AMMO_IN_MAGAZINE) {
-                      is_reloading = true;
-                      reload_timer_ticks = 0; 
-                  }
-              }
-              mouse_right_button_previously_pressed = rb_current;
-              // --- END RELOAD LOGIC ---
               
               // Queue mouse event (if needed for other things)
-              event_t *e = new_mouse_event(&current_mouse_pack);
+              event_t *e = new_mouse_event(&current_mouse_pack, prev_btn);
               if (e) {
                   if(put_queue(q, e) != 0) { if(e->pack) free(e->pack); free(e); }
                   else { if(e->pack) free(e->pack); free(e); } 
+              }
+
+              //Set new previous
+              if (current_mouse_pack.lb) {
+                prev_btn = 2;
+              } else if (current_mouse_pack.rb) {
+                prev_btn = 1;
+              } else if (current_mouse_pack.mb) {
+                prev_btn = 3;
+              } else {
+                prev_btn = 0;
               }
             }
           } // End Mouse Interrupt
