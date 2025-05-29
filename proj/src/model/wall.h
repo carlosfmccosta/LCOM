@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include "sprite.h"
+#include "assets/wall_sprite.h"
 
 
 struct wall;
@@ -14,66 +15,6 @@ typedef struct {
     int count;
 } wall_array_t;
 
-
-//XPM here for now
-// é só um retângulo branco, mais tarde podemos mudar se se justificar
-static const char * wall_xpm[] = {
-    "48 48 5",
-    "   63",
-    "X  12",
-    ".  12",
-    "o  28",
-    "O  28",
-    "                                                ",
-    " OOOOOOOOO oOOOOOOOOOOOOOO oOOOOOOOOOOOOOO oOOO ",
-    " OOOOOOOOO oOOOOOOOOOOOOOO oOOOOOOOOOOOOOO oOOO ",
-    " OOOOOOOOO oOOOOOOOOOOOOOO oOOOOOOOOOOOOOO oOOO ",
-    " OOOOOOOOO oOOOOOOOOOOOOOO oOOOOOOOOOOOOOO oOOO ",
-    " OOOOOOOOO oOOOOOOOOOOOOOO oOOOOOOOOOOOOOO oOOO ",
-    " OOOOOOOOO oOOOOOOOOOOOOOO oOOOOOOOOOOOOOO oOOO ",
-    " ooooooooo ooooooooooooooo ooooooooooooooo oooo ",
-    "                                                ",
-    " OO oOOOOOOOOOOOOOO oOOOOOOOOOOOOOO oOOOOOOOOOO ",
-    " OO oOOOOOOOOOOOOOO oOOOOOOOOOOOOOO oOOOOOOOOOO ",
-    " OO oOOOOOOOOOOOOOO oOOOOOOOOOOOOOO oOOOOOOOOOO ",
-    " OO oOOOOOOOOOOOOOO oOOOOOOOOOOOOOO oOOOOOOOOOO ",
-    " OO oOOOOOOOOOOOOOO oOOOOOOOOOOOOOO oOOOOOOOOOO ",
-    " OO oOOOOOOOOOOOOOO oOOOOOOOOOOOOOO oOOOOOOOOOO ",
-    " oo ooooooooooooooo ooooooooooooooo ooooooooooo ",
-    "                                                ",
-    " OOOOOOOOOOo OOOOOOOOOOOOOOo OOOOOOOOOOOOOOo OO ",
-    " OOOOOOOOOOo OOOOOOOOOOOOOOo OOOOOOOOOOOOOOo OO ",
-    " OOOOOOOOOOo OOOOOOOOOOOOOOo OOOOOOOOOOOOOOo OO ",
-    " OOOOOOOOOOo OOOOOOOOOOOOOOo OOOOOOOOOOOOOOo OO ",
-    " OOOOOOOOOOo OOOOOOOOOOOOOOo OOOOOOOOOOOOOOo OO ",
-    " OOOOOOOOOOo OOOOOOOOOOOOOOo OOOOOOOOOOOOOOo OO ",
-    "                                                ",
-    " oooo ooooooooooooooo ooooooooooooooo ooooooooo ",
-    " OOOo OOOOOOOOOOOOOOo OOOOOOOOOOOOOOo OOOOOOOOO ",
-    " OOOo OOOOOOOOOOOOOOo OOOOOOOOOOOOOOo OOOOOOOOO ",
-    " OOOo OOOOOOOOOOOOOOo OOOOOOOOOOOOOOo OOOOOOOOO ",
-    " OOOo OOOOOOOOOOOOOOo OOOOOOOOOOOOOOo OOOOOOOOO ",
-    " OOOo OOOOOOOOOOOOOOo OOOOOOOOOOOOOOo OOOOOOOOO ",
-    " OOOo OOOOOOOOOOOOOOo OOOOOOOOOOOOOOo OOOOOOOOO ",
-    "                                                ",
-    " oo ooooooooooooooo ooooooooooooooo ooooooooooo ",
-    " OO oOOOOOOOOOOOOOO oOOOOOOOOOOOOOO oOOOOOOOOOO ",
-    " OO oOOOOOOOOOOOOOO oOOOOOOOOOOOOOO oOOOOOOOOOO ",
-    " OO oOOOOOOOOOOOOOO oOOOOOOOOOOOOOO oOOOOOOOOOO ",
-    " OO oOOOOOOOOOOOOOO oOOOOOOOOOOOOOO oOOOOOOOOOO ",
-    " OO oOOOOOOOOOOOOOO oOOOOOOOOOOOOOO oOOOOOOOOOO ",
-    " OO oOOOOOOOOOOOOOO oOOOOOOOOOOOOOO oOOOOOOOOOO ",
-    "                                                ",
-    " ooooooooo ooooooooooooooo ooooooooooooooo oooo ",
-    " OOOOOOOOO oOOOOOOOOOOOOOO oOOOOOOOOOOOOOO oOOO ",
-    " OOOOOOOOO oOOOOOOOOOOOOOO oOOOOOOOOOOOOOO oOOO ",
-    " OOOOOOOOO oOOOOOOOOOOOOOO oOOOOOOOOOOOOOO oOOO ",
-    " XXXXXXXXX .XXXXXXXXXXXXXX .XXXXXXXXXXXXXX .XXX ",
-    " XXXXXXXXX .XXXXXXXXXXXXXX .XXXXXXXXXXXXXX .XXX ",
-    " XXXXXXXXX .XXXXXXXXXXXXXX .XXXXXXXXXXXXXX .XXX ",
-    "                                                "
-    
-};
 
 wall_t* wall_init(int16_t start_x, int16_t start_y);
 void destroy_wall(wall_t *wall);
