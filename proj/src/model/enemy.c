@@ -41,7 +41,7 @@ void enemy_move(enemy_t *enemy, wall_array_t *wall_arr) {
     pos->y += (int16_t)rd_y;
 
     int dx = 0, dy = 0;
-    if (collides_with_any_wall(enemy->sprite, wall_arr, dx, dy)) {
+    if (collides_with_any_wall(enemy->sprite, wall_arr, &dx, &dy)) {
         pos->x = pos->x - dx;
         pos->y = pos->y - dy;
     }
