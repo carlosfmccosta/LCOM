@@ -16,6 +16,7 @@
 #include <model/enemy.h>
 #include <queue.h>
 #include "view/health_bar.h"
+#include "view/leaderboard.h"
 
 //Assets
 #include "assets/cursor.h"
@@ -450,6 +451,10 @@ int (proj_main_loop)(int argc, char *argv[]) {
       }
     }
   }
+
+const char* name="John";
+int points=100;
+main_leaderboard(points, name);
 
   /* Cleanup */
   destroy_player(player);
