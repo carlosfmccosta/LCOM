@@ -25,7 +25,7 @@ game_t *create_game(unsigned v_res, unsigned h_res) {
 
   //_______________ FILL GAME _____________________
   // Load level 1 walls
-  game->wall_arr = load_walls_from_array(level1, LEVEL1_ROWS, 13, 13);
+  game->wall_arr = load_walls_from_array(level1, LEVEL1_ROWS, 48, 48);
 
   /***********************/
   /******* Bullets *******/
