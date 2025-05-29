@@ -99,6 +99,10 @@ void start_game() {
   state = START_GAME;
 }
 
+void continue_game() {
+  state = CONTINUE_GAME;
+}
+
 void exit_app() {
   state = EXIT;
 }
@@ -135,16 +139,6 @@ int(proj_main_loop)(int argc, char *argv[]) {
   if (!q) {
     destroy_menu(menu);
     printf("\x1b[0;31mFailed to create queue\x1b[0m\n");
-    vg_exit();
-    return 1;
-  }
-
-  // Create game
-  game = create_game(v_res, h_res);
-  if (!game) {
-    destroy_menu(menu);
-    delete_queue(q);
-    printf("\x1b[0;31mFailed to create game\x1b[0m\n");
     vg_exit();
     return 1;
   }
@@ -207,12 +201,47 @@ int(proj_main_loop)(int argc, char *argv[]) {
   uint8_t kbd_scancode_bytes[2];
   int kbd_scancode_idx = 0;
 
-  while (current_scancode_byte != ESC_KEY) {
+  while (1) {
     int r = driver_receive(ANY, &msg, &ipc_status);
-    if (state == START_GAME) {
-      state = IN_GAME;
-    } else if (state == EXIT) {
-      break;
+    switch (state) {
+      case START_GAME:
+        // Create game
+        game = create_game(v_res, h_res);
+        if (!game) {
+          cleanup();
+          printf("\x1b[0;31mFailed to create game\x1b[0m\n");
+          return 1;
+        }
+        state = IN_GAME;
+        break;
+
+      case CONTINUE_GAME:
+        state = IN_GAME;
+        break;
+      
+      case GO_TO_PAUSE_MENU:
+        destroy_menu(menu);
+        void (*functions[])(void) = {
+          continue_game,
+          exit_app};
+
+        const char *title_str = "Eye for an eye";
+        const char *options[] = {"Resume", "Exit"};
+        unsigned int size = 2;
+
+        menu = create_menu(title_str, options, functions, size, h_res, v_res);
+        if (!menu) {
+          printf("\x1b[0;31mError creating menu.\x1b[0m\n");
+          vg_exit();
+          return 1;
+        }
+        state = PAUSE_MENU;
+
+      case EXIT:
+        break;
+
+      default:
+        break;
     }
 
     if (r != 0) {
@@ -242,7 +271,8 @@ int(proj_main_loop)(int argc, char *argv[]) {
               if (get_queue(q, &dequeued_event) == 0) { // Check return value of get_queue
                 if (state == IN_GAME) {
                   handle_event_game(&dequeued_event, game, cursor_sprite);
-                } else if (state == MAIN_MENU) {
+                }
+                else if (state == MAIN_MENU) {
                   handle_event_menu(&dequeued_event, menu, cursor_sprite);
                 }
                 if (dequeued_event.k) {
@@ -292,7 +322,6 @@ int(proj_main_loop)(int argc, char *argv[]) {
                 // TODO
                 break;
               default:
-                printf("Not in game, pause, main or leaderboard");
                 break;
             }
 

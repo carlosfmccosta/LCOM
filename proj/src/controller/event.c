@@ -123,38 +123,63 @@ int handle_mouse_event_game(event_t *e, player_t *player, sprite_t *cursor, bull
 }
 
 int handle_keyboard_event_menu(event_t *e, menu_t *menu) {
-  // Ignore key release events
-  if ((e->k->bytes[0] & BREAK_CODE_BIT) || (e->k->size == 2 && e->k->bytes[1] & BREAK_CODE_BIT)) {
+  // Ignore break/release events
+  if ((e->k->bytes[0] & BREAK_CODE_BIT) || 
+      (e->k->size == 2 && e->k->bytes[1] & BREAK_CODE_BIT)) {
     return 0;
   }
 
-  uint8_t final_byte = e->k->size == 2 ? e->k->bytes[1] : e->k->bytes[0];
-  uint8_t key_code = final_byte & (~BREAK_CODE_BIT);
-
   unsigned int opt = get_menu_opt(menu);
 
-  switch (key_code) {
-    case KEY_W:
-    case ARROW_UP:
-      if (opt > 0) {
-        opt--;
-      }
-      break;
-    case KEY_S:
-    case ARROW_DOWN:
-      if (opt < get_menu_size(menu) - 1) {
-        opt++;
-      }
-      break;
-    case KEY_ENTER:
-      get_menu_callback(menu, opt)();
-      break;
-    default:
-      break;
+  if (e->k->size == 2 && e->k->bytes[0] == FIRST_BYTE_SCANCODE) { // Handle extended keys
+    uint8_t key_code = e->k->bytes[1];
+
+    switch (key_code) {
+      case ARROW_UP:
+        if (opt > 0) {
+          opt--;
+        } else {
+          opt = get_menu_size(menu) - 1;
+        }
+        break;
+      case ARROW_DOWN:
+        if (opt < get_menu_size(menu) - 1) {
+          opt++;
+        } else {
+          opt = 0;
+        }
+        break;
+      default:
+        break;
+    }
+  }
+  else if (e->k->size == 1) { //Regular keys
+    uint8_t key_code = e->k->bytes[0];
+
+    switch (key_code) {
+      case KEY_W:
+        if (opt > 0) {
+          opt--;
+        } else {
+          opt = get_menu_size(menu) - 1;
+        }
+        break;
+      case KEY_S:
+        if (opt < get_menu_size(menu) - 1) {
+          opt++;
+        } else {
+          opt = 0;
+        }
+        break;
+      case KEY_ENTER:
+        get_menu_callback(menu, opt)();
+        break;
+      default:
+        break;
+    }
   }
 
   set_menu_opt(menu, opt);
-
   return 0;
 }
 
