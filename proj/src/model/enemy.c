@@ -1,5 +1,7 @@
 #include "enemy.h"
 
+unsigned int delay = 0;
+
 int enemies = 0;
 
 enemy_t* enemy_init(int16_t start_x, int16_t start_y) {
@@ -29,45 +31,103 @@ void destroy_enemy(enemy_t *enemy) {
     }
 }
 
-void enemy_move(enemy_t *enemy, wall_array_t *wall_arr) {
-    int rd_x = (rand() % (3) + (-1)) * 5;
-    int  rd_y = (rand() % (3) + (-1)) * 5;
-    position_t *pos = get_sprite_pos(enemy->sprite);
+void enemy_move(enemy_t *enemy, int16_t dx, int16_t dy) {
+    
+    position_t *pos = get_enemy_pos(enemy);
 
-    //int16_t old_x = pos->x;
-    //int16_t old_y = pos->y;
+    uint16_t x = pos->x, y = pos->y;
+    set_enemy_pos(enemy, x + dx, y + dy);
 
-    pos->x += (int16_t)rd_x;
-    pos->y += (int16_t)rd_y;
-
-    int dx = 0, dy = 0;
-    if (collides_with_any_wall(enemy->sprite, wall_arr, &dx, &dy)) {
-        pos->x = pos->x - dx;
-        pos->y = pos->y - dy;
+    if (dx > 0 || dy > 0) {
+        set_sprite_flip(enemy->idle, false);
+        set_sprite_flip(enemy->walk, false);
     }
+    else if (dx < 0 || dy < 0) {
+        set_sprite_flip(enemy->idle, true);
+        set_sprite_flip(enemy->walk, true);
+    }
+
+    set_enemy_act(enemy, A_WALK);
 }
 
-int enemy_draw(const enemy_t *enemy) {
-    if (draw_sprite(enemy->sprite)){
+int enemy_draw(enemy_t *enemy) {
+  delay++;
+  if (enemy->act == A_IDLE) {
+    return draw_enemy_sprite(enemy->idle);
+  }
+  else if (enemy->act == A_SHOOT) {
+    unsigned int curr = get_sprite_curr(enemy->shoot);
+    unsigned int size = get_sprite_size(enemy->shoot);
+    if (size == curr) {
+      enemy->act = A_IDLE;
+      if (draw_sprite(enemy->idle)) {
         return 1;
+      }
+      set_sprite_curr(enemy->shoot, 0);
+      delay++;
+      return 0;
     }
-    return 0; 
+    else {
+      return draw_enemy_sprite(enemy->shoot);
+    }
+  }
+  else if (enemy->act == A_WALK) {
+    return draw_enemy_sprite(enemy->walk);
+  }
+  return 1;
+}
+
+int draw_enemy_sprite(sprite_t *sp) {
+  if (delay >= 2) {
+    if (draw_sprite_animate(sp)) {
+      return 1;
+    }
+    delay = 0;
+    return 0;
+  }
+  else {
+    return draw_sprite(sp);
+  }
 }
 
 //Getters
 uint16_t get_enemy_width(enemy_t *enemy) {
-    return get_sprite_width(enemy->sprite);
+  if (enemy->act == A_IDLE) {
+    return get_sprite_width(enemy->idle);
+  }
+  else if (enemy->act == A_SHOOT) {
+    return get_sprite_width(enemy->shoot);
+  }
+  else {
+    return get_sprite_width(enemy->walk);
+  }
 }
 
 uint16_t get_enemy_height(enemy_t *enemy) {
-    return get_sprite_height(enemy->sprite);
+  if (enemy->act == A_IDLE) {
+    return get_sprite_height(enemy->idle);
+  }
+  else if (enemy->act == A_SHOOT) {
+    return get_sprite_height(enemy->shoot);
+  }
+  else {
+    return get_sprite_height(enemy->walk);
+  }
 }
 
-position_t * get_enemy_pos(enemy_t *enemy) {
-    return get_sprite_pos(enemy->sprite);
+position_t *get_enemy_pos(enemy_t *enemy) {
+  if (enemy->act == A_IDLE) {
+    return get_sprite_pos(enemy->idle);
+  }
+  else if (enemy->act == A_SHOOT) {
+    return get_sprite_pos(enemy->shoot);
+  }
+  else {
+    return get_sprite_pos(enemy->walk);
+  }
 }
 
-// Function to keep player within screen boundaries
+// Function to keep enemy within screen boundaries
 void enemy_check_bounds(enemy_t *enemy, unsigned int screen_width, unsigned int screen_height) {
     uint16_t width = get_enemy_width(enemy);
     uint16_t height = get_enemy_height(enemy);
@@ -85,6 +145,18 @@ void enemy_check_bounds(enemy_t *enemy, unsigned int screen_width, unsigned int 
     if (pos->y + height > (int16_t)screen_height) {
         pos->y = screen_height - height;
     }
+}
+
+sprite_t *get_enemy_sprite(enemy_t *enemy) {
+  if (enemy->act == A_IDLE) {
+    return enemy->idle;
+  }
+  else if (enemy->act == A_SHOOT) {
+    return enemy->shoot;
+  }
+  else {
+    return enemy->walk;
+  }
 }
 
 int create_enemies(enemy_t** enemy_arr, int start_x, int start_y, int num) {
@@ -128,9 +200,57 @@ int draw_enemies(enemy_t** enemy_arr){
 void move_enemies(enemy_t** enemy_arr,unsigned int screen_width, unsigned int screen_height, wall_array_t *wall_arr) {
     for (int j = 0; j < enemies; j++) { 
         if(enemy_arr[j] != NULL && enemy_arr[j]->active) { 
-            enemy_move(enemy_arr[j], wall_arr);
-            enemy_check_bounds(enemy_arr[j], screen_width, screen_height);
+            struct enemy *enemy = enemy_arr[j];
+            enemy_move(enemy, wall_arr);
+            int dx = 0, dy = 0;
+            enemy_check_bounds(enemy, screen_width, screen_height);
+            if (collides_with_any_wall(get_enemy_sprite(enemy), &wall_arr, &dx, &dy)) {
+                set_enemy_pos(enemy, get_enemy_pos(enemy)->x - dx, get_enemy_pos(enemy)->y - dy);
+            }
         }
     }
+}
+
+
+void set_enemy_act(enemy_t *enemy, action act) {
+  enemy->act = act;
+}
+
+void set_enemy_flip_on_shoot(enemy_t *enemy, bool flip) {
+  set_sprite_flip(enemy->idle, flip);
+  set_sprite_flip(enemy->shoot, flip);
+}
+
+void set_enemy_idle(enemy_t *enemy) {
+  if (enemy->act == A_SHOOT) {
+    unsigned int curr = get_sprite_curr(enemy->shoot);
+    unsigned int size = get_sprite_size(enemy->shoot);
+    if (size == curr) {
+      enemy->act = A_IDLE;
+      set_sprite_curr(enemy->shoot, 0);
+    }
+  }
+  else if (enemy->act == A_WALK) {
+    unsigned int curr = get_sprite_curr(enemy->walk);
+    unsigned int size = get_sprite_size(enemy->walk);
+    if (size == curr) {
+      enemy->act = A_IDLE;
+      set_sprite_curr(enemy->walk, 0);
+    }
+  }
+}
+
+void set_enemy_pos(enemy_t *enemy, uint16_t x, uint16_t y) {
+  position_t *pw = get_sprite_pos(enemy->walk);
+  pw->x = x;
+  pw->y = y;
+
+  position_t *ps = get_sprite_pos(enemy->shoot);
+  ps->x = x;
+  ps->y = y;
+
+  position_t *pi = get_sprite_pos(enemy->idle);
+  pi->x = x;
+  pi->y = y;
 }
 
