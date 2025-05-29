@@ -207,6 +207,10 @@ uint16_t get_menu_x_pos(menu_t *menu) {
   return menu->x_pos;
 }
 
+uint16_t get_menu_title_y(const menu_t* menu) {
+   return menu->pos_title->y;
+}
+
 uint16_t get_menu_opt_vertical_offset(menu_t *menu) {
   return menu->opt_vertical_offset;
 }

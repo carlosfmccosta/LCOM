@@ -162,28 +162,49 @@ int handle_mouse_event_menu(event_t *e, menu_t *menu, sprite_t *cursor) {
   if (!menu || !cursor) {
     return 1;
   }
-  sprite_t* option = get_menu_option(menu);
-  unsigned int opt = get_menu_opt(menu);
 
   position_t* cursor_pos = get_sprite_pos(cursor);
   uint16_t cursor_x = cursor_pos->x;
   uint16_t cursor_y = cursor_pos->y;
 
-  int option_width = get_sprite_width(option);
-  int option_height = get_sprite_height(option);
+  sprite_t* option_bg_sprite = get_menu_option(menu); 
+  int item_clickable_width = get_sprite_width(option_bg_sprite);
+  int item_clickable_height = get_sprite_height(option_bg_sprite); 
 
-  int option_x = get_menu_x_pos(menu);
-  int off = get_menu_opt_vertical_offset(menu);
+  int options_common_x_start = get_menu_x_pos(menu); 
+  uint16_t title_screen_y = get_menu_title_y(menu);
+  uint16_t vertical_pitch = get_menu_opt_vertical_offset(menu); 
+
+  bool lb_is_currently_pressed = e->pack->lb;
+  bool lb_was_previously_pressed = (e->prev_mouse_btn == 2); 
+  bool is_new_left_click = lb_is_currently_pressed && !lb_was_previously_pressed;
 
   for (unsigned int i = 0; i < get_menu_size(menu); ++i) {
-    int option_y = i * off;
+    int current_option_x_start = options_common_x_start;
+    int current_option_y_start = title_screen_y + (i + 1) * vertical_pitch;
 
-    if (cursor_x >= option_x && cursor_x <= option_x + option_width && cursor_y >= option_y && cursor_y <= option_y + option_height) {
-      get_menu_callback(menu, opt)();
+    bool cursor_is_over_option =
+    (cursor_x >= current_option_x_start &&
+     cursor_x < current_option_x_start + item_clickable_width &&
+     cursor_y >= current_option_y_start &&
+     cursor_y < current_option_y_start + item_clickable_height);
+
+    if (cursor_is_over_option) {
+      
+      set_menu_opt(menu, i); 
+
+      if (is_new_left_click) {
+        
+        void (*callback_func)(void) = get_menu_callback(menu, i);
+        if (callback_func) { 
+            callback_func();
+        }
+        return 0; 
+      }
     }
   }
 
-  return 0;
+  return 0; // No click on an option, or just hover without click.
 }
 
 event_t *create_empty_event() {

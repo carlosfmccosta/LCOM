@@ -209,6 +209,7 @@ int(proj_main_loop)(int argc, char *argv[]) {
 
   while (current_scancode_byte != ESC_KEY) {
     int r = driver_receive(ANY, &msg, &ipc_status);
+    if (state == START_GAME) state = IN_GAME;
 
     if (r != 0) {
       printf("driver_receive failed with: %d", r);
