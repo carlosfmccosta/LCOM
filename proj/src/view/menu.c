@@ -128,8 +128,14 @@ int draw_menu(menu_t* menu) {
 
   // Draw title
   position_t* text_pos = get_sprite_pos(text_sprite);
-  text_pos->x = menu->pos_title->x;
-  text_pos->y = menu->pos_title->y;
+
+  int title_x = menu->pos_title->x;
+  int title_y = menu->pos_title->y;
+
+  text_pos->x = title_x;
+  text_pos->y = title_y;
+
+  printf("Drawing menu title at (%d, %d)\n", text_pos->x, text_pos->y);
   draw_text(menu->text, menu->title);
 
   // Draw each option
@@ -140,6 +146,7 @@ int draw_menu(menu_t* menu) {
     position_t* opt_pos = get_sprite_pos(menu->option);
     opt_pos->x = menu->x_pos;
     opt_pos->y = opt_y;
+    printf("Drawing menu option %d at (%d, %d)\n", i, opt_pos->x, opt_pos->y);
     if (draw_sprite(menu->option)) {
       return 1;
     }
@@ -154,14 +161,29 @@ int draw_menu(menu_t* menu) {
     int text_x = menu->x_pos + (option_width - text_width) / 2;
     int text_y = opt_y;
 
+    /*
     position_t* text_pos = get_sprite_pos(text_sprite);
+    text_pos->x = text_x;
+    text_pos->y = text_y;
+    */
+
+    int temp_x = text_pos->x;
+    int temp_y = text_pos->y;
+
     text_pos->x = text_x;
     text_pos->y = text_y;
 
     if (draw_text(menu->text, menu->options[i])) {
       return 1;
     }
+
+    //restaurar posiçao original do text
+    text_pos->x = temp_x;
+    text_pos->y = temp_y;
   }
+
+  text_pos->x = title_x;
+  text_pos->y = title_y;
   return 0;
 }
 
