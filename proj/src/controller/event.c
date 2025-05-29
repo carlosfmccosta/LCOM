@@ -37,12 +37,13 @@ int handle_keyboard_event(event_t * e, player_t * player, wall_array_t wall_arr)
   }
 
   if (dx != 0 || dy != 0) {
-    position_t *pos = get_player_pos(player);
-    int16_t old_x = pos->x, old_y = pos->y;
+    //position_t *pos = get_player_pos(player);
+    //int16_t old_x = pos->x, old_y = pos->y;
     player_move(player, dx, dy);
     player_check_bounds(player, get_hres(), get_vres());
-    if (collides_with_any_wall(get_player_sprite(player), &wall_arr)) {
-      set_player_pos(player, old_x, old_y);
+    int dx=0, dy=0;
+    if (collides_with_any_wall(get_player_sprite(player), &wall_arr, &dx, &dy)) {
+      set_player_pos(player, get_player_pos(player)->x - dx, get_player_pos(player)->y - dy);
     }
   } else { //No Move/Invalid Press
     set_player_idle(player);

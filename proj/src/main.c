@@ -379,7 +379,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
                             }
                         }
                     }
-                    if (collides_with_any_wall(bullets[i]->sprite, &wall_arr)) {
+                    if (collides_with_any_wall(bullets[i]->sprite, &wall_arr, NULL, NULL)) {
                         bullets[i]->active = false; 
                     }
                 }

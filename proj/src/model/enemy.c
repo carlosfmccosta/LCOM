@@ -34,15 +34,16 @@ void enemy_move(enemy_t *enemy, wall_array_t *wall_arr) {
     int  rd_y = (rand() % (3) + (-1)) * 5;
     position_t *pos = get_sprite_pos(enemy->sprite);
 
-    int16_t old_x = pos->x;
-    int16_t old_y = pos->y;
+    //int16_t old_x = pos->x;
+    //int16_t old_y = pos->y;
 
     pos->x += (int16_t)rd_x;
     pos->y += (int16_t)rd_y;
 
-    if (collides_with_any_wall(enemy->sprite, wall_arr)) {
-        pos->x = old_x;
-        pos->y = old_y;
+    int dx = 0, dy = 0;
+    if (collides_with_any_wall(enemy->sprite, wall_arr, dx, dy)) {
+        pos->x = pos->x - dx;
+        pos->y = pos->y - dy;
     }
 }
 
