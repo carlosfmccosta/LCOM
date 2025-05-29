@@ -24,8 +24,8 @@ menu_t* create_menu(const char *title_str, const char **options, void (**func)(v
     return NULL;
   }
 
-  xpm_map_t opt_xpms[1] = {menu_option};
-  sprite_t* opt = create_sprite(opt_xpms, 1, 0, 0);
+  xpm_map_t opt_xpms[2] = {menu_option, menu_option_sel};
+  sprite_t* opt = create_sprite(opt_xpms, 2, 0, 0);
   if (!opt) {
     free(menu);
     return NULL;
@@ -146,6 +146,12 @@ int draw_menu(menu_t* menu) {
     position_t* opt_pos = get_sprite_pos(menu->option);
     opt_pos->x = menu->x_pos;
     opt_pos->y = opt_y;
+
+    if (menu->opt == i) {
+      set_sprite_curr(menu->option, 1);
+    } else {
+      set_sprite_curr(menu->option, 0);
+    }
     if (draw_sprite(menu->option)) {
       return 1;
     }

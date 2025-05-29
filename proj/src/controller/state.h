@@ -7,7 +7,8 @@ typedef enum {
   IN_GAME,
   PAUSE_MENU,
   CONTINUE_GAME,
-  LEADERBOARD
+  LEADERBOARD,
+  EXIT
 } state_t;
 
 #endif //__STATE_H
