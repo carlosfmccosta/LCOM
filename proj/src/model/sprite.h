@@ -46,7 +46,7 @@ void destroy_sprite(sprite_t* sp);
  * @param sp Pointer to the sprite to draw.
  * @return 0 if drawing succeeds, non-zero otherwise
  */
-int draw_sprite(const sprite_t* sp);
+int draw_sprite(sprite_t* sp);
 
 /**
  * @brief Draws the current image and advances the animation to the next image.

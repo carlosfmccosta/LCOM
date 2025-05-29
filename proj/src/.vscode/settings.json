@@ -28,7 +28,15 @@
     "cursor.h": "c",
     "health_bar.h": "c",
     "ammo.h": "c",
-    "walk.h": "c"
+    "walk.h": "c",
+    "__split_buffer": "c",
+    "__tree": "c",
+    "bitset": "c",
+    "initializer_list": "c",
+    "iterator": "c",
+    "map": "c",
+    "string": "c",
+    "vector": "c"
   },
   "makefile.configureOnOpen": true,
 }

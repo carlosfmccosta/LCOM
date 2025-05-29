@@ -397,7 +397,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
 
 
             // --- DRAWING PHASE ---
-            //vg_fill(0); 
+            vg_fill(0); 
 
             // Walls
             memcpy(get_back_buffer(), background_buffer, get_vram_size());

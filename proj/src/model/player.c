@@ -1,5 +1,7 @@
 #include "player.h"
 
+unsigned int delay = 0;
+
 struct player {
     action act;
     sprite_t *walk;
@@ -29,9 +31,9 @@ player_t* player_init(int16_t start_x, int16_t start_y) {
     }
 
     //Create Shoot
-    xpm_map_t shoot_xpm[5] = {shoot5, shoot6, shoot7, shoot8, shoot9};
+    xpm_map_t shoot_xpm[12] = {shoot1, shoot2, shoot3, shoot4, shoot5, shoot6, shoot7, shoot8, shoot9, shoot10, shoot11, shoot12};
 
-    sprite_t* shoot = create_sprite(shoot_xpm, 5, start_x, start_y);
+    sprite_t* shoot = create_sprite(shoot_xpm, 12, start_x, start_y);
     if (idle == NULL) { /* Error Creating Sprite */ 
         free(walk);
         free(idle);
@@ -83,27 +85,39 @@ void player_move(player_t *player, int16_t dx, int16_t dy) {
 }
 
 int player_draw(player_t *player) {
+    delay++;
     if (player->act == A_IDLE) {
-        if (draw_sprite_animate(player->idle)){
-            return 1;
-        }
+        return draw_player_sprite(player->idle);
     } else if (player->act == A_SHOOT) {
         unsigned int curr = get_sprite_curr(player->shoot);
         unsigned int size = get_sprite_size(player->shoot);
         if (size == curr) {
             player->act = A_IDLE;
-            draw_sprite_animate(player->idle);
+            if (draw_sprite(player->idle)) {
+                return 1;
+            }
             set_sprite_curr(player->shoot, 0);
-        }
-        if (draw_sprite_animate(player->shoot)){
-            return 1;
+            delay++;
+            return 0;
+        } else {
+            return draw_player_sprite(player->shoot);
         }
     } else if (player->act == A_WALK) {
-        if (draw_sprite_animate(player->walk)){
+        return draw_player_sprite(player->walk);
+    }
+    return 1; 
+}
+
+int draw_player_sprite(sprite_t *sp) {
+    if (delay >= 2) {
+        if (draw_sprite_animate(sp)) {
             return 1;
         }
+        delay = 0;
+        return 0;
+    } else {
+        return draw_sprite(sp);
     }
-    return 0; 
 }
 
 //Getters
