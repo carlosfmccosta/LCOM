@@ -67,6 +67,7 @@ menu_t* create_menu(const char *title_str, const char **options, void (**func)(v
   menu->size = size;
   menu->title = title_str;
   menu->opt_vertical_offset = get_sprite_height(opt) + 10;
+  menu->x_pos = (h_res - get_sprite_width(opt)) / 2; 
 
   return menu;
 }
