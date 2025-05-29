@@ -135,19 +135,6 @@ int (proj_main_loop)(int argc, char *argv[]) {
   // Load level 1 walls
   wall_array_t wall_arr = load_walls_from_array(level1, LEVEL1_ROWS, 13, 13);
 
-  // Draw static walls ONCE to the back buffer
-  vg_fill(0);
-  for (int i = 0; i < wall_arr.count; ++i) {
-      wall_draw(wall_arr.walls[i]);
-  }
-
-  uint8_t *background_buffer = malloc(get_vram_size());
-  if (!background_buffer) {
-    printf("Failed to allocate background buffer\n");
-    return 1;
-  }
-  memcpy(background_buffer, get_back_buffer(), get_vram_size());
-
   extern int num_byte; // num_byte from mouse.c
 
   /***********************/
@@ -400,7 +387,9 @@ int (proj_main_loop)(int argc, char *argv[]) {
             vg_fill(0); 
 
             // Walls
-            memcpy(get_back_buffer(), background_buffer, get_vram_size());
+            for (int i = 0; i < wall_arr.count; ++i) {
+              wall_draw(wall_arr.walls[i]);
+            }
 
             if (draw_health_bar(get_player_health(player), h_bar)) {
               destroy_player(player);
