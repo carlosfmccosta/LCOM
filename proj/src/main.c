@@ -15,6 +15,7 @@
 #include "view/menu.h"
 #include <controller/event.h>
 #include <queue.h>
+#include "view/leaderboard.h"
 
 // Global vars
 extern int counter;
