@@ -55,6 +55,7 @@ void destroy_bullet(bullet_t *bullet) {
             destroy_sprite(bullet->sprite);
         }
         free(bullet);
+        bullet = NULL;
     }
 }
 

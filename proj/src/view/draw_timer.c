@@ -7,7 +7,9 @@ struct draw_timer {
 
 draw_timer_t* create_timer(uint16_t x, uint16_t y) {
     draw_timer_t* ts = malloc(sizeof(draw_timer_t));
-    if (!ts) return NULL;
+    if (!ts) {
+        return NULL;
+    }
 
     //Create digits sprite
     xpm_map_t digits_map[10] = {zero, um, dois, tres, quatro, cinco, seis, sete, oito, nove};
@@ -30,17 +32,20 @@ draw_timer_t* create_timer(uint16_t x, uint16_t y) {
 }
 
 void destroy_timer(draw_timer_t* ts) {
-    if (!ts) return;
+    if (!ts) {
+        return;
+    }
 
-    //Clear Memory
     destroy_sprite(ts->digits);
     destroy_sprite(ts->colon);
-
     free(ts);
+    ts = NULL;
 }
 
 int draw_timer(draw_timer_t* ts, uint8_t hours, uint8_t minutes, uint8_t seconds, uint16_t x, uint16_t y) {
-    if (!ts || !ts->digits || !ts->colon) return 1;
+    if (!ts || !ts->digits || !ts->colon){ 
+        return 1;
+    }
 
     const uint16_t  digit_width = get_sprite_width(ts->digits);
     const uint16_t  colon_width = get_sprite_width(ts->colon);

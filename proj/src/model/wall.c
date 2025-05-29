@@ -30,6 +30,7 @@ wall_t* wall_init(int16_t start_x, int16_t start_y) {
 void destroy_wall(wall_t *wall) {
     destroy_sprite(wall->sprite);
     free(wall);
+    wall = NULL;
 }
 
 

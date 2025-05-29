@@ -2,12 +2,12 @@
 
 extern int reload_timer_ticks;
 
-int handle_event(event_t * e, player_t * player, wall_array_t wall_arr, sprite_t * cursor, bullet_t* bullets[]) {
+int handle_event(event_t * e, game_t *game) {
   //Write logic to handle event
   if (e->type == EVENT_KEYBOARD) {
-    handle_keyboard_event(e, player, wall_arr);
+    handle_keyboard_event(e, get_game_player(game), get_game_wall_arr(game));
   } else if (e->type == EVENT_MOUSE) {
-    handle_mouse_event(e, player, cursor, bullets);
+    handle_mouse_event(e, get_game_player(game), get_game_cursor(game), get_game_bullets(game));
   }
   return 0;
 }

@@ -7,6 +7,7 @@
   "editor.wordWrap": "bounded",
   "editor.wordWrapColumn": 100,
   "files.associations": {
+    "*.embeddedhtml": "html",
     "algorithm": "c",
     "lcf.h": "c",
     "video_gr.h": "c",
@@ -36,7 +37,9 @@
     "iterator": "c",
     "map": "c",
     "string": "c",
-    "vector": "c"
+    "vector": "c",
+    "game.h": "c",
+    "enemy.h": "c"
   },
   "makefile.configureOnOpen": true,
 }
