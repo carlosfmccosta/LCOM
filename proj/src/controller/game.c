@@ -244,6 +244,7 @@ int timer_update_game(game_t *game, unsigned h_res, unsigned v_res, int counter)
             sprite_t* player_sprite_for_collision = get_player_sprite(game->player); 
             if (check_collision(bullet_sprite, player_sprite_for_collision)) {
                 current_bullet->active = false;
+                if (game->player->health == 0) continue; //TODO: REMOVE THIS WHEN GAMEOVER IMPLEMENTED
                 player_take_damage(game->player);
                 printf("Player hit! Health: %d\n", get_player_health(game->player));
                 if (get_player_health(game->player) <= 0) {
