@@ -161,10 +161,10 @@ int draw_menu(menu_t* menu) {
 
     unsigned int char_width = get_sprite_width(text_sprite);
     unsigned int text_len = strlen(menu->options[i]);
-    unsigned int text_width = text_len * (char_width + char_width / 2);
+    unsigned int text_width = text_len * (char_width * 2);
 
     int text_x = menu->x_pos + (option_width - text_width) / 2;
-    int text_y = opt_y;
+    int text_y = opt_y + get_sprite_height(text_sprite) /2;
 
     int temp_x = text_pos->x;
     int temp_y = text_pos->y;
