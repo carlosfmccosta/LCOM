@@ -452,9 +452,6 @@ int (proj_main_loop)(int argc, char *argv[]) {
     }
   }
 
-const char* name="John";
-int points=1300;
-main_leaderboard(points, name);
 
   /* Cleanup */
   destroy_player(player);
