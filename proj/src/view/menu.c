@@ -47,9 +47,9 @@ menu_t* create_menu(const char *title_str, const char **options, void (**func)(v
     title_len++;
   }
 
-  unsigned int total_width = title_len * char_width + (title_len - 1);
+  unsigned int total_width = title_len * (char_width + char_width / 2 );
   int x = (h_res - total_width) / 2;
-  int y = v_res / 10;
+  int y = (v_res / 2) - get_sprite_height(sp) * size;
 
   // Set calculated position
   position_t* pos = get_sprite_pos(sp);
@@ -161,7 +161,7 @@ int draw_menu(menu_t* menu) {
 
     unsigned int char_width = get_sprite_width(text_sprite);
     unsigned int text_len = strlen(menu->options[i]);
-    unsigned int text_width = text_len * char_width;
+    unsigned int text_width = text_len * (char_width + char_width / 2);
 
     int text_x = menu->x_pos + (option_width - text_width) / 2;
     int text_y = opt_y;
