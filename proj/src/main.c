@@ -132,7 +132,7 @@ int(proj_main_loop)(int argc, char *argv[]) {
     vg_exit();
     return 1;
   }
-  state = IN_GAME;
+  state = MAIN_MENU;
 
   // Create an event queue
   q = new_queue(10, sizeof(event_t));
@@ -250,6 +250,11 @@ int(proj_main_loop)(int argc, char *argv[]) {
             timer_int_handler(); // Increment timer counter
 
             if (state == IN_GAME) {
+              if (!game) {
+                printf("In_Game but no game found\n");
+                cleanup();
+                return 1;
+              }
               if (timer_update_game(game, h_res, v_res, counter)) {
                 destroy_game(game);
                 cleanup();
@@ -262,9 +267,19 @@ int(proj_main_loop)(int argc, char *argv[]) {
               event_t dequeued_event;
               if (get_queue(q, &dequeued_event) == 0) { // Check return value of get_queue
                 if (state == IN_GAME) {
+                  if (!game) {
+                    printf("In_Game but no game found\n");
+                    cleanup();
+                    return 1;
+                  }
                   handle_event_game(&dequeued_event, game, cursor_sprite);
                 }
                 else if (state == MAIN_MENU || state == PAUSE_MENU) {
+                  if (!menu) {
+                    printf("In menu but no menu found\n");
+                    cleanup();
+                    return 1;
+                  }
                   handle_event_menu(&dequeued_event, menu, cursor_sprite);
                 }
                 if (dequeued_event.k) {
@@ -281,6 +296,11 @@ int(proj_main_loop)(int argc, char *argv[]) {
             // --- END EVENT HANDLING LOGIC ---
 
             if (state == IN_GAME) {
+              if (!game) {
+                printf("In_Game but no game found\n");
+                cleanup();
+                return 1;
+              }
               if (is_empty_queue(q)) { // Nothing Pressed/Moved
                 game_idle(game);
               }
