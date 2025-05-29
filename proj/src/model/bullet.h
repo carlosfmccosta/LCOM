@@ -12,7 +12,8 @@
 typedef struct {
   sprite_t *sprite;
   int16_t vx, vy;   
-  bool active;      
+  bool active;    
+  bool is_from_player;  
 } bullet_t;
 
 /**
@@ -24,7 +25,7 @@ typedef struct {
  * @param target_y Target y-coordinate (typically cursor's center y).
  * @return bullet_t* Pointer to the created bullet, or NULL on failure.
  */
-bullet_t* bullet_init(int16_t start_x, int16_t start_y, int16_t target_x, int16_t target_y);
+bullet_t* bullet_init(int16_t start_x, int16_t start_y, int16_t target_x, int16_t target_y, bool is_from_pl);
 
 /**
  * @brief Destroys a bullet and frees its resources.

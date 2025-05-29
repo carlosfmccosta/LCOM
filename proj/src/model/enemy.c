@@ -5,18 +5,21 @@ int enemies = 0;
 enemy_t* enemy_init(int16_t start_x, int16_t start_y) {
     xpm_map_t my_xpm[1] = {enemy_xpm};
     sprite_t* sp = create_sprite(my_xpm, 1, start_x, start_y);
-    if (sp == NULL) { /* Error Creating Sprite */ 
+    if (sp == NULL) { 
         return NULL;
     }
 
     enemy_t *enemy = (enemy_t*) malloc(sizeof(enemy_t));
-    if (enemy == NULL) { /* Error Creating enemy */ 
-        free(sp);
+    if (enemy == NULL) { 
+        destroy_sprite(sp);
         return NULL;
     }
 
     enemy->sprite = sp;
     enemy->active = true;
+    enemy->shoot_cooldown_timer = ENEMY_SHOOT_COOLDOWN_BASE_TICKS + (rand() % (ENEMY_SHOOT_COOLDOWN_RANDOM_TICKS * 2)) - ENEMY_SHOOT_COOLDOWN_RANDOM_TICKS;
+    if (enemy->shoot_cooldown_timer < 30) enemy->shoot_cooldown_timer = 30;
+
     return enemy;
 }
 

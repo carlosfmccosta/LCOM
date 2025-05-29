@@ -70,6 +70,12 @@ void destroy_player(player_t *player) {
   player = NULL;
 }
 
+void player_take_damage(player_t *player) {
+    if (player) {
+        player->health -= 1;
+    }
+}
+
 void player_move(player_t *player, int16_t dx, int16_t dy) {
   position_t *pos = get_player_pos(player);
 

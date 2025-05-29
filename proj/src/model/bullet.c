@@ -6,7 +6,7 @@
 #define BULLET_SPRITE_HEIGHT 5
 
 
-bullet_t* bullet_init(int16_t start_x, int16_t start_y, int16_t target_x, int16_t target_y) {
+bullet_t* bullet_init(int16_t start_x, int16_t start_y, int16_t target_x, int16_t target_y, bool is_from_pl) {
     int16_t initial_sprite_x = start_x - (BULLET_SPRITE_WIDTH / 2);
     int16_t initial_sprite_y = start_y - (BULLET_SPRITE_HEIGHT / 2);
 
@@ -24,6 +24,7 @@ bullet_t* bullet_init(int16_t start_x, int16_t start_y, int16_t target_x, int16_
 
     bullet->sprite = sp;
     bullet->active = true;
+    bullet->is_from_player = is_from_pl;
 
     float dx = (float)(target_x - start_x);
     float dy = (float)(target_y - start_y);

@@ -92,7 +92,7 @@ int handle_mouse_event_game(event_t *e, player_t *player, sprite_t *cursor, bull
           int16_t bullet_target_x = cursor_pos->x + c_width / 2;
           int16_t bullet_target_y = cursor_pos->y + c_height / 2;
 
-          bullets[i] = bullet_init(bullet_start_x, bullet_start_y, bullet_target_x, bullet_target_y);
+          bullets[i] = bullet_init(bullet_start_x, bullet_start_y, bullet_target_x, bullet_target_y, true);
           set_player_current_ammo_in_magazine(player, current_ammo_in_magazine - 1);
 
           set_player_act(player, A_SHOOT);
