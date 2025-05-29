@@ -8,6 +8,7 @@ typedef enum {
   PAUSE_MENU,
   CONTINUE_GAME,
   LEADERBOARD,
+  GAME_OVER,
   EXIT
 } state_t;
 

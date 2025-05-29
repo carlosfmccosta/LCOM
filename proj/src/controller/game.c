@@ -15,6 +15,7 @@ struct s_game {
   sprite_t *ammo_display_sprite;
   sprite_t *h_bar;
   draw_timer_t *ts;
+  unsigned int score;
 };
 
 game_t *create_game(unsigned v_res, unsigned h_res) {
@@ -49,7 +50,7 @@ game_t *create_game(unsigned v_res, unsigned h_res) {
     printf("\x1b[0;31mError creating player\x1b[0m\n");
     return NULL;
   }
-
+  game->score = 0;
   /***********************/
   /******* ENEMIES *******/
   /***********************/
@@ -235,6 +236,7 @@ int timer_update_game(game_t *game, unsigned h_res, unsigned v_res, int counter)
             if (check_collision(bullet_sprite, game->enemy[j]->sprite)) {
               current_bullet->active = false;
               game->enemy[j]->active = false; 
+              game->score += 1;
               break; 
             }
           }
@@ -244,12 +246,10 @@ int timer_update_game(game_t *game, unsigned h_res, unsigned v_res, int counter)
             sprite_t* player_sprite_for_collision = get_player_sprite(game->player); 
             if (check_collision(bullet_sprite, player_sprite_for_collision)) {
                 current_bullet->active = false;
-                if (game->player->health == 0) continue; //TODO: REMOVE THIS WHEN GAMEOVER IMPLEMENTED
                 player_take_damage(game->player);
                 printf("Player hit! Health: %d\n", get_player_health(game->player));
                 if (get_player_health(game->player) <= 0) {
                     printf("\x1b[0;31mGAME OVER - Player defeated!\x1b[0m\n");
-                    // TODO: game over
                 }
             }
         }
@@ -318,6 +318,11 @@ int draw_game(game_t *game) {
     }
   }
   return 0;
+}
+
+unsigned int get_game_score(game_t* game) {
+    if (!game) return 0;
+    return game->score;
 }
 
 void timer_update_post_event_game(game_t *game) {

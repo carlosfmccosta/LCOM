@@ -10,7 +10,6 @@
 #include <model/player.h>
 #include <model/wall.h>
 #include <queue.h>
-
 struct s_game;
 typedef struct s_game game_t;
 
@@ -25,5 +24,5 @@ void destroy_game(game_t *game);
 player_t *get_game_player(game_t *game);
 wall_array_t get_game_wall_arr(game_t *game);
 bullet_t ** get_game_bullets(game_t * game);
-
+unsigned int get_game_score(game_t* game);
 #endif
