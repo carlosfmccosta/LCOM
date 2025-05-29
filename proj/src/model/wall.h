@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include "sprite.h"
+#include "assets/wall_sprite.h"
 
 
 struct wall;
@@ -14,27 +15,6 @@ typedef struct {
     int count;
 } wall_array_t;
 
-
-//XPM here for now
-// é só um retângulo branco, mais tarde podemos mudar se se justificar
-static const char * wall_xpm[] = {
-    "13 13 1",
-    "w 15",
-    "wwwwwwwwwwwww",
-    "wwwwwwwwwwwww",
-    "wwwwwwwwwwwww",
-    "wwwwwwwwwwwww",
-    "wwwwwwwwwwwww",
-    "wwwwwwwwwwwww",
-    "wwwwwwwwwwwww",
-    "wwwwwwwwwwwww",
-    "wwwwwwwwwwwww",
-    "wwwwwwwwwwwww",
-    "wwwwwwwwwwwww",
-    "wwwwwwwwwwwww",
-    "wwwwwwwwwwwww"
-    
-};
 
 wall_t* wall_init(int16_t start_x, int16_t start_y);
 void destroy_wall(wall_t *wall);

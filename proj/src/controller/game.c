@@ -26,7 +26,7 @@ game_t *create_game(unsigned v_res, unsigned h_res) {
 
   //_______________ FILL GAME _____________________
   // Load level 1 walls
-  game->wall_arr = load_walls_from_array(level1, LEVEL1_ROWS, 13, 13);
+  game->wall_arr = load_walls_from_array(level1, LEVEL1_ROWS, 48, 48);
 
   /***********************/
   /******* Bullets *******/
@@ -75,7 +75,7 @@ game_t *create_game(unsigned v_res, unsigned h_res) {
   /***** HEALTH BAR ******/
   /***********************/
   xpm_map_t h_bar_arr[1] = {heart_xpm};
-  game->h_bar = create_sprite(h_bar_arr, 1, 10, 20);
+  game->h_bar = create_sprite(h_bar_arr, 1, 40, 60);
   if (game->h_bar == NULL) {
     destroy_player(game->player);
     destroy_enemies(game->enemy);
@@ -306,7 +306,7 @@ int draw_game(game_t *game) {
     }
   }
 
-  if (draw_timer(game->ts, hours, mins, secs, 10, 10)) {
+  if (draw_timer(game->ts, hours, mins, secs, 40, 50)) {
     printf("\x1b[0;31mError drawing timer\x1b[0m\n");
     return 1;
   };
