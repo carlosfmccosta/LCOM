@@ -8,6 +8,7 @@
 #include "KBC/keyboard/keyboard.h"
 #include "game.h"
 #include "view/menu.h"
+#include "controller/state.h"
 
 typedef enum {
     EVENT_KEYBOARD,

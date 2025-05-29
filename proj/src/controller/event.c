@@ -1,6 +1,7 @@
 #include "event.h"
 
 extern int reload_timer_ticks;
+extern state_t state;
 
 int handle_event_game(event_t *e, game_t *game, sprite_t *cursor) {
   // Write logic to handle event
@@ -26,6 +27,11 @@ int handle_event_menu(event_t *e, menu_t *menu, sprite_t *cursor) {
 
 int handle_keyboard_event_game(event_t *e, player_t *player, wall_array_t wall_arr) {
   uint8_t final_byte = e->k->size == 2 ? e->k->bytes[1] : e->k->bytes[0];
+  if (final_byte == ESC_KEY) {
+    state = GO_TO_PAUSE_MENU;
+    return 0;
+  }
+
   uint8_t key_code_for_state = final_byte & (~BREAK_CODE_BIT);
 
   int16_t dx = 0;
@@ -49,8 +55,6 @@ int handle_keyboard_event_game(event_t *e, player_t *player, wall_array_t wall_a
   }
 
   if (dx != 0 || dy != 0) {
-    // position_t *pos = get_player_pos(player);
-    // int16_t old_x = pos->x, old_y = pos->y;
     player_move(player, dx, dy);
     player_check_bounds(player, get_hres(), get_vres());
     int dx = 0, dy = 0;
@@ -131,7 +135,7 @@ int handle_keyboard_event_menu(event_t *e, menu_t *menu) {
 
   unsigned int opt = get_menu_opt(menu);
 
-  if (e->k->size == 2 && e->k->bytes[0] == FIRST_BYTE_SCANCODE) { // Handle extended keys
+  if (e->k->size == 2 && e->k->bytes[0] == FIRST_BYTE_SCANCODE) { //Handle extended keys
     uint8_t key_code = e->k->bytes[1];
 
     switch (key_code) {

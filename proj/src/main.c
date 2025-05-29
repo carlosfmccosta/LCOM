@@ -203,45 +203,37 @@ int(proj_main_loop)(int argc, char *argv[]) {
 
   while (1) {
     int r = driver_receive(ANY, &msg, &ipc_status);
-    switch (state) {
-      case START_GAME:
-        // Create game
-        game = create_game(v_res, h_res);
-        if (!game) {
-          cleanup();
-          printf("\x1b[0;31mFailed to create game\x1b[0m\n");
-          return 1;
-        }
-        state = IN_GAME;
-        break;
+    if (state == START_GAME) {
+      // Create game
+      game = create_game(v_res, h_res);
+      if (!game) {
+        cleanup();
+        printf("\x1b[0;31mFailed to create game\x1b[0m\n");
+        return 1;
+      }
+      state = IN_GAME;
+    }
+    else if (state == CONTINUE_GAME) {
+      state = IN_GAME;
+    }
+    else if (state == GO_TO_PAUSE_MENU) {
+      destroy_menu(menu);
+      void (*functions[])(void) = {continue_game, exit_app};
 
-      case CONTINUE_GAME:
-        state = IN_GAME;
-        break;
-      
-      case GO_TO_PAUSE_MENU:
-        destroy_menu(menu);
-        void (*functions[])(void) = {
-          continue_game,
-          exit_app};
+      const char *title_str = "Eye for an eye";
+      const char *options[] = {"Resume", "Exit"};
+      unsigned int size = 2;
 
-        const char *title_str = "Eye for an eye";
-        const char *options[] = {"Resume", "Exit"};
-        unsigned int size = 2;
-
-        menu = create_menu(title_str, options, functions, size, h_res, v_res);
-        if (!menu) {
-          printf("\x1b[0;31mError creating menu.\x1b[0m\n");
-          vg_exit();
-          return 1;
-        }
-        state = PAUSE_MENU;
-
-      case EXIT:
-        break;
-
-      default:
-        break;
+      menu = create_menu(title_str, options, functions, size, h_res, v_res);
+      if (!menu) {
+        printf("\x1b[0;31mError creating menu.\x1b[0m\n");
+        vg_exit();
+        return 1;
+      }
+      state = PAUSE_MENU;
+    }
+    else if (state == EXIT) {
+      break;
     }
 
     if (r != 0) {
@@ -272,7 +264,7 @@ int(proj_main_loop)(int argc, char *argv[]) {
                 if (state == IN_GAME) {
                   handle_event_game(&dequeued_event, game, cursor_sprite);
                 }
-                else if (state == MAIN_MENU) {
+                else if (state == MAIN_MENU || state == PAUSE_MENU) {
                   handle_event_menu(&dequeued_event, menu, cursor_sprite);
                 }
                 if (dequeued_event.k) {
