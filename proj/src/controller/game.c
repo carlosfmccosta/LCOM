@@ -206,16 +206,16 @@ int timer_update_game(game_t *game, unsigned h_res, unsigned v_res, int counter)
   // --- COLLISION DETECTION LOGIC ---
   for (int i = 0; i < MAX_BULLETS; ++i) {
     if (game->bullets[i] != NULL && game->bullets[i]->active) {
-      for (int j = 0; j < enemies; ++j) {                       //'enemies' is the global count from enemy.c
+      for (int j = 0; j < enemies; ++j) {           // 'enemies' is the global count from enemy.c
         if (game->enemy[j] != NULL && game->enemy[j]->active) { // Check enemy[j] is not NULL
           if (check_collision(game->bullets[i]->sprite, game->enemy[j]->sprite)) {
             game->bullets[i]->active = false;
             game->enemy[j]->active = false;
           }
-          if (collides_with_any_wall(game->bullets[i]->sprite, &(game->wall_arr))) {
-            game->bullets[i]->active = false;
-          }
         }
+      }
+      if (collides_with_any_wall(game->bullets[i]->sprite, &(game->wall_arr), NULL, NULL)) {
+        game->bullets[i]->active = false;
       }
     }
   }
@@ -265,6 +265,7 @@ int draw_game(game_t *game) {
     if (game->bullets[i] != NULL && game->bullets[i]->active) {
       if (bullet_draw(game->bullets[i])) {
         printf("\x1b[0;31mError drawing bullet[%d]\x1b[0m\n", i);
+        return 1;
       }
     }
   }
@@ -277,6 +278,13 @@ int draw_game(game_t *game) {
   if (draw_sprite(game->cursor_sprite)) {
     printf("\x1b[0;31mError drawing cursor\x1b[0m\n");
     return 1;
+  }
+
+  for (int i = 0; i < game->wall_arr.count; ++i) {
+    if (wall_draw(game->wall_arr.walls[i])) {
+      printf("\x1b[0;31mError drawing wall[%d]\x1b[0m\n", i);
+      return 1;
+    }
   }
   return 0;
 }
@@ -327,7 +335,7 @@ wall_array_t get_game_wall_arr(game_t *game) {
   return game->wall_arr;
 }
 
-bullet_t ** get_game_bullets(game_t * game) {
+bullet_t **get_game_bullets(game_t *game) {
   return game->bullets;
 }
 

@@ -42,7 +42,7 @@ void destroy_wall(wall_t *wall);
 int wall_draw(const wall_t *wall); 
 
 
-bool collides_with_any_wall(sprite_t *sp, wall_array_t *wall_arr);
+bool collides_with_any_wall(sprite_t *sp, wall_array_t *wall_arr, int *dx, int *dy);
 
 uint16_t get_wall_width(wall_t *wall);
 uint16_t get_wall_height(wall_t *wall);

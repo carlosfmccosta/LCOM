@@ -81,14 +81,6 @@ int(proj_main_loop)(int argc, char *argv[]) {
 
   printf("\x1b[32mResolution: %ux%u\x1b[0m\n", h_res, v_res);
 
-  uint8_t *background_buffer = malloc(get_vram_size());
-  if (!background_buffer) {
-    vg_exit();
-    printf("\x1b[0;31mFailed to allocate background buffer\x1b[0m\n");
-    return 1;
-  }
-  memcpy(background_buffer, get_back_buffer(), get_vram_size());
-
   //Create game
   game_t *game = create_game(v_res, h_res);
   if (!game) {
@@ -188,9 +180,6 @@ int(proj_main_loop)(int argc, char *argv[]) {
 
             // --- DRAWING PHASE ---
             vg_fill(0);
-
-            //Walls?
-            memcpy(get_back_buffer(), background_buffer, get_vram_size());
 
             if (draw_game(game)) {
               destroy_game(game);

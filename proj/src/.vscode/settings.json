@@ -39,7 +39,8 @@
     "string": "c",
     "vector": "c",
     "game.h": "c",
-    "enemy.h": "c"
+    "enemy.h": "c",
+    "chrono": "c"
   },
   "makefile.configureOnOpen": true,
 }

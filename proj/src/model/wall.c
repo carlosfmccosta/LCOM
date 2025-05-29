@@ -58,9 +58,7 @@ sprite_t* get_wall_sprite(wall_t *wall) {
     return wall->sprite;
 }
 
-
-
-bool collides_with_any_wall(sprite_t* sp, wall_array_t* wall_arr) {
+bool collides_with_any_wall(sprite_t* sp, wall_array_t* wall_arr, int *dx, int *dy) {
     for (int i = 0; i < wall_arr->count; ++i) {
         sprite_t* wall_sprite = get_wall_sprite(wall_arr->walls[i]);
         
@@ -74,17 +72,32 @@ bool collides_with_any_wall(sprite_t* sp, wall_array_t* wall_arr) {
         uint16_t w2 = get_sprite_width(wall_sprite);
         uint16_t h2 = get_sprite_height(wall_sprite);
 
-        // Check if one rectangle is on the left side of the other
-        if (pos1->x + w1 < pos2->x || pos2->x + w2 < pos1->x) {
-            continue; // No collision on this axis
-        }
-        // Check if one rectangle is above the other
-        if (pos1->y + h1 < pos2->y || pos2->y + h2 < pos1->y) {
+        if (pos1->x + w1 <= pos2->x || pos2->x + w2 <= pos1->x ||
+            pos1->y + h1 <= pos2->y || pos2->y + h2 <= pos1->y) {
             continue;
         }
-        // If none of the above, they are colliding
+
+        if (dx) {
+            int overlap_left = (pos1->x + w1) - pos2->x;      // sp overlaps wall from left
+            int overlap_right = (pos2->x + w2) - pos1->x;     // sp overlaps wall from right
+            *dx = (overlap_left < overlap_right) ? overlap_left : -overlap_right;
+        }
+        if (dy) {
+            int overlap_top = (pos1->y + h1) - pos2->y;       // sp overlaps wall from top
+            int overlap_bottom = (pos2->y + h2) - pos1->y;    // sp overlaps wall from bottom
+            *dy = (overlap_top < overlap_bottom) ? overlap_top : -overlap_bottom;
+        }
+        if (dx && dy) {
+            if (*dx < *dy) {
+                *dx = 0;
+            } else {
+                *dy = 0;
+            }
+        }
         return true;
     }
+    if (dx) *dx = 0;
+    if (dy) *dy = 0;
     return false;
 }
 
@@ -104,6 +117,7 @@ const char *level1[] = {
 "#                                                                            #",
 "#                                                                            #",
 "#               ###############                ###############               #",
+"#               #                                            #               #",
 "#               #                                            #               #",
 "#               #                                            #               #",
 "#               #                                            #               #",
