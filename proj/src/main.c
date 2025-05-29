@@ -12,10 +12,10 @@
 // Others
 #include "controller/game.h"
 #include "controller/state.h"
+#include "view/leaderboard.h"
 #include "view/menu.h"
 #include <controller/event.h>
 #include <queue.h>
-#include "view/leaderboard.h"
 
 // Global vars
 extern int counter;
@@ -204,6 +204,8 @@ int(proj_main_loop)(int argc, char *argv[]) {
 
   while (1) {
     int r = driver_receive(ANY, &msg, &ipc_status);
+
+    // CHECK STATES ========================================
     if (state == START_GAME) {
       // Create game
       game = create_game(v_res, h_res);
@@ -233,9 +235,18 @@ int(proj_main_loop)(int argc, char *argv[]) {
       }
       state = PAUSE_MENU;
     }
+    else if (state == GAME_OVER) {
+      //TODO
+      //int player_score = ...;        // get the final score
+      //const char *player_name = ...; // get the player's name
+
+      //main_leaderboard(player_score, player_name);
+      state = LEADERBOARD;
+    }
     else if (state == EXIT) {
       break;
     }
+    //========================================================
 
     if (r != 0) {
       printf("\x1b[34mdriver_receive failed with: %d\x1b[0m", r);
