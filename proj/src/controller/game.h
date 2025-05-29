@@ -10,6 +10,8 @@
 #include <model/player.h>
 #include <model/wall.h>
 #include <queue.h>
+#include "state.h"
+
 struct s_game;
 typedef struct s_game game_t;
 

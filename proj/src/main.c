@@ -237,7 +237,7 @@ int(proj_main_loop)(int argc, char *argv[]) {
     }
 
     if (r != 0) {
-      printf("driver_receive failed with: %d", r);
+      printf("\x1b[34mdriver_receive failed with: %d\x1b[0m", r);
       continue;
     }
 
@@ -251,7 +251,7 @@ int(proj_main_loop)(int argc, char *argv[]) {
 
             if (state == IN_GAME) {
               if (!game) {
-                printf("In_Game but no game found\n");
+                printf("\x1b[0;31mIn_Game but no game found\x1b[0m\n");
                 cleanup();
                 return 1;
               }
@@ -268,7 +268,7 @@ int(proj_main_loop)(int argc, char *argv[]) {
               if (get_queue(q, &dequeued_event) == 0) { // Check return value of get_queue
                 if (state == IN_GAME) {
                   if (!game) {
-                    printf("In_Game but no game found\n");
+                    printf("\x1b[0;31mIn_Game but no game found\x1b[0m\n");
                     cleanup();
                     return 1;
                   }
@@ -276,7 +276,7 @@ int(proj_main_loop)(int argc, char *argv[]) {
                 }
                 else if (state == MAIN_MENU || state == PAUSE_MENU) {
                   if (!menu) {
-                    printf("In menu but no menu found\n");
+                    printf("\x1b[0;31mIn menu but no menu found\x1b[0m\n");
                     cleanup();
                     return 1;
                   }

@@ -5,6 +5,7 @@
 int reload_timer_ticks = 0;
 
 extern int enemies;
+extern state_t state;
 uint8_t secs = 0, mins = 0, hours = 0;
 
 struct s_game {
@@ -141,51 +142,51 @@ int timer_update_game(game_t *game, unsigned h_res, unsigned v_res, int counter)
     }
   }
   // --- END RELOAD TIMER LOGIC ---
-  for (int i = 0; i < enemies; ++i) { 
-      if (game->enemy[i] != NULL && game->enemy[i]->active) {
-          enemy_t *current_enemy = game->enemy[i];
-          current_enemy->shoot_cooldown_timer--;
+  for (int i = 0; i < enemies; ++i) {
+    if (game->enemy[i] != NULL && game->enemy[i]->active) {
+      enemy_t *current_enemy = game->enemy[i];
+      current_enemy->shoot_cooldown_timer--;
 
-          if (current_enemy->shoot_cooldown_timer <= 0) {
-              position_t *player_sprite_pos = get_player_pos(game->player);
-              int16_t player_target_x = player_sprite_pos->x + get_player_width(game->player) / 2;
-              int16_t player_target_y = player_sprite_pos->y + get_player_height(game->player) / 2;
+      if (current_enemy->shoot_cooldown_timer <= 0) {
+        position_t *player_sprite_pos = get_player_pos(game->player);
+        int16_t player_target_x = player_sprite_pos->x + get_player_width(game->player) / 2;
+        int16_t player_target_y = player_sprite_pos->y + get_player_height(game->player) / 2;
 
-              // Enemy's position (center of sprite)
-              position_t *enemy_sprite_pos = get_sprite_pos(current_enemy->sprite);
-              uint16_t enemy_width = get_sprite_width(current_enemy->sprite);
-              uint16_t enemy_height = get_sprite_height(current_enemy->sprite);
-              int16_t enemy_shoot_x = enemy_sprite_pos->x + enemy_width / 2;
-              int16_t enemy_shoot_y = enemy_sprite_pos->y + enemy_height / 2;
-              
-              // Find an empty slot for the new bullet
-              int bullet_slot = -1;
-              for (int k = 0; k < MAX_BULLETS; ++k) {
-                  if (game->bullets[k] == NULL || !game->bullets[k]->active) {
-                      if (game->bullets[k] != NULL) { 
-                          destroy_bullet(game->bullets[k]);
-                          game->bullets[k] = NULL;
-                      }
-                      bullet_slot = k;
-                      break;
-                  }
-              }
+        // Enemy's position (center of sprite)
+        position_t *enemy_sprite_pos = get_sprite_pos(current_enemy->sprite);
+        uint16_t enemy_width = get_sprite_width(current_enemy->sprite);
+        uint16_t enemy_height = get_sprite_height(current_enemy->sprite);
+        int16_t enemy_shoot_x = enemy_sprite_pos->x + enemy_width / 2;
+        int16_t enemy_shoot_y = enemy_sprite_pos->y + enemy_height / 2;
 
-              if (bullet_slot != -1) {
-                  game->bullets[bullet_slot] = bullet_init(
-                      enemy_shoot_x, enemy_shoot_y,
-                      player_target_x, player_target_y,
-                      false
-                  );
-                  if (game->bullets[bullet_slot] == NULL) {
-                      printf("\x1b[0;31mFailed to create enemy bullet\x1b[0m\n");
-                  }
-              }
-              // Reset cooldown timer
-              current_enemy->shoot_cooldown_timer = ENEMY_SHOOT_COOLDOWN_BASE_TICKS + (rand() % (ENEMY_SHOOT_COOLDOWN_RANDOM_TICKS * 2)) - ENEMY_SHOOT_COOLDOWN_RANDOM_TICKS;
-              if (current_enemy->shoot_cooldown_timer < 30) current_enemy->shoot_cooldown_timer = 30; // Min cooldown
+        // Find an empty slot for the new bullet
+        int bullet_slot = -1;
+        for (int k = 0; k < MAX_BULLETS; ++k) {
+          if (game->bullets[k] == NULL || !game->bullets[k]->active) {
+            if (game->bullets[k] != NULL) {
+              destroy_bullet(game->bullets[k]);
+              game->bullets[k] = NULL;
+            }
+            bullet_slot = k;
+            break;
           }
+        }
+
+        if (bullet_slot != -1) {
+          game->bullets[bullet_slot] = bullet_init(
+            enemy_shoot_x, enemy_shoot_y,
+            player_target_x, player_target_y,
+            false);
+          if (game->bullets[bullet_slot] == NULL) {
+            printf("\x1b[0;31mFailed to create enemy bullet\x1b[0m\n");
+          }
+        }
+        // Reset cooldown timer
+        current_enemy->shoot_cooldown_timer = ENEMY_SHOOT_COOLDOWN_BASE_TICKS + (rand() % (ENEMY_SHOOT_COOLDOWN_RANDOM_TICKS * 2)) - ENEMY_SHOOT_COOLDOWN_RANDOM_TICKS;
+        if (current_enemy->shoot_cooldown_timer < 30)
+          current_enemy->shoot_cooldown_timer = 30; // Min cooldown
       }
+    }
   }
   // --- ENEMY UPDATE LOGIC ---
   if (counter % 60 == 0) {
@@ -221,13 +222,13 @@ int timer_update_game(game_t *game, unsigned h_res, unsigned v_res, int counter)
   // --- END BULLET UPDATE LOGIC ---
 
   // --- COLLISION DETECTION LOGIC ---
-    for (int i = 0; i < MAX_BULLETS; ++i) {
+  for (int i = 0; i < MAX_BULLETS; ++i) {
     if (game->bullets[i] != NULL && game->bullets[i]->active) {
       bullet_t *current_bullet = game->bullets[i];
       sprite_t *bullet_sprite = current_bullet->sprite;
       if (collides_with_any_wall(bullet_sprite, &(game->wall_arr), NULL, NULL)) {
         current_bullet->active = false;
-        continue; 
+        continue;
       }
 
       if (current_bullet->is_from_player) {
@@ -235,23 +236,24 @@ int timer_update_game(game_t *game, unsigned h_res, unsigned v_res, int counter)
           if (game->enemy[j] != NULL && game->enemy[j]->active) {
             if (check_collision(bullet_sprite, game->enemy[j]->sprite)) {
               current_bullet->active = false;
-              game->enemy[j]->active = false; 
+              game->enemy[j]->active = false;
               game->score += 1;
-              break; 
+              break;
             }
           }
         }
-      } else {
-        if (game->player != NULL) { 
-            sprite_t* player_sprite_for_collision = get_player_sprite(game->player); 
-            if (check_collision(bullet_sprite, player_sprite_for_collision)) {
-                current_bullet->active = false;
-                player_take_damage(game->player);
-                printf("Player hit! Health: %d\n", get_player_health(game->player));
-                if (get_player_health(game->player) <= 0) {
-                    printf("\x1b[0;31mGAME OVER - Player defeated!\x1b[0m\n");
-                }
+      }
+      else {
+        if (game->player != NULL) {
+          sprite_t *player_sprite_for_collision = get_player_sprite(game->player);
+          if (check_collision(bullet_sprite, player_sprite_for_collision)) {
+            current_bullet->active = false;
+            player_take_damage(game->player);
+            printf("Player hit! Health: %d\n", get_player_health(game->player));
+            if (get_player_health(game->player) <= 0) {
+              state = GAME_OVER;
             }
+          }
         }
       }
     }
@@ -320,9 +322,10 @@ int draw_game(game_t *game) {
   return 0;
 }
 
-unsigned int get_game_score(game_t* game) {
-    if (!game) return 0;
-    return game->score;
+unsigned int get_game_score(game_t *game) {
+  if (!game)
+    return 0;
+  return game->score;
 }
 
 void timer_update_post_event_game(game_t *game) {
