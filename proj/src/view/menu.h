@@ -15,5 +15,12 @@ menu_t* create_menu(const char *title_str, const char **options, void (**func)(v
 void change_menu_opt(menu_t * menu, unsigned int opt);
 void destroy_menu(menu_t *menu);
 int draw_menu(menu_t* menu);
+unsigned int get_menu_opt(menu_t* menu);
+void set_menu_opt(menu_t* menu, unsigned int opt);
+unsigned int get_menu_size(menu_t* menu);
+void (*get_menu_callback(menu_t *menu, unsigned int opt))(void);
+sprite_t* get_menu_option(menu_t *menu);
+uint16_t get_menu_x_pos(menu_t *menu);
+uint16_t get_menu_opt_vertical_offset(menu_t *menu);
 
 #endif //__MENU_H

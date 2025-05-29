@@ -123,29 +123,66 @@ int handle_mouse_event_game(event_t *e, player_t *player, sprite_t *cursor, bull
 }
 
 int handle_keyboard_event_menu(event_t *e, menu_t *menu) {
+  // Ignore key release events
+  if ((e->k->bytes[0] & BREAK_CODE_BIT) || (e->k->size == 2 && e->k->bytes[1] & BREAK_CODE_BIT)) {
+    return 0;
+  }
+
   uint8_t final_byte = e->k->size == 2 ? e->k->bytes[1] : e->k->bytes[0];
-  uint8_t key_code_for_state = final_byte & (~BREAK_CODE_BIT);
+  uint8_t key_code = final_byte & (~BREAK_CODE_BIT);
 
-  switch (key_code_for_state) {
+  unsigned int opt = get_menu_opt(menu);
+
+  switch (key_code) {
     case KEY_W:
-      
-      break;
-    case KEY_A:
-
+    case ARROW_UP:
+      if (opt > 0) {
+        opt--;
+      }
       break;
     case KEY_S:
-
+    case ARROW_DOWN:
+      if (opt < get_menu_size(menu) - 1) {
+        opt++;
+      }
       break;
-    case KEY_D:
-      
+    case KEY_ENTER:
+      get_menu_callback(menu, opt)();
       break;
     default:
       break;
   }
+
+  set_menu_opt(menu, opt);
+
   return 0;
 }
 
 int handle_mouse_event_menu(event_t *e, menu_t *menu, sprite_t *cursor) {
+  if (!menu || !cursor) {
+    return 1;
+  }
+  sprite_t* option = get_menu_option(menu);
+  unsigned int opt = get_menu_opt(menu);
+
+  position_t* cursor_pos = get_sprite_pos(cursor);
+  uint16_t cursor_x = cursor_pos->x;
+  uint16_t cursor_y = cursor_pos->y;
+
+  int option_width = get_sprite_width(option);
+  int option_height = get_sprite_height(option);
+
+  int option_x = get_menu_x_pos(menu);
+  int off = get_menu_opt_vertical_offset(menu);
+
+  for (unsigned int i = 0; i < get_menu_size(menu); ++i) {
+    int option_y = i * off;
+
+    if (cursor_x >= option_x && cursor_x <= option_x + option_width && cursor_y >= option_y && cursor_y <= option_y + option_height) {
+      get_menu_callback(menu, opt)();
+    }
+  }
+
   return 0;
 }
 

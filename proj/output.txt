@@ -1,7 +1,0 @@
-Graphics mode 0x105 set (1024x768, 8 bpp)
-Event
-Key01
-Key10
-Size1
-1
-[32mProgram executed with success![0m

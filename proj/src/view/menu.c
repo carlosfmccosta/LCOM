@@ -135,7 +135,6 @@ int draw_menu(menu_t* menu) {
   text_pos->x = title_x;
   text_pos->y = title_y;
 
-  printf("Drawing menu title at (%d, %d)\n", text_pos->x, text_pos->y);
   draw_text(menu->text, menu->title);
 
   // Draw each option
@@ -146,7 +145,6 @@ int draw_menu(menu_t* menu) {
     position_t* opt_pos = get_sprite_pos(menu->option);
     opt_pos->x = menu->x_pos;
     opt_pos->y = opt_y;
-    printf("Drawing menu option %d at (%d, %d)\n", i, opt_pos->x, opt_pos->y);
     if (draw_sprite(menu->option)) {
       return 1;
     }
@@ -187,3 +185,33 @@ int draw_menu(menu_t* menu) {
   return 0;
 }
 
+unsigned int get_menu_opt(menu_t* menu) {
+  return menu->opt;
+}
+
+void set_menu_opt(menu_t* menu, unsigned int opt) {
+  menu->opt = opt;
+}
+
+unsigned int get_menu_size(menu_t* menu) {
+  return menu->size;
+}
+
+void (*get_menu_callback(menu_t *menu, unsigned int opt))(void) {
+  if (!menu || !menu->callbacks || opt >= menu->size) {
+    return NULL;
+  }
+  return menu->callbacks[opt];
+}
+
+sprite_t* get_menu_option(menu_t *menu) {
+  return menu->option;
+}
+
+uint16_t get_menu_x_pos(menu_t *menu) {
+  return menu->x_pos;
+}
+
+uint16_t get_menu_opt_vertical_offset(menu_t *menu) {
+  return menu->opt_vertical_offset;
+}
