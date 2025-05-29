@@ -1,1 +1,3 @@
-1200 GAMER 
+1300 John
+1200 GAMER
+100 John

@@ -13,7 +13,7 @@ static int players=0;
 int get_info_lb(const char* filename, leaderboard_t* entries) {
     FILE* file = fopen(filename, "r");
     if (!file) {
-        printf("Error loading leaderboard\n");
+        printf("Error: %d (%s)\n", errno, strerror(errno));
         return 1;
     }
 
@@ -79,8 +79,8 @@ void free_lb() {
 }
 
 void main_leaderboard(int score, const char* name){
-    if(get_info_lb("../assets/leaderboard.txt", entries)) return;
+    if(get_info_lb("/home/lcom/labs/proj/src/assets/leaderboard.txt", entries)) return;
     update_lb(score, name);
-    save_lb("../assets/leaderboard.txt");
+    save_lb("/home/lcom/labs/proj/src/assets/leaderboard.txt");
     free_lb();
 }

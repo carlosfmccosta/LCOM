@@ -453,7 +453,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
   }
 
 const char* name="John";
-int points=100;
+int points=1300;
 main_leaderboard(points, name);
 
   /* Cleanup */
