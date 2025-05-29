@@ -22,7 +22,6 @@ int draw_game(game_t *game);
 void timer_update_post_event_game(game_t *game);
 void game_idle(game_t *game);
 void destroy_game(game_t *game);
-sprite_t *get_game_cursor(game_t *game);
 player_t *get_game_player(game_t *game);
 wall_array_t get_game_wall_arr(game_t *game);
 bullet_t ** get_game_bullets(game_t * game);

@@ -112,14 +112,16 @@ void destroy_menu(menu_t *menu) {
   free(menu);
 }
 
-void draw_menu(menu_t* menu) {
+int draw_menu(menu_t* menu) {
   if (!menu){
-    return;
+    return 1;
   }
 
   //Draw bg
   if (menu->background) {
-    draw_sprite(menu->background);
+    if (draw_sprite(menu->background)) {
+      return 1;
+    }
   }
 
   sprite_t* text_sprite = get_text_sprite(menu->text);
@@ -138,7 +140,9 @@ void draw_menu(menu_t* menu) {
     position_t* opt_pos = get_sprite_pos(menu->option);
     opt_pos->x = menu->x_pos;
     opt_pos->y = opt_y;
-    draw_sprite(menu->option);
+    if (draw_sprite(menu->option)) {
+      return 1;
+    }
 
     // Draw the text
     unsigned int option_width = get_sprite_width(menu->option);
@@ -154,7 +158,10 @@ void draw_menu(menu_t* menu) {
     text_pos->x = text_x;
     text_pos->y = text_y;
 
-    draw_text(menu->text, menu->options[i]);
+    if (draw_text(menu->text, menu->options[i])) {
+      return 1;
+    }
   }
+  return 0;
 }
 

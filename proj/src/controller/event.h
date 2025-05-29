@@ -7,6 +7,7 @@
 #include "KBC/mouse/mouse.h"
 #include "KBC/keyboard/keyboard.h"
 #include "game.h"
+#include "view/menu.h"
 
 typedef enum {
     EVENT_KEYBOARD,
@@ -24,9 +25,12 @@ event_t *new_mouse_event(struct packet *pack, unsigned int prev);
 event_t *new_keyboard_event(struct key * k);
 event_t *create_empty_event();
 
-int handle_event(event_t * e, game_t *game);
-int handle_keyboard_event(event_t * e, player_t * player, wall_array_t wall_arr);
+int handle_event_game(event_t * e, game_t *game,  sprite_t *cursor);
+int handle_keyboard_event_game(event_t * e, player_t * player, wall_array_t wall_arr);
+int handle_mouse_event_game(event_t * e, player_t * player, sprite_t * cursor, bullet_t* bullets[]);
 
-int handle_mouse_event(event_t * e, player_t * player, sprite_t * cursor, bullet_t* bullets[]);
+int handle_event_menu(event_t * e, menu_t *menu, sprite_t *cursor);
+int handle_keyboard_event_menu(event_t * e, menu_t *menu);
+int handle_mouse_event_menu(event_t * e, menu_t *menu, sprite_t * cursor);
 
 #endif //__EVENT_H

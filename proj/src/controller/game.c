@@ -13,7 +13,6 @@ struct s_game {
   bullet_t *bullets[MAX_BULLETS];
   enemy_t *enemy[MAX_ENEMIES];
   sprite_t *ammo_display_sprite;
-  sprite_t *cursor_sprite;
   sprite_t *h_bar;
   draw_timer_t *ts;
 };
@@ -27,12 +26,6 @@ game_t *create_game(unsigned v_res, unsigned h_res) {
   //_______________ FILL GAME _____________________
   // Load level 1 walls
   game->wall_arr = load_walls_from_array(level1, LEVEL1_ROWS, 13, 13);
-
-  // Draw static walls ONCE to the back buffer
-  vg_fill(0);
-  for (int i = 0; i < game->wall_arr.count; ++i) {
-    wall_draw(game->wall_arr.walls[i]);
-  }
 
   /***********************/
   /******* Bullets *******/
@@ -97,32 +90,11 @@ game_t *create_game(unsigned v_res, unsigned h_res) {
   }
 
   /***********************/
-  /******* CURSOR ********/
-  /***********************/
-  xpm_map_t cursor_arr[1] = {cursor_xpm};
-  game->cursor_sprite = create_sprite(cursor_arr, 1, h_res / 4, v_res / 4);
-  if (game->cursor_sprite == NULL) {
-    destroy_player(game->player);
-    destroy_sprite(game->h_bar);
-    destroy_enemies(game->enemy);
-    for (int i = 0; i < MAX_BULLETS; ++i) {
-      destroy_bullet(game->bullets[i]);
-    }
-
-    for (int i = 0; i < game->wall_arr.count; ++i) {
-      destroy_wall(game->wall_arr.walls[i]);
-    }
-    printf("\x1b[0;31mError creating cursor sprite\x1b[0m\n");
-    return NULL;
-  }
-
-  /***********************/
   /******** TIMER ********/
   /***********************/
   game->ts = create_timer(5, 5);
   if (game->ts == NULL) {
     destroy_player(game->player);
-    destroy_sprite(game->cursor_sprite);
     destroy_sprite(game->h_bar);
     destroy_enemies(game->enemy);
     for (int i = 0; i < MAX_BULLETS; ++i) {
@@ -141,7 +113,6 @@ game_t *create_game(unsigned v_res, unsigned h_res) {
   game->ammo_display_sprite = create_sprite(ammo_xpm_map, 1, 0, 0);
   if (!game->ammo_display_sprite) {
     destroy_player(game->player);
-    destroy_sprite(game->cursor_sprite);
     destroy_sprite(game->h_bar);
     destroy_timer(game->ts);
     destroy_enemies(game->enemy);
@@ -275,11 +246,6 @@ int draw_game(game_t *game) {
     return 1;
   };
 
-  if (draw_sprite(game->cursor_sprite)) {
-    printf("\x1b[0;31mError drawing cursor\x1b[0m\n");
-    return 1;
-  }
-
   for (int i = 0; i < game->wall_arr.count; ++i) {
     if (wall_draw(game->wall_arr.walls[i])) {
       printf("\x1b[0;31mError drawing wall[%d]\x1b[0m\n", i);
@@ -306,7 +272,6 @@ void game_idle(game_t *game) {
 
 void destroy_game(game_t *game) {
   destroy_player(game->player);
-  destroy_sprite(game->cursor_sprite);
   destroy_sprite(game->h_bar);
   destroy_timer(game->ts);
   destroy_enemies(game->enemy);
@@ -321,10 +286,6 @@ void destroy_game(game_t *game) {
     destroy_wall(game->wall_arr.walls[i]);
   }
   free(game->wall_arr.walls);
-}
-
-sprite_t *get_game_cursor(game_t *game) {
-  return game->cursor_sprite;
 }
 
 player_t *get_game_player(game_t *game) {

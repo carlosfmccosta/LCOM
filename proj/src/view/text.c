@@ -34,6 +34,8 @@ int draw_text(text_t* text, const char* str) {
     return 1;
   }
 
+  uint16_t char_width = get_sprite_width(text->sp);
+
   while (*str) {
     char c = toupper((unsigned char)*str);
     int index;
@@ -48,6 +50,8 @@ int draw_text(text_t* text, const char* str) {
     }
 
     set_sprite_curr(text->sp, index);
+    position_t *pos = get_sprite_pos(text->sp);
+    pos->x += char_width;
     if (draw_sprite(text->sp)) {
       return 1;
     }

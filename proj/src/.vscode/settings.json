@@ -40,7 +40,9 @@
     "vector": "c",
     "game.h": "c",
     "enemy.h": "c",
-    "chrono": "c"
+    "chrono": "c",
+    "timer.h": "c",
+    "menu.h": "c"
   },
   "makefile.configureOnOpen": true,
 }

@@ -1,6 +1,7 @@
 #include <lcom/lcf.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 // Drivers
 #include <controller/KBC/keyboard/keyboard.h>
@@ -10,11 +11,18 @@
 
 // Others
 #include "controller/game.h"
+#include "controller/state.h"
+#include "view/menu.h"
 #include <controller/event.h>
 #include <queue.h>
 
 // Global vars
 extern int counter;
+state_t state;
+menu_t *menu = NULL;
+game_t *game = NULL;
+queue_t *q = NULL;
+sprite_t *cursor_sprite = NULL;
 
 int main(int argc, char *argv[]) {
   // sets the language of LCF messages (can be either EN-US or PT-PT)
@@ -65,15 +73,39 @@ int cleanup() {
     status = 1;
   }
 
+  destroy_game(game);
+
+  while (is_not_empty_queue(q)) {
+    event_t event_data;
+    if (get_queue(q, &event_data) == 0) {
+      if (event_data.k) {
+        free(event_data.k);
+      }
+      if (event_data.pack) {
+        free(event_data.pack);
+      }
+    }
+  }
+  delete_queue(q);
+
+  if (cursor_sprite) {
+    destroy_sprite(cursor_sprite);
+  }
+
   return status;
+}
+
+void start_game() {
+  state = START_GAME;
+}
+
+void exit_app() {
+  cleanup();
 }
 
 int(proj_main_loop)(int argc, char *argv[]) {
   // Set Graphics Mode
   vg_init(0x105);
-
-  // Create an event queue
-  queue_t *q = new_queue(10, sizeof(event_t));
 
   // Dimensions of screen
   unsigned h_res = get_hres();
@@ -81,11 +113,54 @@ int(proj_main_loop)(int argc, char *argv[]) {
 
   printf("\x1b[32mResolution: %ux%u\x1b[0m\n", h_res, v_res);
 
-  //Create game
-  game_t *game = create_game(v_res, h_res);
-  if (!game) {
+  //------ Start Application ------
+  void (*functions[])(void) = {
+    start_game,
+    exit_app};
+
+  const char *title_str = "Eye for an eye";
+  const char *options[] = {"Start", "Exit"};
+  unsigned int size = 2;
+
+  menu = create_menu(title_str, options, functions, size, h_res, v_res);
+  if (!menu) {
+    printf("\x1b[0;31mError creating menu.\x1b[0m\n");
     vg_exit();
+    return 1;
+  }
+  state = MAIN_MENU;
+
+  // Create an event queue
+  q = new_queue(10, sizeof(event_t));
+  if (!q) {
+    destroy_menu(menu);
+    printf("\x1b[0;31mFailed to create queue\x1b[0m\n");
+    vg_exit();
+    return 1;
+  }
+
+  // Create game
+  game = create_game(v_res, h_res);
+  if (!game) {
+    destroy_menu(menu);
+    delete_queue(q);
     printf("\x1b[0;31mFailed to create game\x1b[0m\n");
+    vg_exit();
+    return 1;
+  }
+
+  /***********************/
+  /******* CURSOR ********/
+  /***********************/
+  xpm_map_t cursor_arr[1] = {cursor_xpm};
+  cursor_sprite = create_sprite(cursor_arr, 1, h_res / 4, v_res / 4);
+  if (cursor_sprite == NULL) {
+    destroy_menu(menu);
+    delete_queue(q);
+    destroy_game(game);
+    printf("\x1b[0;31mError creating cursor sprite\x1b[0m\n");
+    vg_exit();
+    return 1;
   }
 
   extern int num_byte; // num_byte from mouse.c
@@ -148,17 +223,23 @@ int(proj_main_loop)(int argc, char *argv[]) {
           if (msg.m_notify.interrupts & irq_set_t) {
             timer_int_handler(); // Increment timer counter
 
-            if (timer_update_game(game, h_res, v_res, counter)) {
-              destroy_game(game);
-              cleanup();
-              return 1;
+            if (state == IN_GAME) {
+              if (timer_update_game(game, h_res, v_res, counter)) {
+                destroy_game(game);
+                cleanup();
+                return 1;
+              }
             }
 
             // --- EVENT HANDLING LOGIC ---
             while (is_not_empty_queue(q)) {
               event_t dequeued_event;
               if (get_queue(q, &dequeued_event) == 0) { // Check return value of get_queue
-                handle_event(&dequeued_event, game);
+                if (state == IN_GAME) {
+                  handle_event_game(&dequeued_event, game, cursor_sprite);
+                } else if (state == MAIN_MENU) {
+                  handle_event_menu(&dequeued_event, menu, cursor_sprite);
+                }
                 if (dequeued_event.k) {
                   free(dequeued_event.k);
                 }
@@ -170,20 +251,48 @@ int(proj_main_loop)(int argc, char *argv[]) {
                 break;
               }
             }
-
-            if (is_empty_queue(q)) { // Nothing Pressed/Moved
-              game_idle(game);
-            }
             // --- END EVENT HANDLING LOGIC ---
 
-            timer_update_post_event_game(game);
+            if (state == IN_GAME) {
+              if (is_empty_queue(q)) { // Nothing Pressed/Moved
+                game_idle(game);
+              }
+
+              timer_update_post_event_game(game);
+            }
 
             // --- DRAWING PHASE ---
             vg_fill(0);
 
-            if (draw_game(game)) {
-              destroy_game(game);
-              cleanup();
+            switch (state) {
+              case IN_GAME:
+                if (draw_game(game)) {
+                  cleanup();
+                  return 1;
+                }
+                break;
+              case MAIN_MENU:
+                if (draw_menu(menu)) {
+                  cleanup();
+                  return 1;
+                }
+                break;
+              case PAUSE_MENU:
+                if (draw_menu(menu)) {
+                  cleanup();
+                  return 1;
+                }
+                break;
+              case LEADERBOARD:
+                // TODO
+                break;
+              default:
+                printf("Not in game, pause, main or leaderboard");
+                break;
+            }
+
+            if (draw_sprite(cursor_sprite)) {
+              printf("\x1b[0;31mError drawing cursor\x1b[0m\n");
               return 1;
             }
             vg_copy_buffer();
@@ -247,7 +356,6 @@ int(proj_main_loop)(int argc, char *argv[]) {
               struct packet current_mouse_pack = get_mouse_packet();
               num_byte = 0; // Reset for next packet
 
-              sprite_t *cursor_sprite = get_game_cursor(game);
               position_t *cursor_pos = get_sprite_pos(cursor_sprite);
 
               // Update cursor position
@@ -298,20 +406,6 @@ int(proj_main_loop)(int argc, char *argv[]) {
       }
     }
   } // End of while loop
-
-  /* Cleanup */
-  destroy_game(game);
-
-  while (is_not_empty_queue(q)) {
-    event_t event_data;
-    if (get_queue(q, &event_data) == 0) {
-      if (event_data.k)
-        free(event_data.k);
-      if (event_data.pack)
-        free(event_data.pack);
-    }
-  }
-  delete_queue(q);
 
   if (cleanup()) {
     printf("\x1b[0;31mProgram execution Failed\x1b[0m\n");
