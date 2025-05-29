@@ -159,12 +159,6 @@ int draw_menu(menu_t* menu) {
     int text_x = menu->x_pos + (option_width - text_width) / 2;
     int text_y = opt_y;
 
-    /*
-    position_t* text_pos = get_sprite_pos(text_sprite);
-    text_pos->x = text_x;
-    text_pos->y = text_y;
-    */
-
     int temp_x = text_pos->x;
     int temp_y = text_pos->y;
 
