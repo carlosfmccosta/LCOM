@@ -16,6 +16,10 @@
 #include <controller/event.h>
 #include <queue.h>
 
+#include "view/health_bar.h"
+#include "view/leaderboard.h"
+
+
 // Global vars
 extern int counter;
 state_t state;
@@ -405,7 +409,10 @@ int(proj_main_loop)(int argc, char *argv[]) {
           break;
       }
     }
+<<<<<<< HEAD
   } // End of while loop
+
+ 
 
   if (cleanup()) {
     printf("\x1b[0;31mProgram execution Failed\x1b[0m\n");
