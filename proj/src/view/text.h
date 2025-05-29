@@ -2,7 +2,7 @@
 #define __TEXT_H
 
 #include "model/sprite.h"
-#include "assets/letters.h"
+#include "assets/letters_big.h"
 #include <ctype.h>
 
 struct text;

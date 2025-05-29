@@ -1,7 +1,7 @@
 #ifndef __LETTERS_BIG_H
 #define __LETTERS_BIG_H
 
-static const char *A_enlarged[] = {
+static const char *A_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -21,7 +21,7 @@ static const char *A_enlarged[] = {
     "..      .."
 };
 
-static const char *B_enlarged[] = {
+static const char *B_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -41,7 +41,7 @@ static const char *B_enlarged[] = {
     ".........."
 };
 
-static const char *C_enlarged[] = {
+static const char *C_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -61,7 +61,7 @@ static const char *C_enlarged[] = {
     ".........."
 };
 
-static const char *D_enlarged[] = {
+static const char *D_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -81,7 +81,7 @@ static const char *D_enlarged[] = {
     ".........."
 };
 
-static const char *E_enlarged[] = {
+static const char *E_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -101,7 +101,7 @@ static const char *E_enlarged[] = {
     ".........."
 };
 
-static const char *F_enlarged[] = {
+static const char *F_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -121,7 +121,7 @@ static const char *F_enlarged[] = {
     "..        "
 };
 
-static const char *G_enlarged[] = {
+static const char *G_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -141,7 +141,7 @@ static const char *G_enlarged[] = {
     ".........."
 };
 
-static const char *H_enlarged[] = {
+static const char *H_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -161,7 +161,7 @@ static const char *H_enlarged[] = {
     "..      .."
 };
 
-static const char *I_enlarged[] = {
+static const char *I_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -181,7 +181,7 @@ static const char *I_enlarged[] = {
     ".........."
 };
 
-static const char *J_enlarged[] = {
+static const char *J_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -201,7 +201,7 @@ static const char *J_enlarged[] = {
     ".........."
 };
 
-static const char *K_enlarged[] = {
+static const char *K_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -221,7 +221,7 @@ static const char *K_enlarged[] = {
     "..      .."
 };
 
-static const char *L_enlarged[] = {
+static const char *L_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -241,7 +241,7 @@ static const char *L_enlarged[] = {
     ".........."
 };
 
-static const char *M_enlarged[] = {
+static const char *M_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -249,8 +249,8 @@ static const char *M_enlarged[] = {
     "..      ..",
     "....  ....",
     "....  ....",
-    ".. .. .. ..",
-    ".. .. .. ..",
+    ".. .... ..",
+    ".. .... ..",
     "..      ..",
     "..      ..",
     "..      ..",
@@ -261,7 +261,7 @@ static const char *M_enlarged[] = {
     "..      .."
 };
 
-static const char *N_enlarged[] = {
+static const char *N_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -281,7 +281,7 @@ static const char *N_enlarged[] = {
     "..      .."
 };
 
-static const char *O_enlarged[] = {
+static const char *O_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -301,7 +301,7 @@ static const char *O_enlarged[] = {
     ".........."
 };
 
-static const char *P_enlarged[] = {
+static const char *P_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -321,7 +321,7 @@ static const char *P_enlarged[] = {
     "..        "
 };
 
-static const char *Q_enlarged[] = {
+static const char *Q_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -335,11 +335,13 @@ static const char *Q_enlarged[] = {
     "..  ..  ..",
     "..    ..  ",
     "..    ..  ",
-    "........  ",
-    "........  "
+    "..........",
+    "..........",
+    "..........",
+    ".........."
 };
 
-static const char *R_enlarged[] = {
+static const char *R_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -353,13 +355,13 @@ static const char *R_enlarged[] = {
     "..........",
     "..  ..    ",
     "..  ..    ",
-    "..    ..  ",
+    "..   ..   ",
     "..    ..  ",
     "..      ..",
     "..      .."
 };
 
-static const char *S_enlarged[] = {
+static const char *S_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -379,7 +381,7 @@ static const char *S_enlarged[] = {
     ".........."
 };
 
-static const char *T_enlarged[] = {
+static const char *T_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -399,7 +401,7 @@ static const char *T_enlarged[] = {
     "    ..    "
 };
 
-static const char *U_enlarged[] = {
+static const char *U_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -419,10 +421,12 @@ static const char *U_enlarged[] = {
     ".........."
 };
 
-static const char *V_enlarged[] = {
+static const char *V_big[] = {
     "10 14 2",
     "  0",
     ". 22",
+    "..      ..",
+    "..      ..",
     "..      ..",
     "..      ..",
     "..      ..",
@@ -434,10 +438,10 @@ static const char *V_enlarged[] = {
     "  ..  ..  ",
     "  ..  ..  ",
     "    ..    ",
-    "    ..   "
+    "    ..    "
 };
 
-static const char *W_enlarged[] = {
+static const char *W_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -457,7 +461,7 @@ static const char *W_enlarged[] = {
     "..      .."
 };
 
-static const char *X_enlarged[] = {
+static const char *X_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -477,7 +481,7 @@ static const char *X_enlarged[] = {
     "..      .."
 };
 
-static const char *Y_enlarged[] = {
+static const char *Y_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -497,7 +501,7 @@ static const char *Y_enlarged[] = {
     "    ..    "
 };
 
-static const char *Z_enlarged[] = {
+static const char *Z_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -517,7 +521,7 @@ static const char *Z_enlarged[] = {
     ".........."
 };
 
-static const char *virgula_enlarged[] = {
+static const char *virgula_big[] = {
     "10 14 2",
     "  0",
     ". 22",
@@ -537,7 +541,7 @@ static const char *virgula_enlarged[] = {
     "  ..      "
 };
 
-static const char *espaco_enlarged[] = {
+static const char *espaco_big[] = {
     "10 14 2",
     "  0",
     ". 22",

@@ -5,7 +5,7 @@ struct text {
 };
 
 text_t *create_text(uint16_t x, uint16_t y) {
-  xpm_map_t alphabet[27] = {A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, espaco};
+  xpm_map_t alphabet[27] = {A_big, B_big, C_big, D_big, E_big, F_big, G_big, H_big, I_big, J_big, K_big, L_big, M_big, N_big, O_big, P_big, Q_big, R_big, S_big, T_big, U_big, V_big, W_big, X_big, Y_big, Z_big, espaco_big};
 
   text_t* new_text = malloc(sizeof(text_t));
   if (!new_text) return NULL;
@@ -51,7 +51,7 @@ int draw_text(text_t* text, const char* str) {
 
     set_sprite_curr(text->sp, index);
     position_t *pos = get_sprite_pos(text->sp);
-    pos->x += char_width;
+    pos->x += char_width + char_width/2;
     if (draw_sprite(text->sp)) {
       return 1;
     }
