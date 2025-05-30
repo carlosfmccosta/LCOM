@@ -127,13 +127,8 @@ int handle_mouse_event_game(event_t *e, player_t *player, sprite_t *cursor, bull
 }
 
 int handle_keyboard_event_menu(event_t *e, menu_t *menu) {
-  // Ignore break/release events
-  if ((e->k->bytes[0] & BREAK_CODE_BIT) || 
-      (e->k->size == 2 && e->k->bytes[1] & BREAK_CODE_BIT)) {
-    return 0;
-  }
-
   unsigned int opt = get_menu_opt(menu);
+
 
   if (e->k->size == 2 && e->k->bytes[0] == FIRST_BYTE_SCANCODE) { //Handle extended keys
     uint8_t key_code = e->k->bytes[1];

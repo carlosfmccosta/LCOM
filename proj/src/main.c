@@ -14,10 +14,9 @@
 #include "controller/state.h"
 #include "view/leaderboard.h"
 #include "view/menu.h"
+#include "view/write_name.h"
 #include <controller/event.h>
 #include <queue.h>
-
-#define CURSOR_ANIM_DELAY 6
 
 // Global vars
 extern int counter;
@@ -26,7 +25,7 @@ menu_t *menu = NULL;
 game_t *game = NULL;
 queue_t *q = NULL;
 sprite_t *cursor_sprite = NULL;
-unsigned int anim_delay = 0;
+write_name_t *page = NULL;
 
 int main(int argc, char *argv[]) {
   // sets the language of LCF messages (can be either EN-US or PT-PT)
@@ -57,41 +56,53 @@ int cleanup() {
 
   printf("\x1b[34mCleanup started...\x1b[0m\n");
 
-  printf("Exiting graphics mode...\n");
+  printf("\x1b[35mExiting graphics mode...\x1b[0m\n");
   vg_exit();
 
-  printf("Unsubscribing keyboard...\n");
+  printf("\x1b[35mUnsubscribing keyboard...\x1b[0m\n");
   if (kbd_unsubscribe_int() != 0) {
     printf("\x1b[0;31mError unsubscribing keyboard.\x1b[0m\n");
     status = 1;
   }
 
-  printf("Unsubscribing timer...\n");
+  printf("\x1b[35mUnsubscribing timer...\x1b[0m\n");
   if (timer_unsubscribe_int() != 0) {
     printf("\x1b[0;31mError unsubscribing timer.\x1b[0m\n");
     status = 1;
   }
 
-  printf("Unsubscribing mouse...\n");
+  printf("\x1b[35mUnsubscribing mouse...\x1b[0m\n");
   if (mouse_unsubscribe_int() != 0) {
     printf("\x1b[0;31mError unsubscribing mouse.\x1b[0m\n");
     status = 1;
   }
 
-  printf("Disabling mouse data reporting...\n");
+  printf("\x1b[35mDisabling mouse data reporting...\x1b[0m\n");
   if (mouse_disable_data_reporting() != 0) {
     printf("\x1b[0;31mError disabling mouse.\x1b[0m\n");
     status = 1;
   }
 
   if (game) {
-    printf("Destroying game...\n");
+    printf("\x1b[35mDestroying game...\x1b[0m\n");
     destroy_game(game);
     game = NULL;
   }
 
+  if (menu) {
+    printf("\x1b[35mDestroying menu...\x1b[0m\n");
+    destroy_menu(menu);
+    menu = NULL;
+  }
+
+  if (page) {
+    printf("\x1b[35mDestroying page...\x1b[0m\n");
+    destroy_write_name_page(page);
+    page = NULL;
+  }
+
   if (q) {
-    printf("Clearing event queue...\n");
+    printf("\x1b[35mClearing event queue...\x1b[0m\n");
     while (is_not_empty_queue(q)) {
       event_t event_data;
       if (get_queue(q, &event_data) == 0) {
@@ -106,18 +117,18 @@ int cleanup() {
       }
     }
 
-    printf("Deleting event queue...\n");
+    printf("\x1b[35mDeleting event queue...\x1b[0m\n");
     delete_queue(q);
     q = NULL;
   }
 
   if (cursor_sprite) {
-    printf("Destroying cursor sprite...\n");
+    printf("\x1b[35mDestroying cursor sprite...\x1b[0m\n");
     destroy_sprite(cursor_sprite);
     cursor_sprite = NULL;
   }
 
-  printf("Cleanup complete with status: %d\n", status);
+  printf("\x1b[32mCleanup complete with status: %d\x1b[0m\n", status);
   return status;
 }
 
@@ -172,8 +183,8 @@ int(proj_main_loop)(int argc, char *argv[]) {
   /***********************/
   /******* CURSOR ********/
   /***********************/
-  xpm_map_t cursor_arr[2] = {cursor_xpm, cursor_xpm_2};
-  cursor_sprite = create_sprite(cursor_arr, 2, h_res / 4, v_res / 4);
+  xpm_map_t cursor_arr[1] = {cursor_xpm};
+  cursor_sprite = create_sprite(cursor_arr, 1, h_res / 4, v_res / 4);
   if (cursor_sprite == NULL) {
     destroy_menu(menu);
     delete_queue(q);
@@ -232,6 +243,12 @@ int(proj_main_loop)(int argc, char *argv[]) {
 
     // CHECK STATES ========================================
     if (state == START_GAME) {
+      if (menu) {
+        destroy_menu(menu);
+      }
+      if (game) {
+        destroy_game(game);
+      }
       // Create game
       game = create_game(v_res, h_res);
       if (!game) {
@@ -245,12 +262,14 @@ int(proj_main_loop)(int argc, char *argv[]) {
       state = IN_GAME;
     }
     else if (state == GO_TO_PAUSE_MENU) {
-      destroy_menu(menu);
-      void (*functions[])(void) = {continue_game, exit_app};
+      if (menu) {
+        destroy_menu(menu);
+      }
+      void (*functions[])(void) = {continue_game, start_game, exit_app};
 
       const char *title_str = "Eye for an eye";
-      const char *options[] = {"Resume", "Exit"};
-      unsigned int size = 2;
+      const char *options[] = {"Resume", "New", "Exit"};
+      unsigned int size = 3;
 
       menu = create_menu(title_str, options, functions, size, h_res, v_res);
       if (!menu) {
@@ -261,11 +280,6 @@ int(proj_main_loop)(int argc, char *argv[]) {
       state = PAUSE_MENU;
     }
     else if (state == GAME_OVER) {
-      // TODO
-      // int player_score = ...;        // get the final score
-      // const char *player_name = ...; // get the player's name
-
-      // main_leaderboard(player_score, player_name);
       state = WRITE_NAME;
     }
     else if (state == EXIT) {
@@ -373,25 +387,16 @@ int(proj_main_loop)(int argc, char *argv[]) {
               case LEADERBOARD:
                 // TODO
                 break;
+              case WRITE_NAME:
+
               default:
                 break;
             }
 
-            anim_delay++;
-            if (anim_delay < CURSOR_ANIM_DELAY) {
-              if (draw_sprite(cursor_sprite)) {
-                printf("\x1b[0;31mError drawing cursor\x1b[0m\n");
-                return 1;
-              }
+            if (draw_sprite(cursor_sprite)) {
+              printf("\x1b[0;31mError drawing cursor\x1b[0m\n");
+              return 1;
             }
-            else {
-              if (draw_sprite_animate(cursor_sprite)) {
-                printf("\x1b[0;31mError drawing cursor\x1b[0m\n");
-                return 1;
-              }
-              anim_delay = 0;
-            }
-
             vg_copy_buffer();
           } // End of Timer interrupt
 

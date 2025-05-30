@@ -3,10 +3,9 @@
 
 #include "model/sprite.h"
 #include "assets/letters.h"
+#include "write_name.h"
 
 #define MAX_TOP 10
-
-#define MAX_NAME_CHARS 5
 
 struct leaderboard;
 typedef struct leaderboard leaderboard_t;
