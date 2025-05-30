@@ -16,33 +16,19 @@ enemy_t* enemy_init(int16_t start_x, int16_t start_y) {
     // Create Idle
     //SOLUÇAO TEMPORARIA:
     xpm_map_t idle_xpm[6] = {e_idle1, e_idle2, e_idle3, e_idle4, e_idle5, e_idle6}; 
-    sprite_t *idle = create_sprite(idle_xpm, 1, start_x, start_y);
+    sprite_t *idle = create_sprite(idle_xpm, 6, start_x, start_y);
     if (idle == NULL) {
         free(walk);
         return NULL;
     }
 
-    xpm_map_t shoot_xpm[10] = {e_walk1, e_walk2, e_walk3, e_walk4, e_walk5, e_walk6, e_walk7, e_walk8, e_walk9, e_walk10};
-    sprite_t *shoot = create_sprite(shoot_xpm, 10, start_x, start_y);
-    if (idle == NULL) {
-        free(walk);
-        free(idle);
-        return NULL;
-    }
-
-
-    /*
-
-    // Create Shoot
-    xpm_map_t shoot_xpm[12] = {shoot1, shoot2, shoot3, shoot4, shoot5, shoot6, shoot7, shoot8, shoot9, shoot10, shoot11, shoot12};
-
-    sprite_t *shoot = create_sprite(shoot_xpm, 12, start_x, start_y);
+    xpm_map_t shoot_xpm[4] = {e_shoot1, e_shoot2, e_shoot3, e_shoot4};
+    sprite_t *shoot = create_sprite(shoot_xpm, 4, start_x, start_y);
     if (idle == NULL) {
         free(walk);
         free(idle);
         return NULL;
     }
-    */
 
     enemy_t *enemy = (enemy_t*) malloc(sizeof(enemy_t));
     if (enemy == NULL) { /* Error Creating enemy */ 
@@ -56,7 +42,7 @@ enemy_t* enemy_init(int16_t start_x, int16_t start_y) {
     enemy->walk = walk;
     enemy->idle = idle;
     enemy->shoot = shoot;
-    enemy->act = E_IDLE;
+    enemy->act = E_SHOOT;
     enemy->direction = 0; // Start moving left
 
     enemy->shoot_cooldown_timer = ENEMY_SHOOT_COOLDOWN_BASE_TICKS + (rand() % (ENEMY_SHOOT_COOLDOWN_RANDOM_TICKS * 2)) - ENEMY_SHOOT_COOLDOWN_RANDOM_TICKS;
@@ -125,7 +111,6 @@ int enemy_draw(enemy_t *enemy) {
   if (enemy->act == E_IDLE) {
     return draw_enemy_sprite(enemy->idle);
   }
-  /*
   else if (enemy->act == E_SHOOT) {
     unsigned int curr = get_sprite_curr(enemy->shoot);
     unsigned int size = get_sprite_size(enemy->shoot);
@@ -135,13 +120,13 @@ int enemy_draw(enemy_t *enemy) {
         return 1;
       }
       set_sprite_curr(enemy->shoot, 0);
-      //e_delay++;
+      e_delay++;
       return 0;
     }
     else {
       return draw_enemy_sprite(enemy->shoot);
     }
-  }*/
+  }
   else if (enemy->act == E_WALK) {
     return draw_enemy_sprite(enemy->walk);
   }
