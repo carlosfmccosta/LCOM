@@ -176,7 +176,7 @@ void exit_app() {
 }
 
 void main_menu() {
-  state = MAIN_MENU;
+  state = GO_TO_MAIN_MENU;
 }
 
 void leaderboard_save() {
@@ -187,11 +187,11 @@ void leaderboard_save() {
 void leaderboard_edit() {
   set_page_writing(page, true);
   set_page_opt(page, -1);
-  unsigned int len = get_name_lenght(page) > 0 ? get_name_lenght(page)-1 : 0;
+  unsigned int len = get_name_lenght(page) > 0 ? get_name_lenght(page) - 1 : 0;
   set_name_lenght(page, len);
 
-  text_t* text = get_page_text(page);
-  sprite_t* txt = get_text_sprite(text);
+  text_t *text = get_page_text(page);
+  sprite_t *txt = get_text_sprite(text);
   uint16_t char_width = get_sprite_width(txt);
 
   position_t *cur_pos = get_page_cur_pos(page);
@@ -382,11 +382,30 @@ int(proj_main_loop)(int argc, char *argv[]) {
       }
       state = LEADERBOARD;
     }
-    else if (state == MAIN_MENU) {
+    else if (state == GO_TO_MAIN_MENU) {
       if (lb_page) {
         destroy_lb_page(lb_page);
         lb_page = NULL;
       }
+      if (menu) {
+        destroy_menu(menu);
+        menu = NULL;
+      }
+      void (*functions[])(void) = {
+        start_game,
+        exit_app};
+
+      const char *title_str = "Eye for an eye";
+      const char *options[] = {"Start", "Exit"};
+      unsigned int size = 2;
+
+      menu = create_menu(title_str, options, functions, size, h_res, v_res);
+      if (!menu) {
+        printf("\x1b[0;31mError creating menu.\x1b[0m\n");
+        vg_exit();
+        return 1;
+      }
+      state = MAIN_MENU;
     }
     else if (state == EXIT) {
       break;
