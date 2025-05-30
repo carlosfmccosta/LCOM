@@ -14,6 +14,23 @@ enemy_t* enemy_init(int16_t start_x, int16_t start_y) {
     }
 
     // Create Idle
+    //SOLUÇAO TEMPORARIA:
+    xpm_map_t idle_xpm[10] = {e_walk1, e_walk2, e_walk3, e_walk4, e_walk5, e_walk6, e_walk7, e_walk8, e_walk9, e_walk10}; 
+    sprite_t *idle = create_sprite(idle_xpm, 10, start_x, start_y);
+    if (idle == NULL) {
+        free(walk);
+        return NULL;
+    }
+
+    xpm_map_t shoot_xpm[10] = {e_walk1, e_walk2, e_walk3, e_walk4, e_walk5, e_walk6, e_walk7, e_walk8, e_walk9, e_walk10};
+    sprite_t *shoot = create_sprite(shoot_xpm, 10, start_x, start_y);
+    if (idle == NULL) {
+        free(walk);
+        free(idle);
+        return NULL;
+    }
+
+
     /*
     xpm_map_t idle_xpm[7] = {idle1, idle2, idle3, idle4, idle5, idle6, idle7};
 
@@ -37,15 +54,15 @@ enemy_t* enemy_init(int16_t start_x, int16_t start_y) {
     enemy_t *enemy = (enemy_t*) malloc(sizeof(enemy_t));
     if (enemy == NULL) { /* Error Creating enemy */ 
         free(walk);
-        //free(idle);
-        //free(shoot);
+        free(idle);
+        free(shoot);
         return NULL;
     }
 
     enemy->active = true;
     enemy->walk = walk;
-    //enemy->idle = idle;
-    //enemy->shoot = shoot;
+    enemy->idle = idle;
+    enemy->shoot = shoot;
     enemy->act = E_WALK;//E_IDLE;
     enemy->direction = 0; // Start moving left
 
