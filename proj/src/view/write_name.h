@@ -10,9 +10,10 @@ typedef struct write_name write_name_t;
 
 #define MAX_NAME_CHARS 25
 
-write_name_t *create_write_name_page(const char *title, const char *cue, const char **options, void (**callbacks)(void), unsigned int size, uint16_t h_res, uint16_t v_res);
+write_name_t *create_write_name_page(const char *title, const char *cue, const char **options, void (**callbacks)(void), unsigned int size, unsigned h_res, unsigned v_res);
 int draw_write_name_page(write_name_t *page);
 void destroy_write_name_page(write_name_t *page);
+char* get_player_name(write_name_t *page);
 
 
 #endif //__WRITE_NAME_H

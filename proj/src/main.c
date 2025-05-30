@@ -144,6 +144,11 @@ void exit_app() {
   state = EXIT;
 }
 
+void leaderboard_save() {
+  main_leaderboard(get_game_score(game), get_player_name(page));
+  state = LEADERBOARD;
+}
+
 int(proj_main_loop)(int argc, char *argv[]) {
   // Set Graphics Mode
   vg_init(0x105);
@@ -251,6 +256,10 @@ int(proj_main_loop)(int argc, char *argv[]) {
         destroy_game(game);
         game = NULL;
       }
+      if (page) {
+        destroy_write_name_page(page);
+        page = NULL;
+      }
       // Create game
       game = create_game(v_res, h_res);
       if (!game) {
@@ -283,7 +292,18 @@ int(proj_main_loop)(int argc, char *argv[]) {
       state = PAUSE_MENU;
     }
     else if (state == GAME_OVER) {
+      void (*functions[])(void) = {leaderboard_save, start_game, exit_app};
+
+      const char *title_str = "Game Over";
+      const char *cue_str = "Write Your name";
+      const char *options[] = {"Save", "New", "Exit"};
+      unsigned int size = 3;
+      page = create_write_name_page(title_str, cue_str, options, functions, size, h_res, v_res);
       state = WRITE_NAME;
+      if (game) {
+        destroy_game(game);
+        game = NULL;
+      }
     }
     else if (state == EXIT) {
       break;

@@ -13,7 +13,7 @@ struct write_name {
   unsigned int opt;         // Currently selected option index
 };
 
-write_name_t *create_write_name_page(const char *title, const char *cue, const char **options, void (**callbacks)(void), unsigned int size, uint16_t h_res, uint16_t v_res) {
+write_name_t *create_write_name_page(const char *title, const char *cue, const char **options, void (**callbacks)(void), unsigned int size, unsigned h_res, unsigned v_res) {
   if (!title || !cue || !options || !callbacks || size == 0) {
     return NULL;
   }
@@ -164,4 +164,8 @@ int draw_write_name_page(write_name_t *page) {
   }
 
   return 0;
+}
+
+char* get_player_name(write_name_t *page) {
+  return page->name;
 }
