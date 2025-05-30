@@ -43,7 +43,8 @@
     "chrono": "c",
     "timer.h": "c",
     "menu.h": "c",
-    "stdlib.h": "c"
+    "stdlib.h": "c",
+    "wall.h": "c"
   },
   "makefile.configureOnOpen": true,
 }
