@@ -27,7 +27,7 @@ game_t *game = NULL;
 queue_t *q = NULL;
 sprite_t *cursor_sprite = NULL;
 write_name_t *page = NULL;
-lb_page_t *lb = NULL;
+lb_page_t *lb_page = NULL;
 
 #define ANIM_DELAY 6
 unsigned int anim_delay = 0;
@@ -106,10 +106,10 @@ int cleanup() {
     page = NULL;
   }
 
-  if (lb) {
+  if (lb_page) {
     printf("\x1b[35mDestroying leaderboard...\x1b[0m\n");
-    destroy_lb_page(lb);
-    lb = NULL;
+    destroy_lb_page(lb_page);
+    lb_page = NULL;
   }
 
   if (q) {
@@ -456,7 +456,7 @@ int(proj_main_loop)(int argc, char *argv[]) {
                 }
                 break;
               case LEADERBOARD:
-                if (draw_leaderboard(lb)) {
+                if (draw_leaderboard(lb_page)) {
                   printf("\x1b[0;31mError drawing lb name page\x1b[0m\n");
                   cleanup();
                   return 1;

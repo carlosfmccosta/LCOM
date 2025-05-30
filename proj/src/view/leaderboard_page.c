@@ -16,21 +16,21 @@ lb_page_t *create_lb_page(uint16_t h_res, uint16_t v_res) {
   }
 
   // Create text object for title
-  text_t *title_text = create_text(v_res / 8, 0);
-  if (!title_text) {
+  lb_page->text = create_text(v_res / 8, 0);
+  if (!lb_page->text) {
     free(lb_page);
     return NULL;
   }
 
-  lb_page->text = get_text_sprite(title_text);
+  sprite_t * txt = get_text_sprite(lb_page->text);
 
   // Center title horizontally
-  unsigned int char_width = get_sprite_width(lb_page->text);
-  unsigned int char_height = get_sprite_height(lb_page->text);
+  unsigned int char_width = get_sprite_width(txt);
+  unsigned int char_height = get_sprite_height(txt);
 
   position_t *title_pos = malloc(sizeof(position_t));
   if (!title_pos) {
-    destroy_text(title_text);
+    destroy_text(lb_page->text);
     free(lb_page);
     return NULL;
   }
@@ -42,7 +42,7 @@ lb_page_t *create_lb_page(uint16_t h_res, uint16_t v_res) {
   lb_page->option = create_sprite(opt_xpms, 1, v_res / 8 + 10 * (char_height + 10), 0);
   if (!lb_page->option) {
     free(lb_page->title_pos);
-    destroy_text(title_text);
+    destroy_text(lb_page->text);
     free(lb_page);
     return NULL;
   }
@@ -57,7 +57,7 @@ lb_page_t *create_lb_page(uint16_t h_res, uint16_t v_res) {
   if (!lb_page->digits) {
     free(lb_page->title_pos);
     destroy_sprite(lb_page->option);
-    destroy_text(title_text);
+    destroy_text(lb_page->text);
     free(lb_page);
     return NULL;
   }
@@ -73,7 +73,7 @@ void destroy_lb_page(lb_page_t *lb_page) {
     destroy_sprite(lb_page->option);
   }
   if (lb_page->text){
-    destroy_sprite(lb_page->text);
+    destroy_text(lb_page->text);
   }
   if (lb_page->digits){
     destroy_sprite(lb_page->digits);
