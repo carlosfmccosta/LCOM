@@ -132,7 +132,7 @@ int(proj_main_loop)(int argc, char *argv[]) {
     vg_exit();
     return 1;
   }
-  state = MAIN_MENU;
+  state = IN_GAME;
 
   // Create an event queue
   q = new_queue(10, sizeof(event_t));
@@ -409,7 +409,6 @@ int(proj_main_loop)(int argc, char *argv[]) {
           break;
       }
     }
-<<<<<<< HEAD
   } // End of while loop
 
  

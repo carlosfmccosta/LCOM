@@ -1,4 +1,5 @@
 #include "enemy.h"
+#include <math.h>
 
 int enemies = 0;
 
@@ -17,6 +18,7 @@ enemy_t* enemy_init(int16_t start_x, int16_t start_y) {
 
     enemy->sprite = sp;
     enemy->active = true;
+    enemy->direction=0;
     return enemy;
 }
 
@@ -30,12 +32,29 @@ void destroy_enemy(enemy_t *enemy) {
 }
 
 void enemy_move(enemy_t *enemy, wall_array_t *wall_arr) {
-    int rd_x = (rand() % (3) + (-1)) * 5;
-    int  rd_y = (rand() % (3) + (-1)) * 5;
+    int rd_x=0,rd_y=0;
+    switch (enemy->direction)
+    {
+    case 0:
+         rd_x = -1 * ENEMY_SPEED;
+         rd_y = 0;
+        break;
+    case 1:
+         rd_x = 0;
+         rd_y = ENEMY_SPEED;
+        break;
+    case 2:
+         rd_x = ENEMY_SPEED;
+         rd_y = 0;
+        break;
+    case 3:
+         rd_x = 0;
+         rd_y = -1 *ENEMY_SPEED;
+        break;
+    default:
+        break;
+    }
     position_t *pos = get_sprite_pos(enemy->sprite);
-
-    //int16_t old_x = pos->x;
-    //int16_t old_y = pos->y;
 
     pos->x += (int16_t)rd_x;
     pos->y += (int16_t)rd_y;
@@ -44,6 +63,9 @@ void enemy_move(enemy_t *enemy, wall_array_t *wall_arr) {
     if (collides_with_any_wall(enemy->sprite, wall_arr, &dx, &dy)) {
         pos->x = pos->x - dx;
         pos->y = pos->y - dy;
+        enemy->direction=enemy->direction+1;
+        if(enemy->direction>3) enemy->direction=0;
+        enemy_move(enemy,wall_arr);
     }
 }
 
@@ -87,24 +109,76 @@ void enemy_check_bounds(enemy_t *enemy, unsigned int screen_width, unsigned int 
     }
 }
 
-int create_enemies(enemy_t** enemy_arr, int start_x, int start_y, int num) {
-  int spacing = 50;
-  
-  for (int i = 0; i < num; i++) {
-    if (enemies >= MAX_ENEMIES) break; 
+int create_enemies(enemy_t** enemy_arr, int num, wall_array_t *wall_arr, position_t* player_pos,unsigned vres,unsigned hres) {
+    enemy_t* temp_enemy = enemy_init(0, 0);
+    if (!temp_enemy) return 1;
 
-    int x = start_x + (i * spacing); 
-    int y = start_y; 
+    int enemy_width = get_enemy_width(temp_enemy);
+    int enemy_height = get_enemy_height(temp_enemy);
+    destroy_enemy(temp_enemy);
 
-    enemy_arr[enemies] = enemy_init(x, y); 
-    if (enemy_arr[enemies] == NULL) {
-      printf("\x1b[0;31mError creating enemy %d\x1b[0m\n", enemies);
-      return 1; 
+    int attempts = 0;
+    int created = 0;
+
+    while (created < num && attempts < 1000) {
+        attempts++;
+
+        int x = rand() % (hres - enemy_width);
+        int y = rand() % (vres - enemy_height);
+
+        enemy_t* temp = enemy_init(x, y);
+        if (!temp) continue;
+
+        int dx = 0, dy = 0;
+        bool wall_collision = collides_with_any_wall(temp->sprite, wall_arr, &dx, &dy);
+        if (wall_collision){
+            destroy_enemy(temp);
+            continue;
+        } 
+
+        // Distance from the player
+        float dist = sqrtf((x - player_pos->x)*(x - player_pos->x) + (y - player_pos->y)*(y - player_pos->y));
+        if (dist < SPAWN_DISTANCE) continue;
+
+        // Shouldn't be drawn on top of another enemy
+        bool enemy_collision = false;
+        for (int i = 0; i < enemies; i++) {
+            
+            if (enemy_arr[i] == NULL) continue; 
+
+            position_t *pos_i = get_enemy_pos(enemy_arr[i]);
+            int w = get_enemy_width(enemy_arr[i]);
+            int h = get_enemy_height(enemy_arr[i]);
+
+            if (!(x + enemy_width <= pos_i->x || pos_i->x + w <= x ||
+                  y + enemy_height <= pos_i->y || pos_i->y + h <= y)) {
+                enemy_collision = true;
+                break;
+            }
+        }
+        if (enemy_collision){
+            destroy_enemy(temp);
+                continue;
+        } 
+
+        enemy_arr[enemies] = temp;
+
+        if (enemy_arr[enemies] == NULL) {
+            for (int j = 0; j < enemies; j++) destroy_enemy(enemy_arr[j]);
+            return 1;
+        }
+
+        else if (enemy_arr[enemies] != NULL) {
+            enemies++;
+            created++;
+        }
     }
-    enemies++;
-  }
-  return 0;
+
+    
+
+    return 0;
 }
+
 
 void destroy_enemies(enemy_t** enemy_arr) {
     for (int j = 0; j < enemies; j++) { 

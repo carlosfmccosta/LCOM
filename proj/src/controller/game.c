@@ -6,6 +6,7 @@ int reload_timer_ticks = 0;
 
 extern int enemies;
 uint8_t secs = 0, mins = 0, hours = 0;
+unsigned vres,hres;
 
 struct s_game {
   wall_array_t wall_arr;
@@ -22,6 +23,8 @@ game_t *create_game(unsigned v_res, unsigned h_res) {
   if (!game) {
     return NULL;
   }
+  vres=v_res;
+  hres=h_res;
 
   //_______________ FILL GAME _____________________
   // Load level 1 walls
@@ -57,7 +60,7 @@ game_t *create_game(unsigned v_res, unsigned h_res) {
     game->enemy[i] = NULL;
   }
 
-  if (create_enemies(game->enemy, h_res / 3, v_res / 4, INITIAL_ENEMIES)) {
+  if (create_enemies(game->enemy, INITIAL_ENEMIES,&(game->wall_arr),get_player_pos(game->player),vres,hres)) {
     destroy_player(game->player);
     for (int i = 0; i < MAX_BULLETS; ++i) {
       destroy_bullet(game->bullets[i]);
@@ -149,7 +152,7 @@ int timer_update_game(game_t *game, unsigned h_res, unsigned v_res, int counter)
 
   if (secs == 60) {
     if (enemies < MAX_ENEMIES) {
-      if (create_enemies(game->enemy, h_res / 4, v_res / 2, ADD_ENEMIES)) {
+      if (create_enemies(game->enemy, ADD_ENEMIES,&(game->wall_arr),get_player_pos(game->player),vres,hres)) {
         printf("\x1b[0;31mError creating another enemy\x1b[0m\n");
         return 1;
       }
