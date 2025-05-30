@@ -161,7 +161,7 @@ int draw_write_name_page(write_name_t *page) {
   if (draw_sprite(page->option)) {
     return 1;
   }
-  text_pos->x = opt_pos->x + option_width / 2;
+  text_pos->x = opt_pos->x;
   text_pos->y = temp_y + get_sprite_height(text_sprite) / 2;
   draw_text(page->text, page->name);
 
