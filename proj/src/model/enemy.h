@@ -40,7 +40,7 @@ extern const char* enemy_xpm[];
 
 enemy_t* enemy_init(int16_t start_x, int16_t start_y);
 void destroy_enemy(enemy_t *enemy);
-void enemy_move(enemy_t *enemy, wall_array_t *wall_arr);
+void enemy_move(enemy_t *enemy, wall_array_t *wall_arr, player_t *player);
 int enemy_draw(enemy_t *enemy);
 int draw_enemy_sprite(sprite_t *sp); 
 
@@ -55,7 +55,7 @@ void enemy_check_bounds(enemy_t *enemy, unsigned int screen_width, unsigned int 
 int create_enemies(enemy_t** enemy_arr, int num, wall_array_t *wall_arr, position_t* player_pos,unsigned vres,unsigned hres);
 void destroy_enemies(enemy_t** enemy_arr);
 int draw_enemies(enemy_t** enemy_arr);
-void move_enemies(enemy_t** enemy_arr,unsigned int screen_width, unsigned int screen_height, wall_array_t *wall_arr);
+void move_enemies(enemy_t** enemy_arr,unsigned int screen_width, unsigned int screen_height, wall_array_t *wall_arr, player_t *player);
 
 sprite_t* get_enemy_sprite(enemy_t *enemy); //TODO
 

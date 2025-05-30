@@ -197,7 +197,7 @@ int timer_update_game(game_t *game, unsigned h_res, unsigned v_res, int counter)
   }
   // --- ENEMY UPDATE LOGIC ---
   if (counter % 60 == 0) {
-    move_enemies(game->enemy, h_res, v_res, &(game->wall_arr));
+    move_enemies(game->enemy, h_res, v_res, &(game->wall_arr), game->player);
     secs++;
   }
 
