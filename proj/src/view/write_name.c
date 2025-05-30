@@ -72,7 +72,7 @@ write_name_t *create_write_name_page(const char *title, const char *cue, const c
   uint16_t cur_pos_x = (get_hres() - get_sprite_width(page->option)) / 2 + 10;
   uint16_t cur_pos_y = temp_y + get_sprite_height(sp) / 2;
 
-  //Calculate position
+  // Calculate position
   position_t *cur_pos = malloc(sizeof(position_t));
   if (!pos) {
     destroy_sprite(opt);
@@ -125,7 +125,7 @@ void destroy_write_name_page(write_name_t *page) {
 }
 
 int draw_write_name_page(write_name_t *page) {
-  if (!page){
+  if (!page) {
     return 1;
   }
 
@@ -175,7 +175,10 @@ int draw_write_name_page(write_name_t *page) {
     opt_pos->y = opt_y;
 
     // Set correct bg
-    if (page->opt == (int) i) {
+    if (page->opt == -1) {
+      set_sprite_curr(page->option, 0);
+    }
+    else if (page->opt == (int) i) {
       set_sprite_curr(page->option, 1);
     }
     else {
@@ -223,7 +226,7 @@ unsigned int get_page_opt(write_name_t *page) {
   return page->opt;
 }
 
-void set_page_opt(write_name_t *page, unsigned int opt) {
+void set_page_opt(write_name_t *page, int opt) {
   page->opt = opt;
 }
 
