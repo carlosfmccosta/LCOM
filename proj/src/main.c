@@ -16,6 +16,7 @@
 #include "view/menu.h"
 #include "view/write_name.h"
 #include <controller/event.h>
+#include "view/leaderboard_page.h"
 #include <queue.h>
 
 // Global vars
@@ -26,6 +27,7 @@ game_t *game = NULL;
 queue_t *q = NULL;
 sprite_t *cursor_sprite = NULL;
 write_name_t *page = NULL;
+lb_page_t *lb_page = NULL;
 
 #define ANIM_DELAY 6
 unsigned int anim_delay = 0;
@@ -102,6 +104,12 @@ int cleanup() {
     printf("\x1b[35mDestroying page...\x1b[0m\n");
     destroy_write_name_page(page);
     page = NULL;
+  }
+
+  if (lb_page) {
+    printf("\x1b[35mDestroying leaderboard...\x1b[0m\n");
+    destroy_lb_page(lb_page);
+    lb_page = NULL;
   }
 
   if (q) {
@@ -448,7 +456,11 @@ int(proj_main_loop)(int argc, char *argv[]) {
                 }
                 break;
               case LEADERBOARD:
-                // TODO
+                if (draw_leaderboard(lb_page)) {
+                  printf("\x1b[0;31mError drawing lb name page\x1b[0m\n");
+                  cleanup();
+                  return 1;
+                }
                 break;
               case WRITE_NAME:
                 if (draw_write_name_page(page)) {
