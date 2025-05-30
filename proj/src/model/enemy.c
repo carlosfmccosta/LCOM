@@ -18,6 +18,7 @@ enemy_t* enemy_init(int16_t start_x, int16_t start_y) {
 
     enemy->sprite = sp;
     enemy->active = true;
+    enemy->direction=0;
     enemy->shoot_cooldown_timer = ENEMY_SHOOT_COOLDOWN_BASE_TICKS + (rand() % (ENEMY_SHOOT_COOLDOWN_RANDOM_TICKS * 2)) - ENEMY_SHOOT_COOLDOWN_RANDOM_TICKS;
     if (enemy->shoot_cooldown_timer < 30) enemy->shoot_cooldown_timer = 30;
     return enemy;
