@@ -180,7 +180,9 @@ void main_menu() {
 }
 
 void leaderboard_save() {
-  main_leaderboard(get_game_score(game), get_player_name(page));
+  char* str = get_player_name(page);
+  const char* name = (str && str[0] != '\0') ? str : "UNKNOWN";
+  main_leaderboard(get_game_score(game), name);
   state = GO_TO_LEADERBOARD;
 }
 
