@@ -63,7 +63,7 @@ int handle_keyboard_event_game(event_t *e, player_t *player, wall_array_t wall_a
     player_check_bounds(player, get_hres(), get_vres());
     int dx = 0, dy = 0;
     if (collides_with_any_wall(get_player_sprite(player), &wall_arr, &dx, &dy)) {
-      set_player_pos(player, get_player_pos(player)->x - dx, get_player_pos(player)->y - dy);
+      set_player_pos(player, prev_x, prev_y);
     }
     for (int i = 0; i < enemies; ++i) {
       if (enemies_arr[i] && enemies_arr[i]->active) {
