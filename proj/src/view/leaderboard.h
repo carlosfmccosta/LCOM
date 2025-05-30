@@ -7,8 +7,13 @@
 
 #define MAX_TOP 10
 
-struct leaderboard;
-typedef struct leaderboard leaderboard_t;
+typedef struct {
+    int points;
+    char* name;
+}leaderboard_t;
+
+static int players=0;
+leaderboard_t entries[MAX_TOP];
 
 int get_info_lb(const char* filename, leaderboard_t* entries);
 void update_lb(int score, const char* name);
