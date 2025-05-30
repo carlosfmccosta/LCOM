@@ -13,10 +13,10 @@
 #include "controller/game.h"
 #include "controller/state.h"
 #include "view/leaderboard.h"
+#include "view/leaderboard_page.h"
 #include "view/menu.h"
 #include "view/write_name.h"
 #include <controller/event.h>
-#include "view/leaderboard_page.h"
 #include <queue.h>
 
 // Global vars
@@ -184,6 +184,23 @@ void leaderboard_save() {
   state = LEADERBOARD;
 }
 
+void leaderboard_edit() {
+  set_page_writing(page, true);
+  set_page_opt(page, -1);
+  unsigned int len = get_name_lenght(page) > 0 ? get_name_lenght(page)-1 : 0;
+  set_name_lenght(page, len);
+
+  text_t* text = get_page_text(page);
+  sprite_t* txt = get_text_sprite(text);
+  uint16_t char_width = get_sprite_width(txt);
+
+  position_t *cur_pos = get_page_cur_pos(page);
+  position_t *pos = get_sprite_pos(cursor_sprite);
+  pos->x = cur_pos->x + char_width * 1.5 * len;
+  pos->y = cur_pos->y;
+  set_sprite_curr(cursor_sprite, 1);
+}
+
 int(proj_main_loop)(int argc, char *argv[]) {
   // Set Graphics Mode
   vg_init(0x105);
@@ -303,9 +320,11 @@ int(proj_main_loop)(int argc, char *argv[]) {
         return 1;
       }
       state = IN_GAME;
-    } else if (state == CONTINUE_GAME) {
+    }
+    else if (state == CONTINUE_GAME) {
       state = IN_GAME;
-    } else if (state == GO_TO_PAUSE_MENU) {
+    }
+    else if (state == GO_TO_PAUSE_MENU) {
       if (menu) {
         destroy_menu(menu);
         menu = NULL;
@@ -323,13 +342,14 @@ int(proj_main_loop)(int argc, char *argv[]) {
         return 1;
       }
       state = PAUSE_MENU;
-    } else if (state == GAME_OVER) {
-      void (*functions[])(void) = {leaderboard_save, start_game, exit_app};
+    }
+    else if (state == GAME_OVER) {
+      void (*functions[])(void) = {leaderboard_save, leaderboard_edit, start_game, exit_app};
 
       const char *title_str = "Game Over";
       const char *cue_str = "Write Your name";
-      const char *options[] = {"Save", "New", "Exit"};
-      unsigned int size = 3;
+      const char *options[] = {"Save", "Edit", "New", "Exit"};
+      unsigned int size = 4;
       page = create_write_name_page(title_str, cue_str, options, functions, size, h_res, v_res);
       state = WRITE_NAME;
       if (game) {
@@ -344,7 +364,8 @@ int(proj_main_loop)(int argc, char *argv[]) {
         pos->y = cur_pos->y;
         set_sprite_curr(cursor_sprite, 1);
       }
-    } else if (state == LEADERBOARD) {
+    }
+    else if (state == LEADERBOARD) {
       if (game) {
         destroy_game(game);
         game = NULL;
@@ -356,7 +377,8 @@ int(proj_main_loop)(int argc, char *argv[]) {
       if (!lb_page) {
         lb_page = create_lb_page(h_res, v_res, main_menu);
       }
-    } else if (state == MAIN_MENU) {
+    }
+    else if (state == MAIN_MENU) {
       if (lb_page) {
         destroy_lb_page(lb_page);
         lb_page = NULL;
@@ -420,7 +442,8 @@ int(proj_main_loop)(int argc, char *argv[]) {
                     return 1;
                   }
                   handle_event_page(&dequeued_event, page, cursor_sprite);
-                } else if (state == LEADERBOARD) {
+                }
+                else if (state == LEADERBOARD) {
                   if (!lb_page) {
                     printf("\x1b[0;31mIn leaderboard but no leaderboard found\x1b[0m\n");
                     cleanup();

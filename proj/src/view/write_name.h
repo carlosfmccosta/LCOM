@@ -20,7 +20,7 @@ uint16_t get_page_title_y(const write_name_t *page);
 sprite_t *get_page_option(write_name_t *page);
 void (*get_page_callback(write_name_t *page, unsigned int opt))(void);
 unsigned int get_page_size(write_name_t *page);
-void set_page_opt(write_name_t *page, unsigned int opt);
+void set_page_opt(write_name_t *page, int opt);
 unsigned int get_page_opt(write_name_t *page);
 unsigned int get_name_lenght(const write_name_t *page);
 void set_name_lenght(write_name_t *page, unsigned int len);
