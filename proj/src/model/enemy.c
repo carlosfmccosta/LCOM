@@ -5,9 +5,9 @@ unsigned int e_delay = 0;
 int enemies = 0;
 
 enemy_t* enemy_init(int16_t start_x, int16_t start_y) {
-    xpm_map_t walk_xpm[3] = {e_walk1, e_walk2, e_walk3};//, walk4, walk5, walk6, walk7, walk8, walk9, walk10};
+    xpm_map_t walk_xpm[10] = {e_walk1, e_walk2, e_walk3, e_walk4, e_walk5, e_walk6, e_walk7, e_walk8, e_walk9, e_walk10};
 
-    sprite_t *walk = create_sprite(walk_xpm, 3, start_x, start_y);
+    sprite_t *walk = create_sprite(walk_xpm, 10, start_x, start_y);
     if (walk == NULL) { /* Error Creating Sprite */
         return NULL;
     }
