@@ -12,7 +12,6 @@ typedef struct {
     char* name;
 }leaderboard_t;
 
-static int players=0;
 leaderboard_t entries[MAX_TOP];
 
 int get_info_lb(const char* filename, leaderboard_t* entries);

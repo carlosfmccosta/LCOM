@@ -1,6 +1,7 @@
 #include "leaderboard_page.h"
 
 extern leaderboard_t entries[MAX_TOP];
+extern int num_players;
 
 struct lb_page {
   sprite_t *option;
@@ -35,12 +36,12 @@ lb_page_t *create_lb_page(unsigned int h_res, unsigned int v_res, void (*func)(v
     free(lb_page);
     return NULL;
   }
-  lb_page->title_pos->x = (h_res - char_width * 11) / 2;
+  lb_page->title_pos->x = (h_res - (char_width + (char_width / 2) * 11)) / 2;
   lb_page->title_pos->y = v_res / 8;
 
   // Create sprite for option
   xpm_map_t opt_xpms[1] = {menu_option_sel};
-  lb_page->option = create_sprite(opt_xpms, 1, v_res / 8 + 10 * (char_height + 10), 0);
+  lb_page->option = create_sprite(opt_xpms, 1, 0, v_res / 8 + 10 * (char_height + 15));
   if (!lb_page->option) {
     free(lb_page->title_pos);
     destroy_text(lb_page->text);
@@ -64,6 +65,12 @@ lb_page_t *create_lb_page(unsigned int h_res, unsigned int v_res, void (*func)(v
   }
 
   lb_page->func = func;
+
+  //Load entries
+  if(get_info_lb("/home/lcom/labs/proj/src/assets/leaderboard.txt", entries)) {
+    destroy_lb_page(lb_page);
+    return NULL;
+  }
 
   return lb_page;
 }
@@ -104,7 +111,6 @@ int draw_leaderboard(lb_page_t *lb_page) {
 
   // Draw title
   if (draw_text(lb_page->text, "LEADERBOARD")) {
-    printf("Error drawing title\n");
     return 1;
   }
 
@@ -114,12 +120,11 @@ int draw_leaderboard(lb_page_t *lb_page) {
   position_t *opt_pos = get_sprite_pos(lb_page->option);
 
   if (draw_sprite(lb_page->option)) {
-    printf("Error drawing option\n");
     return 1;
   }
 
   unsigned int char_width = get_sprite_width(text_sprite);
-  int text_x = opt_pos->x + (option_width - 4 * char_width) / 2;
+  int text_x = opt_pos->x + (option_width / 2 - 2 * (char_width + char_width / 2));
   int text_y = opt_pos->y + get_sprite_height(text_sprite) / 2;
 
   int temp_x = text_pos->x;
@@ -133,21 +138,17 @@ int draw_leaderboard(lb_page_t *lb_page) {
     return 1;
   }
 
-  for (int i = 0; i < players; i++) {
+  for (int i = 0; i < num_players; i++) {
     int entry_y = title_y + (i + 1) * (char_height + 10);
 
     // creating the entries string
     char buffer[64];
     strcpy(buffer, entries[i].name);
-    strcat(buffer, "   ");
     char score_buf[16];
     sprintf(score_buf, "%d", entries[i].points);
 
     // Draw the text
-    unsigned int text_len = strlen(buffer);
-    unsigned int text_width = text_len * (char_width * 2);
-
-    int text_x = opt_pos->x + (option_width - text_width) / 2;
+    int text_x = 0;
     int text_y = entry_y + get_sprite_height(text_sprite) / 2;
 
     text_pos->x = text_x;

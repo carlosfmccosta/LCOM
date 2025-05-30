@@ -473,7 +473,6 @@ int(proj_main_loop)(int argc, char *argv[]) {
                     return 1;
                   }
                   handle_event_lb(&dequeued_event, lb_page, cursor_sprite);
-                  printf("Event lb\n");
                 }
 
                 if (dequeued_event.k) {
