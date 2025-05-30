@@ -59,7 +59,7 @@ void destroy_enemy(enemy_t *enemy) {
   }
 }
 
-void enemy_move(enemy_t *enemy, wall_array_t *wall_arr, player_t *player) {
+void enemy_move(enemy_t *enemy, wall_array_t *wall_arr, player_t *player, enemy_t **enemy_arr) {
   if (enemy->act == E_SHOOT && get_sprite_curr(enemy->shoot) < get_sprite_size(enemy->shoot)) {
     return;
   }
@@ -109,7 +109,7 @@ void enemy_move(enemy_t *enemy, wall_array_t *wall_arr, player_t *player) {
     enemy->direction = enemy->direction + 1;
     if (enemy->direction > 3)
       enemy->direction = 0;
-    enemy_move(enemy, wall_arr, player);
+    enemy_move(enemy, wall_arr, player, enemy_arr);
   }
 
 
@@ -134,6 +134,27 @@ void enemy_move(enemy_t *enemy, wall_array_t *wall_arr, player_t *player) {
       enemy->direction = 0;
     // tentar mover outra vez estava a fazer o jogo crashar
     //enemy_move(enemy, wall_arr, player);
+  }
+
+  for (int i = 0; i < enemies; ++i) {
+      if (enemy_arr[i] && enemy_arr[i]->active && enemy_arr[i] != enemy) {
+
+        sprite_t *sp3 = get_enemy_sprite(enemy_arr[i]);
+
+        position_t *pos3 = get_sprite_pos(sp3);
+        uint16_t w3 = get_sprite_width(sp3);
+        uint16_t h3 = get_sprite_height(sp3);
+
+
+        if (!(pos1->x + w1 <= pos3->x || pos3->x + w3 <= pos1->x ||
+            pos1->y + h1 <= pos3->y || pos3->y + h3 <= pos1->y)) {
+          set_enemy_pos(enemy, prev_x, prev_y);
+          enemy->direction = enemy->direction + 1;
+          if (enemy->direction > 3)
+            enemy->direction = 0;
+          break;
+        }
+      }
   }
 }
 
@@ -342,7 +363,7 @@ void move_enemies(enemy_t **enemy_arr, unsigned int screen_width, unsigned int s
   for (int j = 0; j < enemies; j++) {
     if (enemy_arr[j] != NULL && enemy_arr[j]->active) {
       struct enemy *enemy = enemy_arr[j];
-      enemy_move(enemy, wall_arr, player);
+      enemy_move(enemy, wall_arr, player, enemy_arr);
     }
   }
 }
