@@ -411,7 +411,12 @@ int(proj_main_loop)(int argc, char *argv[]) {
                 // TODO
                 break;
               case WRITE_NAME:
-
+                if (draw_write_name_page(page)) {
+                  printf("\x1b[0;31mError drawing write name page\x1b[0m\n");
+                  cleanup();
+                  return 1;
+                }
+                break;
               default:
                 break;
             }

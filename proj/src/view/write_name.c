@@ -107,23 +107,32 @@ int draw_write_name_page(write_name_t *page) {
   sprite_t *text_sprite = get_text_sprite(page->text);
   position_t *text_pos = get_sprite_pos(text_sprite);
 
+  int16_t base_x = text_pos->x;
+  uint16_t base_y = text_pos->y;
+
+  int16_t x = page->pos->x;
+  uint16_t y = page->pos->y;
+
   // Draw title
-  text_pos->x = page->pos->x;
-  text_pos->y = page->pos->y;
+  text_pos->x = x;
+  text_pos->y = y;
   draw_text(page->text, page->title);
 
   // Draw cue
-  text_pos->x = page->pos->x;
-  text_pos->y = page->pos->y + get_sprite_height(text_sprite) + 20;
+  text_pos->x = x - 5 * get_sprite_width(text_sprite);
+  text_pos->y = y + get_sprite_height(text_sprite) + 20;
   draw_text(page->text, page->cue);
 
   // Draw typed name
   text_pos->y += get_sprite_height(text_sprite) + 20;
   draw_text(page->text, page->name);
 
+  text_pos->x = base_x;
+  text_pos->y = base_y;
+
   // Draw options
   for (unsigned int i = 0; i < page->size; i++) {
-    int opt_y = page->pos->y + 3 * get_sprite_height(text_sprite) + 60 + i * (get_sprite_height(page->option) + 10);
+    int opt_y = y + 3 * get_sprite_height(text_sprite) + 60 + i * (get_sprite_height(page->option) + 10);
 
     position_t *opt_pos = get_sprite_pos(page->option);
     opt_pos->x = (get_hres() - get_sprite_width(page->option)) / 2;
