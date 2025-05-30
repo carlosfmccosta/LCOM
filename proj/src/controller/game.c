@@ -335,6 +335,10 @@ unsigned int get_game_score(game_t *game) {
   return game->score;
 }
 
+enemy_t **get_game_enemies(game_t *game) {
+  return game->enemy;
+}
+
 void timer_update_post_event_game(game_t *game) {
   // --- POST-COLLISION BULLET CLEANUP ---
   for (int i = 0; i < MAX_BULLETS; ++i) {
