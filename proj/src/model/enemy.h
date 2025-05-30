@@ -7,7 +7,7 @@
 #include "player.h"
 #include "wall.h"
 #include "assets/enemy/walk.h"
-//#include "assets/enemy/idle.h"
+#include "assets/enemy/idle.h"
 //#include "assets/enemy/shoot.h"
 
 struct enemy;
