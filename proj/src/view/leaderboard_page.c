@@ -86,5 +86,6 @@ void destroy_lb_page(lb_page_t *lb_page) {
 }
 
 int draw_leaderboard(lb_page_t *lb_page) {
-  //TODO
+  if(!lb_page) return 1;
+  
 }
