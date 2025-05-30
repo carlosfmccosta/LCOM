@@ -86,6 +86,8 @@ void enemy_move(enemy_t *enemy, wall_array_t *wall_arr) {
       break;
   }
   position_t *pos = get_sprite_pos(get_enemy_sprite(enemy));
+  int prev_x = pos->x;
+  int prev_y = pos->y;
 
   if (rd_x > 0 || rd_y > 0) {
     set_sprite_flip(enemy->idle, false);
@@ -103,8 +105,8 @@ void enemy_move(enemy_t *enemy, wall_array_t *wall_arr) {
 
   int dx = 0, dy = 0;
   if (collides_with_any_wall(get_enemy_sprite(enemy), wall_arr, &dx, &dy)) {
-    pos->x = pos->x - dx;
-    pos->y = pos->y - dy;
+    pos->x = prev_x;
+    pos->y = prev_y;
     enemy->direction = enemy->direction + 1;
     if (enemy->direction > 3)
       enemy->direction = 0;
