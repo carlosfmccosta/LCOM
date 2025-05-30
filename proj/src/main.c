@@ -352,10 +352,6 @@ int(proj_main_loop)(int argc, char *argv[]) {
       unsigned int size = 4;
       page = create_write_name_page(title_str, cue_str, options, functions, size, h_res, v_res);
       state = WRITE_NAME;
-      if (game) {
-        destroy_game(game);
-        game = NULL;
-      }
       // Set cursor properly!
       if (is_writing(page)) {
         position_t *cur_pos = get_page_cur_pos(page);

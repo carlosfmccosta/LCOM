@@ -330,8 +330,10 @@ int draw_game(game_t *game) {
 }
 
 unsigned int get_game_score(game_t *game) {
-  if (!game)
+  if (!game){
+    printf("No game.\n");
     return 0;
+  }
   return game->score;
 }
 
