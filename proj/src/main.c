@@ -324,6 +324,14 @@ int(proj_main_loop)(int argc, char *argv[]) {
         destroy_game(game);
         game = NULL;
       }
+      // Set cursor properly!
+      if (is_writing(page)) {
+        position_t *cur_pos = get_page_cur_pos(page);
+        position_t *pos = get_sprite_pos(cursor_sprite);
+        pos->x = cur_pos->x;
+        pos->y = cur_pos->y;
+        set_sprite_curr(cursor_sprite, 1);
+      }
     }
     else if (state == EXIT) {
       break;
@@ -444,16 +452,6 @@ int(proj_main_loop)(int argc, char *argv[]) {
                   printf("\x1b[0;31mError drawing write name page\x1b[0m\n");
                   cleanup();
                   return 1;
-                }
-                // Set cursor properly!
-                if (page) {
-                  if (is_writing(page)) {
-                    position_t *cur_pos = get_page_cur_pos(page);
-                    position_t *pos = get_sprite_pos(cursor_sprite);
-                    pos->x = cur_pos->x;
-                    pos->y = cur_pos->y;
-                    set_sprite_curr(cursor_sprite, 1);
-                  }
                 }
                 break;
               default:

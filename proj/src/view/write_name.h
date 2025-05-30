@@ -24,6 +24,7 @@ void set_page_opt(write_name_t *page, unsigned int opt);
 unsigned int get_page_opt(write_name_t *page);
 unsigned int get_name_lenght(const write_name_t *page);
 void set_name_lenght(write_name_t *page, unsigned int len);
-position_t *get_page_cur_pos(const write_name_t *page);
+position_t *get_page_cur_pos(write_name_t *page);
+text_t *get_page_text(write_name_t *page);
 
 #endif //__WRITE_NAME_H

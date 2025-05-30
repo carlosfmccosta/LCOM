@@ -65,6 +65,13 @@ write_name_t *create_write_name_page(const char *title, const char *cue, const c
   page->writing = true;
   page->name_len = 0;
 
+  uint16_t my_y = page->pos->y;
+
+  // Draw typed
+  uint16_t temp_y = my_y + (get_sprite_height(sp) + 20) * 2;
+  uint16_t cur_pos_x = (get_hres() - get_sprite_width(page->option)) / 2;
+  uint16_t cur_pos_y = temp_y + get_sprite_height(sp) / 2;
+
   //Calculate position
   position_t *cur_pos = malloc(sizeof(position_t));
   if (!pos) {
@@ -73,8 +80,8 @@ write_name_t *create_write_name_page(const char *title, const char *cue, const c
     free(page);
     return NULL;
   }
-  cur_pos->x = 0;
-  cur_pos->y = 0;
+  cur_pos->x = cur_pos_x;
+  cur_pos->y = cur_pos_y;
   page->cur_pos = cur_pos;
 
   return page;
@@ -156,11 +163,6 @@ int draw_write_name_page(write_name_t *page) {
   }
   text_pos->x = opt_pos->x + option_width / 2;
   text_pos->y = temp_y + get_sprite_height(text_sprite) / 2;
-  uint16_t cur_pos_x = text_pos->x;
-  uint16_t cur_pos_y = text_pos->y;
-  position_t *cur_pos = page->cur_pos;
-  cur_pos->x = cur_pos_x;
-  cur_pos->y = cur_pos_y;
   draw_text(page->text, page->name);
 
   text_pos->x = base_x;
@@ -252,6 +254,10 @@ void set_name_lenght(write_name_t *page, unsigned int len) {
   page->name_len = len;
 }
 
-position_t *get_page_cur_pos(const write_name_t *page) {
+position_t *get_page_cur_pos(write_name_t *page) {
   return page->cur_pos;
+}
+
+text_t *get_page_text(write_name_t *page) {
+  return page->text;
 }

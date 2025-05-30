@@ -250,171 +250,209 @@ int handle_keyboard_event_page(event_t *e, write_name_t *page, sprite_t *cursor)
   unsigned int name_len = get_name_lenght(page);
   char* name = get_player_name(page);
 
-  printf("Before insert: name_len=%u, name=%s\n", name_len, name);
+  uint16_t char_width = get_sprite_width(get_text_sprite(get_page_text(page)));
+  position_t *cursor_pos = get_sprite_pos(cursor);
 
   if (writing) {
     if (e->k->size == 1) { // Regular keys
       uint8_t key_code = e->k->bytes[0];
+
+      if (name_len == MAX_NAME_CHARS) {
+        name[name_len] = '\0';
+        name_len++;
+        set_name_lenght(page, name_len);
+        set_page_writing(page, false);
+        set_sprite_curr(cursor, 0);
+        set_page_opt(page, 0);
+        return 0;
+      }
 
       switch (key_code) {
         case KEY_A:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'A';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_B:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'B';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_C:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'C';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_D:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'D';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_E:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'E';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_F:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'F';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_G:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'G';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_H:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'H';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_I:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'I';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_J:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'J';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_K:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'K';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_L:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'L';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_M:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'M';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_N:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'N';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_O:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'O';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_P:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'P';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_Q:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'Q';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_R:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'R';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_S:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'S';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_T:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'T';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_U:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'U';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_V:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'V';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_W:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'W';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_X:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'X';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_Y:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'Y';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_Z:
           if (name_len < MAX_NAME_CHARS){
             name[name_len] = 'Z';
             name_len++;
+            cursor_pos->x += char_width;
           }
           break;
         case KEY_ENTER:
           name[name_len] = '\0';
+          name_len++;
           set_page_writing(page, false);
           set_sprite_curr(cursor, 0);
           set_page_opt(page, 0);
@@ -425,7 +463,6 @@ int handle_keyboard_event_page(event_t *e, write_name_t *page, sprite_t *cursor)
       set_name_lenght(page, name_len);
     }
 
-    printf("After insert: name_len=%u, name=%s\n", name_len, name);
   } else {
     int opt = get_page_opt(page);
 
