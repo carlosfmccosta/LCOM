@@ -23,14 +23,14 @@ lb_page_t *create_lb_page(unsigned int h_res, unsigned int v_res, void (*func)(v
     return NULL;
   }
 
-  sprite_t * txt = get_text_sprite(lb_page->text);
+  sprite_t *txt = get_text_sprite(lb_page->text);
 
   // Center title horizontally
   unsigned int char_width = get_sprite_width(txt);
   unsigned int char_height = get_sprite_height(txt);
 
-  position_t *title_pos = malloc(sizeof(position_t));
-  if (!title_pos) {
+  lb_page->title_pos = malloc(sizeof(position_t));
+  if (!lb_page->title_pos) {
     destroy_text(lb_page->text);
     free(lb_page);
     return NULL;
@@ -69,16 +69,16 @@ lb_page_t *create_lb_page(unsigned int h_res, unsigned int v_res, void (*func)(v
 }
 
 void destroy_lb_page(lb_page_t *lb_page) {
-  if (!lb_page){
+  if (!lb_page) {
     return;
   }
-  if (lb_page->option){
+  if (lb_page->option) {
     destroy_sprite(lb_page->option);
   }
-  if (lb_page->text){
+  if (lb_page->text) {
     destroy_text(lb_page->text);
   }
-  if (lb_page->digits){
+  if (lb_page->digits) {
     destroy_sprite(lb_page->digits);
   }
   if (lb_page->title_pos) {
@@ -89,16 +89,100 @@ void destroy_lb_page(lb_page_t *lb_page) {
 }
 
 int draw_leaderboard(lb_page_t *lb_page) {
-  //const char* title = "LEADERBOARD";
-  //const char* opt = "BACK";
-  //TODO
+  if (!lb_page) {
+    return 1;
+  }
+
+  sprite_t *text_sprite = get_text_sprite(lb_page->text);
+  position_t *text_pos = get_sprite_pos(text_sprite);
+
+  int title_x = lb_page->title_pos->x;
+  int title_y = lb_page->title_pos->y;
+
+  text_pos->x = title_x;
+  text_pos->y = title_y;
+
+  // Draw title
+  if (draw_text(lb_page->text, "LEADERBOARD")) {
+    printf("Error drawing title\n");
+    return 1;
+  }
+
+  unsigned int char_height = get_sprite_height(text_sprite);
+  unsigned int option_width = get_sprite_width(lb_page->option);
+
+  position_t *opt_pos = get_sprite_pos(lb_page->option);
+
+  if (draw_sprite(lb_page->option)) {
+    printf("Error drawing option\n");
+    return 1;
+  }
+
+  unsigned int char_width = get_sprite_width(text_sprite);
+  int text_x = opt_pos->x + (option_width - 4 * char_width) / 2;
+  int text_y = opt_pos->y + get_sprite_height(text_sprite) / 2;
+
+  int temp_x = text_pos->x;
+  int temp_y = text_pos->y;
+
+  text_pos->x = text_x;
+  text_pos->y = text_y;
+
+  if (draw_text(lb_page->text, "BACK")) {
+    printf("Error drawing option text\n");
+    return 1;
+  }
+
+  for (int i = 0; i < players; i++) {
+    int entry_y = title_y + (i + 1) * (char_height + 10);
+
+    // creating the entries string
+    char buffer[64];
+    strcpy(buffer, entries[i].name);
+    strcat(buffer, "   ");
+    char score_buf[16];
+    sprintf(score_buf, "%d", entries[i].points);
+
+    // Draw the text
+    unsigned int text_len = strlen(buffer);
+    unsigned int text_width = text_len * (char_width * 2);
+
+    int text_x = opt_pos->x + (option_width - text_width) / 2;
+    int text_y = entry_y + get_sprite_height(text_sprite) / 2;
+
+    text_pos->x = text_x;
+    text_pos->y = text_y;
+
+    if (draw_text(lb_page->text, buffer)) {
+      printf("Error drawing lb entries\n");
+      return 1;
+    }
+
+    for (int j = 0; score_buf[j] != '\0'; j++) {
+      int digit = score_buf[j] - '0';
+      set_sprite_curr(lb_page->digits, digit);
+
+      if (draw_sprite(lb_page->digits)) {
+        printf("Error drawing lb entries score\n");
+        return 1;
+      }
+    }
+
+    // restaurar posiçao original do text
+    text_pos->x = temp_x;
+    text_pos->y = temp_y;
+  }
+
+  text_pos->x = title_x;
+  text_pos->y = title_y;
+
   return 0;
 }
 
-void (*get_lb_func(lb_page_t* lb_page))(void) {
+void (*get_lb_func(lb_page_t *lb_page))(void) {
   return lb_page->func;
 }
 
-sprite_t* get_lb_option(lb_page_t* lb_page) {
+sprite_t *get_lb_option(lb_page_t *lb_page) {
   return lb_page->option;
 }

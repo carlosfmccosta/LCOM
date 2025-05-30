@@ -181,7 +181,7 @@ void main_menu() {
 
 void leaderboard_save() {
   main_leaderboard(get_game_score(game), get_player_name(page));
-  state = LEADERBOARD;
+  state = GO_TO_LEADERBOARD;
 }
 
 void leaderboard_edit() {
@@ -365,7 +365,7 @@ int(proj_main_loop)(int argc, char *argv[]) {
         set_sprite_curr(cursor_sprite, 1);
       }
     }
-    else if (state == LEADERBOARD) {
+    else if (state == GO_TO_LEADERBOARD) {
       if (game) {
         destroy_game(game);
         game = NULL;
@@ -374,9 +374,13 @@ int(proj_main_loop)(int argc, char *argv[]) {
         destroy_menu(menu);
         menu = NULL;
       }
+      lb_page = create_lb_page(h_res, v_res, main_menu);
       if (!lb_page) {
-        lb_page = create_lb_page(h_res, v_res, main_menu);
+        printf("\x1b[0;31mError creating leaderboard.\x1b[0m\n");
+        cleanup();
+        return 1;
       }
+      state = LEADERBOARD;
     }
     else if (state == MAIN_MENU) {
       if (lb_page) {
@@ -450,6 +454,7 @@ int(proj_main_loop)(int argc, char *argv[]) {
                     return 1;
                   }
                   handle_event_lb(&dequeued_event, lb_page, cursor_sprite);
+                  printf("Event lb\n");
                 }
 
                 if (dequeued_event.k) {
