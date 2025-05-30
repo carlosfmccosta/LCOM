@@ -175,6 +175,10 @@ void exit_app() {
   state = EXIT;
 }
 
+void main_menu() {
+  state = MAIN_MENU;
+}
+
 void leaderboard_save() {
   main_leaderboard(get_game_score(game), get_player_name(page));
   state = LEADERBOARD;
@@ -299,11 +303,9 @@ int(proj_main_loop)(int argc, char *argv[]) {
         return 1;
       }
       state = IN_GAME;
-    }
-    else if (state == CONTINUE_GAME) {
+    } else if (state == CONTINUE_GAME) {
       state = IN_GAME;
-    }
-    else if (state == GO_TO_PAUSE_MENU) {
+    } else if (state == GO_TO_PAUSE_MENU) {
       if (menu) {
         destroy_menu(menu);
         menu = NULL;
@@ -321,8 +323,7 @@ int(proj_main_loop)(int argc, char *argv[]) {
         return 1;
       }
       state = PAUSE_MENU;
-    }
-    else if (state == GAME_OVER) {
+    } else if (state == GAME_OVER) {
       void (*functions[])(void) = {leaderboard_save, start_game, exit_app};
 
       const char *title_str = "Game Over";
@@ -342,6 +343,10 @@ int(proj_main_loop)(int argc, char *argv[]) {
         pos->x = cur_pos->x;
         pos->y = cur_pos->y;
         set_sprite_curr(cursor_sprite, 1);
+      }
+    } else if (state == LEADERBOARD) {
+      if (!lb_page) {
+        lb_page = create_lb_page(h_res, v_res, main_menu);
       }
     }
     else if (state == EXIT) {
