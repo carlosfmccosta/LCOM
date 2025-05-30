@@ -50,6 +50,7 @@
 #define KEY_Y 0x15
 #define KEY_Z 0x2C
 #define KEY_ENTER 0x1C
+#define KEY_BACKSPACE 0x0E
 #define ARROW_UP 0x48
 #define ARROW_DOWN 0x50
 #define FIRST_BYTE_SCANCODE 0xE0 /**< @brief first */

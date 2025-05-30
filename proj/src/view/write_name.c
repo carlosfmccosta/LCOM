@@ -69,7 +69,7 @@ write_name_t *create_write_name_page(const char *title, const char *cue, const c
 
   // Draw typed
   uint16_t temp_y = my_y + (get_sprite_height(sp) + 20) * 2;
-  uint16_t cur_pos_x = (get_hres() - get_sprite_width(page->option)) / 2;
+  uint16_t cur_pos_x = (get_hres() - get_sprite_width(page->option)) / 2 + 10;
   uint16_t cur_pos_y = temp_y + get_sprite_height(sp) / 2;
 
   //Calculate position

@@ -1,6 +1,7 @@
 1300 John
 1200 GAMER
 100 John
+0 W
 0 Q
 0 A
 0 ASDFGHJKKL
