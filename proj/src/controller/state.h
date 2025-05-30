@@ -10,6 +10,7 @@ typedef enum {
   CONTINUE_GAME,
   LEADERBOARD,
   GAME_OVER,
+  WRITE_NAME,
   EXIT
 } state_t;
 

@@ -241,7 +241,7 @@ int(proj_main_loop)(int argc, char *argv[]) {
       //const char *player_name = ...; // get the player's name
 
       //main_leaderboard(player_score, player_name);
-      state = LEADERBOARD;
+      state = WRITE_NAME;
     }
     else if (state == EXIT) {
       break;
