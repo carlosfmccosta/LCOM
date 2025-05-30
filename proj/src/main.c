@@ -27,6 +27,9 @@ queue_t *q = NULL;
 sprite_t *cursor_sprite = NULL;
 write_name_t *page = NULL;
 
+#define ANIM_DELAY 6
+unsigned int anim_delay = 0;
+
 int main(int argc, char *argv[]) {
   // sets the language of LCF messages (can be either EN-US or PT-PT)
   lcf_set_language("EN-US");
@@ -208,8 +211,8 @@ int(proj_main_loop)(int argc, char *argv[]) {
   /***********************/
   /******* CURSOR ********/
   /***********************/
-  xpm_map_t cursor_arr[2] = {cursor_xpm, cursor_xpm_2};
-  cursor_sprite = create_sprite(cursor_arr, 2, h_res / 4, v_res / 4);
+  xpm_map_t cursor_arr[3] = {cursor_xpm, cursor_xpm_2, cursor_xpm_3};
+  cursor_sprite = create_sprite(cursor_arr, 3, h_res / 4, v_res / 4);
   if (cursor_sprite == NULL) {
     destroy_menu(menu);
     delete_queue(q);
@@ -461,6 +464,23 @@ int(proj_main_loop)(int argc, char *argv[]) {
             if (draw_sprite(cursor_sprite)) {
               printf("\x1b[0;31mError drawing cursor\x1b[0m\n");
               return 1;
+            }
+            if (page) {
+              if (is_writing(page)) {
+                unsigned int curr = get_sprite_curr(cursor_sprite);
+                anim_delay++;
+                if (anim_delay >= ANIM_DELAY) {
+                  if (curr == 1) {
+                    curr = 2;
+                  }
+                  else if (curr == 2) {
+                    curr = 1;
+                  }
+
+                  anim_delay = 0;
+                }
+                set_sprite_curr(cursor_sprite, curr);
+              }
             }
             vg_copy_buffer();
           } // End of Timer interrupt

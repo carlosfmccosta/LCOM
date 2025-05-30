@@ -31,5 +31,20 @@ static const char *cursor_xpm_2[] = {
   "..        ",
   "..        "};
 
+  static const char *cursor_xpm_3[] = {
+  "10 10 2",
+  "  0",
+  ". 20",
+  "          ",
+  "          ",
+  "          ",
+  "          ",
+  "          ",
+  "          ",
+  "          ",
+  "          ",
+  "          ",
+  "          "};
+
 
 #endif //__CURSOR_H
