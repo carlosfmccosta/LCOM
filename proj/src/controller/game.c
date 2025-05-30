@@ -259,6 +259,9 @@ int timer_update_game(game_t *game, unsigned h_res, unsigned v_res, int counter)
             printf("Player hit! Health: %d\n", get_player_health(game->player));
             if (get_player_health(game->player) <= 0) {
               state = GAME_OVER;
+              secs = 0;
+              mins = 0;
+              hours = 0;
             }
           }
         }
