@@ -179,7 +179,7 @@ int timer_update_game(game_t *game, unsigned h_res, unsigned v_res, int counter)
     if (game->bullets[i] != NULL && game->bullets[i]->active) {
       for (int j = 0; j < enemies; ++j) {           // 'enemies' is the global count from enemy.c
         if (game->enemy[j] != NULL && game->enemy[j]->active) { // Check enemy[j] is not NULL
-          if (check_collision(game->bullets[i]->sprite, game->enemy[j]->sprite)) {
+          if (check_collision(game->bullets[i]->sprite, get_enemy_sprite(game->enemy[j]))) {
             game->bullets[i]->active = false;
             game->enemy[j]->active = false;
           }

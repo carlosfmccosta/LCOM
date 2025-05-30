@@ -5,33 +5,38 @@
 #include <stdbool.h>
 #include "sprite.h"
 #include "wall.h"
-#include "assets/enemy_sprite.h"
+#include "assets/enemy/walk.h"
+//#include "assets/enemy/idle.h"
+//#include "assets/enemy/shoot.h"
 
 struct enemy;
+
+typedef enum {
+    E_WALK,
+    E_SHOOT,
+    E_IDLE
+} enemy_action;
+
 typedef struct enemy { 
-    action act;
+    enemy_action act;
     sprite_t *walk;
     sprite_t *idle;
     sprite_t *shoot;
+    int direction;
     bool active;      
 } enemy_t;
 
 #define ENEMY_SPEED 5
-#define INITIAL_ENEMIES 5
+#define INITIAL_ENEMIES 1   //PARA TESTAR
 #define ADD_ENEMIES 3
 #define MAX_ENEMIES 150
 
-typedef enum {
-    A_WALK,
-    A_SHOOT,
-    A_IDLE
-} action;
 
 enemy_t* enemy_init(int16_t start_x, int16_t start_y);
 void destroy_enemy(enemy_t *enemy);
 
-void enemy_move(enemy_t *enemy, int16_t dx, int16_t dy);
-int enemy_draw(const enemy_t *enemy);
+void enemy_move(enemy_t *enemy, wall_array_t *wall_arr);
+int enemy_draw(enemy_t *enemy);
 int draw_enemy_sprite(sprite_t *sp); 
 
 void enemy_check_bounds(enemy_t *enemy, unsigned int screen_width, unsigned int screen_height);
@@ -42,7 +47,7 @@ position_t * get_enemy_pos(enemy_t *enemy);
 
 sprite_t* get_enemy_sprite(enemy_t *enemy); //TODO
 
-void set_enemy_act(enemy_t *enemy, action act);
+void set_enemy_act(enemy_t *enemy, enemy_action act);
 void set_enemy_flip_on_shoot(enemy_t *enemy, bool flip);
 
 int create_enemies(enemy_t** enemies, int start_x, int start_y, int num);
