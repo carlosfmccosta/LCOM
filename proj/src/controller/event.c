@@ -233,7 +233,7 @@ int handle_mouse_event_menu(event_t *e, menu_t *menu, sprite_t *cursor) {
     }
   }
 
-  return 0; // No click on an option, or just hover without click.
+  return 0;
 }
 
 event_t *create_empty_event() {

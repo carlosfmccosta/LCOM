@@ -17,6 +17,8 @@
 #include <controller/event.h>
 #include <queue.h>
 
+#define CURSOR_ANIM_DELAY 6
+
 // Global vars
 extern int counter;
 state_t state;
@@ -24,6 +26,7 @@ menu_t *menu = NULL;
 game_t *game = NULL;
 queue_t *q = NULL;
 sprite_t *cursor_sprite = NULL;
+unsigned int anim_delay = 0;
 
 int main(int argc, char *argv[]) {
   // sets the language of LCF messages (can be either EN-US or PT-PT)
@@ -50,49 +53,71 @@ int main(int argc, char *argv[]) {
 }
 
 int cleanup() {
-  int status = 0; // Stores info about errors
+  int status = 0; // Tracks if any cleanup step fails
 
+  printf("\x1b[34mCleanup started...\x1b[0m\n");
+
+  printf("Exiting graphics mode...\n");
   vg_exit();
 
+  printf("Unsubscribing keyboard...\n");
   if (kbd_unsubscribe_int() != 0) {
     printf("\x1b[0;31mError unsubscribing keyboard.\x1b[0m\n");
     status = 1;
   }
 
+  printf("Unsubscribing timer...\n");
   if (timer_unsubscribe_int() != 0) {
     printf("\x1b[0;31mError unsubscribing timer.\x1b[0m\n");
     status = 1;
   }
 
+  printf("Unsubscribing mouse...\n");
   if (mouse_unsubscribe_int() != 0) {
     printf("\x1b[0;31mError unsubscribing mouse.\x1b[0m\n");
     status = 1;
   }
 
+  printf("Disabling mouse data reporting...\n");
   if (mouse_disable_data_reporting() != 0) {
     printf("\x1b[0;31mError disabling mouse.\x1b[0m\n");
     status = 1;
   }
 
-  destroy_game(game);
+  if (game) {
+    printf("Destroying game...\n");
+    destroy_game(game);
+    game = NULL;
+  }
 
-  while (is_not_empty_queue(q)) {
-    event_t event_data;
-    if (get_queue(q, &event_data) == 0) {
-      if (event_data.k) {
-        free(event_data.k);
-      }
-      if (event_data.pack) {
-        free(event_data.pack);
+  if (q) {
+    printf("Clearing event queue...\n");
+    while (is_not_empty_queue(q)) {
+      event_t event_data;
+      if (get_queue(q, &event_data) == 0) {
+        if (event_data.k) {
+          free(event_data.k);
+          event_data.k = NULL;
+        }
+        if (event_data.pack) {
+          free(event_data.pack);
+          event_data.pack = NULL;
+        }
       }
     }
+
+    printf("Deleting event queue...\n");
+    delete_queue(q);
+    q = NULL;
   }
-  delete_queue(q);
 
   if (cursor_sprite) {
+    printf("Destroying cursor sprite...\n");
     destroy_sprite(cursor_sprite);
+    cursor_sprite = NULL;
   }
 
+  printf("Cleanup complete with status: %d\n", status);
   return status;
 }
 
@@ -147,8 +172,8 @@ int(proj_main_loop)(int argc, char *argv[]) {
   /***********************/
   /******* CURSOR ********/
   /***********************/
-  xpm_map_t cursor_arr[1] = {cursor_xpm};
-  cursor_sprite = create_sprite(cursor_arr, 1, h_res / 4, v_res / 4);
+  xpm_map_t cursor_arr[2] = {cursor_xpm, cursor_xpm_2};
+  cursor_sprite = create_sprite(cursor_arr, 2, h_res / 4, v_res / 4);
   if (cursor_sprite == NULL) {
     destroy_menu(menu);
     delete_queue(q);
@@ -179,7 +204,7 @@ int(proj_main_loop)(int argc, char *argv[]) {
   k.bytes[1] = 0;
   uint8_t current_scancode_byte = 0;
   if (kbd_subscribe_int(&bit_no_kbd) != 0) {
-    // cleanup();
+    cleanup();
     printf("\x1b[0;31mError subscribing keyboard\x1b[0m\n");
     return 1;
   }
@@ -188,13 +213,13 @@ int(proj_main_loop)(int argc, char *argv[]) {
   uint8_t bit_no_mouse = 3;
   unsigned int prev_btn = 0;
   if (mouse_nable_data_reporting() != 0) {
-    // cleanup();
+    cleanup();
     printf("\x1b[0;31mError failed to enable mouse data reporting.\x1b[0m\n");
     return 1;
   }
   int irq_set_m = BIT(bit_no_mouse);
   if (mouse_subscribe_int(&bit_no_mouse)) {
-    // cleanup();
+    cleanup();
     printf("\x1b[0;31mError subscribing mouse.\x1b[0m\n");
     return 1;
   }
@@ -230,17 +255,17 @@ int(proj_main_loop)(int argc, char *argv[]) {
       menu = create_menu(title_str, options, functions, size, h_res, v_res);
       if (!menu) {
         printf("\x1b[0;31mError creating menu.\x1b[0m\n");
-        vg_exit();
+        cleanup();
         return 1;
       }
       state = PAUSE_MENU;
     }
     else if (state == GAME_OVER) {
-      //TODO
-      //int player_score = ...;        // get the final score
-      //const char *player_name = ...; // get the player's name
+      // TODO
+      // int player_score = ...;        // get the final score
+      // const char *player_name = ...; // get the player's name
 
-      //main_leaderboard(player_score, player_name);
+      // main_leaderboard(player_score, player_name);
       state = WRITE_NAME;
     }
     else if (state == EXIT) {
@@ -249,7 +274,7 @@ int(proj_main_loop)(int argc, char *argv[]) {
     //========================================================
 
     if (r != 0) {
-      printf("\x1b[34mdriver_receive failed with: %d\x1b[0m", r);
+      printf("\x1b[34mdriver_receive failed with: %d\n\x1b[0m", r);
       continue;
     }
 
@@ -326,18 +351,21 @@ int(proj_main_loop)(int argc, char *argv[]) {
             switch (state) {
               case IN_GAME:
                 if (draw_game(game)) {
+                  printf("\x1b[0;31mError drawing game\x1b[0m\n");
                   cleanup();
                   return 1;
                 }
                 break;
               case MAIN_MENU:
                 if (draw_menu(menu)) {
+                  printf("\x1b[0;31mError drawing menu\x1b[0m\n");
                   cleanup();
                   return 1;
                 }
                 break;
               case PAUSE_MENU:
                 if (draw_menu(menu)) {
+                  printf("\x1b[0;31mError drawing pause menu\x1b[0m\n");
                   cleanup();
                   return 1;
                 }
@@ -349,10 +377,21 @@ int(proj_main_loop)(int argc, char *argv[]) {
                 break;
             }
 
-            if (draw_sprite(cursor_sprite)) {
-              printf("\x1b[0;31mError drawing cursor\x1b[0m\n");
-              return 1;
+            anim_delay++;
+            if (anim_delay < CURSOR_ANIM_DELAY) {
+              if (draw_sprite(cursor_sprite)) {
+                printf("\x1b[0;31mError drawing cursor\x1b[0m\n");
+                return 1;
+              }
             }
+            else {
+              if (draw_sprite_animate(cursor_sprite)) {
+                printf("\x1b[0;31mError drawing cursor\x1b[0m\n");
+                return 1;
+              }
+              anim_delay = 0;
+            }
+
             vg_copy_buffer();
           } // End of Timer interrupt
 
