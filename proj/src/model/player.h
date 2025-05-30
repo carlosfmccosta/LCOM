@@ -11,7 +11,7 @@
 struct player;
 typedef struct player player_t;
 
-#define PLAYER_SPEED 5
+#define PLAYER_SPEED 8
 #define MAX_BULLETS 50
 #define MAX_AMMO_IN_MAGAZINE 3
 

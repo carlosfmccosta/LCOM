@@ -7,7 +7,9 @@
 #include "position.h"
 #include "assets/bullet_asset.h"
 
-#define BULLET_SPEED 5 
+#define BULLET_SPEED_PLAYER 5 
+
+#define BULLET_SPEED_ENEMY 2
 
 typedef struct {
   sprite_t *sprite;
