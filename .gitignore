@@ -1,0 +1,4 @@
+*.o
+**/output.txt
+**/trace.txt
+/proj/src/proj

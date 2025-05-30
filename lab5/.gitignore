@@ -1,0 +1,3 @@
+keyboard.o lab5.o utils.o video_gr.o
+output.txt trace.txt
+lab5
