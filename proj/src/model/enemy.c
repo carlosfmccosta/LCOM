@@ -6,48 +6,47 @@ unsigned int e_delay = 0;
 int enemies = 0;
 
 enemy_t* enemy_init(int16_t start_x, int16_t start_y) {
-    xpm_map_t walk_xpm[10] = {e_walk1, e_walk2, e_walk3, e_walk4, e_walk5, e_walk6, e_walk7, e_walk8, e_walk9, e_walk10};
+  xpm_map_t walk_xpm[10] = {e_walk1, e_walk2, e_walk3, e_walk4, e_walk5, e_walk6, e_walk7, e_walk8, e_walk9, e_walk10};
 
-    sprite_t *walk = create_sprite(walk_xpm, 10, start_x, start_y);
-    if (walk == NULL) { /* Error Creating Sprite */
-        return NULL;
-    }
+  sprite_t *walk = create_sprite(walk_xpm, 10, start_x, start_y);
+  if (walk == NULL) { /* Error Creating Sprite */
+      return NULL;
+  }
 
-    // Create Idle
-    //SOLUÇAO TEMPORARIA:
-    xpm_map_t idle_xpm[6] = {e_idle1, e_idle2, e_idle3, e_idle4, e_idle5, e_idle6}; 
-    sprite_t *idle = create_sprite(idle_xpm, 6, start_x, start_y);
-    if (idle == NULL) {
-        free(walk);
-        return NULL;
-    }
+  // Create Idle
+  xpm_map_t idle_xpm[6] = {e_idle1, e_idle2, e_idle3, e_idle4, e_idle5, e_idle6}; 
+  sprite_t *idle = create_sprite(idle_xpm, 6, start_x, start_y);
+  if (idle == NULL) {
+      free(walk);
+      return NULL;
+  }
 
-    xpm_map_t shoot_xpm[4] = {e_shoot1, e_shoot2, e_shoot3, e_shoot4};
-    sprite_t *shoot = create_sprite(shoot_xpm, 4, start_x, start_y);
-    if (idle == NULL) {
-        free(walk);
-        free(idle);
-        return NULL;
-    }
+  xpm_map_t shoot_xpm[4] = {e_shoot1, e_shoot2, e_shoot3, e_shoot4};
+  sprite_t *shoot = create_sprite(shoot_xpm, 4, start_x, start_y);
+  if (idle == NULL) {
+      free(walk);
+      free(idle);
+      return NULL;
+  }
 
-    enemy_t *enemy = (enemy_t*) malloc(sizeof(enemy_t));
-    if (enemy == NULL) { /* Error Creating enemy */ 
-        free(walk);
-        free(idle);
-        free(shoot);
-        return NULL;
-    }
+  enemy_t *enemy = (enemy_t*) malloc(sizeof(enemy_t));
+  if (enemy == NULL) { /* Error Creating enemy */ 
+      free(walk);
+      free(idle);
+      free(shoot);
+      return NULL;
+  }
 
-    enemy->active = true;
-    enemy->walk = walk;
-    enemy->idle = idle;
-    enemy->shoot = shoot;
-    enemy->act = E_SHOOT;
-    enemy->direction = 0; // Start moving left
+  enemy->active = true;
+  enemy->walk = walk;
+  enemy->idle = idle;
+  enemy->shoot = shoot;
+  enemy->act = E_IDLE; // Start in idle state
+  enemy->direction = 0; // Start moving left
 
-    enemy->shoot_cooldown_timer = ENEMY_SHOOT_COOLDOWN_BASE_TICKS + (rand() % (ENEMY_SHOOT_COOLDOWN_RANDOM_TICKS * 2)) - ENEMY_SHOOT_COOLDOWN_RANDOM_TICKS;
-    if (enemy->shoot_cooldown_timer < 30) enemy->shoot_cooldown_timer = 30;
-    return enemy;
+  enemy->shoot_cooldown_timer = ENEMY_SHOOT_COOLDOWN_BASE_TICKS + (rand() % (ENEMY_SHOOT_COOLDOWN_RANDOM_TICKS * 2)) - ENEMY_SHOOT_COOLDOWN_RANDOM_TICKS;
+  if (enemy->shoot_cooldown_timer < 30) enemy->shoot_cooldown_timer = 30;
+  return enemy;
 }
 
 void destroy_enemy(enemy_t *enemy) {
@@ -60,6 +59,7 @@ void destroy_enemy(enemy_t *enemy) {
 }
 
 void enemy_move(enemy_t *enemy, wall_array_t *wall_arr) {
+    set_enemy_act(enemy, E_WALK);
     int rd_x=0,rd_y=0;
     switch (enemy->direction)
     {
@@ -96,14 +96,16 @@ void enemy_move(enemy_t *enemy, wall_array_t *wall_arr) {
   pos->x += (int16_t)rd_x;
   pos->y += (int16_t)rd_y;
 
-    int dx = 0, dy = 0;
-    if (collides_with_any_wall(get_enemy_sprite(enemy), wall_arr, &dx, &dy)) {
-        pos->x = pos->x - dx;
-        pos->y = pos->y - dy;
-        enemy->direction=enemy->direction+1;
-        if(enemy->direction>3) enemy->direction=0;
-        enemy_move(enemy,wall_arr);
-    }
+  set_enemy_pos(enemy, pos->x, pos->y);
+
+  int dx = 0, dy = 0;
+  if (collides_with_any_wall(get_enemy_sprite(enemy), wall_arr, &dx, &dy)) {
+      pos->x = pos->x - dx;
+      pos->y = pos->y - dy;
+      enemy->direction=enemy->direction+1;
+      if(enemy->direction>3) enemy->direction=0;
+      enemy_move(enemy,wall_arr);
+  }
 }
 
 int enemy_draw(enemy_t *enemy) {

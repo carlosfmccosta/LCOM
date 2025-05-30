@@ -144,6 +144,7 @@ int timer_update_game(game_t *game, unsigned h_res, unsigned v_res, int counter)
   // --- END RELOAD TIMER LOGIC ---
   for (int i = 0; i < enemies; ++i) {
     if (game->enemy[i] != NULL && game->enemy[i]->active) {
+      set_enemy_act(game->enemy[i], E_IDLE);
       enemy_t *current_enemy = game->enemy[i];
       current_enemy->shoot_cooldown_timer--;
 
@@ -177,6 +178,12 @@ int timer_update_game(game_t *game, unsigned h_res, unsigned v_res, int counter)
             enemy_shoot_x, enemy_shoot_y,
             player_target_x, player_target_y,
             false);
+          if (enemy_shoot_x < player_target_x) {
+              set_enemy_flip_on_shoot(current_enemy, false); // Face right
+          } else {
+              set_enemy_flip_on_shoot(current_enemy, true);  // Face left
+          }
+          set_enemy_act(current_enemy, E_SHOOT);
           if (game->bullets[bullet_slot] == NULL) {
             printf("\x1b[0;31mFailed to create enemy bullet\x1b[0m\n");
           }
