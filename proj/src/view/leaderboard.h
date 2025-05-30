@@ -12,7 +12,7 @@ typedef struct {
     char* name;
 }leaderboard_t;
 
-leaderboard_t entries[MAX_TOP];
+leaderboard_t entries[MAX_TOP+1];
 
 int get_info_lb(const char* filename, leaderboard_t* entries);
 void update_lb(int score, const char* name);

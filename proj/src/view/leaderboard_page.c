@@ -1,6 +1,6 @@
 #include "leaderboard_page.h"
 
-extern leaderboard_t entries[MAX_TOP];
+extern leaderboard_t entries[MAX_TOP+1];
 extern int num_players;
 
 struct lb_page {
@@ -36,7 +36,7 @@ lb_page_t *create_lb_page(unsigned int h_res, unsigned int v_res, void (*func)(v
     free(lb_page);
     return NULL;
   }
-  lb_page->title_pos->x = (h_res - (char_width + (char_width / 2) * 11)) / 2;
+  lb_page->title_pos->x = (h_res - (char_width * 22)) / 2;
   lb_page->title_pos->y = v_res / 8;
 
   // Create sprite for option
@@ -124,7 +124,7 @@ int draw_leaderboard(lb_page_t *lb_page) {
   }
 
   unsigned int char_width = get_sprite_width(text_sprite);
-  int text_x = opt_pos->x + (option_width / 2 - 2 * (char_width + char_width / 2));
+  int text_x = opt_pos->x + (option_width / 2 - 2 * (char_width * 2));
   int text_y = opt_pos->y + get_sprite_height(text_sprite) / 2;
 
   int temp_x = text_pos->x;
@@ -149,7 +149,7 @@ int draw_leaderboard(lb_page_t *lb_page) {
     sprintf(score_buf, "%d", entries[i].points);
 
     // Draw the text
-    int text_x = 0;
+    int text_x = 450;
     int text_y = entry_y + get_sprite_height(text_sprite) / 2;
 
     text_pos->x = text_x;

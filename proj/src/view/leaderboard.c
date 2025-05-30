@@ -35,25 +35,19 @@ int compare_desc(const void *a, const void *b) {
 }
 
 void update_lb(int score, const char *name) {
-  if (num_players == MAX_TOP) {
-    if (score <= entries[num_players - 1].points) {
-      return;
-    }
-    else {
-      free(entries[num_players - 1].name);
-      entries[num_players - 1].points = score;
-      entries[num_players - 1].name = malloc(strlen(name) + 1);
-      strcpy(entries[num_players - 1].name, name);
-    }
-  }
-  else {
     entries[num_players].points = score;
     entries[num_players].name = malloc(strlen(name) + 1);
     strcpy(entries[num_players].name, name);
     num_players++;
-  }
 
+  // Sort all entries in descending order
   qsort(entries, num_players, sizeof(leaderboard_t), compare_desc);
+
+  // Trim
+  if (num_players > MAX_TOP) {
+    free(entries[MAX_TOP].name);
+    num_players = MAX_TOP;
+  }
 }
 
 void save_lb(const char *filename) {
