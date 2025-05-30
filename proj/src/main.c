@@ -245,9 +245,11 @@ int(proj_main_loop)(int argc, char *argv[]) {
     if (state == START_GAME) {
       if (menu) {
         destroy_menu(menu);
+        menu = NULL;
       }
       if (game) {
         destroy_game(game);
+        game = NULL;
       }
       // Create game
       game = create_game(v_res, h_res);
@@ -264,6 +266,7 @@ int(proj_main_loop)(int argc, char *argv[]) {
     else if (state == GO_TO_PAUSE_MENU) {
       if (menu) {
         destroy_menu(menu);
+        menu = NULL;
       }
       void (*functions[])(void) = {continue_game, start_game, exit_app};
 

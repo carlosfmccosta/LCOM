@@ -24,7 +24,6 @@ void destroy_text(text_t* text) {
     if (text->sp) {
       destroy_sprite(text->sp);
     }
-
     free(text);
   }
 }
