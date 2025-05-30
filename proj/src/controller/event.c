@@ -2,11 +2,12 @@
 
 extern int reload_timer_ticks;
 extern state_t state;
+extern int enemies;
 
 int handle_event_game(event_t *e, game_t *game, sprite_t *cursor) {
   // Write logic to handle event
   if (e->type == EVENT_KEYBOARD) {
-    handle_keyboard_event_game(e, get_game_player(game), get_game_wall_arr(game));
+    handle_keyboard_event_game(e, get_game_player(game), get_game_wall_arr(game), get_game_enemies(game));
   }
   else if (e->type == EVENT_MOUSE) {
     handle_mouse_event_game(e, get_game_player(game), cursor, get_game_bullets(game));
@@ -25,7 +26,7 @@ int handle_event_menu(event_t *e, menu_t *menu, sprite_t *cursor) {
   return 0;
 }
 
-int handle_keyboard_event_game(event_t *e, player_t *player, wall_array_t wall_arr) {
+int handle_keyboard_event_game(event_t *e, player_t *player, wall_array_t wall_arr, enemy_t **enemies_arr) {
   uint8_t final_byte = e->k->size == 2 ? e->k->bytes[1] : e->k->bytes[0];
   if (final_byte == ESC_KEY) {
     state = GO_TO_PAUSE_MENU;
@@ -55,11 +56,22 @@ int handle_keyboard_event_game(event_t *e, player_t *player, wall_array_t wall_a
   }
 
   if (dx != 0 || dy != 0) {
+    int prev_x = get_player_pos(player)->x;
+    int prev_y = get_player_pos(player)->y;
+
     player_move(player, dx, dy);
     player_check_bounds(player, get_hres(), get_vres());
     int dx = 0, dy = 0;
     if (collides_with_any_wall(get_player_sprite(player), &wall_arr, &dx, &dy)) {
       set_player_pos(player, get_player_pos(player)->x - dx, get_player_pos(player)->y - dy);
+    }
+    for (int i = 0; i < enemies; ++i) {
+      if (enemies_arr[i] && enemies_arr[i]->active) {
+        if (check_collision(get_player_sprite(player), get_enemy_sprite(enemies_arr[i]))) {
+          set_player_pos(player, prev_x, prev_y);
+          break;
+        }
+      }
     }
   }
   else { // No Move/Invalid Press

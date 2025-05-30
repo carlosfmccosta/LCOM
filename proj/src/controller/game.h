@@ -27,4 +27,5 @@ player_t *get_game_player(game_t *game);
 wall_array_t get_game_wall_arr(game_t *game);
 bullet_t ** get_game_bullets(game_t * game);
 unsigned int get_game_score(game_t* game);
+enemy_t **get_game_enemies(game_t *game);
 #endif

@@ -29,7 +29,7 @@ event_t *new_keyboard_event(struct key * k);
 event_t *create_empty_event();
 
 int handle_event_game(event_t * e, game_t *game,  sprite_t *cursor);
-int handle_keyboard_event_game(event_t * e, player_t * player, wall_array_t wall_arr);
+int handle_keyboard_event_game(event_t * e, player_t * player, wall_array_t wall_arr, enemy_t ** enemies_arr);
 int handle_mouse_event_game(event_t * e, player_t * player, sprite_t * cursor, bullet_t* bullets[]);
 
 int handle_event_menu(event_t * e, menu_t *menu, sprite_t *cursor);
