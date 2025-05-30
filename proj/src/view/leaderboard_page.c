@@ -66,8 +66,8 @@ lb_page_t *create_lb_page(unsigned int h_res, unsigned int v_res, void (*func)(v
 
   lb_page->func = func;
 
-  //Load entries
-  if(get_info_lb("/home/lcom/labs/proj/src/assets/leaderboard.txt", entries)) {
+  // Load entries
+  if (get_info_lb("/home/lcom/labs/proj/src/assets/leaderboard.txt", entries)) {
     destroy_lb_page(lb_page);
     return NULL;
   }
@@ -134,9 +134,10 @@ int draw_leaderboard(lb_page_t *lb_page) {
   text_pos->y = text_y;
 
   if (draw_text(lb_page->text, "BACK")) {
-    printf("Error drawing option text\n");
     return 1;
   }
+
+  position_t *digit_pos = get_sprite_pos(lb_page->digits);
 
   for (int i = 0; i < num_players; i++) {
     int entry_y = title_y + (i + 1) * (char_height + 10);
@@ -155,7 +156,6 @@ int draw_leaderboard(lb_page_t *lb_page) {
     text_pos->y = text_y;
 
     if (draw_text(lb_page->text, buffer)) {
-      printf("Error drawing lb entries\n");
       return 1;
     }
 
@@ -163,8 +163,10 @@ int draw_leaderboard(lb_page_t *lb_page) {
       int digit = score_buf[j] - '0';
       set_sprite_curr(lb_page->digits, digit);
 
+      digit_pos->x = text_x + 200 + j * get_sprite_width(lb_page->digits);
+      digit_pos->y = entry_y;
+
       if (draw_sprite(lb_page->digits)) {
-        printf("Error drawing lb entries score\n");
         return 1;
       }
     }
