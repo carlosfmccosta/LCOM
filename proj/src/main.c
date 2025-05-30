@@ -132,6 +132,26 @@ int cleanup() {
   return status;
 }
 
+void move_cursor(unsigned h_res, unsigned v_res, struct packet current_mouse_pack) {
+  position_t *cursor_pos = get_sprite_pos(cursor_sprite);
+
+  // Update cursor position
+  cursor_pos->x += current_mouse_pack.delta_x;
+  cursor_pos->y -= current_mouse_pack.delta_y;
+
+  // Cursor boundary checks
+  uint16_t c_width = get_sprite_width(cursor_sprite);
+  uint16_t c_height = get_sprite_height(cursor_sprite);
+  if (cursor_pos->x < 0)
+    cursor_pos->x = 0;
+  if (cursor_pos->y < 0)
+    cursor_pos->y = 0;
+  if ((unsigned) cursor_pos->x + c_width > h_res)
+    cursor_pos->x = h_res - c_width;
+  if ((unsigned) cursor_pos->y + c_height > v_res)
+    cursor_pos->y = v_res - c_height;
+}
+
 void start_game() {
   state = START_GAME;
 }
@@ -188,8 +208,8 @@ int(proj_main_loop)(int argc, char *argv[]) {
   /***********************/
   /******* CURSOR ********/
   /***********************/
-  xpm_map_t cursor_arr[1] = {cursor_xpm};
-  cursor_sprite = create_sprite(cursor_arr, 1, h_res / 4, v_res / 4);
+  xpm_map_t cursor_arr[2] = {cursor_xpm, cursor_xpm_2};
+  cursor_sprite = create_sprite(cursor_arr, 2, h_res / 4, v_res / 4);
   if (cursor_sprite == NULL) {
     destroy_menu(menu);
     delete_queue(q);
@@ -356,6 +376,15 @@ int(proj_main_loop)(int argc, char *argv[]) {
                   }
                   handle_event_menu(&dequeued_event, menu, cursor_sprite);
                 }
+                else if (state == WRITE_NAME) {
+                  if (!page) {
+                    printf("\x1b[0;31mIn page but no page found\x1b[0m\n");
+                    cleanup();
+                    return 1;
+                  }
+                  handle_event_page(&dequeued_event, page, cursor_sprite);
+                }
+
                 if (dequeued_event.k) {
                   free(dequeued_event.k);
                 }
@@ -415,6 +444,16 @@ int(proj_main_loop)(int argc, char *argv[]) {
                   printf("\x1b[0;31mError drawing write name page\x1b[0m\n");
                   cleanup();
                   return 1;
+                }
+                // Set cursor properly!
+                if (page) {
+                  if (is_writing(page)) {
+                    position_t *cur_pos = get_page_cur_pos(page);
+                    position_t *pos = get_sprite_pos(cursor_sprite);
+                    pos->x = cur_pos->x;
+                    pos->y = cur_pos->y;
+                    set_sprite_curr(cursor_sprite, 1);
+                  }
                 }
                 break;
               default:
@@ -486,23 +525,14 @@ int(proj_main_loop)(int argc, char *argv[]) {
               struct packet current_mouse_pack = get_mouse_packet();
               num_byte = 0; // Reset for next packet
 
-              position_t *cursor_pos = get_sprite_pos(cursor_sprite);
-
-              // Update cursor position
-              cursor_pos->x += current_mouse_pack.delta_x;
-              cursor_pos->y -= current_mouse_pack.delta_y;
-
-              // Cursor boundary checks
-              uint16_t c_width = get_sprite_width(cursor_sprite);
-              uint16_t c_height = get_sprite_height(cursor_sprite);
-              if (cursor_pos->x < 0)
-                cursor_pos->x = 0;
-              if (cursor_pos->y < 0)
-                cursor_pos->y = 0;
-              if ((unsigned) cursor_pos->x + c_width > h_res)
-                cursor_pos->x = h_res - c_width;
-              if ((unsigned) cursor_pos->y + c_height > v_res)
-                cursor_pos->y = v_res - c_height;
+              if (page) {
+                if (!is_writing(page)) {
+                  move_cursor(h_res, v_res, current_mouse_pack);
+                }
+              }
+              else {
+                move_cursor(h_res, v_res, current_mouse_pack);
+              }
 
               // Queue mouse event (if needed for other things)
               event_t *e = new_mouse_event(&current_mouse_pack, prev_btn);

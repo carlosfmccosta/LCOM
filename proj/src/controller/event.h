@@ -9,6 +9,7 @@
 #include "game.h"
 #include "view/menu.h"
 #include "controller/state.h"
+#include "view/write_name.h"
 
 typedef enum {
     EVENT_KEYBOARD,
@@ -33,5 +34,9 @@ int handle_mouse_event_game(event_t * e, player_t * player, sprite_t * cursor, b
 int handle_event_menu(event_t * e, menu_t *menu, sprite_t *cursor);
 int handle_keyboard_event_menu(event_t * e, menu_t *menu);
 int handle_mouse_event_menu(event_t * e, menu_t *menu, sprite_t * cursor);
+
+int handle_event_page(event_t * e, write_name_t *page, sprite_t *cursor);
+int handle_keyboard_event_page(event_t * e, write_name_t *page, sprite_t *cursor);
+int handle_mouse_event_page(event_t * e, write_name_t *page, sprite_t * cursor);
 
 #endif //__EVENT_H

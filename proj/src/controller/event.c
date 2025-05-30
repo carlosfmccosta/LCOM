@@ -129,22 +129,23 @@ int handle_mouse_event_game(event_t *e, player_t *player, sprite_t *cursor, bull
 int handle_keyboard_event_menu(event_t *e, menu_t *menu) {
   unsigned int opt = get_menu_opt(menu);
 
-
-  if (e->k->size == 2 && e->k->bytes[0] == FIRST_BYTE_SCANCODE) { //Handle extended keys
+  if (e->k->size == 2 && e->k->bytes[0] == FIRST_BYTE_SCANCODE) { // Handle extended keys
     uint8_t key_code = e->k->bytes[1];
 
     switch (key_code) {
       case ARROW_UP:
         if (opt > 0) {
           opt--;
-        } else {
+        }
+        else {
           opt = get_menu_size(menu) - 1;
         }
         break;
       case ARROW_DOWN:
         if (opt < get_menu_size(menu) - 1) {
           opt++;
-        } else {
+        }
+        else {
           opt = 0;
         }
         break;
@@ -152,21 +153,23 @@ int handle_keyboard_event_menu(event_t *e, menu_t *menu) {
         break;
     }
   }
-  else if (e->k->size == 1) { //Regular keys
+  else if (e->k->size == 1) { // Regular keys
     uint8_t key_code = e->k->bytes[0];
 
     switch (key_code) {
       case KEY_W:
         if (opt > 0) {
           opt--;
-        } else {
+        }
+        else {
           opt = get_menu_size(menu) - 1;
         }
         break;
       case KEY_S:
         if (opt < get_menu_size(menu) - 1) {
           opt++;
-        } else {
+        }
+        else {
           opt = 0;
         }
         break;
@@ -187,20 +190,20 @@ int handle_mouse_event_menu(event_t *e, menu_t *menu, sprite_t *cursor) {
     return 1;
   }
 
-  position_t* cursor_pos = get_sprite_pos(cursor);
+  position_t *cursor_pos = get_sprite_pos(cursor);
   uint16_t cursor_x = cursor_pos->x;
   uint16_t cursor_y = cursor_pos->y;
 
-  sprite_t* option_bg_sprite = get_menu_option(menu); 
+  sprite_t *option_bg_sprite = get_menu_option(menu);
   int item_clickable_width = get_sprite_width(option_bg_sprite);
-  int item_clickable_height = get_sprite_height(option_bg_sprite); 
+  int item_clickable_height = get_sprite_height(option_bg_sprite);
 
-  int options_common_x_start = get_menu_x_pos(menu); 
+  int options_common_x_start = get_menu_x_pos(menu);
   uint16_t title_screen_y = get_menu_title_y(menu);
-  uint16_t vertical_pitch = get_menu_opt_vertical_offset(menu); 
+  uint16_t vertical_pitch = get_menu_opt_vertical_offset(menu);
 
   bool lb_is_currently_pressed = e->pack->lb;
-  bool lb_was_previously_pressed = (e->prev_mouse_btn == 2); 
+  bool lb_was_previously_pressed = (e->prev_mouse_btn == 2);
   bool is_new_left_click = lb_is_currently_pressed && !lb_was_previously_pressed;
 
   for (unsigned int i = 0; i < get_menu_size(menu); ++i) {
@@ -208,26 +211,327 @@ int handle_mouse_event_menu(event_t *e, menu_t *menu, sprite_t *cursor) {
     int current_option_y_start = title_screen_y + (i + 1) * vertical_pitch;
 
     bool cursor_is_over_option =
-    (cursor_x >= current_option_x_start &&
-     cursor_x < current_option_x_start + item_clickable_width &&
-     cursor_y >= current_option_y_start &&
-     cursor_y < current_option_y_start + item_clickable_height);
+      (cursor_x >= current_option_x_start &&
+       cursor_x < current_option_x_start + item_clickable_width &&
+       cursor_y >= current_option_y_start &&
+       cursor_y < current_option_y_start + item_clickable_height);
 
     if (cursor_is_over_option) {
-      
-      set_menu_opt(menu, i); 
+
+      set_menu_opt(menu, i);
 
       if (is_new_left_click) {
-        
+
         void (*callback_func)(void) = get_menu_callback(menu, i);
-        if (callback_func) { 
-            callback_func();
+        if (callback_func) {
+          callback_func();
         }
-        return 0; 
+        return 0;
       }
     }
   }
 
+  return 0;
+}
+
+int handle_event_page(event_t *e, write_name_t *page, sprite_t *cursor) {
+  // Write logic to handle event
+  if (e->type == EVENT_KEYBOARD) {
+    handle_keyboard_event_page(e, page, cursor);
+  }
+  else if (e->type == EVENT_MOUSE) {
+    handle_mouse_event_page(e, page, cursor);
+  }
+  return 0;
+}
+
+int handle_keyboard_event_page(event_t *e, write_name_t *page, sprite_t *cursor) {
+  bool writing = is_writing(page);
+  unsigned int name_len = get_name_lenght(page);
+  char* name = get_player_name(page);
+
+  printf("Before insert: name_len=%u, name=%s\n", name_len, name);
+
+  if (writing) {
+    if (e->k->size == 1) { // Regular keys
+      uint8_t key_code = e->k->bytes[0];
+
+      switch (key_code) {
+        case KEY_A:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'A';
+            name_len++;
+          }
+          break;
+        case KEY_B:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'B';
+            name_len++;
+          }
+          break;
+        case KEY_C:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'C';
+            name_len++;
+          }
+          break;
+        case KEY_D:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'D';
+            name_len++;
+          }
+          break;
+        case KEY_E:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'E';
+            name_len++;
+          }
+          break;
+        case KEY_F:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'F';
+            name_len++;
+          }
+          break;
+        case KEY_G:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'G';
+            name_len++;
+          }
+          break;
+        case KEY_H:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'H';
+            name_len++;
+          }
+          break;
+        case KEY_I:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'I';
+            name_len++;
+          }
+          break;
+        case KEY_J:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'J';
+            name_len++;
+          }
+          break;
+        case KEY_K:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'K';
+            name_len++;
+          }
+          break;
+        case KEY_L:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'L';
+            name_len++;
+          }
+          break;
+        case KEY_M:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'M';
+            name_len++;
+          }
+          break;
+        case KEY_N:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'N';
+            name_len++;
+          }
+          break;
+        case KEY_O:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'O';
+            name_len++;
+          }
+          break;
+        case KEY_P:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'P';
+            name_len++;
+          }
+          break;
+        case KEY_Q:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'Q';
+            name_len++;
+          }
+          break;
+        case KEY_R:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'R';
+            name_len++;
+          }
+          break;
+        case KEY_S:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'S';
+            name_len++;
+          }
+          break;
+        case KEY_T:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'T';
+            name_len++;
+          }
+          break;
+        case KEY_U:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'U';
+            name_len++;
+          }
+          break;
+        case KEY_V:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'V';
+            name_len++;
+          }
+          break;
+        case KEY_W:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'W';
+            name_len++;
+          }
+          break;
+        case KEY_X:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'X';
+            name_len++;
+          }
+          break;
+        case KEY_Y:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'Y';
+            name_len++;
+          }
+          break;
+        case KEY_Z:
+          if (name_len < MAX_NAME_CHARS){
+            name[name_len] = 'Z';
+            name_len++;
+          }
+          break;
+        case KEY_ENTER:
+          name[name_len] = '\0';
+          set_page_writing(page, false);
+          set_sprite_curr(cursor, 0);
+          set_page_opt(page, 0);
+          break;
+        default:
+          break;
+      }
+      set_name_lenght(page, name_len);
+    }
+
+    printf("After insert: name_len=%u, name=%s\n", name_len, name);
+  } else {
+    int opt = get_page_opt(page);
+
+    if (e->k->size == 2 && e->k->bytes[0] == FIRST_BYTE_SCANCODE) { // Handle extended keys
+      uint8_t key_code = e->k->bytes[1];
+
+      switch (key_code) {
+        case ARROW_UP:
+          if (opt > 0) {
+            opt--;
+          }
+          else {
+            opt = (int) (get_page_size(page) - 1);
+          }
+          break;
+        case ARROW_DOWN:
+          if (opt < (int) (get_page_size(page) - 1)) {
+            opt++;
+          }
+          else {
+            opt = 0;
+          }
+          break;
+        default:
+          break;
+      }
+    }
+    else if (e->k->size == 1) { // Regular keys
+      uint8_t key_code = e->k->bytes[0];
+
+      switch (key_code) {
+        case KEY_W:
+          if (opt > 0) {
+            opt--;
+          }
+          else {
+            opt = (int) (get_page_size(page) - 1);
+          }
+          break;
+        case KEY_S:
+          if (opt < (int) (get_page_size(page) - 1)) {
+            opt++;
+          }
+          else {
+            opt = 0;
+          }
+          break;
+        case KEY_ENTER:
+          get_page_callback(page, opt)();
+          break;
+        default:
+          break;
+      }
+    }
+
+    set_page_opt(page, opt);
+  }
+  return 0;
+}
+
+int handle_mouse_event_page(event_t *e, write_name_t *page, sprite_t *cursor) {
+  bool writing = is_writing(page);
+  if (writing) {
+    // DO NOTHING
+  }
+  else {
+    position_t *cursor_pos = get_sprite_pos(cursor);
+    uint16_t cursor_x = cursor_pos->x;
+    uint16_t cursor_y = cursor_pos->y;
+
+    sprite_t *option_bg_sprite = get_page_option(page);
+    position_t *pos = get_sprite_pos(option_bg_sprite);
+    int item_clickable_width = get_sprite_width(option_bg_sprite);
+    int item_clickable_height = get_sprite_height(option_bg_sprite);
+
+    int options_common_x_start = pos->x;
+    uint16_t title_screen_y = get_page_title_y(page);
+    uint16_t vertical_pitch = 10;
+
+    bool lb_is_currently_pressed = e->pack->lb;
+    bool lb_was_previously_pressed = (e->prev_mouse_btn == 2);
+    bool is_new_left_click = lb_is_currently_pressed && !lb_was_previously_pressed;
+
+    for (unsigned int i = 0; i < get_page_size(page); ++i) {
+      int current_option_x_start = options_common_x_start;
+      int current_option_y_start = title_screen_y + (i + 1) * vertical_pitch;
+
+      bool cursor_is_over_option =
+        (cursor_x >= current_option_x_start &&
+         cursor_x < current_option_x_start + item_clickable_width &&
+         cursor_y >= current_option_y_start &&
+         cursor_y < current_option_y_start + item_clickable_height);
+
+      if (cursor_is_over_option) {
+        set_page_opt(page, i);
+
+        if (is_new_left_click) {
+
+          void (*callback_func)(void) = get_page_callback(page, i);
+          if (callback_func) {
+            callback_func();
+          }
+        }
+      }
+    }
+  }
   return 0;
 }
 
