@@ -6,8 +6,7 @@
 #define BULLET_SPRITE_HEIGHT 5
 
 
-bullet_t* bullet_init(int16_t start_x, int16_t start_y, int16_t target_x, int16_t target_y, bool is_from_pl) {
-    int16_t initial_sprite_x = start_x - (BULLET_SPRITE_WIDTH / 2);
+bullet_t* bullet_init(int16_t start_x, int16_t start_y, int16_t target_x, int16_t target_y, bool is_from_pl) {    int16_t initial_sprite_x = start_x - (BULLET_SPRITE_WIDTH / 2);
     int16_t initial_sprite_y = start_y - (BULLET_SPRITE_HEIGHT / 2);
 
     xpm_map_t bullets[1] = {bullet_xpm};
@@ -31,12 +30,17 @@ bullet_t* bullet_init(int16_t start_x, int16_t start_y, int16_t target_x, int16_
 
     float magnitude = sqrt(dx*dx + dy*dy);
 
+    int16_t speed=BULLET_SPEED_ENEMY;
+
+    if (is_from_pl){ speed=BULLET_SPEED_PLAYER;}
+
+
     if (magnitude == 0) { 
         bullet->vx = 0;
-        bullet->vy = -BULLET_SPEED; 
+        bullet->vy = -1 * speed; 
     } else {
-        bullet->vx = (int16_t)((dx / magnitude) * BULLET_SPEED);
-        bullet->vy = (int16_t)((dy / magnitude) * BULLET_SPEED);
+        bullet->vx = (int16_t)((dx / magnitude) * speed);
+        bullet->vy = (int16_t)((dy / magnitude) * speed);
     }
     
     if (bullet->vx == 0 && bullet->vy == 0 && magnitude != 0) {
