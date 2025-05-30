@@ -153,9 +153,9 @@ int timer_update_game(game_t *game, unsigned h_res, unsigned v_res, int counter)
         int16_t player_target_y = player_sprite_pos->y + get_player_height(game->player) / 2;
 
         // Enemy's position (center of sprite)
-        position_t *enemy_sprite_pos = get_sprite_pos(current_enemy->sprite);
-        uint16_t enemy_width = get_sprite_width(current_enemy->sprite);
-        uint16_t enemy_height = get_sprite_height(current_enemy->sprite);
+        position_t *enemy_sprite_pos = get_sprite_pos(get_enemy_sprite(current_enemy));
+        uint16_t enemy_width = get_sprite_width(get_enemy_sprite(current_enemy));
+        uint16_t enemy_height = get_sprite_height(get_enemy_sprite(current_enemy));
         int16_t enemy_shoot_x = enemy_sprite_pos->x + enemy_width / 2;
         int16_t enemy_shoot_y = enemy_sprite_pos->y + enemy_height / 2;
 
@@ -234,7 +234,7 @@ int timer_update_game(game_t *game, unsigned h_res, unsigned v_res, int counter)
       if (current_bullet->is_from_player) {
         for (int j = 0; j < enemies; ++j) {
           if (game->enemy[j] != NULL && game->enemy[j]->active) {
-            if (check_collision(bullet_sprite, game->enemy[j]->sprite)) {
+            if (check_collision(bullet_sprite, get_enemy_sprite(game->enemy[j]))) {
               current_bullet->active = false;
               game->enemy[j]->active = false;
               game->score += 1;
