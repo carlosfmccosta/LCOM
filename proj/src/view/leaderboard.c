@@ -1,14 +1,6 @@
 #include "leaderboard.h"
 #include <stdlib.h>
 
-struct leaderboard {
-    int points;
-    char* name;
-};
-
-static int players=0;
-leaderboard_t entries[MAX_TOP];
-
 int get_info_lb(const char* filename, leaderboard_t* entries) {
     FILE* file = fopen(filename, "r");
     if (!file) {

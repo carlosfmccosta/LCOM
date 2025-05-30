@@ -86,6 +86,75 @@ void destroy_lb_page(lb_page_t *lb_page) {
 }
 
 int draw_leaderboard(lb_page_t *lb_page) {
-  if(!lb_page) return 1;
+  if (!lb_page) {
+    return 1;
+  }
+
+  sprite_t *text_sprite = get_text_sprite(lb_page->text);
+  position_t *text_pos = get_sprite_pos(text_sprite);
+
+  int title_x = lb_page->title_pos->x;
+  int title_y = lb_page->title_pos->y;
+
+  text_pos->x = title_x;
+  text_pos->y = title_y;
+
+  // Draw title
+  if (draw_text(lb_page->text, "LEADERBOARD")) {
+    return 1;
+  }
+
+ 
+  unsigned int char_height = get_sprite_height(text_sprite);
+  unsigned int option_width = get_sprite_width(lb_page->option);
+
+  for (unsigned int i = 0; i < players; i++) {
+    int entry_y = title_y + (i + 1) * (char_height + 10);
+
+    position_t *opt_pos = get_sprite_pos(lb_page->option);
+
+    if (draw_sprite(lb_page->option)) {
+      return 1;
+    }
+
+   // creating the entries string
+   char buffer[64];
+   strcpy(buffer, entries[i].name);
+   strcat(buffer, " - ");
+   char score_buf[16];
+   sprintf(score_buf, "%d", entries[i].score);
+   strcat(buffer, score_buf);
+
+
+    // Draw the text
+    unsigned int char_width = get_sprite_width(text_sprite);
+    unsigned int text_len = strlen(buffer);
+    unsigned int text_width = text_len * (char_width * 2);
+
+    int text_x = opt_pos->x + (option_width - text_width) / 2;
+    int text_y = entry_y + get_sprite_height(text_sprite) / 2;
+
+    
+    int temp_x = text_pos->x;
+    int temp_y = text_pos->y;
+
+    
+    text_pos->x = text_x;
+    text_pos->y = text_y;
+
+    if (draw_text(lb_page->text, buffer)) {
+      return 1;
+    }
+
+    //restaurar posiçao original do text
+    text_pos->x = temp_x;
+    text_pos->y = temp_y;
+  }
+
   
+  text_pos->x = title_x;
+  text_pos->y = title_y;
+
+  return 0;
 }
+
