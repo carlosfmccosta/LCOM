@@ -456,7 +456,11 @@ int(proj_main_loop)(int argc, char *argv[]) {
                 }
                 break;
               case LEADERBOARD:
-                // TODO
+                if (draw_leaderboard(lb)) {
+                  printf("\x1b[0;31mError drawing lb name page\x1b[0m\n");
+                  cleanup();
+                  return 1;
+                }
                 break;
               case WRITE_NAME:
                 if (draw_write_name_page(page)) {
