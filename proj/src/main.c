@@ -345,8 +345,21 @@ int(proj_main_loop)(int argc, char *argv[]) {
         set_sprite_curr(cursor_sprite, 1);
       }
     } else if (state == LEADERBOARD) {
+      if (game) {
+        destroy_game(game);
+        game = NULL;
+      }
+      if (menu) {
+        destroy_menu(menu);
+        menu = NULL;
+      }
       if (!lb_page) {
         lb_page = create_lb_page(h_res, v_res, main_menu);
+      }
+    } else if (state == MAIN_MENU) {
+      if (lb_page) {
+        destroy_lb_page(lb_page);
+        lb_page = NULL;
       }
     }
     else if (state == EXIT) {
@@ -407,6 +420,13 @@ int(proj_main_loop)(int argc, char *argv[]) {
                     return 1;
                   }
                   handle_event_page(&dequeued_event, page, cursor_sprite);
+                } else if (state == LEADERBOARD) {
+                  if (!lb_page) {
+                    printf("\x1b[0;31mIn leaderboard but no leaderboard found\x1b[0m\n");
+                    cleanup();
+                    return 1;
+                  }
+                  handle_event_lb(&dequeued_event, lb_page, cursor_sprite);
                 }
 
                 if (dequeued_event.k) {

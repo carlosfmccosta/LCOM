@@ -234,6 +234,62 @@ int handle_mouse_event_menu(event_t *e, menu_t *menu, sprite_t *cursor) {
   return 0;
 }
 
+int handle_event_lb(event_t *e, lb_page_t *lb_page, sprite_t *cursor) {
+  // Write logic to handle event
+  if (e->type == EVENT_KEYBOARD) {
+    handle_keyboard_event_lb(e, lb_page);
+  }
+  else if (e->type == EVENT_MOUSE) {
+    handle_mouse_event_lb(e, lb_page, cursor);
+  }
+  return 0;
+}
+
+int handle_keyboard_event_lb(event_t *e, lb_page_t *lb_page) {
+  uint8_t key_code = e->k->bytes[0];
+
+  if (key_code == KEY_ENTER) {
+    get_lb_func(lb_page)();
+  }
+  return 0;
+}
+
+int handle_mouse_event_lb(event_t *e, lb_page_t *lb_page, sprite_t *cursor) {
+  if (!lb_page || !cursor) {
+    return 1;
+  }
+
+  sprite_t *option = get_lb_option(lb_page);
+
+  position_t *cursor_pos = get_sprite_pos(cursor);
+  uint16_t cursor_x = cursor_pos->x;
+  uint16_t cursor_y = cursor_pos->y;
+
+  position_t *option_pos = get_sprite_pos(option);
+  int option_x = option_pos->x;
+  int option_y = option_pos->y;
+
+  int option_width = get_sprite_width(option);
+  int option_height = get_sprite_height(option);
+
+  bool lb_is_currently_pressed = e->pack->lb;
+  bool lb_was_previously_pressed = (e->prev_mouse_btn == 2);
+  bool is_new_left_click = lb_is_currently_pressed && !lb_was_previously_pressed;
+
+  bool cursor_is_over_option =
+    (cursor_x >= option_x &&
+     cursor_x < option_x + option_width &&
+     cursor_y >= option_y &&
+     cursor_y < option_y + option_height);
+
+  if (cursor_is_over_option) {
+    if (is_new_left_click) {
+      get_lb_func(lb_page)();
+    }
+  }
+  return 0;
+}
+
 int handle_event_page(event_t *e, write_name_t *page, sprite_t *cursor) {
   // Write logic to handle event
   if (e->type == EVENT_KEYBOARD) {

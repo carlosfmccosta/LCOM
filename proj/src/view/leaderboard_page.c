@@ -94,3 +94,11 @@ int draw_leaderboard(lb_page_t *lb_page) {
   //TODO
   return 0;
 }
+
+void (*get_lb_func(lb_page_t* lb_page))(void) {
+  return lb_page->func;
+}
+
+sprite_t* get_lb_option(lb_page_t* lb_page) {
+  return lb_page->option;
+}
