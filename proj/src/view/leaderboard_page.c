@@ -7,9 +7,10 @@ struct lb_page {
   text_t *text;
   sprite_t *digits;
   position_t *title_pos;
+  void (*func)(void);
 };
 
-lb_page_t *create_lb_page(uint16_t h_res, uint16_t v_res) {
+lb_page_t *create_lb_page(unsigned int h_res, unsigned int v_res, void (*func)(void)) {
   lb_page_t *lb_page = malloc(sizeof(lb_page_t));
   if (!lb_page) {
     return NULL;
@@ -62,6 +63,8 @@ lb_page_t *create_lb_page(uint16_t h_res, uint16_t v_res) {
     return NULL;
   }
 
+  lb_page->func = func;
+
   return lb_page;
 }
 
@@ -86,6 +89,16 @@ void destroy_lb_page(lb_page_t *lb_page) {
 }
 
 int draw_leaderboard(lb_page_t *lb_page) {
+  //const char* title = "LEADERBOARD";
+  //const char* opt = "BACK";
   //TODO
   return 0;
+}
+
+void (*get_lb_func(lb_page_t* lb_page))(void) {
+  return lb_page->func;
+}
+
+sprite_t* get_lb_option(lb_page_t* lb_page) {
+  return lb_page->option;
 }
