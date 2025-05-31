@@ -20,7 +20,7 @@ typedef struct {
 /**
  * @brief Global array containing leaderboard entries
  */
-extern leaderboard_t entries[MAX_TOP+1];
+leaderboard_t entries[MAX_TOP+1];
 
 /**
  * @brief Reads leaderboard information from a file into the entries array
