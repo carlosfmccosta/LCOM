@@ -1,0 +1,171 @@
+\doxysection{src/view/leaderboard\+\_\+page.h File Reference}
+\hypertarget{leaderboard__page_8h}{}\label{leaderboard__page_8h}\index{src/view/leaderboard\_page.h@{src/view/leaderboard\_page.h}}
+
+
+Declares the leaderboard page UI and its operations.  
+
+
+{\ttfamily \#include "{}model/sprite.\+h"{}}\newline
+{\ttfamily \#include "{}assets/numbers.\+h"{}}\newline
+{\ttfamily \#include "{}text.\+h"{}}\newline
+{\ttfamily \#include "{}leaderboard.\+h"{}}\newline
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef struct \mbox{\hyperlink{structlb__page}{lb\+\_\+page}} \mbox{\hyperlink{leaderboard__page_8h_a68ef581435b073c26c4c9803bbd44b6f}{lb\+\_\+page\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{leaderboard__page_8h_a68ef581435b073c26c4c9803bbd44b6f}{lb\+\_\+page\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{leaderboard__page_8h_ac39f427d72faa7a5d8ccd34a8aba0239}{create\+\_\+lb\+\_\+page}} (unsigned int h\+\_\+res, unsigned int v\+\_\+res, void(\texorpdfstring{$\ast$}{*}func)(void))
+\begin{DoxyCompactList}\small\item\em Creates a leaderboard page. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{leaderboard__page_8h_aebf905e7f0ffcd3d6d94d1fdf5ffb559}{destroy\+\_\+lb\+\_\+page}} (\mbox{\hyperlink{leaderboard__page_8h_a68ef581435b073c26c4c9803bbd44b6f}{lb\+\_\+page\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structlb__page}{lb\+\_\+page}})
+\begin{DoxyCompactList}\small\item\em Destroys a leaderboard page and frees its resources. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{leaderboard__page_8h_a26a223b0606e00452a5ec13b67fbf753}{draw\+\_\+leaderboard}} (\mbox{\hyperlink{leaderboard__page_8h_a68ef581435b073c26c4c9803bbd44b6f}{lb\+\_\+page\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structlb__page}{lb\+\_\+page}})
+\begin{DoxyCompactList}\small\item\em Draws the leaderboard page on the screen. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{leaderboard__page_8h_af55651039dfc15c019a24c68effcfa25}{get\+\_\+lb\+\_\+option}} (\mbox{\hyperlink{leaderboard__page_8h_a68ef581435b073c26c4c9803bbd44b6f}{lb\+\_\+page\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structlb__page}{lb\+\_\+page}})
+\begin{DoxyCompactList}\small\item\em Gets the menu option sprite for the leaderboard page. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+void(\texorpdfstring{$\ast$}{*})(void) \mbox{\hyperlink{leaderboard__page_8h_a0fd82646d452e682714ec2220ce3d38a}{get\+\_\+lb\+\_\+func}} (\mbox{\hyperlink{leaderboard__page_8h_a68ef581435b073c26c4c9803bbd44b6f}{lb\+\_\+page\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structlb__page}{lb\+\_\+page}})
+\begin{DoxyCompactList}\small\item\em Gets the callback function associated with the leaderboard page. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Declares the leaderboard page UI and its operations. 
+
+Provides the interface for creating, destroying, and drawing the leaderboard page, as well as accessing its menu option and callback function. 
+
+Definition in file \mbox{\hyperlink{leaderboard__page_8h_source}{leaderboard\+\_\+page.\+h}}.
+
+
+
+\doxysubsection{Typedef Documentation}
+\Hypertarget{leaderboard__page_8h_a68ef581435b073c26c4c9803bbd44b6f}\label{leaderboard__page_8h_a68ef581435b073c26c4c9803bbd44b6f} 
+\index{leaderboard\_page.h@{leaderboard\_page.h}!lb\_page\_t@{lb\_page\_t}}
+\index{lb\_page\_t@{lb\_page\_t}!leaderboard\_page.h@{leaderboard\_page.h}}
+\doxysubsubsection{\texorpdfstring{lb\_page\_t}{lb\_page\_t}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{structlb__page}{lb\+\_\+page}} \mbox{\hyperlink{leaderboard__page_8h_a68ef581435b073c26c4c9803bbd44b6f}{lb\+\_\+page\+\_\+t}}}
+
+
+
+Definition at line \mbox{\hyperlink{leaderboard__page_8h_source_l00021}{21}} of file \mbox{\hyperlink{leaderboard__page_8h_source}{leaderboard\+\_\+page.\+h}}.
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{leaderboard__page_8h_ac39f427d72faa7a5d8ccd34a8aba0239}\label{leaderboard__page_8h_ac39f427d72faa7a5d8ccd34a8aba0239} 
+\index{leaderboard\_page.h@{leaderboard\_page.h}!create\_lb\_page@{create\_lb\_page}}
+\index{create\_lb\_page@{create\_lb\_page}!leaderboard\_page.h@{leaderboard\_page.h}}
+\doxysubsubsection{\texorpdfstring{create\_lb\_page()}{create\_lb\_page()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{leaderboard__page_8h_a68ef581435b073c26c4c9803bbd44b6f}{lb\+\_\+page\+\_\+t}} \texorpdfstring{$\ast$}{*} create\+\_\+lb\+\_\+page (\begin{DoxyParamCaption}\item[{unsigned int}]{h\+\_\+res,  }\item[{unsigned int}]{v\+\_\+res,  }\item[{void(\texorpdfstring{$\ast$}{*})(void)}]{func }\end{DoxyParamCaption})}
+
+
+
+Creates a leaderboard page. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em h\+\_\+res} & Horizontal resolution of the screen. \\
+\hline
+{\em v\+\_\+res} & Vertical resolution of the screen. \\
+\hline
+{\em func} & Callback function for the menu option. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the created leaderboard page, or NULL on failure. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{leaderboard__page_8c_source_l00014}{14}} of file \mbox{\hyperlink{leaderboard__page_8c_source}{leaderboard\+\_\+page.\+c}}.
+
+\Hypertarget{leaderboard__page_8h_aebf905e7f0ffcd3d6d94d1fdf5ffb559}\label{leaderboard__page_8h_aebf905e7f0ffcd3d6d94d1fdf5ffb559} 
+\index{leaderboard\_page.h@{leaderboard\_page.h}!destroy\_lb\_page@{destroy\_lb\_page}}
+\index{destroy\_lb\_page@{destroy\_lb\_page}!leaderboard\_page.h@{leaderboard\_page.h}}
+\doxysubsubsection{\texorpdfstring{destroy\_lb\_page()}{destroy\_lb\_page()}}
+{\footnotesize\ttfamily void destroy\+\_\+lb\+\_\+page (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{leaderboard__page_8h_a68ef581435b073c26c4c9803bbd44b6f}{lb\+\_\+page\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{lb\+\_\+page }\end{DoxyParamCaption})}
+
+
+
+Destroys a leaderboard page and frees its resources. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em \doxylink{structlb__page}{lb\+\_\+page}} & Pointer to the leaderboard page to destroy. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{leaderboard__page_8c_source_l00078}{78}} of file \mbox{\hyperlink{leaderboard__page_8c_source}{leaderboard\+\_\+page.\+c}}.
+
+\Hypertarget{leaderboard__page_8h_a26a223b0606e00452a5ec13b67fbf753}\label{leaderboard__page_8h_a26a223b0606e00452a5ec13b67fbf753} 
+\index{leaderboard\_page.h@{leaderboard\_page.h}!draw\_leaderboard@{draw\_leaderboard}}
+\index{draw\_leaderboard@{draw\_leaderboard}!leaderboard\_page.h@{leaderboard\_page.h}}
+\doxysubsubsection{\texorpdfstring{draw\_leaderboard()}{draw\_leaderboard()}}
+{\footnotesize\ttfamily int draw\+\_\+leaderboard (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{leaderboard__page_8h_a68ef581435b073c26c4c9803bbd44b6f}{lb\+\_\+page\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{lb\+\_\+page }\end{DoxyParamCaption})}
+
+
+
+Draws the leaderboard page on the screen. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em \doxylink{structlb__page}{lb\+\_\+page}} & Pointer to the leaderboard page. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero on error. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{leaderboard__page_8c_source_l00098}{98}} of file \mbox{\hyperlink{leaderboard__page_8c_source}{leaderboard\+\_\+page.\+c}}.
+
+\Hypertarget{leaderboard__page_8h_af55651039dfc15c019a24c68effcfa25}\label{leaderboard__page_8h_af55651039dfc15c019a24c68effcfa25} 
+\index{leaderboard\_page.h@{leaderboard\_page.h}!get\_lb\_option@{get\_lb\_option}}
+\index{get\_lb\_option@{get\_lb\_option}!leaderboard\_page.h@{leaderboard\_page.h}}
+\doxysubsubsection{\texorpdfstring{get\_lb\_option()}{get\_lb\_option()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*} get\+\_\+lb\+\_\+option (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{leaderboard__page_8h_a68ef581435b073c26c4c9803bbd44b6f}{lb\+\_\+page\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{lb\+\_\+page }\end{DoxyParamCaption})}
+
+
+
+Gets the menu option sprite for the leaderboard page. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em \doxylink{structlb__page}{lb\+\_\+page}} & Pointer to the leaderboard page. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the option sprite. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{leaderboard__page_8c_source_l00189}{189}} of file \mbox{\hyperlink{leaderboard__page_8c_source}{leaderboard\+\_\+page.\+c}}.
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{leaderboard__page_8h_a0fd82646d452e682714ec2220ce3d38a}\label{leaderboard__page_8h_a0fd82646d452e682714ec2220ce3d38a} 
+\index{leaderboard\_page.h@{leaderboard\_page.h}!get\_lb\_func@{get\_lb\_func}}
+\index{get\_lb\_func@{get\_lb\_func}!leaderboard\_page.h@{leaderboard\_page.h}}
+\doxysubsubsection{\texorpdfstring{get\_lb\_func}{get\_lb\_func}}
+{\footnotesize\ttfamily void(\texorpdfstring{$\ast$}{*})(void) get\+\_\+lb\+\_\+func(\mbox{\hyperlink{leaderboard__page_8h_a68ef581435b073c26c4c9803bbd44b6f}{lb\+\_\+page\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structlb__page}{lb\+\_\+page}}) (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{leaderboard__page_8h_a68ef581435b073c26c4c9803bbd44b6f}{lb\+\_\+page\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{lb\+\_\+page }\end{DoxyParamCaption})}
+
+
+
+Gets the callback function associated with the leaderboard page. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em \doxylink{structlb__page}{lb\+\_\+page}} & Pointer to the leaderboard page. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Function pointer for the menu option. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{leaderboard__page_8h_source_l00050}{50}} of file \mbox{\hyperlink{leaderboard__page_8h_source}{leaderboard\+\_\+page.\+h}}.
+

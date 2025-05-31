@@ -1,0 +1,113 @@
+\doxysection{enemy Struct Reference}
+\hypertarget{structenemy}{}\label{structenemy}\index{enemy@{enemy}}
+
+
+Structure representing an enemy entity.  
+
+
+
+
+{\ttfamily \#include $<$enemy.\+h$>$}
+
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{enemy_8h_a3088a4f5a602cb63c923b7699f1d630e}{enemy\+\_\+action}} \mbox{\hyperlink{structenemy_a6fc4b9075e111fcbd48b0cbbcfed2154}{act}}
+\item 
+\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structenemy_adacb2dc686af0545dfa21e3579464d1e}{walk}}
+\item 
+\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structenemy_ad7ec32403758cdf320dcd9ae922e1945}{idle}}
+\item 
+\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structenemy_a5188064e3f33768f320cdabab697137b}{shoot}}
+\item 
+bool \mbox{\hyperlink{structenemy_a03c996f9fcf0e10baeb3e700be0c409a}{active}}
+\item 
+int \mbox{\hyperlink{structenemy_ab70beb2c50a84932a1b8437d759fa5ef}{shoot\+\_\+cooldown\+\_\+timer}}
+\item 
+int \mbox{\hyperlink{structenemy_a886d551d5381dc3e53f17825ffc51641}{direction}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Structure representing an enemy entity. 
+
+Definition at line \mbox{\hyperlink{enemy_8h_source_l00027}{27}} of file \mbox{\hyperlink{enemy_8h_source}{enemy.\+h}}.
+
+
+
+\doxysubsection{Field Documentation}
+\Hypertarget{structenemy_a6fc4b9075e111fcbd48b0cbbcfed2154}\label{structenemy_a6fc4b9075e111fcbd48b0cbbcfed2154} 
+\index{enemy@{enemy}!act@{act}}
+\index{act@{act}!enemy@{enemy}}
+\doxysubsubsection{\texorpdfstring{act}{act}}
+{\footnotesize\ttfamily \mbox{\hyperlink{enemy_8h_a3088a4f5a602cb63c923b7699f1d630e}{enemy\+\_\+action}} act}
+
+Current action/state of the enemy 
+
+Definition at line \mbox{\hyperlink{enemy_8h_source_l00028}{28}} of file \mbox{\hyperlink{enemy_8h_source}{enemy.\+h}}.
+
+\Hypertarget{structenemy_a03c996f9fcf0e10baeb3e700be0c409a}\label{structenemy_a03c996f9fcf0e10baeb3e700be0c409a} 
+\index{enemy@{enemy}!active@{active}}
+\index{active@{active}!enemy@{enemy}}
+\doxysubsubsection{\texorpdfstring{active}{active}}
+{\footnotesize\ttfamily bool active}
+
+Whether the enemy is active 
+
+Definition at line \mbox{\hyperlink{enemy_8h_source_l00032}{32}} of file \mbox{\hyperlink{enemy_8h_source}{enemy.\+h}}.
+
+\Hypertarget{structenemy_a886d551d5381dc3e53f17825ffc51641}\label{structenemy_a886d551d5381dc3e53f17825ffc51641} 
+\index{enemy@{enemy}!direction@{direction}}
+\index{direction@{direction}!enemy@{enemy}}
+\doxysubsubsection{\texorpdfstring{direction}{direction}}
+{\footnotesize\ttfamily int direction}
+
+Movement direction (0\+:left, 1\+:down, 2\+:right, 3\+:up) 
+
+Definition at line \mbox{\hyperlink{enemy_8h_source_l00034}{34}} of file \mbox{\hyperlink{enemy_8h_source}{enemy.\+h}}.
+
+\Hypertarget{structenemy_ad7ec32403758cdf320dcd9ae922e1945}\label{structenemy_ad7ec32403758cdf320dcd9ae922e1945} 
+\index{enemy@{enemy}!idle@{idle}}
+\index{idle@{idle}!enemy@{enemy}}
+\doxysubsubsection{\texorpdfstring{idle}{idle}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}}\texorpdfstring{$\ast$}{*} idle}
+
+Sprite for idle animation 
+
+Definition at line \mbox{\hyperlink{enemy_8h_source_l00030}{30}} of file \mbox{\hyperlink{enemy_8h_source}{enemy.\+h}}.
+
+\Hypertarget{structenemy_a5188064e3f33768f320cdabab697137b}\label{structenemy_a5188064e3f33768f320cdabab697137b} 
+\index{enemy@{enemy}!shoot@{shoot}}
+\index{shoot@{shoot}!enemy@{enemy}}
+\doxysubsubsection{\texorpdfstring{shoot}{shoot}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}}\texorpdfstring{$\ast$}{*} shoot}
+
+Sprite for shooting animation 
+
+Definition at line \mbox{\hyperlink{enemy_8h_source_l00031}{31}} of file \mbox{\hyperlink{enemy_8h_source}{enemy.\+h}}.
+
+\Hypertarget{structenemy_ab70beb2c50a84932a1b8437d759fa5ef}\label{structenemy_ab70beb2c50a84932a1b8437d759fa5ef} 
+\index{enemy@{enemy}!shoot\_cooldown\_timer@{shoot\_cooldown\_timer}}
+\index{shoot\_cooldown\_timer@{shoot\_cooldown\_timer}!enemy@{enemy}}
+\doxysubsubsection{\texorpdfstring{shoot\_cooldown\_timer}{shoot\_cooldown\_timer}}
+{\footnotesize\ttfamily int shoot\+\_\+cooldown\+\_\+timer}
+
+Ticks until next shot 
+
+Definition at line \mbox{\hyperlink{enemy_8h_source_l00033}{33}} of file \mbox{\hyperlink{enemy_8h_source}{enemy.\+h}}.
+
+\Hypertarget{structenemy_adacb2dc686af0545dfa21e3579464d1e}\label{structenemy_adacb2dc686af0545dfa21e3579464d1e} 
+\index{enemy@{enemy}!walk@{walk}}
+\index{walk@{walk}!enemy@{enemy}}
+\doxysubsubsection{\texorpdfstring{walk}{walk}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}}\texorpdfstring{$\ast$}{*} walk}
+
+Sprite for walking animation 
+
+Definition at line \mbox{\hyperlink{enemy_8h_source_l00029}{29}} of file \mbox{\hyperlink{enemy_8h_source}{enemy.\+h}}.
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/model/\mbox{\hyperlink{enemy_8h}{enemy.\+h}}\end{DoxyCompactItemize}

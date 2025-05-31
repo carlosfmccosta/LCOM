@@ -1,0 +1,25 @@
+var player_8c =
+[
+    [ "player", "structplayer.html", "structplayer" ],
+    [ "destroy_player", "player_8c.html#a4431668a318e4bc6dc20c6f95b313a6b", null ],
+    [ "draw_player_sprite", "player_8c.html#a89437fa32520c1c395c6d8d83cbc024c", null ],
+    [ "get_player_current_ammo_in_magazine", "player_8c.html#af9a2a13747e6bfe1465004529e270b80", null ],
+    [ "get_player_health", "player_8c.html#afc698d35010db3f481f712b90f4572d9", null ],
+    [ "get_player_height", "player_8c.html#a71c3bf1cab777c08420188beecdfd6fc", null ],
+    [ "get_player_is_reloading", "player_8c.html#a6eb6e772a6a8274dc2d6f09eb68e079a", null ],
+    [ "get_player_pos", "player_8c.html#a808589b5b192f51f6f02278275b2e85b", null ],
+    [ "get_player_sprite", "player_8c.html#a66207b99449ad4d425b07d9b05781c87", null ],
+    [ "get_player_width", "player_8c.html#a8d6f7eb4d81caaf12b69ef1fd87f1039", null ],
+    [ "player_check_bounds", "player_8c.html#ac83f2743a17f528742f17bb9c481fdd3", null ],
+    [ "player_draw", "player_8c.html#a427ffb8fd635816e20b1e766bde67ccc", null ],
+    [ "player_init", "player_8c.html#aaae08d66672f788749cc1803f575c686", null ],
+    [ "player_move", "player_8c.html#a5325675382a31d64c024f3bbff7c201f", null ],
+    [ "player_take_damage", "player_8c.html#a756c1a8e0b8b5d5e3376917938ea4f65", null ],
+    [ "set_player_act", "player_8c.html#a0db3c482f82c0efdea5f4022f26dfe28", null ],
+    [ "set_player_current_ammo_in_magazine", "player_8c.html#a0a11d74316684562d2053e60ed8279f0", null ],
+    [ "set_player_flip_on_shoot", "player_8c.html#a92feb13b4a00bef1ee4968551f1364f5", null ],
+    [ "set_player_idle", "player_8c.html#a6f25183196756340c0b9c2e15d2db1e4", null ],
+    [ "set_player_is_reloading", "player_8c.html#a388615fc6c1ad79bc9031e276061ea02", null ],
+    [ "set_player_pos", "player_8c.html#ac4f6fc57d54d689f46c7a2f12dc26839", null ],
+    [ "delay", "player_8c.html#a40df728951e877187328a971765d7b18", null ]
+];

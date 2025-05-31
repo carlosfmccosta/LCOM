@@ -1,0 +1,42 @@
+\doxysection{menu.\+h}
+\hypertarget{menu_8h_source}{}\label{menu_8h_source}\index{src/view/menu.h@{src/view/menu.h}}
+\mbox{\hyperlink{menu_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00009}00009\ \textcolor{preprocessor}{\#ifndef\ \_\_MENU\_H}}
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00010}00010\ \textcolor{preprocessor}{\#define\ \_\_MENU\_H}}
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00012}00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{sprite_8h}{model/sprite.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00013}00013\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{text_8h}{text.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00014}00014\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{ui_8h}{assets/ui.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00019}00019\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structmenu}{menu}};}
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00020}\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{00020}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structmenu}{menu}}\ \mbox{\hyperlink{structmenu}{menu\_t}};}
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00032}00032\ \mbox{\hyperlink{structmenu}{menu\_t}}*\ \mbox{\hyperlink{menu_8h_a7e287fab47ab27f850789e58eebdbe69}{create\_menu}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *title\_str,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ **\mbox{\hyperlink{structmenu_a935e3970169860767161a1b88fe8ed1b}{options}},\ \textcolor{keywordtype}{void}\ (**func)(\textcolor{keywordtype}{void}),\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structmenu_aac913b3a1f6ef005d66bf7a84428773e}{size}},\ uint16\_t\ h\_res,\ uint16\_t\ v\_res);}
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00039}00039\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{menu_8h_a590a9448b287dec2b5afe57f276d3fec}{change\_menu\_opt}}(\mbox{\hyperlink{structmenu}{menu\_t}}\ *\ \mbox{\hyperlink{structmenu}{menu}},\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structmenu_a17725aeb39344b17ca68668015c0c800}{opt}});}
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00045}00045\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{menu_8h_a7b731c832d8ebb8c0ba69741bcc25019}{destroy\_menu}}(\mbox{\hyperlink{structmenu}{menu\_t}}\ *\mbox{\hyperlink{structmenu}{menu}});}
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00046}00046\ }
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00052}00052\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{menu_8h_a5738d1db3ecfcac3d49a3e1a75cf9dad}{draw\_menu}}(\mbox{\hyperlink{structmenu}{menu\_t}}*\ \mbox{\hyperlink{structmenu}{menu}});}
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00059}00059\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{menu_8h_a9dd5ac77f76394e66c61c786f35defab}{get\_menu\_opt}}(\mbox{\hyperlink{structmenu}{menu\_t}}*\ \mbox{\hyperlink{structmenu}{menu}});}
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00066}00066\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{menu_8h_ad7ef4c6d53ee80b2cf07802fae04ceea}{set\_menu\_opt}}(\mbox{\hyperlink{structmenu}{menu\_t}}*\ \mbox{\hyperlink{structmenu}{menu}},\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structmenu_a17725aeb39344b17ca68668015c0c800}{opt}});}
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00067}00067\ }
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00073}00073\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{menu_8h_aa4ae4da7505f530efc374b7d813e1b72}{get\_menu\_size}}(\mbox{\hyperlink{structmenu}{menu\_t}}*\ \mbox{\hyperlink{structmenu}{menu}});}
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00074}00074\ }
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00081}\mbox{\hyperlink{menu_8h_aeaf5a847a2faa15b5e903525852fbc6c}{00081}}\ void\ (*\mbox{\hyperlink{menu_8h_aeaf5a847a2faa15b5e903525852fbc6c}{get\_menu\_callback}}(\mbox{\hyperlink{structmenu}{menu\_t}}\ *\mbox{\hyperlink{structmenu}{menu}},\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structmenu_a17725aeb39344b17ca68668015c0c800}{opt}}))(void);}
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00082}00082\ }
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00088}00088\ \mbox{\hyperlink{structsprite}{sprite\_t}}*\ \mbox{\hyperlink{menu_8h_a95f840d831b7e7d39ad92296985d6a03}{get\_menu\_option}}(\mbox{\hyperlink{structmenu}{menu\_t}}\ *\mbox{\hyperlink{structmenu}{menu}});}
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00089}00089\ }
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00095}00095\ uint16\_t\ \mbox{\hyperlink{menu_8h_ae12e42f0aadf14a3491bc178b2fdfe42}{get\_menu\_x\_pos}}(\mbox{\hyperlink{structmenu}{menu\_t}}\ *\mbox{\hyperlink{structmenu}{menu}});}
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00096}00096\ }
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00102}00102\ uint16\_t\ \mbox{\hyperlink{menu_8h_a2f3b91f0e678e6ecdc65ee12eef3b433}{get\_menu\_opt\_vertical\_offset}}(\mbox{\hyperlink{structmenu}{menu\_t}}\ *\mbox{\hyperlink{structmenu}{menu}});}
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00103}00103\ }
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00109}00109\ uint16\_t\ \mbox{\hyperlink{menu_8h_a4c322b07bd10e3454eace7526ed5421b}{get\_menu\_title\_y}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structmenu}{menu\_t}}*\ \mbox{\hyperlink{structmenu}{menu}});}
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00110}00110\ }
+\DoxyCodeLine{\Hypertarget{menu_8h_source_l00111}00111\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\_\_MENU\_H}}
+
+\end{DoxyCode}

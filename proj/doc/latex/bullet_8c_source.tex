@@ -1,0 +1,99 @@
+\doxysection{bullet.\+c}
+\hypertarget{bullet_8c_source}{}\label{bullet_8c_source}\index{src/model/bullet.c@{src/model/bullet.c}}
+\mbox{\hyperlink{bullet_8c}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{bullet_8h}{bullet.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00002}00002\ \textcolor{preprocessor}{\#include\ <stdlib.h>}\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <math.h>}\ \ \ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00005}\mbox{\hyperlink{bullet_8c_a8e16b21385cc7d60bc01e3d989916ca3}{00005}}\ \textcolor{preprocessor}{\#define\ BULLET\_SPRITE\_WIDTH\ 5}}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00006}\mbox{\hyperlink{bullet_8c_a28be440143cd783bd55dd78424c0690b}{00006}}\ \textcolor{preprocessor}{\#define\ BULLET\_SPRITE\_HEIGHT\ 5}}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00009}\mbox{\hyperlink{bullet_8c_ad5bddbcdbe10480b5fcbae98f663c80b}{00009}}\ \mbox{\hyperlink{structbullet__t}{bullet\_t}}*\ \mbox{\hyperlink{bullet_8c_ad5bddbcdbe10480b5fcbae98f663c80b}{bullet\_init}}(int16\_t\ start\_x,\ int16\_t\ start\_y,\ int16\_t\ target\_x,\ int16\_t\ target\_y,\ \textcolor{keywordtype}{bool}\ is\_from\_pl)\ \{\ \ \ \ int16\_t\ initial\_sprite\_x\ =\ start\_x\ -\/\ (\mbox{\hyperlink{bullet_8c_a8e16b21385cc7d60bc01e3d989916ca3}{BULLET\_SPRITE\_WIDTH}}\ /\ 2);}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00010}00010\ \ \ \ \ int16\_t\ initial\_sprite\_y\ =\ start\_y\ -\/\ (\mbox{\hyperlink{bullet_8c_a28be440143cd783bd55dd78424c0690b}{BULLET\_SPRITE\_HEIGHT}}\ /\ 2);}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00012}00012\ \ \ \ \ xpm\_map\_t\ bullets[1]\ =\ \{bullet\_xpm\};}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00013}00013\ \ \ \ \ \mbox{\hyperlink{structsprite}{sprite\_t}}*\ sp\ =\ \mbox{\hyperlink{sprite_8c_a134978fb9c3831dbd5316d41b7a04f38}{create\_sprite}}(bullets,\ 1,\ initial\_sprite\_x,\ initial\_sprite\_y);}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00014}00014\ \ \ \ \ \textcolor{keywordflow}{if}\ (sp\ ==\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00015}00015\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00016}00016\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00017}00017\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00018}00018\ \ \ \ \ \mbox{\hyperlink{structbullet__t}{bullet\_t}}\ *bullet\ =\ (\mbox{\hyperlink{structbullet__t}{bullet\_t}}*)\ malloc(\textcolor{keyword}{sizeof}(\mbox{\hyperlink{structbullet__t}{bullet\_t}}));}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00019}00019\ \ \ \ \ \textcolor{keywordflow}{if}\ (bullet\ ==\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00020}00020\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{sprite_8c_ab78b0b42532b8c0b5322ddf0e1ed85e1}{destroy\_sprite}}(sp);}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00021}00021\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00022}00022\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00024}00024\ \ \ \ \ bullet-\/>\mbox{\hyperlink{structbullet__t_aea0d55ed5eb92b131b710a6bb0585782}{sprite}}\ =\ sp;}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00025}00025\ \ \ \ \ bullet-\/>\mbox{\hyperlink{structbullet__t_a03c996f9fcf0e10baeb3e700be0c409a}{active}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00026}00026\ \ \ \ \ bullet-\/>\mbox{\hyperlink{structbullet__t_aa58f30f78875275041928e9f24171e92}{is\_from\_player}}\ =\ is\_from\_pl;}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00028}00028\ \ \ \ \ \textcolor{keywordtype}{float}\ dx\ =\ (float)(target\_x\ -\/\ start\_x);}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00029}00029\ \ \ \ \ \textcolor{keywordtype}{float}\ dy\ =\ (float)(target\_y\ -\/\ start\_y);}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00031}00031\ \ \ \ \ \textcolor{keywordtype}{float}\ magnitude\ =\ sqrt(dx*dx\ +\ dy*dy);}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00033}00033\ \ \ \ \ int16\_t\ speed=\mbox{\hyperlink{bullet_8h_ae3cc5472ef0b0bf0e043c09ef1d50f63}{BULLET\_SPEED\_ENEMY}};}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00035}00035\ \ \ \ \ \textcolor{keywordflow}{if}\ (is\_from\_pl)\{\ speed=\mbox{\hyperlink{bullet_8h_aa4809de3723e199a4ead56612ebbc234}{BULLET\_SPEED\_PLAYER}};\}}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00038}00038\ \ \ \ \ \textcolor{keywordflow}{if}\ (magnitude\ ==\ 0)\ \{\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00039}00039\ \ \ \ \ \ \ \ \ bullet-\/>\mbox{\hyperlink{structbullet__t_a646e962a4c3d8abe93fbf19b22b5e0c0}{vx}}\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00040}00040\ \ \ \ \ \ \ \ \ bullet-\/>\mbox{\hyperlink{structbullet__t_adbd8e89f61b942f7ccba42ed93b34fda}{vy}}\ =\ -\/1\ *\ speed;\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00041}00041\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00042}00042\ \ \ \ \ \ \ \ \ bullet-\/>\mbox{\hyperlink{structbullet__t_a646e962a4c3d8abe93fbf19b22b5e0c0}{vx}}\ =\ (int16\_t)((dx\ /\ magnitude)\ *\ speed);}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00043}00043\ \ \ \ \ \ \ \ \ bullet-\/>\mbox{\hyperlink{structbullet__t_adbd8e89f61b942f7ccba42ed93b34fda}{vy}}\ =\ (int16\_t)((dy\ /\ magnitude)\ *\ speed);}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00044}00044\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00045}00045\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00046}00046\ \ \ \ \ \textcolor{keywordflow}{if}\ (bullet-\/>\mbox{\hyperlink{structbullet__t_a646e962a4c3d8abe93fbf19b22b5e0c0}{vx}}\ ==\ 0\ \&\&\ bullet-\/>\mbox{\hyperlink{structbullet__t_adbd8e89f61b942f7ccba42ed93b34fda}{vy}}\ ==\ 0\ \&\&\ magnitude\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00047}00047\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (fabs(dx)\ >\ fabs(dy))\ \{}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00048}00048\ \ \ \ \ \ \ \ \ \ \ \ \ bullet-\/>\mbox{\hyperlink{structbullet__t_a646e962a4c3d8abe93fbf19b22b5e0c0}{vx}}\ =\ (dx\ >\ 0)\ ?\ 1\ :\ -\/1;}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00049}00049\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00050}00050\ \ \ \ \ \ \ \ \ \ \ \ \ bullet-\/>\mbox{\hyperlink{structbullet__t_adbd8e89f61b942f7ccba42ed93b34fda}{vy}}\ =\ (dy\ >\ 0)\ ?\ 1\ :\ -\/1;}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00051}00051\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00052}00052\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00053}00053\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00054}00054\ \ \ \ \ \textcolor{keywordflow}{return}\ bullet;}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00055}00055\ \}}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00057}\mbox{\hyperlink{bullet_8c_a61413d363b2248118735e4dfcd72a388}{00057}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{bullet_8c_a61413d363b2248118735e4dfcd72a388}{destroy\_bullet}}(\mbox{\hyperlink{structbullet__t}{bullet\_t}}\ *bullet)\ \{}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00058}00058\ \ \ \ \ \textcolor{keywordflow}{if}\ (bullet\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00059}00059\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (bullet-\/>\mbox{\hyperlink{structbullet__t_aea0d55ed5eb92b131b710a6bb0585782}{sprite}}\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00060}00060\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{sprite_8c_ab78b0b42532b8c0b5322ddf0e1ed85e1}{destroy\_sprite}}(bullet-\/>\mbox{\hyperlink{structbullet__t_aea0d55ed5eb92b131b710a6bb0585782}{sprite}});}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00061}00061\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00062}00062\ \ \ \ \ \ \ \ \ free(bullet);}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00063}00063\ \ \ \ \ \ \ \ \ bullet\ =\ NULL;}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00064}00064\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00065}00065\ \}}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00067}\mbox{\hyperlink{bullet_8c_a5c85a15a4e32c05de1fdfbac752f4ade}{00067}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{bullet_8c_a5c85a15a4e32c05de1fdfbac752f4ade}{bullet\_move}}(\mbox{\hyperlink{structbullet__t}{bullet\_t}}\ *bullet)\ \{}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00068}00068\ \ \ \ \ \textcolor{keywordflow}{if}\ (bullet\ !=\ NULL\ \&\&\ bullet-\/>\mbox{\hyperlink{structbullet__t_a03c996f9fcf0e10baeb3e700be0c409a}{active}}\ \&\&\ bullet-\/>\mbox{\hyperlink{structbullet__t_aea0d55ed5eb92b131b710a6bb0585782}{sprite}}\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00069}00069\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structposition__t}{position\_t}}\ *pos\ =\ \mbox{\hyperlink{sprite_8c_abb92fb0e825e2b91271575819ef42d06}{get\_sprite\_pos}}(bullet-\/>\mbox{\hyperlink{structbullet__t_aea0d55ed5eb92b131b710a6bb0585782}{sprite}});}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00070}00070\ \ \ \ \ \ \ \ \ pos-\/>\mbox{\hyperlink{structposition__t_ae1c2d516777e6b42af0d281c9ecc7375}{x}}\ +=\ bullet-\/>\mbox{\hyperlink{structbullet__t_a646e962a4c3d8abe93fbf19b22b5e0c0}{vx}};}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00071}00071\ \ \ \ \ \ \ \ \ pos-\/>\mbox{\hyperlink{structposition__t_af77b1a54442f2443cf64a4766f916bcd}{y}}\ +=\ bullet-\/>\mbox{\hyperlink{structbullet__t_adbd8e89f61b942f7ccba42ed93b34fda}{vy}};}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00072}00072\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00073}00073\ \}}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00074}00074\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00075}\mbox{\hyperlink{bullet_8c_a408e3eea384f0fba72e8cf85030174e9}{00075}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{bullet_8c_a408e3eea384f0fba72e8cf85030174e9}{bullet\_draw}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structbullet__t}{bullet\_t}}\ *bullet)\ \{}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00076}00076\ \ \ \ \ \textcolor{keywordflow}{if}\ (bullet\ !=\ NULL\ \&\&\ bullet-\/>\mbox{\hyperlink{structbullet__t_a03c996f9fcf0e10baeb3e700be0c409a}{active}}\ \&\&\ bullet-\/>\mbox{\hyperlink{structbullet__t_aea0d55ed5eb92b131b710a6bb0585782}{sprite}}\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00077}00077\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{sprite_8c_a1e558a9ea033a7c92e6f9a92011c704d}{draw\_sprite}}(bullet-\/>\mbox{\hyperlink{structbullet__t_aea0d55ed5eb92b131b710a6bb0585782}{sprite}});\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00078}00078\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00079}00079\ \ \ \ \ \textcolor{keywordflow}{return}\ 1;\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00080}00080\ \}}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00081}00081\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00082}\mbox{\hyperlink{bullet_8c_abcf08098da3354d105f26e317aa53442}{00082}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{bullet_8c_abcf08098da3354d105f26e317aa53442}{bullet\_check\_bounds\_deactivate}}(\mbox{\hyperlink{structbullet__t}{bullet\_t}}\ *bullet,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ screen\_width,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ screen\_height)\ \{}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00083}00083\ \ \ \ \ \textcolor{keywordflow}{if}\ (bullet\ !=\ NULL\ \&\&\ bullet-\/>\mbox{\hyperlink{structbullet__t_a03c996f9fcf0e10baeb3e700be0c409a}{active}}\ \&\&\ bullet-\/>\mbox{\hyperlink{structbullet__t_aea0d55ed5eb92b131b710a6bb0585782}{sprite}}\ !=\ NULL)\ \{}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00084}00084\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structposition__t}{position\_t}}\ *pos\ =\ \mbox{\hyperlink{sprite_8c_abb92fb0e825e2b91271575819ef42d06}{get\_sprite\_pos}}(bullet-\/>\mbox{\hyperlink{structbullet__t_aea0d55ed5eb92b131b710a6bb0585782}{sprite}});}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00085}00085\ \ \ \ \ \ \ \ \ uint16\_t\ width\ =\ \mbox{\hyperlink{sprite_8c_ab50009a571ff7cec3f2c38393417f21f}{get\_sprite\_width}}(bullet-\/>\mbox{\hyperlink{structbullet__t_aea0d55ed5eb92b131b710a6bb0585782}{sprite}});}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00086}00086\ \ \ \ \ \ \ \ \ uint16\_t\ height\ =\ \mbox{\hyperlink{sprite_8c_ac9f2fee222d9a9aa0745547577dc7249}{get\_sprite\_height}}(bullet-\/>\mbox{\hyperlink{structbullet__t_aea0d55ed5eb92b131b710a6bb0585782}{sprite}});}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00087}00087\ }
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00088}00088\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pos-\/>\mbox{\hyperlink{structposition__t_ae1c2d516777e6b42af0d281c9ecc7375}{x}}\ +\ width\ <\ 0\ ||\ pos-\/>x\ >\ (int16\_t)screen\_width\ ||}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00089}00089\ \ \ \ \ \ \ \ \ \ \ \ \ pos-\/>\mbox{\hyperlink{structposition__t_af77b1a54442f2443cf64a4766f916bcd}{y}}\ +\ height\ <\ 0\ ||\ pos-\/>y\ >\ (int16\_t)screen\_height)\ \{}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00090}00090\ \ \ \ \ \ \ \ \ \ \ \ \ bullet-\/>\mbox{\hyperlink{structbullet__t_a03c996f9fcf0e10baeb3e700be0c409a}{active}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00091}00091\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00092}00092\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{bullet_8c_source_l00093}00093\ \}}
+
+\end{DoxyCode}

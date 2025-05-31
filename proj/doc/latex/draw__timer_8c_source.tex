@@ -1,0 +1,96 @@
+\doxysection{draw\+\_\+timer.\+c}
+\hypertarget{draw__timer_8c_source}{}\label{draw__timer_8c_source}\index{src/view/draw\_timer.c@{src/view/draw\_timer.c}}
+\mbox{\hyperlink{draw__timer_8c}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{draw__timer_8h}{draw\_timer.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00002}00002\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00003}\mbox{\hyperlink{structdraw__timer}{00003}}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structdraw__timer}{draw\_timer}}\ \{}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00004}\mbox{\hyperlink{structdraw__timer_abcd060b165e1495558c97f22e04f166a}{00004}}\ \ \ \ \ \mbox{\hyperlink{structsprite}{sprite\_t}}*\ \mbox{\hyperlink{structdraw__timer_abcd060b165e1495558c97f22e04f166a}{digits}};\ \ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00005}\mbox{\hyperlink{structdraw__timer_a001771ebce07c8ddfffb2d2b536d4c97}{00005}}\ \ \ \ \ \mbox{\hyperlink{structsprite}{sprite\_t}}*\ \mbox{\hyperlink{structdraw__timer_a001771ebce07c8ddfffb2d2b536d4c97}{colon}};\ \ \ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00006}00006\ \};}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00008}\mbox{\hyperlink{draw__timer_8c_a9070a3ceee702d972ae93fabc2f3db56}{00008}}\ \mbox{\hyperlink{structdraw__timer}{draw\_timer\_t}}*\ \mbox{\hyperlink{draw__timer_8c_a9070a3ceee702d972ae93fabc2f3db56}{create\_timer}}(uint16\_t\ x,\ uint16\_t\ y)\ \{}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00009}00009\ \ \ \ \ \mbox{\hyperlink{structdraw__timer}{draw\_timer\_t}}*\ ts\ =\ malloc(\textcolor{keyword}{sizeof}(\mbox{\hyperlink{structdraw__timer}{draw\_timer\_t}}));}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00010}00010\ \ \ \ \ \textcolor{keywordflow}{if}\ (!ts)\ \{}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00011}00011\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00012}00012\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00014}00014\ \ \ \ \ \textcolor{comment}{//Create\ digits\ sprite}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00015}00015\ \ \ \ \ xpm\_map\_t\ digits\_map[10]\ =\ \{zero,\ um,\ dois,\ tres,\ quatro,\ cinco,\ seis,\ sete,\ oito,\ nove\};}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00016}00016\ \ \ \ \ ts-\/>\mbox{\hyperlink{structdraw__timer_abcd060b165e1495558c97f22e04f166a}{digits}}\ =\ \mbox{\hyperlink{sprite_8c_a134978fb9c3831dbd5316d41b7a04f38}{create\_sprite}}(digits\_map,\ 10,\ x,\ y);}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00017}00017\ \ \ \ \ \textcolor{keywordflow}{if}\ (!ts-\/>\mbox{\hyperlink{structdraw__timer_abcd060b165e1495558c97f22e04f166a}{digits}})\ \{}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00018}00018\ \ \ \ \ \ \ \ \ free(ts);}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00019}00019\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00020}00020\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00022}00022\ \ \ \ \ \textcolor{comment}{//Create\ colon\ sprite}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00023}00023\ \ \ \ \ xpm\_map\_t\ pontos\_arr[1]\ =\ \{pontos\};}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00024}00024\ \ \ \ \ ts-\/>\mbox{\hyperlink{structdraw__timer_a001771ebce07c8ddfffb2d2b536d4c97}{colon}}\ =\ \mbox{\hyperlink{sprite_8c_a134978fb9c3831dbd5316d41b7a04f38}{create\_sprite}}(pontos\_arr,\ 1,\ x,\ y);}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00025}00025\ \ \ \ \ \textcolor{keywordflow}{if}\ (!ts-\/>\mbox{\hyperlink{structdraw__timer_a001771ebce07c8ddfffb2d2b536d4c97}{colon}})\ \{}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00026}00026\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{sprite_8c_ab78b0b42532b8c0b5322ddf0e1ed85e1}{destroy\_sprite}}(ts-\/>\mbox{\hyperlink{structdraw__timer_abcd060b165e1495558c97f22e04f166a}{digits}});}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00027}00027\ \ \ \ \ \ \ \ \ free(ts);}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00028}00028\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00029}00029\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00031}00031\ \ \ \ \ \textcolor{keywordflow}{return}\ ts;}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00032}00032\ \}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00034}\mbox{\hyperlink{draw__timer_8c_a66f1f890475d0314c9c32b0f55323a23}{00034}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{draw__timer_8c_a66f1f890475d0314c9c32b0f55323a23}{destroy\_timer}}(\mbox{\hyperlink{structdraw__timer}{draw\_timer\_t}}*\ ts)\ \{}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00035}00035\ \ \ \ \ \textcolor{keywordflow}{if}\ (!ts)\ \{}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00036}00036\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00037}00037\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00039}00039\ \ \ \ \ \mbox{\hyperlink{sprite_8c_ab78b0b42532b8c0b5322ddf0e1ed85e1}{destroy\_sprite}}(ts-\/>\mbox{\hyperlink{structdraw__timer_abcd060b165e1495558c97f22e04f166a}{digits}});}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00040}00040\ \ \ \ \ \mbox{\hyperlink{sprite_8c_ab78b0b42532b8c0b5322ddf0e1ed85e1}{destroy\_sprite}}(ts-\/>\mbox{\hyperlink{structdraw__timer_a001771ebce07c8ddfffb2d2b536d4c97}{colon}});}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00041}00041\ \ \ \ \ free(ts);}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00042}00042\ \ \ \ \ ts\ =\ NULL;}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00043}00043\ \}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00044}00044\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00045}\mbox{\hyperlink{draw__timer_8c_acd693e706b794a9dd3da970bd608852b}{00045}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structdraw__timer}{draw\_timer}}(\mbox{\hyperlink{structdraw__timer}{draw\_timer\_t}}*\ ts,\ uint8\_t\ \mbox{\hyperlink{game_8c_a00a531a34a1d603329df5778f1203ab6}{hours}},\ uint8\_t\ minutes,\ uint8\_t\ seconds,\ uint16\_t\ x,\ uint16\_t\ y)\ \{}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00046}00046\ \ \ \ \ \textcolor{keywordflow}{if}\ (!ts\ ||\ !ts-\/>\mbox{\hyperlink{structdraw__timer_abcd060b165e1495558c97f22e04f166a}{digits}}\ ||\ !ts-\/>\mbox{\hyperlink{structdraw__timer_a001771ebce07c8ddfffb2d2b536d4c97}{colon}})\{\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00047}00047\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00048}00048\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00050}00050\ \ \ \ \ \textcolor{keyword}{const}\ uint16\_t\ \ digit\_width\ =\ \mbox{\hyperlink{sprite_8c_ab50009a571ff7cec3f2c38393417f21f}{get\_sprite\_width}}(ts-\/>\mbox{\hyperlink{structdraw__timer_abcd060b165e1495558c97f22e04f166a}{digits}});}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00051}00051\ \ \ \ \ \textcolor{keyword}{const}\ uint16\_t\ \ colon\_width\ =\ \mbox{\hyperlink{sprite_8c_ab50009a571ff7cec3f2c38393417f21f}{get\_sprite\_width}}(ts-\/>\mbox{\hyperlink{structdraw__timer_a001771ebce07c8ddfffb2d2b536d4c97}{colon}});}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00052}00052\ \ \ \ \ \textcolor{keyword}{const}\ uint16\_t\ spacing\ =\ 2;}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00054}00054\ \ \ \ \ \textcolor{keywordtype}{int}\ ret;}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00056}00056\ \ \ \ \ \textcolor{comment}{//\ Draw\ hours}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00057}00057\ \ \ \ \ ret\ =\ \mbox{\hyperlink{draw__timer_8c_a10c43591607223cc0db0b4a509173698}{draw\_digit}}(ts,\ \mbox{\hyperlink{game_8c_a00a531a34a1d603329df5778f1203ab6}{hours}}\ /\ 10,\ x,\ y);}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00058}00058\ \ \ \ \ ret\ =\ ret\ ||\ \mbox{\hyperlink{draw__timer_8c_a10c43591607223cc0db0b4a509173698}{draw\_digit}}(ts,\ \mbox{\hyperlink{game_8c_a00a531a34a1d603329df5778f1203ab6}{hours}}\ \%\ 10,\ x\ +\ digit\_width\ +\ spacing,\ y);}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00059}00059\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00060}00060\ \ \ \ \ \textcolor{comment}{//\ Draw\ colon}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00061}00061\ \ \ \ \ ret\ =\ ret\ ||\ \mbox{\hyperlink{draw__timer_8c_a2571c314f16e883bd108102144f5b3ad}{draw\_colon}}(ts,\ x\ +\ 2\ *\ digit\_width\ +\ spacing\ *\ 2,\ y);}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00062}00062\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00063}00063\ \ \ \ \ \textcolor{comment}{//\ Draw\ minutes}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00064}00064\ \ \ \ \ ret\ =\ ret\ ||\ \mbox{\hyperlink{draw__timer_8c_a10c43591607223cc0db0b4a509173698}{draw\_digit}}(ts,\ minutes\ /\ 10,\ x\ +\ 2\ *\ digit\_width\ +\ colon\_width\ +\ spacing\ *\ 3,\ y);}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00065}00065\ \ \ \ \ ret\ =\ ret\ ||\ \mbox{\hyperlink{draw__timer_8c_a10c43591607223cc0db0b4a509173698}{draw\_digit}}(ts,\ minutes\ \%\ 10,\ x\ +\ 3\ *\ digit\_width\ +\ colon\_width\ +\ spacing\ *\ 4,\ y);}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00067}00067\ \ \ \ \ \textcolor{comment}{//\ Draw\ colon}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00068}00068\ \ \ \ \ ret\ =\ ret\ ||\ \mbox{\hyperlink{draw__timer_8c_a2571c314f16e883bd108102144f5b3ad}{draw\_colon}}(ts,\ x\ +\ 4\ *\ digit\_width\ +\ colon\_width\ +\ spacing\ *\ 5,\ y);}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00069}00069\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00070}00070\ \ \ \ \ \textcolor{comment}{//\ Draw\ seconds}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00071}00071\ \ \ \ \ ret\ =\ ret\ ||\ \mbox{\hyperlink{draw__timer_8c_a10c43591607223cc0db0b4a509173698}{draw\_digit}}(ts,\ seconds\ /\ 10,\ x\ +\ 4\ *\ digit\_width\ +\ 2\ *\ colon\_width\ +\ spacing\ *\ 6,\ y);}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00072}00072\ \ \ \ \ ret\ =\ ret\ ||\ \mbox{\hyperlink{draw__timer_8c_a10c43591607223cc0db0b4a509173698}{draw\_digit}}(ts,\ seconds\ \%\ 10,\ x\ +\ 5\ *\ digit\_width\ +\ 2\ *\ colon\_width\ +\ spacing\ *\ 7,\ y);}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00073}00073\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00074}00074\ \ \ \ \ \textcolor{keywordflow}{return}\ ret;}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00075}00075\ \}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00076}00076\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00077}\mbox{\hyperlink{draw__timer_8c_a10c43591607223cc0db0b4a509173698}{00077}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{draw__timer_8c_a10c43591607223cc0db0b4a509173698}{draw\_digit}}(\mbox{\hyperlink{structdraw__timer}{draw\_timer\_t}}*\ ts,\ uint8\_t\ digit,\ uint16\_t\ px,\ uint16\_t\ py)\ \{}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00078}00078\ \ \ \ \ \mbox{\hyperlink{sprite_8c_a4f0ac88e52ae7e67730c6f20bc3ba3ec}{set\_sprite\_curr}}(ts-\/>\mbox{\hyperlink{structdraw__timer_abcd060b165e1495558c97f22e04f166a}{digits}},\ digit);}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00079}00079\ \ \ \ \ \mbox{\hyperlink{structposition__t}{position\_t}}*\ pos\ =\ \mbox{\hyperlink{sprite_8c_abb92fb0e825e2b91271575819ef42d06}{get\_sprite\_pos}}(ts-\/>\mbox{\hyperlink{structdraw__timer_abcd060b165e1495558c97f22e04f166a}{digits}});}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00080}00080\ \ \ \ \ pos-\/>\mbox{\hyperlink{structposition__t_af77b1a54442f2443cf64a4766f916bcd}{y}}\ =\ py;}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00081}00081\ \ \ \ \ pos-\/>\mbox{\hyperlink{structposition__t_ae1c2d516777e6b42af0d281c9ecc7375}{x}}\ =\ px;}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00082}00082\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{sprite_8c_a1e558a9ea033a7c92e6f9a92011c704d}{draw\_sprite}}(ts-\/>\mbox{\hyperlink{structdraw__timer_abcd060b165e1495558c97f22e04f166a}{digits}});}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00083}00083\ \}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00084}00084\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00085}\mbox{\hyperlink{draw__timer_8c_a2571c314f16e883bd108102144f5b3ad}{00085}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{draw__timer_8c_a2571c314f16e883bd108102144f5b3ad}{draw\_colon}}(\mbox{\hyperlink{structdraw__timer}{draw\_timer\_t}}*\ ts,\ uint16\_t\ px,\ uint16\_t\ py)\ \{}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00086}00086\ \ \ \ \ \mbox{\hyperlink{structposition__t}{position\_t}}*\ pos\ =\ \mbox{\hyperlink{sprite_8c_abb92fb0e825e2b91271575819ef42d06}{get\_sprite\_pos}}(ts-\/>\mbox{\hyperlink{structdraw__timer_a001771ebce07c8ddfffb2d2b536d4c97}{colon}});}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00087}00087\ \ \ \ \ pos-\/>\mbox{\hyperlink{structposition__t_af77b1a54442f2443cf64a4766f916bcd}{y}}\ =\ py;}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00088}00088\ \ \ \ \ pos-\/>\mbox{\hyperlink{structposition__t_ae1c2d516777e6b42af0d281c9ecc7375}{x}}\ =\ px;}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00089}00089\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{sprite_8c_a1e558a9ea033a7c92e6f9a92011c704d}{draw\_sprite}}(ts-\/>\mbox{\hyperlink{structdraw__timer_a001771ebce07c8ddfffb2d2b536d4c97}{colon}});}
+\DoxyCodeLine{\Hypertarget{draw__timer_8c_source_l00090}00090\ \}}
+
+\end{DoxyCode}

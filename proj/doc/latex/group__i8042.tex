@@ -1,0 +1,931 @@
+\doxysection{i8042}
+\hypertarget{group__i8042}{}\label{group__i8042}\index{i8042@{i8042}}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga5c1072213ce8d8cd43628c4319ae0391}{KBD\+\_\+\+IRQ}}~1
+\begin{DoxyCompactList}\small\item\em Keyboard IRQ line. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga85964cb90343bb1a029b1d1b4229f910}{MOUSE\+\_\+\+IRQ}}~12
+\begin{DoxyCompactList}\small\item\em Mouse IRQ line. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga1a522aa19bcb695a9df30032a893bee3}{DELAY\+\_\+\+US}}~20000
+\begin{DoxyCompactList}\small\item\em Keyboard delay\+: 20 milliseconds. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga1ccde68b2b6d4e45b50eef1403e10bb7}{KBC\+\_\+\+OUT\+\_\+\+BUF}}~0x60
+\begin{DoxyCompactList}\small\item\em Keyboard Output Buffer. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga6e8e75268b1c463037aa9abcbef3d44b}{KBD\+\_\+\+CMD\+\_\+\+REG}}~0x64
+\begin{DoxyCompactList}\small\item\em Address to write all keyboard and mouse related commands. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga9b4f59fc9220530978f12905fe51b1d0}{ESC\+\_\+\+KEY}}~0x81
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga2c0f8c2cc8170ddda747b0b266022e05}{BREAK\+\_\+\+CODE\+\_\+\+BIT}}~BIT(7)
+\begin{DoxyCompactList}\small\item\em Escape key. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga024e62650f02bfd64a4ce2b158ec2dd7}{KEY\+\_\+A}}~0x1E
+\item 
+\#define \mbox{\hyperlink{group__i8042_gad2ae94d1ffed5c399aa6f8c40c0fc3c7}{KEY\+\_\+B}}~0x30
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga21db833332c950e74a8d5cd79ebffc8d}{KEY\+\_\+C}}~0x2E
+\item 
+\#define \mbox{\hyperlink{group__i8042_gad2017b35fcff527a10050ab7c9af2d5c}{KEY\+\_\+D}}~0x20
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga76fcab7ae716facf6eefcee03457fe7d}{KEY\+\_\+E}}~0x12
+\item 
+\#define \mbox{\hyperlink{group__i8042_gacc696937f28ef5bdd90eeb8addd0ef82}{KEY\+\_\+F}}~0x21
+\item 
+\#define \mbox{\hyperlink{group__i8042_gac38f385af8c9c0b21678f07b55f28edf}{KEY\+\_\+G}}~0x22
+\item 
+\#define \mbox{\hyperlink{group__i8042_gac7cfd77bb9d2d498bbf591be4420f7a8}{KEY\+\_\+H}}~0x23
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga31ae832a3de882f92710ed9cb0b46e0a}{KEY\+\_\+I}}~0x17
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga5e90bac1d19a8a6b8bc79be340470271}{KEY\+\_\+J}}~0x24
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga98a32c947983c2266dfc309eb7f3fc5c}{KEY\+\_\+K}}~0x25
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga600bb1ce7eb7b6ca4dcbb41546c32ec5}{KEY\+\_\+L}}~0x26
+\item 
+\#define \mbox{\hyperlink{group__i8042_gae2552d156f2ef6dff240456f7c648beb}{KEY\+\_\+M}}~0x32
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga2e446da6a7d4ff47e81f5318a40e53ea}{KEY\+\_\+N}}~0x31
+\item 
+\#define \mbox{\hyperlink{group__i8042_gadc0df72b7f6cbb006adeabff653ebeac}{KEY\+\_\+O}}~0x18
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga0d7cb02ca48dc1dc020e54d104fb9915}{KEY\+\_\+P}}~0x19
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga201284fc5d50eea7e2db09fb5495bceb}{KEY\+\_\+Q}}~0x10
+\item 
+\#define \mbox{\hyperlink{group__i8042_gaa020da9e48a194889ac72f94408b3c25}{KEY\+\_\+R}}~0x13
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga6f09e2899747f5db41369ce1dae11ebd}{KEY\+\_\+S}}~0x1F
+\item 
+\#define \mbox{\hyperlink{group__i8042_gadb39050b8845e8b16f503a747e196749}{KEY\+\_\+T}}~0x14
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga050a6de4c5edb8eb9582c3eb80fed07f}{KEY\+\_\+U}}~0x16
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga1b4a450ef7e51ae0b691dd5489f74535}{KEY\+\_\+V}}~0x2F
+\item 
+\#define \mbox{\hyperlink{group__i8042_gafdebd5d771ee260c703a74f459767c09}{KEY\+\_\+W}}~0x11
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga832280ef5a7afeda19f32939951e8b10}{KEY\+\_\+X}}~0x2D
+\item 
+\#define \mbox{\hyperlink{group__i8042_gad9db04899df9fe71bb221c02721e28ac}{KEY\+\_\+Y}}~0x15
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga7c655f9f55336c6db42503e356028f4d}{KEY\+\_\+Z}}~0x2C
+\item 
+\#define \mbox{\hyperlink{group__i8042_gabaee5edb96e542206ae6c8102ac228af}{KEY\+\_\+\+ENTER}}~0x1C
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga1e9a449dee19c686a2af4edcdc1a1042}{KEY\+\_\+\+BACKSPACE}}~0x0E
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga016e68eaa6a8185455fc7a372055e623}{ARROW\+\_\+\+UP}}~0x48
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga3710616ea12e5437f6ff15170e3bbdc6}{ARROW\+\_\+\+DOWN}}~0x50
+\item 
+\#define \mbox{\hyperlink{group__i8042_gafd675effbbb153955925ea996874ce47}{FIRST\+\_\+\+BYTE\+\_\+\+SCANCODE}}~0x\+E0
+\begin{DoxyCompactList}\small\item\em first \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga1be2d3fbd30050e3042d0513b55368a8}{ST\+\_\+\+OUTB}}~BIT(0)
+\begin{DoxyCompactList}\small\item\em 0\+: Output buffer empty, don\textquotesingle{}t read yet. 1\+: Output buffer full, can be read. This bit is cleared when port 0x60 is read. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_gad4f300eed454f638aad9a67550a2a94e}{ST\+\_\+\+INPB}}~BIT(1)
+\begin{DoxyCompactList}\small\item\em 0\+: Input buffer empty, can be written. 1\+: Input buffer full, don\textquotesingle{}t write yet. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga583d12a0a5c49727c6c863fcbfa4ec92}{ST\+\_\+\+SYSF}}~BIT(2)
+\begin{DoxyCompactList}\small\item\em Set to 0 after power on reset. Set to 1 after successful completion of the keyboard controller self-\/test (Basic Assurance Test, BAT). \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_gac7cb226e04a55a0e19500b33d91a49e9}{ST\+\_\+\+A2}}~BIT(3)
+\begin{DoxyCompactList}\small\item\em 0\+: Last write to input buffer was data (port 0x60). 1\+: Last write was a command (port 0x64). \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga652851d7b44d6e8328cc74941697dab7}{ST\+\_\+\+KEYL}}~BIT(4)
+\begin{DoxyCompactList}\small\item\em 0\+: Locked. 1\+: Not locked. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga9c25988791a4950eb4005a0e7880e51b}{ST\+\_\+\+AUXB}}~BIT(5)
+\begin{DoxyCompactList}\small\item\em 0\+: OK. 1\+: Timeout on transmission from keyboard controller to keyboard. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga31d8e296d2f762be699a403149178f0e}{ST\+\_\+\+TIM}}~BIT(6)
+\begin{DoxyCompactList}\small\item\em 0\+: OK. 1\+: Timeout on transmission from keyboard to keyboard controller. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga89e7f82a8a2f0f7cbe64d2b03b88de24}{ST\+\_\+\+PARE}}~BIT(7)
+\begin{DoxyCompactList}\small\item\em 0\+: OK; 1\+: Parity error with last byte. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga548c0448c0e538a247a8820483ac6960}{KBD\+\_\+\+CMD\+\_\+\+KIE}}~BIT(0)
+\begin{DoxyCompactList}\small\item\em Enable keyboard interrupt. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_gae828d9fda452ce753dd12cf428ac8c57}{KBD\+\_\+\+CMD\+\_\+\+MIE}}~BIT(1)
+\begin{DoxyCompactList}\small\item\em Enable mouse interrupt. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga7a31c385aec591a9868b0be63b091945}{KBD\+\_\+\+CMD\+\_\+\+SYSF}}~BIT(2)
+\begin{DoxyCompactList}\small\item\em System flag. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_gaae45978e45a7d26b8ba69f3d3a38bac2}{KBD\+\_\+\+CMD\+\_\+\+IGNLK}}~BIT(3)
+\begin{DoxyCompactList}\small\item\em Ignore keyboard lock. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga60926d173d2cd1a33a3d7959d14fc1a2}{KBD\+\_\+\+CMD\+\_\+\+KE}}~BIT(4)
+\begin{DoxyCompactList}\small\item\em Keyboard enable. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga2545c2eda59151c6a7ecc9c7fec1c535}{KBD\+\_\+\+CMD\+\_\+\+ME}}~BIT(5)
+\begin{DoxyCompactList}\small\item\em Mouse enable. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga8156e50780b2f3fd3e9e6243144d1ddd}{KBD\+\_\+\+CMD\+\_\+\+XLATE}}~BIT(6)
+\begin{DoxyCompactList}\small\item\em Translate keyboard scancodes. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_gae032efb84077b9b982bdcf6d7f7ff507}{KBD\+\_\+\+CMD\+\_\+\+ZERO}}~BIT(7)
+\begin{DoxyCompactList}\small\item\em Always 0. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga0a5c7d1d089a9f8336cf40573b5054cd}{KBD\+\_\+\+RD\+\_\+\+CMD}}~0x20
+\begin{DoxyCompactList}\small\item\em Returns Command Byte. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga800c617f6096b56bca57bb5b65307d5c}{KBD\+\_\+\+WRT\+\_\+\+CMD}}~0x60
+\begin{DoxyCompactList}\small\item\em Writes Command Byte. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga55fefff08c94153a53592686472a6c80}{CHECK\+\_\+\+KBC}}~0x\+AA
+\begin{DoxyCompactList}\small\item\em Self test on KBC. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_gae709fba6e870f517dcd90a0bc223cb60}{KBC\+\_\+\+OK}}~0x55
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga86e7c68b4116efe0217a547611276893}{KBC\+\_\+\+ERROR}}~0x\+FC
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga490d0115d3382cec5082fc21eb3a4092}{CHECK\+\_\+\+KBD\+\_\+\+INT}}~0x\+AB
+\begin{DoxyCompactList}\small\item\em Checks keyboard Interface. Returns 0 if OK. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga1b8078cdce6052eff34038cd37196d3a}{DISABLE\+\_\+\+KBD\+\_\+\+INT}}~0x\+AD
+\begin{DoxyCompactList}\small\item\em Disable keyboard interface. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_gafa70687e6442c6f4c9eb8eec2a9268c5}{ENABLE\+\_\+\+KBD\+\_\+\+INT}}~0x\+AE
+\begin{DoxyCompactList}\small\item\em Enable keyboard interface. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__i8042_ga6c3d24aefa89717ed7f7f26b5b39c348}{MS\+\_\+\+ACKNOWLEDGE}}~0x\+FA
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga46cff6b696a8b5d2b4c9b23ea09800ca}{MS\+\_\+\+NACKNOWLEDGE}}~0x\+FE
+\item 
+\#define \mbox{\hyperlink{group__i8042_gad2afefa93d43ca82e53c515a6b447307}{MS\+\_\+\+ENABLE\+\_\+\+REPORTING}}~0x\+F4
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga5292cda950fa4df8fbb2fc080eaa6852}{MS\+\_\+\+DISABLE\+\_\+\+REPORTING}}~0x\+F5
+\item 
+\#define \mbox{\hyperlink{group__i8042_ga43ba707c73334aa00828d4faed8928a4}{KBC\+\_\+\+WRITE\+\_\+\+TO\+\_\+\+MS}}~0x\+D4
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Constants for programming the i8042 Keyboard and Mouse 
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{group__i8042_ga3710616ea12e5437f6ff15170e3bbdc6}\label{group__i8042_ga3710616ea12e5437f6ff15170e3bbdc6} 
+\index{i8042@{i8042}!ARROW\_DOWN@{ARROW\_DOWN}}
+\index{ARROW\_DOWN@{ARROW\_DOWN}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{ARROW\_DOWN}{ARROW\_DOWN}}
+{\footnotesize\ttfamily \#define ARROW\+\_\+\+DOWN~0x50}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00055}{55}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga016e68eaa6a8185455fc7a372055e623}\label{group__i8042_ga016e68eaa6a8185455fc7a372055e623} 
+\index{i8042@{i8042}!ARROW\_UP@{ARROW\_UP}}
+\index{ARROW\_UP@{ARROW\_UP}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{ARROW\_UP}{ARROW\_UP}}
+{\footnotesize\ttfamily \#define ARROW\+\_\+\+UP~0x48}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00054}{54}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga2c0f8c2cc8170ddda747b0b266022e05}\label{group__i8042_ga2c0f8c2cc8170ddda747b0b266022e05} 
+\index{i8042@{i8042}!BREAK\_CODE\_BIT@{BREAK\_CODE\_BIT}}
+\index{BREAK\_CODE\_BIT@{BREAK\_CODE\_BIT}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{BREAK\_CODE\_BIT}{BREAK\_CODE\_BIT}}
+{\footnotesize\ttfamily \#define BREAK\+\_\+\+CODE\+\_\+\+BIT~BIT(7)}
+
+
+
+Escape key. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00025}{25}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga55fefff08c94153a53592686472a6c80}\label{group__i8042_ga55fefff08c94153a53592686472a6c80} 
+\index{i8042@{i8042}!CHECK\_KBC@{CHECK\_KBC}}
+\index{CHECK\_KBC@{CHECK\_KBC}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{CHECK\_KBC}{CHECK\_KBC}}
+{\footnotesize\ttfamily \#define CHECK\+\_\+\+KBC~0x\+AA}
+
+
+
+Self test on KBC. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00081}{81}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga490d0115d3382cec5082fc21eb3a4092}\label{group__i8042_ga490d0115d3382cec5082fc21eb3a4092} 
+\index{i8042@{i8042}!CHECK\_KBD\_INT@{CHECK\_KBD\_INT}}
+\index{CHECK\_KBD\_INT@{CHECK\_KBD\_INT}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{CHECK\_KBD\_INT}{CHECK\_KBD\_INT}}
+{\footnotesize\ttfamily \#define CHECK\+\_\+\+KBD\+\_\+\+INT~0x\+AB}
+
+
+
+Checks keyboard Interface. Returns 0 if OK. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00088}{88}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga1a522aa19bcb695a9df30032a893bee3}\label{group__i8042_ga1a522aa19bcb695a9df30032a893bee3} 
+\index{i8042@{i8042}!DELAY\_US@{DELAY\_US}}
+\index{DELAY\_US@{DELAY\_US}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{DELAY\_US}{DELAY\_US}}
+{\footnotesize\ttfamily \#define DELAY\+\_\+\+US~20000}
+
+
+
+Keyboard delay\+: 20 milliseconds. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00017}{17}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga1b8078cdce6052eff34038cd37196d3a}\label{group__i8042_ga1b8078cdce6052eff34038cd37196d3a} 
+\index{i8042@{i8042}!DISABLE\_KBD\_INT@{DISABLE\_KBD\_INT}}
+\index{DISABLE\_KBD\_INT@{DISABLE\_KBD\_INT}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{DISABLE\_KBD\_INT}{DISABLE\_KBD\_INT}}
+{\footnotesize\ttfamily \#define DISABLE\+\_\+\+KBD\+\_\+\+INT~0x\+AD}
+
+
+
+Disable keyboard interface. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00089}{89}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_gafa70687e6442c6f4c9eb8eec2a9268c5}\label{group__i8042_gafa70687e6442c6f4c9eb8eec2a9268c5} 
+\index{i8042@{i8042}!ENABLE\_KBD\_INT@{ENABLE\_KBD\_INT}}
+\index{ENABLE\_KBD\_INT@{ENABLE\_KBD\_INT}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{ENABLE\_KBD\_INT}{ENABLE\_KBD\_INT}}
+{\footnotesize\ttfamily \#define ENABLE\+\_\+\+KBD\+\_\+\+INT~0x\+AE}
+
+
+
+Enable keyboard interface. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00090}{90}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga9b4f59fc9220530978f12905fe51b1d0}\label{group__i8042_ga9b4f59fc9220530978f12905fe51b1d0} 
+\index{i8042@{i8042}!ESC\_KEY@{ESC\_KEY}}
+\index{ESC\_KEY@{ESC\_KEY}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{ESC\_KEY}{ESC\_KEY}}
+{\footnotesize\ttfamily \#define ESC\+\_\+\+KEY~0x81}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00024}{24}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_gafd675effbbb153955925ea996874ce47}\label{group__i8042_gafd675effbbb153955925ea996874ce47} 
+\index{i8042@{i8042}!FIRST\_BYTE\_SCANCODE@{FIRST\_BYTE\_SCANCODE}}
+\index{FIRST\_BYTE\_SCANCODE@{FIRST\_BYTE\_SCANCODE}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{FIRST\_BYTE\_SCANCODE}{FIRST\_BYTE\_SCANCODE}}
+{\footnotesize\ttfamily \#define FIRST\+\_\+\+BYTE\+\_\+\+SCANCODE~0x\+E0}
+
+
+
+first 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00056}{56}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga86e7c68b4116efe0217a547611276893}\label{group__i8042_ga86e7c68b4116efe0217a547611276893} 
+\index{i8042@{i8042}!KBC\_ERROR@{KBC\_ERROR}}
+\index{KBC\_ERROR@{KBC\_ERROR}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KBC\_ERROR}{KBC\_ERROR}}
+{\footnotesize\ttfamily \#define KBC\+\_\+\+ERROR~0x\+FC}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00085}{85}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_gae709fba6e870f517dcd90a0bc223cb60}\label{group__i8042_gae709fba6e870f517dcd90a0bc223cb60} 
+\index{i8042@{i8042}!KBC\_OK@{KBC\_OK}}
+\index{KBC\_OK@{KBC\_OK}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KBC\_OK}{KBC\_OK}}
+{\footnotesize\ttfamily \#define KBC\+\_\+\+OK~0x55}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00084}{84}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga1ccde68b2b6d4e45b50eef1403e10bb7}\label{group__i8042_ga1ccde68b2b6d4e45b50eef1403e10bb7} 
+\index{i8042@{i8042}!KBC\_OUT\_BUF@{KBC\_OUT\_BUF}}
+\index{KBC\_OUT\_BUF@{KBC\_OUT\_BUF}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KBC\_OUT\_BUF}{KBC\_OUT\_BUF}}
+{\footnotesize\ttfamily \#define KBC\+\_\+\+OUT\+\_\+\+BUF~0x60}
+
+
+
+Keyboard Output Buffer. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00020}{20}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga43ba707c73334aa00828d4faed8928a4}\label{group__i8042_ga43ba707c73334aa00828d4faed8928a4} 
+\index{i8042@{i8042}!KBC\_WRITE\_TO\_MS@{KBC\_WRITE\_TO\_MS}}
+\index{KBC\_WRITE\_TO\_MS@{KBC\_WRITE\_TO\_MS}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KBC\_WRITE\_TO\_MS}{KBC\_WRITE\_TO\_MS}}
+{\footnotesize\ttfamily \#define KBC\+\_\+\+WRITE\+\_\+\+TO\+\_\+\+MS~0x\+D4}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00097}{97}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_gaae45978e45a7d26b8ba69f3d3a38bac2}\label{group__i8042_gaae45978e45a7d26b8ba69f3d3a38bac2} 
+\index{i8042@{i8042}!KBD\_CMD\_IGNLK@{KBD\_CMD\_IGNLK}}
+\index{KBD\_CMD\_IGNLK@{KBD\_CMD\_IGNLK}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KBD\_CMD\_IGNLK}{KBD\_CMD\_IGNLK}}
+{\footnotesize\ttfamily \#define KBD\+\_\+\+CMD\+\_\+\+IGNLK~BIT(3)}
+
+
+
+Ignore keyboard lock. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00072}{72}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga60926d173d2cd1a33a3d7959d14fc1a2}\label{group__i8042_ga60926d173d2cd1a33a3d7959d14fc1a2} 
+\index{i8042@{i8042}!KBD\_CMD\_KE@{KBD\_CMD\_KE}}
+\index{KBD\_CMD\_KE@{KBD\_CMD\_KE}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KBD\_CMD\_KE}{KBD\_CMD\_KE}}
+{\footnotesize\ttfamily \#define KBD\+\_\+\+CMD\+\_\+\+KE~BIT(4)}
+
+
+
+Keyboard enable. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00073}{73}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga548c0448c0e538a247a8820483ac6960}\label{group__i8042_ga548c0448c0e538a247a8820483ac6960} 
+\index{i8042@{i8042}!KBD\_CMD\_KIE@{KBD\_CMD\_KIE}}
+\index{KBD\_CMD\_KIE@{KBD\_CMD\_KIE}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KBD\_CMD\_KIE}{KBD\_CMD\_KIE}}
+{\footnotesize\ttfamily \#define KBD\+\_\+\+CMD\+\_\+\+KIE~BIT(0)}
+
+
+
+Enable keyboard interrupt. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00069}{69}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga2545c2eda59151c6a7ecc9c7fec1c535}\label{group__i8042_ga2545c2eda59151c6a7ecc9c7fec1c535} 
+\index{i8042@{i8042}!KBD\_CMD\_ME@{KBD\_CMD\_ME}}
+\index{KBD\_CMD\_ME@{KBD\_CMD\_ME}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KBD\_CMD\_ME}{KBD\_CMD\_ME}}
+{\footnotesize\ttfamily \#define KBD\+\_\+\+CMD\+\_\+\+ME~BIT(5)}
+
+
+
+Mouse enable. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00074}{74}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_gae828d9fda452ce753dd12cf428ac8c57}\label{group__i8042_gae828d9fda452ce753dd12cf428ac8c57} 
+\index{i8042@{i8042}!KBD\_CMD\_MIE@{KBD\_CMD\_MIE}}
+\index{KBD\_CMD\_MIE@{KBD\_CMD\_MIE}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KBD\_CMD\_MIE}{KBD\_CMD\_MIE}}
+{\footnotesize\ttfamily \#define KBD\+\_\+\+CMD\+\_\+\+MIE~BIT(1)}
+
+
+
+Enable mouse interrupt. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00070}{70}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga6e8e75268b1c463037aa9abcbef3d44b}\label{group__i8042_ga6e8e75268b1c463037aa9abcbef3d44b} 
+\index{i8042@{i8042}!KBD\_CMD\_REG@{KBD\_CMD\_REG}}
+\index{KBD\_CMD\_REG@{KBD\_CMD\_REG}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KBD\_CMD\_REG}{KBD\_CMD\_REG}}
+{\footnotesize\ttfamily \#define KBD\+\_\+\+CMD\+\_\+\+REG~0x64}
+
+
+
+Address to write all keyboard and mouse related commands. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00021}{21}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga7a31c385aec591a9868b0be63b091945}\label{group__i8042_ga7a31c385aec591a9868b0be63b091945} 
+\index{i8042@{i8042}!KBD\_CMD\_SYSF@{KBD\_CMD\_SYSF}}
+\index{KBD\_CMD\_SYSF@{KBD\_CMD\_SYSF}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KBD\_CMD\_SYSF}{KBD\_CMD\_SYSF}}
+{\footnotesize\ttfamily \#define KBD\+\_\+\+CMD\+\_\+\+SYSF~BIT(2)}
+
+
+
+System flag. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00071}{71}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga8156e50780b2f3fd3e9e6243144d1ddd}\label{group__i8042_ga8156e50780b2f3fd3e9e6243144d1ddd} 
+\index{i8042@{i8042}!KBD\_CMD\_XLATE@{KBD\_CMD\_XLATE}}
+\index{KBD\_CMD\_XLATE@{KBD\_CMD\_XLATE}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KBD\_CMD\_XLATE}{KBD\_CMD\_XLATE}}
+{\footnotesize\ttfamily \#define KBD\+\_\+\+CMD\+\_\+\+XLATE~BIT(6)}
+
+
+
+Translate keyboard scancodes. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00075}{75}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_gae032efb84077b9b982bdcf6d7f7ff507}\label{group__i8042_gae032efb84077b9b982bdcf6d7f7ff507} 
+\index{i8042@{i8042}!KBD\_CMD\_ZERO@{KBD\_CMD\_ZERO}}
+\index{KBD\_CMD\_ZERO@{KBD\_CMD\_ZERO}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KBD\_CMD\_ZERO}{KBD\_CMD\_ZERO}}
+{\footnotesize\ttfamily \#define KBD\+\_\+\+CMD\+\_\+\+ZERO~BIT(7)}
+
+
+
+Always 0. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00076}{76}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga5c1072213ce8d8cd43628c4319ae0391}\label{group__i8042_ga5c1072213ce8d8cd43628c4319ae0391} 
+\index{i8042@{i8042}!KBD\_IRQ@{KBD\_IRQ}}
+\index{KBD\_IRQ@{KBD\_IRQ}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KBD\_IRQ}{KBD\_IRQ}}
+{\footnotesize\ttfamily \#define KBD\+\_\+\+IRQ~1}
+
+
+
+Keyboard IRQ line. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00013}{13}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga0a5c7d1d089a9f8336cf40573b5054cd}\label{group__i8042_ga0a5c7d1d089a9f8336cf40573b5054cd} 
+\index{i8042@{i8042}!KBD\_RD\_CMD@{KBD\_RD\_CMD}}
+\index{KBD\_RD\_CMD@{KBD\_RD\_CMD}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KBD\_RD\_CMD}{KBD\_RD\_CMD}}
+{\footnotesize\ttfamily \#define KBD\+\_\+\+RD\+\_\+\+CMD~0x20}
+
+
+
+Returns Command Byte. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00079}{79}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga800c617f6096b56bca57bb5b65307d5c}\label{group__i8042_ga800c617f6096b56bca57bb5b65307d5c} 
+\index{i8042@{i8042}!KBD\_WRT\_CMD@{KBD\_WRT\_CMD}}
+\index{KBD\_WRT\_CMD@{KBD\_WRT\_CMD}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KBD\_WRT\_CMD}{KBD\_WRT\_CMD}}
+{\footnotesize\ttfamily \#define KBD\+\_\+\+WRT\+\_\+\+CMD~0x60}
+
+
+
+Writes Command Byte. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00080}{80}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga024e62650f02bfd64a4ce2b158ec2dd7}\label{group__i8042_ga024e62650f02bfd64a4ce2b158ec2dd7} 
+\index{i8042@{i8042}!KEY\_A@{KEY\_A}}
+\index{KEY\_A@{KEY\_A}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_A}{KEY\_A}}
+{\footnotesize\ttfamily \#define KEY\+\_\+A~0x1E}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00026}{26}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_gad2ae94d1ffed5c399aa6f8c40c0fc3c7}\label{group__i8042_gad2ae94d1ffed5c399aa6f8c40c0fc3c7} 
+\index{i8042@{i8042}!KEY\_B@{KEY\_B}}
+\index{KEY\_B@{KEY\_B}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_B}{KEY\_B}}
+{\footnotesize\ttfamily \#define KEY\+\_\+B~0x30}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00027}{27}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga1e9a449dee19c686a2af4edcdc1a1042}\label{group__i8042_ga1e9a449dee19c686a2af4edcdc1a1042} 
+\index{i8042@{i8042}!KEY\_BACKSPACE@{KEY\_BACKSPACE}}
+\index{KEY\_BACKSPACE@{KEY\_BACKSPACE}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_BACKSPACE}{KEY\_BACKSPACE}}
+{\footnotesize\ttfamily \#define KEY\+\_\+\+BACKSPACE~0x0E}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00053}{53}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga21db833332c950e74a8d5cd79ebffc8d}\label{group__i8042_ga21db833332c950e74a8d5cd79ebffc8d} 
+\index{i8042@{i8042}!KEY\_C@{KEY\_C}}
+\index{KEY\_C@{KEY\_C}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_C}{KEY\_C}}
+{\footnotesize\ttfamily \#define KEY\+\_\+C~0x2E}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00028}{28}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_gad2017b35fcff527a10050ab7c9af2d5c}\label{group__i8042_gad2017b35fcff527a10050ab7c9af2d5c} 
+\index{i8042@{i8042}!KEY\_D@{KEY\_D}}
+\index{KEY\_D@{KEY\_D}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_D}{KEY\_D}}
+{\footnotesize\ttfamily \#define KEY\+\_\+D~0x20}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00029}{29}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga76fcab7ae716facf6eefcee03457fe7d}\label{group__i8042_ga76fcab7ae716facf6eefcee03457fe7d} 
+\index{i8042@{i8042}!KEY\_E@{KEY\_E}}
+\index{KEY\_E@{KEY\_E}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_E}{KEY\_E}}
+{\footnotesize\ttfamily \#define KEY\+\_\+E~0x12}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00030}{30}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_gabaee5edb96e542206ae6c8102ac228af}\label{group__i8042_gabaee5edb96e542206ae6c8102ac228af} 
+\index{i8042@{i8042}!KEY\_ENTER@{KEY\_ENTER}}
+\index{KEY\_ENTER@{KEY\_ENTER}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_ENTER}{KEY\_ENTER}}
+{\footnotesize\ttfamily \#define KEY\+\_\+\+ENTER~0x1C}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00052}{52}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_gacc696937f28ef5bdd90eeb8addd0ef82}\label{group__i8042_gacc696937f28ef5bdd90eeb8addd0ef82} 
+\index{i8042@{i8042}!KEY\_F@{KEY\_F}}
+\index{KEY\_F@{KEY\_F}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_F}{KEY\_F}}
+{\footnotesize\ttfamily \#define KEY\+\_\+F~0x21}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00031}{31}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_gac38f385af8c9c0b21678f07b55f28edf}\label{group__i8042_gac38f385af8c9c0b21678f07b55f28edf} 
+\index{i8042@{i8042}!KEY\_G@{KEY\_G}}
+\index{KEY\_G@{KEY\_G}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_G}{KEY\_G}}
+{\footnotesize\ttfamily \#define KEY\+\_\+G~0x22}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00032}{32}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_gac7cfd77bb9d2d498bbf591be4420f7a8}\label{group__i8042_gac7cfd77bb9d2d498bbf591be4420f7a8} 
+\index{i8042@{i8042}!KEY\_H@{KEY\_H}}
+\index{KEY\_H@{KEY\_H}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_H}{KEY\_H}}
+{\footnotesize\ttfamily \#define KEY\+\_\+H~0x23}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00033}{33}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga31ae832a3de882f92710ed9cb0b46e0a}\label{group__i8042_ga31ae832a3de882f92710ed9cb0b46e0a} 
+\index{i8042@{i8042}!KEY\_I@{KEY\_I}}
+\index{KEY\_I@{KEY\_I}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_I}{KEY\_I}}
+{\footnotesize\ttfamily \#define KEY\+\_\+I~0x17}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00034}{34}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga5e90bac1d19a8a6b8bc79be340470271}\label{group__i8042_ga5e90bac1d19a8a6b8bc79be340470271} 
+\index{i8042@{i8042}!KEY\_J@{KEY\_J}}
+\index{KEY\_J@{KEY\_J}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_J}{KEY\_J}}
+{\footnotesize\ttfamily \#define KEY\+\_\+J~0x24}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00035}{35}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga98a32c947983c2266dfc309eb7f3fc5c}\label{group__i8042_ga98a32c947983c2266dfc309eb7f3fc5c} 
+\index{i8042@{i8042}!KEY\_K@{KEY\_K}}
+\index{KEY\_K@{KEY\_K}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_K}{KEY\_K}}
+{\footnotesize\ttfamily \#define KEY\+\_\+K~0x25}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00036}{36}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga600bb1ce7eb7b6ca4dcbb41546c32ec5}\label{group__i8042_ga600bb1ce7eb7b6ca4dcbb41546c32ec5} 
+\index{i8042@{i8042}!KEY\_L@{KEY\_L}}
+\index{KEY\_L@{KEY\_L}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_L}{KEY\_L}}
+{\footnotesize\ttfamily \#define KEY\+\_\+L~0x26}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00037}{37}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_gae2552d156f2ef6dff240456f7c648beb}\label{group__i8042_gae2552d156f2ef6dff240456f7c648beb} 
+\index{i8042@{i8042}!KEY\_M@{KEY\_M}}
+\index{KEY\_M@{KEY\_M}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_M}{KEY\_M}}
+{\footnotesize\ttfamily \#define KEY\+\_\+M~0x32}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00038}{38}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga2e446da6a7d4ff47e81f5318a40e53ea}\label{group__i8042_ga2e446da6a7d4ff47e81f5318a40e53ea} 
+\index{i8042@{i8042}!KEY\_N@{KEY\_N}}
+\index{KEY\_N@{KEY\_N}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_N}{KEY\_N}}
+{\footnotesize\ttfamily \#define KEY\+\_\+N~0x31}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00039}{39}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_gadc0df72b7f6cbb006adeabff653ebeac}\label{group__i8042_gadc0df72b7f6cbb006adeabff653ebeac} 
+\index{i8042@{i8042}!KEY\_O@{KEY\_O}}
+\index{KEY\_O@{KEY\_O}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_O}{KEY\_O}}
+{\footnotesize\ttfamily \#define KEY\+\_\+O~0x18}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00040}{40}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga0d7cb02ca48dc1dc020e54d104fb9915}\label{group__i8042_ga0d7cb02ca48dc1dc020e54d104fb9915} 
+\index{i8042@{i8042}!KEY\_P@{KEY\_P}}
+\index{KEY\_P@{KEY\_P}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_P}{KEY\_P}}
+{\footnotesize\ttfamily \#define KEY\+\_\+P~0x19}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00041}{41}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga201284fc5d50eea7e2db09fb5495bceb}\label{group__i8042_ga201284fc5d50eea7e2db09fb5495bceb} 
+\index{i8042@{i8042}!KEY\_Q@{KEY\_Q}}
+\index{KEY\_Q@{KEY\_Q}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_Q}{KEY\_Q}}
+{\footnotesize\ttfamily \#define KEY\+\_\+Q~0x10}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00042}{42}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_gaa020da9e48a194889ac72f94408b3c25}\label{group__i8042_gaa020da9e48a194889ac72f94408b3c25} 
+\index{i8042@{i8042}!KEY\_R@{KEY\_R}}
+\index{KEY\_R@{KEY\_R}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_R}{KEY\_R}}
+{\footnotesize\ttfamily \#define KEY\+\_\+R~0x13}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00043}{43}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga6f09e2899747f5db41369ce1dae11ebd}\label{group__i8042_ga6f09e2899747f5db41369ce1dae11ebd} 
+\index{i8042@{i8042}!KEY\_S@{KEY\_S}}
+\index{KEY\_S@{KEY\_S}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_S}{KEY\_S}}
+{\footnotesize\ttfamily \#define KEY\+\_\+S~0x1F}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00044}{44}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_gadb39050b8845e8b16f503a747e196749}\label{group__i8042_gadb39050b8845e8b16f503a747e196749} 
+\index{i8042@{i8042}!KEY\_T@{KEY\_T}}
+\index{KEY\_T@{KEY\_T}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_T}{KEY\_T}}
+{\footnotesize\ttfamily \#define KEY\+\_\+T~0x14}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00045}{45}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga050a6de4c5edb8eb9582c3eb80fed07f}\label{group__i8042_ga050a6de4c5edb8eb9582c3eb80fed07f} 
+\index{i8042@{i8042}!KEY\_U@{KEY\_U}}
+\index{KEY\_U@{KEY\_U}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_U}{KEY\_U}}
+{\footnotesize\ttfamily \#define KEY\+\_\+U~0x16}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00046}{46}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga1b4a450ef7e51ae0b691dd5489f74535}\label{group__i8042_ga1b4a450ef7e51ae0b691dd5489f74535} 
+\index{i8042@{i8042}!KEY\_V@{KEY\_V}}
+\index{KEY\_V@{KEY\_V}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_V}{KEY\_V}}
+{\footnotesize\ttfamily \#define KEY\+\_\+V~0x2F}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00047}{47}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_gafdebd5d771ee260c703a74f459767c09}\label{group__i8042_gafdebd5d771ee260c703a74f459767c09} 
+\index{i8042@{i8042}!KEY\_W@{KEY\_W}}
+\index{KEY\_W@{KEY\_W}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_W}{KEY\_W}}
+{\footnotesize\ttfamily \#define KEY\+\_\+W~0x11}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00048}{48}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga832280ef5a7afeda19f32939951e8b10}\label{group__i8042_ga832280ef5a7afeda19f32939951e8b10} 
+\index{i8042@{i8042}!KEY\_X@{KEY\_X}}
+\index{KEY\_X@{KEY\_X}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_X}{KEY\_X}}
+{\footnotesize\ttfamily \#define KEY\+\_\+X~0x2D}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00049}{49}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_gad9db04899df9fe71bb221c02721e28ac}\label{group__i8042_gad9db04899df9fe71bb221c02721e28ac} 
+\index{i8042@{i8042}!KEY\_Y@{KEY\_Y}}
+\index{KEY\_Y@{KEY\_Y}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_Y}{KEY\_Y}}
+{\footnotesize\ttfamily \#define KEY\+\_\+Y~0x15}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00050}{50}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga7c655f9f55336c6db42503e356028f4d}\label{group__i8042_ga7c655f9f55336c6db42503e356028f4d} 
+\index{i8042@{i8042}!KEY\_Z@{KEY\_Z}}
+\index{KEY\_Z@{KEY\_Z}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{KEY\_Z}{KEY\_Z}}
+{\footnotesize\ttfamily \#define KEY\+\_\+Z~0x2C}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00051}{51}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga85964cb90343bb1a029b1d1b4229f910}\label{group__i8042_ga85964cb90343bb1a029b1d1b4229f910} 
+\index{i8042@{i8042}!MOUSE\_IRQ@{MOUSE\_IRQ}}
+\index{MOUSE\_IRQ@{MOUSE\_IRQ}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{MOUSE\_IRQ}{MOUSE\_IRQ}}
+{\footnotesize\ttfamily \#define MOUSE\+\_\+\+IRQ~12}
+
+
+
+Mouse IRQ line. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00014}{14}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga6c3d24aefa89717ed7f7f26b5b39c348}\label{group__i8042_ga6c3d24aefa89717ed7f7f26b5b39c348} 
+\index{i8042@{i8042}!MS\_ACKNOWLEDGE@{MS\_ACKNOWLEDGE}}
+\index{MS\_ACKNOWLEDGE@{MS\_ACKNOWLEDGE}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{MS\_ACKNOWLEDGE}{MS\_ACKNOWLEDGE}}
+{\footnotesize\ttfamily \#define MS\+\_\+\+ACKNOWLEDGE~0x\+FA}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00093}{93}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga5292cda950fa4df8fbb2fc080eaa6852}\label{group__i8042_ga5292cda950fa4df8fbb2fc080eaa6852} 
+\index{i8042@{i8042}!MS\_DISABLE\_REPORTING@{MS\_DISABLE\_REPORTING}}
+\index{MS\_DISABLE\_REPORTING@{MS\_DISABLE\_REPORTING}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{MS\_DISABLE\_REPORTING}{MS\_DISABLE\_REPORTING}}
+{\footnotesize\ttfamily \#define MS\+\_\+\+DISABLE\+\_\+\+REPORTING~0x\+F5}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00096}{96}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_gad2afefa93d43ca82e53c515a6b447307}\label{group__i8042_gad2afefa93d43ca82e53c515a6b447307} 
+\index{i8042@{i8042}!MS\_ENABLE\_REPORTING@{MS\_ENABLE\_REPORTING}}
+\index{MS\_ENABLE\_REPORTING@{MS\_ENABLE\_REPORTING}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{MS\_ENABLE\_REPORTING}{MS\_ENABLE\_REPORTING}}
+{\footnotesize\ttfamily \#define MS\+\_\+\+ENABLE\+\_\+\+REPORTING~0x\+F4}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00095}{95}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga46cff6b696a8b5d2b4c9b23ea09800ca}\label{group__i8042_ga46cff6b696a8b5d2b4c9b23ea09800ca} 
+\index{i8042@{i8042}!MS\_NACKNOWLEDGE@{MS\_NACKNOWLEDGE}}
+\index{MS\_NACKNOWLEDGE@{MS\_NACKNOWLEDGE}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{MS\_NACKNOWLEDGE}{MS\_NACKNOWLEDGE}}
+{\footnotesize\ttfamily \#define MS\+\_\+\+NACKNOWLEDGE~0x\+FE}
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00094}{94}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_gac7cb226e04a55a0e19500b33d91a49e9}\label{group__i8042_gac7cb226e04a55a0e19500b33d91a49e9} 
+\index{i8042@{i8042}!ST\_A2@{ST\_A2}}
+\index{ST\_A2@{ST\_A2}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{ST\_A2}{ST\_A2}}
+{\footnotesize\ttfamily \#define ST\+\_\+\+A2~BIT(3)}
+
+
+
+0\+: Last write to input buffer was data (port 0x60). 1\+: Last write was a command (port 0x64). 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00062}{62}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga9c25988791a4950eb4005a0e7880e51b}\label{group__i8042_ga9c25988791a4950eb4005a0e7880e51b} 
+\index{i8042@{i8042}!ST\_AUXB@{ST\_AUXB}}
+\index{ST\_AUXB@{ST\_AUXB}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{ST\_AUXB}{ST\_AUXB}}
+{\footnotesize\ttfamily \#define ST\+\_\+\+AUXB~BIT(5)}
+
+
+
+0\+: OK. 1\+: Timeout on transmission from keyboard controller to keyboard. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00064}{64}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_gad4f300eed454f638aad9a67550a2a94e}\label{group__i8042_gad4f300eed454f638aad9a67550a2a94e} 
+\index{i8042@{i8042}!ST\_INPB@{ST\_INPB}}
+\index{ST\_INPB@{ST\_INPB}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{ST\_INPB}{ST\_INPB}}
+{\footnotesize\ttfamily \#define ST\+\_\+\+INPB~BIT(1)}
+
+
+
+0\+: Input buffer empty, can be written. 1\+: Input buffer full, don\textquotesingle{}t write yet. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00060}{60}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga652851d7b44d6e8328cc74941697dab7}\label{group__i8042_ga652851d7b44d6e8328cc74941697dab7} 
+\index{i8042@{i8042}!ST\_KEYL@{ST\_KEYL}}
+\index{ST\_KEYL@{ST\_KEYL}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{ST\_KEYL}{ST\_KEYL}}
+{\footnotesize\ttfamily \#define ST\+\_\+\+KEYL~BIT(4)}
+
+
+
+0\+: Locked. 1\+: Not locked. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00063}{63}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga1be2d3fbd30050e3042d0513b55368a8}\label{group__i8042_ga1be2d3fbd30050e3042d0513b55368a8} 
+\index{i8042@{i8042}!ST\_OUTB@{ST\_OUTB}}
+\index{ST\_OUTB@{ST\_OUTB}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{ST\_OUTB}{ST\_OUTB}}
+{\footnotesize\ttfamily \#define ST\+\_\+\+OUTB~BIT(0)}
+
+
+
+0\+: Output buffer empty, don\textquotesingle{}t read yet. 1\+: Output buffer full, can be read. This bit is cleared when port 0x60 is read. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00059}{59}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga89e7f82a8a2f0f7cbe64d2b03b88de24}\label{group__i8042_ga89e7f82a8a2f0f7cbe64d2b03b88de24} 
+\index{i8042@{i8042}!ST\_PARE@{ST\_PARE}}
+\index{ST\_PARE@{ST\_PARE}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{ST\_PARE}{ST\_PARE}}
+{\footnotesize\ttfamily \#define ST\+\_\+\+PARE~BIT(7)}
+
+
+
+0\+: OK; 1\+: Parity error with last byte. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00066}{66}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga583d12a0a5c49727c6c863fcbfa4ec92}\label{group__i8042_ga583d12a0a5c49727c6c863fcbfa4ec92} 
+\index{i8042@{i8042}!ST\_SYSF@{ST\_SYSF}}
+\index{ST\_SYSF@{ST\_SYSF}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{ST\_SYSF}{ST\_SYSF}}
+{\footnotesize\ttfamily \#define ST\+\_\+\+SYSF~BIT(2)}
+
+
+
+Set to 0 after power on reset. Set to 1 after successful completion of the keyboard controller self-\/test (Basic Assurance Test, BAT). 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00061}{61}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+
+\Hypertarget{group__i8042_ga31d8e296d2f762be699a403149178f0e}\label{group__i8042_ga31d8e296d2f762be699a403149178f0e} 
+\index{i8042@{i8042}!ST\_TIM@{ST\_TIM}}
+\index{ST\_TIM@{ST\_TIM}!i8042@{i8042}}
+\doxysubsubsection{\texorpdfstring{ST\_TIM}{ST\_TIM}}
+{\footnotesize\ttfamily \#define ST\+\_\+\+TIM~BIT(6)}
+
+
+
+0\+: OK. 1\+: Timeout on transmission from keyboard to keyboard controller. 
+
+
+
+Definition at line \mbox{\hyperlink{i8042_8h_source_l00065}{65}} of file \mbox{\hyperlink{i8042_8h_source}{i8042.\+h}}.
+

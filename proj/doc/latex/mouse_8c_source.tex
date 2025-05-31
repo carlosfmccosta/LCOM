@@ -1,0 +1,176 @@
+\doxysection{mouse.\+c}
+\hypertarget{mouse_8c_source}{}\label{mouse_8c_source}\index{src/controller/KBC/mouse/mouse.c@{src/controller/KBC/mouse/mouse.c}}
+\mbox{\hyperlink{mouse_8c}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00001}00001\ \textcolor{preprocessor}{\#include\ <lcom/lcf.h>}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00002}00002\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{mouse_8h}{mouse.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00003}00003\ \textcolor{preprocessor}{\#include\ "{}../keyboard/keyboard.h"{}}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00005}\mbox{\hyperlink{mouse_8c_a0b0da21bbdff62b7b28e9af7ec3d0d76}{00005}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mouse_8c_a0b0da21bbdff62b7b28e9af7ec3d0d76}{hook\_id\_mouse}};}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00006}\mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{00006}}\ \textcolor{keyword}{struct\ }packet\ \mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}};}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00007}\mbox{\hyperlink{mouse_8c_a1cd6e67cb02b93b283710fd5f24204da}{00007}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mouse_8c_a1cd6e67cb02b93b283710fd5f24204da}{num\_byte}}\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00008}\mbox{\hyperlink{mouse_8c_a3e148cc9a6843fd4f23c0326816502db}{00008}}\ \textcolor{keyword}{enum}\ mouse\_ev\_t\ \mbox{\hyperlink{mouse_8c_a3e148cc9a6843fd4f23c0326816502db}{btn}};}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00010}\mbox{\hyperlink{group__mouse_gac382bc4c209152fed23fe4649b40d0fb}{00010}}\ int\ (\mbox{\hyperlink{group__mouse_gac382bc4c209152fed23fe4649b40d0fb}{mouse\_subscribe\_int}})(uint8\_t\ *bit\_no\_mouse)\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00011}00011\ \ \ \mbox{\hyperlink{mouse_8c_a0b0da21bbdff62b7b28e9af7ec3d0d76}{hook\_id\_mouse}}\ =\ *bit\_no\_mouse;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00012}00012\ \ \ \textcolor{keywordflow}{if}\ (sys\_irqsetpolicy(\mbox{\hyperlink{group__i8042_ga85964cb90343bb1a029b1d1b4229f910}{MOUSE\_IRQ}},\ IRQ\_REENABLE|IRQ\_EXCLUSIVE,\ \&\mbox{\hyperlink{mouse_8c_a0b0da21bbdff62b7b28e9af7ec3d0d76}{hook\_id\_mouse}})\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00013}00013\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00014}00014\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00015}00015\ \ \ printf(\textcolor{stringliteral}{"{}Error:\ Subscribing\ mouse\ failed.\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00016}00016\ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00017}00017\ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00019}\mbox{\hyperlink{group__mouse_ga3ecf823d80520009ae5e0d76ae40a3c3}{00019}}\ int\ (\mbox{\hyperlink{group__mouse_ga3ecf823d80520009ae5e0d76ae40a3c3}{mouse\_unsubscribe\_int}})()\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00020}00020\ \ \ \textcolor{keywordflow}{if}\ (sys\_irqrmpolicy(\&\mbox{\hyperlink{mouse_8c_a0b0da21bbdff62b7b28e9af7ec3d0d76}{hook\_id\_mouse}})\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00021}00021\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00022}00022\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00023}00023\ \ \ printf(\textcolor{stringliteral}{"{}Error:\ UnSubscribing\ mouse\ failed.\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00024}00024\ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00025}00025\ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00027}\mbox{\hyperlink{group__mouse_ga210374b50462acdedab00df64d5cea3c}{00027}}\ void(\mbox{\hyperlink{group__mouse_ga210374b50462acdedab00df64d5cea3c}{mouse\_ih}})()\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00028}00028\ \ \ uint8\_t\ data;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00029}00029\ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{group__keyboard_ga58071f6f6674840c3ca87781039bd84a}{read\_byte}}(\&data))\ \{\ \textcolor{comment}{//\ Error\ reading}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00030}00030\ \ \ \ \ \mbox{\hyperlink{mouse_8c_a1cd6e67cb02b93b283710fd5f24204da}{num\_byte}}\ =\ 0;\ \textcolor{comment}{//\ Reset\ state\ on\ error}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00031}00031\ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00032}00032\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00034}00034\ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{mouse_8c_a1cd6e67cb02b93b283710fd5f24204da}{num\_byte}}\ >=\ 3)\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00035}00035\ \ \ \ \ \mbox{\hyperlink{mouse_8c_a1cd6e67cb02b93b283710fd5f24204da}{num\_byte}}\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00036}00036\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00038}00038\ \ \ \textcolor{comment}{//\ Synchronization\ check:\ First\ byte\ must\ have\ BIT(3)\ set}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00039}00039\ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{mouse_8c_a1cd6e67cb02b93b283710fd5f24204da}{num\_byte}}\ ==\ 0\ \&\&\ !(data\ \&\ BIT(3)))\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00040}00040\ \ \ \ \ printf(\textcolor{stringliteral}{"{}Mouse\ IH:\ Sync\ error,\ discarding\ byte\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00041}00041\ \ \ \ \ \textcolor{keywordflow}{return};\ \textcolor{comment}{//Discard\ byte\ and\ wait\ for\ a\ valid\ first\ byte}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00042}00042\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00044}00044\ \ \ \textcolor{comment}{//\ Store\ byte}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00045}00045\ \ \ \mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.bytes[\mbox{\hyperlink{mouse_8c_a1cd6e67cb02b93b283710fd5f24204da}{num\_byte}}]\ =\ data;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00046}00046\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00047}00047\ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{mouse_8c_a1cd6e67cb02b93b283710fd5f24204da}{num\_byte}}\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00048}00048\ \ \ \ \ \mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.mb\ =\ (data\ \&\ BIT(2));\ \textcolor{comment}{//\ Middle\ button}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00049}00049\ \ \ \ \ \mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.rb\ =\ (data\ \&\ BIT(1));\ \textcolor{comment}{//\ Right\ button}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00050}00050\ \ \ \ \ \mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.lb\ =\ (data\ \&\ BIT(0));\ \textcolor{comment}{//\ Left\ button}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00051}00051\ \ \ \ \ \mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.x\_ov\ =\ (data\ \&\ BIT(6));\ \textcolor{comment}{//\ X\ overflow}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00052}00052\ \ \ \ \ \mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.y\_ov\ =\ (data\ \&\ BIT(7));\ \textcolor{comment}{//\ Y\ overflow}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00053}00053\ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{mouse_8c_a1cd6e67cb02b93b283710fd5f24204da}{num\_byte}}\ ==\ 1)\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00054}00054\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.bytes[0]\ \&\ BIT(4))\ \{\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00055}00055\ \ \ \ \ \ \ \mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.delta\_x\ =\ (int16\_t)(data\ |\ 0xFF00);\ \textcolor{comment}{//\ Negative\ delta}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00056}00056\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00057}00057\ \ \ \ \ \ \ \mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.delta\_x\ =\ (int16\_t)data;\ \textcolor{comment}{//\ Positive\ delta}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00058}00058\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00059}00059\ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{mouse_8c_a1cd6e67cb02b93b283710fd5f24204da}{num\_byte}}\ ==\ 2)\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00060}00060\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.bytes[0]\ \&\ BIT(5))\ \{\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00061}00061\ \ \ \ \ \ \ \mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.delta\_y\ =\ (int16\_t)(data\ |\ 0xFF00);\ \textcolor{comment}{//\ Negative\ delta}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00062}00062\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00063}00063\ \ \ \ \ \ \ \mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.delta\_y\ =\ (int16\_t)data;\ \textcolor{comment}{//\ Positive\ delta}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00064}00064\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00065}00065\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00066}00066\ \ \ \mbox{\hyperlink{mouse_8c_a1cd6e67cb02b93b283710fd5f24204da}{num\_byte}}++;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00067}00067\ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00068}00068\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00069}\mbox{\hyperlink{group__mouse_gadce7a7604f8b0782158b70bf728eb411}{00069}}\ int(\mbox{\hyperlink{group__mouse_gadce7a7604f8b0782158b70bf728eb411}{mouse\_write\_cmd}})(uint8\_t\ cmd)\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00070}00070\ \ \ \textcolor{keywordtype}{int}\ attempts\ =\ 5;\ \textcolor{comment}{//\ Retry\ attempts}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00071}00071\ \ \ uint8\_t\ ack;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00072}00072\ \ \ uint8\_t\ temp\_byte;\ \textcolor{comment}{//\ For\ flushing}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00073}00073\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00074}00074\ \ \ \textcolor{keywordflow}{while}\ (attempts\ >\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00075}00075\ \ \ \ \ \textcolor{comment}{//\ Tell\ KBC\ we\ want\ to\ write\ to\ the\ mouse}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00076}00076\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{group__keyboard_gafb6734fd45035659be20051490ff756e}{write\_byte}}(\mbox{\hyperlink{group__i8042_ga43ba707c73334aa00828d4faed8928a4}{KBC\_WRITE\_TO\_MS}},\ \mbox{\hyperlink{group__i8042_ga6e8e75268b1c463037aa9abcbef3d44b}{KBD\_CMD\_REG}})\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00077}00077\ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Error:\ Failed\ to\ send\ 0xD4\ command\ to\ KBC\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00078}00078\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00079}00079\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00080}00080\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00081}00081\ \ \ \ \ \textcolor{comment}{//\ Write\ the\ mouse\ command\ byte}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00082}00082\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{group__keyboard_gafb6734fd45035659be20051490ff756e}{write\_byte}}(cmd,\ \mbox{\hyperlink{group__i8042_ga1ccde68b2b6d4e45b50eef1403e10bb7}{KBC\_OUT\_BUF}})\ !=\ 0)\ \{\ \textcolor{comment}{//\ Write\ command\ to\ KBC\ data\ port\ (forwarded\ to\ mouse)}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00083}00083\ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Error:\ Failed\ to\ send\ command\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00084}00084\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00085}00085\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00086}00086\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00087}00087\ \ \ \ \ \textcolor{keywordtype}{int}\ flush\_attempts\ =\ 5;\ \textcolor{comment}{//\ Try\ to\ read\ a\ few\ times\ with\ delay}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00088}00088\ \ \ \ \ uint8\_t\ stat\_check;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00089}00089\ \ \ \ \ \textcolor{keywordflow}{while}\ (flush\_attempts\ >\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00090}00090\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{utils_8c_a79a031a8611f5b2d6afa4158e92b0fb4}{util\_sys\_inb}}(\mbox{\hyperlink{group__i8042_ga6e8e75268b1c463037aa9abcbef3d44b}{KBD\_CMD\_REG}},\ \&stat\_check)\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00091}00091\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00092}00092\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00093}00093\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (stat\_check\ \&\ \mbox{\hyperlink{group__i8042_ga1be2d3fbd30050e3042d0513b55368a8}{ST\_OUTB}})\ \{\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00094}00094\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{utils_8c_a79a031a8611f5b2d6afa4158e92b0fb4}{util\_sys\_inb}}(\mbox{\hyperlink{group__i8042_ga1ccde68b2b6d4e45b50eef1403e10bb7}{KBC\_OUT\_BUF}},\ \&temp\_byte)\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00095}00095\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00096}00096\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00097}00097\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00098}00098\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00099}00099\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00100}00100\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00101}00101\ \ \ \ \ \ \ \ \ tickdelay(micros\_to\_ticks(\mbox{\hyperlink{group__i8042_ga1a522aa19bcb695a9df30032a893bee3}{DELAY\_US}}\ /\ 10));\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00102}00102\ \ \ \ \ \ \ \ \ flush\_attempts-\/-\/;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00103}00103\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00104}00104\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00105}00105\ \ \ \ \ tickdelay(micros\_to\_ticks(\mbox{\hyperlink{group__i8042_ga1a522aa19bcb695a9df30032a893bee3}{DELAY\_US}}));\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00106}00106\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00107}00107\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{utils_8c_a79a031a8611f5b2d6afa4158e92b0fb4}{util\_sys\_inb}}(\mbox{\hyperlink{group__i8042_ga1ccde68b2b6d4e45b50eef1403e10bb7}{KBC\_OUT\_BUF}},\ \&ack)\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00108}00108\ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Error:\ Failed\ to\ read\ acknowledgment\ for\ command\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00109}00109\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00110}00110\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00111}00111\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00112}00112\ \ \ \ \ \textcolor{keywordflow}{if}\ (ack\ ==\ \mbox{\hyperlink{group__i8042_ga6c3d24aefa89717ed7f7f26b5b39c348}{MS\_ACKNOWLEDGE}})\ \{\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00113}00113\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00114}00114\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (ack\ ==\ \mbox{\hyperlink{group__i8042_ga46cff6b696a8b5d2b4c9b23ea09800ca}{MS\_NACKNOWLEDGE}})\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00115}00115\ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Info:\ Received\ NACK\ (0xFE)\ for\ command\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00116}00116\ \ \ \ \ \ \ attempts-\/-\/;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00117}00117\ \ \ \ \ \ \ tickdelay(micros\_to\_ticks(\mbox{\hyperlink{group__i8042_ga1a522aa19bcb695a9df30032a893bee3}{DELAY\_US}}));}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00118}00118\ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00119}00119\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (ack\ ==\ \mbox{\hyperlink{group__i8042_ga86e7c68b4116efe0217a547611276893}{KBC\_ERROR}})\ \{\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00120}00120\ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Error:\ Received\ ERROR\ (0xFC)\ for\ command\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00121}00121\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00122}00122\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00123}00123\ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Warning:\ Received\ unexpected\ byte\ instead\ of\ ACK\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00124}00124\ \ \ \ \ \ \ attempts-\/-\/;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00125}00125\ \ \ \ \ \ \ tickdelay(micros\_to\_ticks(\mbox{\hyperlink{group__i8042_ga1a522aa19bcb695a9df30032a893bee3}{DELAY\_US}}));}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00126}00126\ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00127}00127\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (attempts\ ==\ 0)\ \textcolor{keywordflow}{return}\ 1;\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00128}00128\ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{continue};\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00129}00129\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00130}00130\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00131}00131\ \ \ \ printf(\textcolor{stringliteral}{"{}Error:\ Failed\ to\ get\ ACK\ for\ command\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00132}00132\ \ \ \textcolor{keywordflow}{return}\ 1;\ \textcolor{comment}{//\ Failed\ after\ retries}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00133}00133\ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00134}00134\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00135}\mbox{\hyperlink{group__mouse_gab04b852a23b5e98c392dd2a24e715948}{00135}}\ int(\mbox{\hyperlink{group__mouse_gab04b852a23b5e98c392dd2a24e715948}{mouse\_nable\_data\_reporting}})()\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00136}00136\ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{group__mouse_gadce7a7604f8b0782158b70bf728eb411}{mouse\_write\_cmd}}(\mbox{\hyperlink{group__i8042_gad2afefa93d43ca82e53c515a6b447307}{MS\_ENABLE\_REPORTING}})\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00137}00137\ \ \ \ \ printf(\textcolor{stringliteral}{"{}Error\ enabling\ data\ reporting.\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00138}00138\ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00139}00139\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00140}00140\ \ \ \textcolor{comment}{//printf("{}Mouse\ data\ reporting\ enabled.\(\backslash\)n"{});}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00141}00141\ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00142}00142\ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00143}00143\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00144}00144\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00145}\mbox{\hyperlink{group__mouse_ga7e311379d4d64f88873ef8ade5c82a25}{00145}}\ int(\mbox{\hyperlink{group__mouse_ga7e311379d4d64f88873ef8ade5c82a25}{mouse\_disable\_data\_reporting}})()\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00146}00146\ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{group__mouse_gadce7a7604f8b0782158b70bf728eb411}{mouse\_write\_cmd}}(\mbox{\hyperlink{group__i8042_ga5292cda950fa4df8fbb2fc080eaa6852}{MS\_DISABLE\_REPORTING}})\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00147}00147\ \ \ \ \ printf(\textcolor{stringliteral}{"{}\(\backslash\)x1b[0;31mError:\ disabling\ data\ reporting.\(\backslash\)n\(\backslash\)x1b[0m"{}});}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00148}00148\ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00149}00149\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00150}00150\ \ \ \textcolor{comment}{//printf("{}Mouse\ data\ reporting\ disabled.\(\backslash\)n"{});}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00151}00151\ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00152}00152\ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00153}00153\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00154}\mbox{\hyperlink{group__mouse_ga5ea080c52697bebdc03ef268f6122d59}{00154}}\ void(\mbox{\hyperlink{group__mouse_ga5ea080c52697bebdc03ef268f6122d59}{handle\_buttons}})(\textcolor{keyword}{struct\ }packet\ \mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}})\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00155}00155\ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.lb\ \&\&\ !\mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.rb\ \&\&\ !\mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.mb)\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00156}00156\ \ \ \ \ \mbox{\hyperlink{mouse_8c_a3e148cc9a6843fd4f23c0326816502db}{btn}}\ =\ LB\_PRESSED;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00157}00157\ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.lb\ \&\&\ !\mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.rb\ \&\&\ !\mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.mb\ \&\&\ \mbox{\hyperlink{mouse_8c_a3e148cc9a6843fd4f23c0326816502db}{btn}}\ ==\ LB\_PRESSED)\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00158}00158\ \ \ \ \ \mbox{\hyperlink{mouse_8c_a3e148cc9a6843fd4f23c0326816502db}{btn}}\ =\ LB\_RELEASED;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00159}00159\ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.lb\ \&\&\ \mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.rb\ \&\&\ !\mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.mb)\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00160}00160\ \ \ \ \ \mbox{\hyperlink{mouse_8c_a3e148cc9a6843fd4f23c0326816502db}{btn}}\ =\ RB\_PRESSED;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00161}00161\ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.lb\ \&\&\ !\mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.rb\ \&\&\ !\mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.mb\ \&\&\ \mbox{\hyperlink{mouse_8c_a3e148cc9a6843fd4f23c0326816502db}{btn}}\ ==\ RB\_PRESSED)\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00162}00162\ \ \ \ \ \mbox{\hyperlink{mouse_8c_a3e148cc9a6843fd4f23c0326816502db}{btn}}\ =\ RB\_RELEASED;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00163}00163\ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.delta\_x\ !=\ 0\ ||\ \mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}.delta\_y\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00164}00164\ \ \ \ \ \mbox{\hyperlink{mouse_8c_a3e148cc9a6843fd4f23c0326816502db}{btn}}\ =\ MOUSE\_MOV;}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00165}00165\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00166}00166\ \}}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00167}00167\ }
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00168}\mbox{\hyperlink{group__mouse_gae730a36c89b3eb399a67aa22797a1c26}{00168}}\ \textcolor{keyword}{struct\ }packet\ \mbox{\hyperlink{group__mouse_gae730a36c89b3eb399a67aa22797a1c26}{get\_mouse\_packet}}()\ \{}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00169}00169\ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}};}
+\DoxyCodeLine{\Hypertarget{mouse_8c_source_l00170}00170\ \}}
+
+\end{DoxyCode}

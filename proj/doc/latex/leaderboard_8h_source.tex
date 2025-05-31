@@ -1,0 +1,33 @@
+\doxysection{leaderboard.\+h}
+\hypertarget{leaderboard_8h_source}{}\label{leaderboard_8h_source}\index{src/view/leaderboard.h@{src/view/leaderboard.h}}
+\mbox{\hyperlink{leaderboard_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ \_LEADERBORD\_H\_}}
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ \_LEADERBORD\_H\_}}
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{sprite_8h}{model/sprite.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{letters_8h}{assets/letters.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{write__name_8h}{write\_name.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00010}\mbox{\hyperlink{leaderboard_8h_a3099ab87e3ae3bc1b1c1c2ff38072c31}{00010}}\ \textcolor{preprocessor}{\#define\ MAX\_TOP\ 10}}
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00015}\mbox{\hyperlink{structleaderboard__t}{00015}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00016}\mbox{\hyperlink{structleaderboard__t_af7f8f4a4e39e09fdb5e9f02330ecabef}{00016}}\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structleaderboard__t_af7f8f4a4e39e09fdb5e9f02330ecabef}{points}};\ \ \ \ }
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00017}\mbox{\hyperlink{structleaderboard__t_a5ac083a645d964373f022d03df4849c8}{00017}}\ \ \ \ \ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{structleaderboard__t_a5ac083a645d964373f022d03df4849c8}{name}};\ \ \ \ }
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00018}00018\ \}\ \mbox{\hyperlink{structleaderboard__t}{leaderboard\_t}};}
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00023}\mbox{\hyperlink{leaderboard_8h_ac0b1c7944f0833a5b822f8dea0b152eb}{00023}}\ \mbox{\hyperlink{structleaderboard__t}{leaderboard\_t}}\ \mbox{\hyperlink{leaderboard_8h_ac0b1c7944f0833a5b822f8dea0b152eb}{entries}}[\mbox{\hyperlink{leaderboard_8h_a3099ab87e3ae3bc1b1c1c2ff38072c31}{MAX\_TOP}}+1];}
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00032}00032\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{leaderboard_8h_ac473ba3a141ca00c639f69711db7ad58}{get\_info\_lb}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ filename,\ \mbox{\hyperlink{structleaderboard__t}{leaderboard\_t}}*\ \mbox{\hyperlink{leaderboard_8h_ac0b1c7944f0833a5b822f8dea0b152eb}{entries}});}
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00040}00040\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{leaderboard_8h_aa6a6fd463b9d4f172a3891918571230b}{update\_lb}}(\textcolor{keywordtype}{int}\ score,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ name);}
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00047}00047\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{leaderboard_8h_a4295297cff44ce9ded3a0af85a28b0a3}{save\_lb}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ filename);}
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00052}00052\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{leaderboard_8h_ad4a8d057447102ce6d3c1c4f6c032ae9}{free\_lb}}();}
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00060}00060\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{leaderboard_8h_a6ae162dcee0c0e595eba9fee778c6f58}{main\_leaderboard}}(\textcolor{keywordtype}{int}\ score,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ name);}
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00061}00061\ }
+\DoxyCodeLine{\Hypertarget{leaderboard_8h_source_l00062}00062\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

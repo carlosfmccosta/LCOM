@@ -1,0 +1,169 @@
+\doxysection{src/model/bullet.h File Reference}
+\hypertarget{bullet_8h}{}\label{bullet_8h}\index{src/model/bullet.h@{src/model/bullet.h}}
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include "{}sprite.\+h"{}}\newline
+{\ttfamily \#include "{}position.\+h"{}}\newline
+{\ttfamily \#include "{}assets/bullet\+\_\+asset.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structbullet__t}{bullet\+\_\+t}}
+\begin{DoxyCompactList}\small\item\em Structure representing a bullet entity. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{bullet_8h_aa4809de3723e199a4ead56612ebbc234}{BULLET\+\_\+\+SPEED\+\_\+\+PLAYER}}~5
+\item 
+\#define \mbox{\hyperlink{bullet_8h_ae3cc5472ef0b0bf0e043c09ef1d50f63}{BULLET\+\_\+\+SPEED\+\_\+\+ENEMY}}~2
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structbullet__t}{bullet\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{bullet_8h_ad5bddbcdbe10480b5fcbae98f663c80b}{bullet\+\_\+init}} (int16\+\_\+t start\+\_\+x, int16\+\_\+t start\+\_\+y, int16\+\_\+t target\+\_\+x, int16\+\_\+t target\+\_\+y, bool is\+\_\+from\+\_\+pl)
+\begin{DoxyCompactList}\small\item\em Initializes a new bullet. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{bullet_8h_a61413d363b2248118735e4dfcd72a388}{destroy\+\_\+bullet}} (\mbox{\hyperlink{structbullet__t}{bullet\+\_\+t}} \texorpdfstring{$\ast$}{*}bullet)
+\begin{DoxyCompactList}\small\item\em Destroys a bullet and frees its resources. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{bullet_8h_a5c85a15a4e32c05de1fdfbac752f4ade}{bullet\+\_\+move}} (\mbox{\hyperlink{structbullet__t}{bullet\+\_\+t}} \texorpdfstring{$\ast$}{*}bullet)
+\begin{DoxyCompactList}\small\item\em Moves the bullet based on its velocity. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{bullet_8h_a408e3eea384f0fba72e8cf85030174e9}{bullet\+\_\+draw}} (const \mbox{\hyperlink{structbullet__t}{bullet\+\_\+t}} \texorpdfstring{$\ast$}{*}bullet)
+\begin{DoxyCompactList}\small\item\em Draws the bullet on screen. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{bullet_8h_abcf08098da3354d105f26e317aa53442}{bullet\+\_\+check\+\_\+bounds\+\_\+deactivate}} (\mbox{\hyperlink{structbullet__t}{bullet\+\_\+t}} \texorpdfstring{$\ast$}{*}bullet, unsigned int screen\+\_\+width, unsigned int screen\+\_\+height)
+\begin{DoxyCompactList}\small\item\em Checks if the bullet is out of screen bounds and deactivates it if so. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{bullet_8h_ae3cc5472ef0b0bf0e043c09ef1d50f63}\label{bullet_8h_ae3cc5472ef0b0bf0e043c09ef1d50f63} 
+\index{bullet.h@{bullet.h}!BULLET\_SPEED\_ENEMY@{BULLET\_SPEED\_ENEMY}}
+\index{BULLET\_SPEED\_ENEMY@{BULLET\_SPEED\_ENEMY}!bullet.h@{bullet.h}}
+\doxysubsubsection{\texorpdfstring{BULLET\_SPEED\_ENEMY}{BULLET\_SPEED\_ENEMY}}
+{\footnotesize\ttfamily \#define BULLET\+\_\+\+SPEED\+\_\+\+ENEMY~2}
+
+
+
+Definition at line \mbox{\hyperlink{bullet_8h_source_l00014}{14}} of file \mbox{\hyperlink{bullet_8h_source}{bullet.\+h}}.
+
+\Hypertarget{bullet_8h_aa4809de3723e199a4ead56612ebbc234}\label{bullet_8h_aa4809de3723e199a4ead56612ebbc234} 
+\index{bullet.h@{bullet.h}!BULLET\_SPEED\_PLAYER@{BULLET\_SPEED\_PLAYER}}
+\index{BULLET\_SPEED\_PLAYER@{BULLET\_SPEED\_PLAYER}!bullet.h@{bullet.h}}
+\doxysubsubsection{\texorpdfstring{BULLET\_SPEED\_PLAYER}{BULLET\_SPEED\_PLAYER}}
+{\footnotesize\ttfamily \#define BULLET\+\_\+\+SPEED\+\_\+\+PLAYER~5}
+
+
+
+Definition at line \mbox{\hyperlink{bullet_8h_source_l00011}{11}} of file \mbox{\hyperlink{bullet_8h_source}{bullet.\+h}}.
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{bullet_8h_abcf08098da3354d105f26e317aa53442}\label{bullet_8h_abcf08098da3354d105f26e317aa53442} 
+\index{bullet.h@{bullet.h}!bullet\_check\_bounds\_deactivate@{bullet\_check\_bounds\_deactivate}}
+\index{bullet\_check\_bounds\_deactivate@{bullet\_check\_bounds\_deactivate}!bullet.h@{bullet.h}}
+\doxysubsubsection{\texorpdfstring{bullet\_check\_bounds\_deactivate()}{bullet\_check\_bounds\_deactivate()}}
+{\footnotesize\ttfamily void bullet\+\_\+check\+\_\+bounds\+\_\+deactivate (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structbullet__t}{bullet\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{bullet,  }\item[{unsigned int}]{screen\+\_\+width,  }\item[{unsigned int}]{screen\+\_\+height }\end{DoxyParamCaption})}
+
+
+
+Checks if the bullet is out of screen bounds and deactivates it if so. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em bullet} & Pointer to the bullet. \\
+\hline
+{\em screen\+\_\+width} & Width of the screen. \\
+\hline
+{\em screen\+\_\+height} & Height of the screen. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{bullet_8c_source_l00082}{82}} of file \mbox{\hyperlink{bullet_8c_source}{bullet.\+c}}.
+
+\Hypertarget{bullet_8h_a408e3eea384f0fba72e8cf85030174e9}\label{bullet_8h_a408e3eea384f0fba72e8cf85030174e9} 
+\index{bullet.h@{bullet.h}!bullet\_draw@{bullet\_draw}}
+\index{bullet\_draw@{bullet\_draw}!bullet.h@{bullet.h}}
+\doxysubsubsection{\texorpdfstring{bullet\_draw()}{bullet\_draw()}}
+{\footnotesize\ttfamily int bullet\+\_\+draw (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structbullet__t}{bullet\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{bullet }\end{DoxyParamCaption})}
+
+
+
+Draws the bullet on screen. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em bullet} & Pointer to the bullet to draw. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int 0 if successful, 1 on error (consistent with player\+\_\+draw). 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{bullet_8c_source_l00075}{75}} of file \mbox{\hyperlink{bullet_8c_source}{bullet.\+c}}.
+
+\Hypertarget{bullet_8h_ad5bddbcdbe10480b5fcbae98f663c80b}\label{bullet_8h_ad5bddbcdbe10480b5fcbae98f663c80b} 
+\index{bullet.h@{bullet.h}!bullet\_init@{bullet\_init}}
+\index{bullet\_init@{bullet\_init}!bullet.h@{bullet.h}}
+\doxysubsubsection{\texorpdfstring{bullet\_init()}{bullet\_init()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structbullet__t}{bullet\+\_\+t}} \texorpdfstring{$\ast$}{*} bullet\+\_\+init (\begin{DoxyParamCaption}\item[{int16\+\_\+t}]{start\+\_\+x,  }\item[{int16\+\_\+t}]{start\+\_\+y,  }\item[{int16\+\_\+t}]{target\+\_\+x,  }\item[{int16\+\_\+t}]{target\+\_\+y,  }\item[{bool}]{is\+\_\+from\+\_\+pl }\end{DoxyParamCaption})}
+
+
+
+Initializes a new bullet. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em start\+\_\+x} & Starting x-\/coordinate (typically player\textquotesingle{}s center x). \\
+\hline
+{\em start\+\_\+y} & Starting y-\/coordinate (typically player\textquotesingle{}s center y). \\
+\hline
+{\em target\+\_\+x} & Target x-\/coordinate (typically cursor\textquotesingle{}s center x). \\
+\hline
+{\em target\+\_\+y} & Target y-\/coordinate (typically cursor\textquotesingle{}s center y). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+bullet\+\_\+t\texorpdfstring{$\ast$}{*} Pointer to the created bullet, or NULL on failure. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{bullet_8c_source_l00009}{9}} of file \mbox{\hyperlink{bullet_8c_source}{bullet.\+c}}.
+
+\Hypertarget{bullet_8h_a5c85a15a4e32c05de1fdfbac752f4ade}\label{bullet_8h_a5c85a15a4e32c05de1fdfbac752f4ade} 
+\index{bullet.h@{bullet.h}!bullet\_move@{bullet\_move}}
+\index{bullet\_move@{bullet\_move}!bullet.h@{bullet.h}}
+\doxysubsubsection{\texorpdfstring{bullet\_move()}{bullet\_move()}}
+{\footnotesize\ttfamily void bullet\+\_\+move (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structbullet__t}{bullet\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{bullet }\end{DoxyParamCaption})}
+
+
+
+Moves the bullet based on its velocity. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em bullet} & Pointer to the bullet to move. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{bullet_8c_source_l00067}{67}} of file \mbox{\hyperlink{bullet_8c_source}{bullet.\+c}}.
+
+\Hypertarget{bullet_8h_a61413d363b2248118735e4dfcd72a388}\label{bullet_8h_a61413d363b2248118735e4dfcd72a388} 
+\index{bullet.h@{bullet.h}!destroy\_bullet@{destroy\_bullet}}
+\index{destroy\_bullet@{destroy\_bullet}!bullet.h@{bullet.h}}
+\doxysubsubsection{\texorpdfstring{destroy\_bullet()}{destroy\_bullet()}}
+{\footnotesize\ttfamily void destroy\+\_\+bullet (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structbullet__t}{bullet\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{bullet }\end{DoxyParamCaption})}
+
+
+
+Destroys a bullet and frees its resources. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em bullet} & Pointer to the bullet to destroy. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{bullet_8c_source_l00057}{57}} of file \mbox{\hyperlink{bullet_8c_source}{bullet.\+c}}.
+

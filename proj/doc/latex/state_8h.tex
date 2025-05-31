@@ -1,0 +1,103 @@
+\doxysection{src/controller/state.h File Reference}
+\hypertarget{state_8h}{}\label{state_8h}\index{src/controller/state.h@{src/controller/state.h}}
+
+
+Defines the possible states of the game.  
+
+
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{state_8h_aa0aafed44fec19806d8f9ad834be1248}{state\+\_\+t}} \{ \newline
+\mbox{\hyperlink{state_8h_aa0aafed44fec19806d8f9ad834be1248ac22743f1fc74de09544ecc9bab74a17b}{MAIN\+\_\+\+MENU}}
+, \mbox{\hyperlink{state_8h_aa0aafed44fec19806d8f9ad834be1248accab244294e0e1bcded736405b2db375}{START\+\_\+\+GAME}}
+, \mbox{\hyperlink{state_8h_aa0aafed44fec19806d8f9ad834be1248a87ff207aee31a9e4007c3dba3fe84893}{IN\+\_\+\+GAME}}
+, \mbox{\hyperlink{state_8h_aa0aafed44fec19806d8f9ad834be1248af91b8e3d9924fd6a7058c5573d392514}{GO\+\_\+\+TO\+\_\+\+PAUSE\+\_\+\+MENU}}
+, \newline
+\mbox{\hyperlink{state_8h_aa0aafed44fec19806d8f9ad834be1248a24915ae526675a41cfb378d20b1513f6}{PAUSE\+\_\+\+MENU}}
+, \mbox{\hyperlink{state_8h_aa0aafed44fec19806d8f9ad834be1248a683f041c352085d1a5b8af7b28c73cee}{CONTINUE\+\_\+\+GAME}}
+, \mbox{\hyperlink{state_8h_aa0aafed44fec19806d8f9ad834be1248a45fa7365354583c591ad059c2ef4c0ab}{GO\+\_\+\+TO\+\_\+\+LEADERBOARD}}
+, \mbox{\hyperlink{state_8h_aa0aafed44fec19806d8f9ad834be1248a48c4c967506cac098a9b23f7c391e1fe}{GO\+\_\+\+TO\+\_\+\+MAIN\+\_\+\+MENU}}
+, \newline
+\mbox{\hyperlink{state_8h_aa0aafed44fec19806d8f9ad834be1248a8ac6a0bc60a7a5faad394dc988be36eb}{LEADERBOARD}}
+, \mbox{\hyperlink{state_8h_aa0aafed44fec19806d8f9ad834be1248a871723195985a4ae22d7e10d99bf8a00}{GAME\+\_\+\+OVER}}
+, \mbox{\hyperlink{state_8h_aa0aafed44fec19806d8f9ad834be1248ad9d88d5e7eb5e782db40519a43b728bf}{WRITE\+\_\+\+NAME}}
+, \mbox{\hyperlink{state_8h_aa0aafed44fec19806d8f9ad834be1248a7a10b5d68d31711288e1fe0fa17dbf4f}{EXIT}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enumeration of all possible game states. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Defines the possible states of the game. 
+
+
+
+Definition in file \mbox{\hyperlink{state_8h_source}{state.\+h}}.
+
+
+
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{state_8h_aa0aafed44fec19806d8f9ad834be1248}\label{state_8h_aa0aafed44fec19806d8f9ad834be1248} 
+\index{state.h@{state.h}!state\_t@{state\_t}}
+\index{state\_t@{state\_t}!state.h@{state.h}}
+\doxysubsubsection{\texorpdfstring{state\_t}{state\_t}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{state_8h_aa0aafed44fec19806d8f9ad834be1248}{state\+\_\+t}}}
+
+
+
+Enumeration of all possible game states. 
+
+This enum defines the different states the game can be in, such as the main menu, in-\/game, pause menu, leaderboard, etc. \begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MAIN\_MENU@{MAIN\_MENU}!state.h@{state.h}}\index{state.h@{state.h}!MAIN\_MENU@{MAIN\_MENU}}}\Hypertarget{state_8h_aa0aafed44fec19806d8f9ad834be1248ac22743f1fc74de09544ecc9bab74a17b}\label{state_8h_aa0aafed44fec19806d8f9ad834be1248ac22743f1fc74de09544ecc9bab74a17b} 
+MAIN\+\_\+\+MENU&The main menu is displayed. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{START\_GAME@{START\_GAME}!state.h@{state.h}}\index{state.h@{state.h}!START\_GAME@{START\_GAME}}}\Hypertarget{state_8h_aa0aafed44fec19806d8f9ad834be1248accab244294e0e1bcded736405b2db375}\label{state_8h_aa0aafed44fec19806d8f9ad834be1248accab244294e0e1bcded736405b2db375} 
+START\+\_\+\+GAME&Transition state to start a new game. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{IN\_GAME@{IN\_GAME}!state.h@{state.h}}\index{state.h@{state.h}!IN\_GAME@{IN\_GAME}}}\Hypertarget{state_8h_aa0aafed44fec19806d8f9ad834be1248a87ff207aee31a9e4007c3dba3fe84893}\label{state_8h_aa0aafed44fec19806d8f9ad834be1248a87ff207aee31a9e4007c3dba3fe84893} 
+IN\+\_\+\+GAME&The game is actively being played. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GO\_TO\_PAUSE\_MENU@{GO\_TO\_PAUSE\_MENU}!state.h@{state.h}}\index{state.h@{state.h}!GO\_TO\_PAUSE\_MENU@{GO\_TO\_PAUSE\_MENU}}}\Hypertarget{state_8h_aa0aafed44fec19806d8f9ad834be1248af91b8e3d9924fd6a7058c5573d392514}\label{state_8h_aa0aafed44fec19806d8f9ad834be1248af91b8e3d9924fd6a7058c5573d392514} 
+GO\+\_\+\+TO\+\_\+\+PAUSE\+\_\+\+MENU&Transition state to pause the game. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PAUSE\_MENU@{PAUSE\_MENU}!state.h@{state.h}}\index{state.h@{state.h}!PAUSE\_MENU@{PAUSE\_MENU}}}\Hypertarget{state_8h_aa0aafed44fec19806d8f9ad834be1248a24915ae526675a41cfb378d20b1513f6}\label{state_8h_aa0aafed44fec19806d8f9ad834be1248a24915ae526675a41cfb378d20b1513f6} 
+PAUSE\+\_\+\+MENU&The pause menu is displayed. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CONTINUE\_GAME@{CONTINUE\_GAME}!state.h@{state.h}}\index{state.h@{state.h}!CONTINUE\_GAME@{CONTINUE\_GAME}}}\Hypertarget{state_8h_aa0aafed44fec19806d8f9ad834be1248a683f041c352085d1a5b8af7b28c73cee}\label{state_8h_aa0aafed44fec19806d8f9ad834be1248a683f041c352085d1a5b8af7b28c73cee} 
+CONTINUE\+\_\+\+GAME&Transition state to resume the game from pause. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GO\_TO\_LEADERBOARD@{GO\_TO\_LEADERBOARD}!state.h@{state.h}}\index{state.h@{state.h}!GO\_TO\_LEADERBOARD@{GO\_TO\_LEADERBOARD}}}\Hypertarget{state_8h_aa0aafed44fec19806d8f9ad834be1248a45fa7365354583c591ad059c2ef4c0ab}\label{state_8h_aa0aafed44fec19806d8f9ad834be1248a45fa7365354583c591ad059c2ef4c0ab} 
+GO\+\_\+\+TO\+\_\+\+LEADERBOARD&Transition state to show the leaderboard. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GO\_TO\_MAIN\_MENU@{GO\_TO\_MAIN\_MENU}!state.h@{state.h}}\index{state.h@{state.h}!GO\_TO\_MAIN\_MENU@{GO\_TO\_MAIN\_MENU}}}\Hypertarget{state_8h_aa0aafed44fec19806d8f9ad834be1248a48c4c967506cac098a9b23f7c391e1fe}\label{state_8h_aa0aafed44fec19806d8f9ad834be1248a48c4c967506cac098a9b23f7c391e1fe} 
+GO\+\_\+\+TO\+\_\+\+MAIN\+\_\+\+MENU&Transition state to return to the main menu. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LEADERBOARD@{LEADERBOARD}!state.h@{state.h}}\index{state.h@{state.h}!LEADERBOARD@{LEADERBOARD}}}\Hypertarget{state_8h_aa0aafed44fec19806d8f9ad834be1248a8ac6a0bc60a7a5faad394dc988be36eb}\label{state_8h_aa0aafed44fec19806d8f9ad834be1248a8ac6a0bc60a7a5faad394dc988be36eb} 
+LEADERBOARD&The leaderboard is displayed. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GAME\_OVER@{GAME\_OVER}!state.h@{state.h}}\index{state.h@{state.h}!GAME\_OVER@{GAME\_OVER}}}\Hypertarget{state_8h_aa0aafed44fec19806d8f9ad834be1248a871723195985a4ae22d7e10d99bf8a00}\label{state_8h_aa0aafed44fec19806d8f9ad834be1248a871723195985a4ae22d7e10d99bf8a00} 
+GAME\+\_\+\+OVER&The game has ended. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{WRITE\_NAME@{WRITE\_NAME}!state.h@{state.h}}\index{state.h@{state.h}!WRITE\_NAME@{WRITE\_NAME}}}\Hypertarget{state_8h_aa0aafed44fec19806d8f9ad834be1248ad9d88d5e7eb5e782db40519a43b728bf}\label{state_8h_aa0aafed44fec19806d8f9ad834be1248ad9d88d5e7eb5e782db40519a43b728bf} 
+WRITE\+\_\+\+NAME&The player is entering their name for the leaderboard. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{EXIT@{EXIT}!state.h@{state.h}}\index{state.h@{state.h}!EXIT@{EXIT}}}\Hypertarget{state_8h_aa0aafed44fec19806d8f9ad834be1248a7a10b5d68d31711288e1fe0fa17dbf4f}\label{state_8h_aa0aafed44fec19806d8f9ad834be1248a7a10b5d68d31711288e1fe0fa17dbf4f} 
+EXIT&The game is exiting. \\
+\hline
+
+\end{DoxyEnumFields}
+
+
+Definition at line \mbox{\hyperlink{state_8h_source_l00016}{16}} of file \mbox{\hyperlink{state_8h_source}{state.\+h}}.
+

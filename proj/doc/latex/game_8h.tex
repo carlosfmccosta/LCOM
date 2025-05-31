@@ -1,0 +1,325 @@
+\doxysection{src/controller/game.h File Reference}
+\hypertarget{game_8h}{}\label{game_8h}\index{src/controller/game.h@{src/controller/game.h}}
+{\ttfamily \#include "{}assets/ammo.\+h"{}}\newline
+{\ttfamily \#include "{}assets/cursor.\+h"{}}\newline
+{\ttfamily \#include "{}view/draw\+\_\+timer.\+h"{}}\newline
+{\ttfamily \#include "{}view/health\+\_\+bar.\+h"{}}\newline
+{\ttfamily \#include $<$model/bullet.\+h$>$}\newline
+{\ttfamily \#include $<$model/enemy.\+h$>$}\newline
+{\ttfamily \#include $<$model/player.\+h$>$}\newline
+{\ttfamily \#include $<$model/wall.\+h$>$}\newline
+{\ttfamily \#include $<$queue.\+h$>$}\newline
+{\ttfamily \#include "{}state.\+h"{}}\newline
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef struct \mbox{\hyperlink{structs__game}{s\+\_\+game}} \mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{game_8h_ada4994749dbb1c87ffe2d7da1e1472a6}{check\+\_\+collision}} (\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}sp1, \mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}sp2)
+\begin{DoxyCompactList}\small\item\em Checks for collision between two sprites. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{game_8h_a0f9768d1dffc8d36a7c7fae47e0dfdd9}{create\+\_\+game}} (unsigned v\+\_\+res, unsigned h\+\_\+res)
+\begin{DoxyCompactList}\small\item\em Initializes and allocates memory for the game. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{game_8h_ac9d51fea0d4478d26002f79b9a273f96}{timer\+\_\+update\+\_\+game}} (\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}}, unsigned h\+\_\+res, unsigned v\+\_\+res, int \mbox{\hyperlink{timer_8c_a617a47c70795bcff659815ad0efd2266}{counter}})
+\begin{DoxyCompactList}\small\item\em Updates the game state each timer tick. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{game_8h_af2e28a5665039e981620f3617e613435}{draw\+\_\+game}} (\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}})
+\begin{DoxyCompactList}\small\item\em Draws all the elements of the game on the screen. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{game_8h_a22598cc602304f6bd3003ee6b47b2aa9}{timer\+\_\+update\+\_\+post\+\_\+event\+\_\+game}} (\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}})
+\begin{DoxyCompactList}\small\item\em Updates post-\/event state in the game. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{game_8h_a6994a345ceec320b3c056bd9899ae184}{game\+\_\+idle}} (\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}})
+\begin{DoxyCompactList}\small\item\em Updates the game when it is idle (no input or timer). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{game_8h_abff3587b5193ba537e86704fee5ef2d2}{destroy\+\_\+game}} (\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}})
+\begin{DoxyCompactList}\small\item\em Frees all memory associated with the game. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{game_8h_ac88747cbe4655a5fec4631ead4ff66e8}{get\+\_\+game\+\_\+player}} (\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}})
+\begin{DoxyCompactList}\small\item\em Retrieves the game\textquotesingle{}s player instance. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structwall__array__t}{wall\+\_\+array\+\_\+t}} \mbox{\hyperlink{game_8h_a8250cbb6cc37dce6e5039d99732102d0}{get\+\_\+game\+\_\+wall\+\_\+arr}} (\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}})
+\begin{DoxyCompactList}\small\item\em Gets the array of walls in the game. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structbullet__t}{bullet\+\_\+t}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{game_8h_a273ce2fbc3e31f903e3c71530b7fa0b5}{get\+\_\+game\+\_\+bullets}} (\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}})
+\begin{DoxyCompactList}\small\item\em Gets the array of bullets in the game. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{game_8h_a4bf76b60731588a24e5e918fb250f9e2}{get\+\_\+game\+\_\+score}} (\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}})
+\begin{DoxyCompactList}\small\item\em Retrieves the current score of the player. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{game_8h_a082ae75ee887b9c75e3014448eb10f11}{get\+\_\+game\+\_\+enemies}} (\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}})
+\begin{DoxyCompactList}\small\item\em Gets the array of enemies in the game. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Typedef Documentation}
+\Hypertarget{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}\label{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4} 
+\index{game.h@{game.h}!game\_t@{game\_t}}
+\index{game\_t@{game\_t}!game.h@{game.h}}
+\doxysubsubsection{\texorpdfstring{game\_t}{game\_t}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{structs__game}{s\+\_\+game}} \mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}}}
+
+
+
+Definition at line \mbox{\hyperlink{game_8h_source_l00019}{19}} of file \mbox{\hyperlink{game_8h_source}{game.\+h}}.
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{game_8h_ada4994749dbb1c87ffe2d7da1e1472a6}\label{game_8h_ada4994749dbb1c87ffe2d7da1e1472a6} 
+\index{game.h@{game.h}!check\_collision@{check\_collision}}
+\index{check\_collision@{check\_collision}!game.h@{game.h}}
+\doxysubsubsection{\texorpdfstring{check\_collision()}{check\_collision()}}
+{\footnotesize\ttfamily bool check\+\_\+collision (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sp1,  }\item[{\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sp2 }\end{DoxyParamCaption})}
+
+
+
+Checks for collision between two sprites. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sp1} & Pointer to the first sprite. \\
+\hline
+{\em sp2} & Pointer to the second sprite. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the sprites collide, false otherwise. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{game_8c_source_l00392}{392}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+
+\Hypertarget{game_8h_a0f9768d1dffc8d36a7c7fae47e0dfdd9}\label{game_8h_a0f9768d1dffc8d36a7c7fae47e0dfdd9} 
+\index{game.h@{game.h}!create\_game@{create\_game}}
+\index{create\_game@{create\_game}!game.h@{game.h}}
+\doxysubsubsection{\texorpdfstring{create\_game()}{create\_game()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*} create\+\_\+game (\begin{DoxyParamCaption}\item[{unsigned}]{v\+\_\+res,  }\item[{unsigned}]{h\+\_\+res }\end{DoxyParamCaption})}
+
+
+
+Initializes and allocates memory for the game. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em v\+\_\+res} & Vertical resolution of the screen. \\
+\hline
+{\em h\+\_\+res} & Horizontal resolution of the screen. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the initialized game structure. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{game_8c_source_l00022}{22}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+
+\Hypertarget{game_8h_abff3587b5193ba537e86704fee5ef2d2}\label{game_8h_abff3587b5193ba537e86704fee5ef2d2} 
+\index{game.h@{game.h}!destroy\_game@{destroy\_game}}
+\index{destroy\_game@{destroy\_game}!game.h@{game.h}}
+\doxysubsubsection{\texorpdfstring{destroy\_game()}{destroy\_game()}}
+{\footnotesize\ttfamily void destroy\+\_\+game (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{game }\end{DoxyParamCaption})}
+
+
+
+Frees all memory associated with the game. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em game} & Pointer to the game structure. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{game_8c_source_l00362}{362}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+
+\Hypertarget{game_8h_af2e28a5665039e981620f3617e613435}\label{game_8h_af2e28a5665039e981620f3617e613435} 
+\index{game.h@{game.h}!draw\_game@{draw\_game}}
+\index{draw\_game@{draw\_game}!game.h@{game.h}}
+\doxysubsubsection{\texorpdfstring{draw\_game()}{draw\_game()}}
+{\footnotesize\ttfamily int draw\+\_\+game (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{game }\end{DoxyParamCaption})}
+
+
+
+Draws all the elements of the game on the screen. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em game} & Pointer to the game structure. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if success, non-\/zero if there was an error. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{game_8c_source_l00274}{274}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+
+\Hypertarget{game_8h_a6994a345ceec320b3c056bd9899ae184}\label{game_8h_a6994a345ceec320b3c056bd9899ae184} 
+\index{game.h@{game.h}!game\_idle@{game\_idle}}
+\index{game\_idle@{game\_idle}!game.h@{game.h}}
+\doxysubsubsection{\texorpdfstring{game\_idle()}{game\_idle()}}
+{\footnotesize\ttfamily void game\+\_\+idle (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{game }\end{DoxyParamCaption})}
+
+
+
+Updates the game when it is idle (no input or timer). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em game} & Pointer to the game structure. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{game_8c_source_l00358}{358}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+
+\Hypertarget{game_8h_a273ce2fbc3e31f903e3c71530b7fa0b5}\label{game_8h_a273ce2fbc3e31f903e3c71530b7fa0b5} 
+\index{game.h@{game.h}!get\_game\_bullets@{get\_game\_bullets}}
+\index{get\_game\_bullets@{get\_game\_bullets}!game.h@{game.h}}
+\doxysubsubsection{\texorpdfstring{get\_game\_bullets()}{get\_game\_bullets()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structbullet__t}{bullet\+\_\+t}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} get\+\_\+game\+\_\+bullets (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{game }\end{DoxyParamCaption})}
+
+
+
+Gets the array of bullets in the game. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em game} & Pointer to the game structure. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Array of pointers to bullets. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{game_8c_source_l00388}{388}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+
+\Hypertarget{game_8h_a082ae75ee887b9c75e3014448eb10f11}\label{game_8h_a082ae75ee887b9c75e3014448eb10f11} 
+\index{game.h@{game.h}!get\_game\_enemies@{get\_game\_enemies}}
+\index{get\_game\_enemies@{get\_game\_enemies}!game.h@{game.h}}
+\doxysubsubsection{\texorpdfstring{get\_game\_enemies()}{get\_game\_enemies()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} get\+\_\+game\+\_\+enemies (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{game }\end{DoxyParamCaption})}
+
+
+
+Gets the array of enemies in the game. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em game} & Pointer to the game structure. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Array of pointers to enemies. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{game_8c_source_l00343}{343}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+
+\Hypertarget{game_8h_ac88747cbe4655a5fec4631ead4ff66e8}\label{game_8h_ac88747cbe4655a5fec4631ead4ff66e8} 
+\index{game.h@{game.h}!get\_game\_player@{get\_game\_player}}
+\index{get\_game\_player@{get\_game\_player}!game.h@{game.h}}
+\doxysubsubsection{\texorpdfstring{get\_game\_player()}{get\_game\_player()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*} get\+\_\+game\+\_\+player (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{game }\end{DoxyParamCaption})}
+
+
+
+Retrieves the game\textquotesingle{}s player instance. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em game} & Pointer to the game structure. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the player object. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{game_8c_source_l00380}{380}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+
+\Hypertarget{game_8h_a4bf76b60731588a24e5e918fb250f9e2}\label{game_8h_a4bf76b60731588a24e5e918fb250f9e2} 
+\index{game.h@{game.h}!get\_game\_score@{get\_game\_score}}
+\index{get\_game\_score@{get\_game\_score}!game.h@{game.h}}
+\doxysubsubsection{\texorpdfstring{get\_game\_score()}{get\_game\_score()}}
+{\footnotesize\ttfamily unsigned int get\+\_\+game\+\_\+score (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{game }\end{DoxyParamCaption})}
+
+
+
+Retrieves the current score of the player. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em game} & Pointer to the game structure. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The current score. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{game_8c_source_l00335}{335}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+
+\Hypertarget{game_8h_a8250cbb6cc37dce6e5039d99732102d0}\label{game_8h_a8250cbb6cc37dce6e5039d99732102d0} 
+\index{game.h@{game.h}!get\_game\_wall\_arr@{get\_game\_wall\_arr}}
+\index{get\_game\_wall\_arr@{get\_game\_wall\_arr}!game.h@{game.h}}
+\doxysubsubsection{\texorpdfstring{get\_game\_wall\_arr()}{get\_game\_wall\_arr()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structwall__array__t}{wall\+\_\+array\+\_\+t}} get\+\_\+game\+\_\+wall\+\_\+arr (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{game }\end{DoxyParamCaption})}
+
+
+
+Gets the array of walls in the game. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em game} & Pointer to the game structure. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The wall array used in the game. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{game_8c_source_l00384}{384}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+
+\Hypertarget{game_8h_ac9d51fea0d4478d26002f79b9a273f96}\label{game_8h_ac9d51fea0d4478d26002f79b9a273f96} 
+\index{game.h@{game.h}!timer\_update\_game@{timer\_update\_game}}
+\index{timer\_update\_game@{timer\_update\_game}!game.h@{game.h}}
+\doxysubsubsection{\texorpdfstring{timer\_update\_game()}{timer\_update\_game()}}
+{\footnotesize\ttfamily int timer\+\_\+update\+\_\+game (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{game,  }\item[{unsigned}]{h\+\_\+res,  }\item[{unsigned}]{v\+\_\+res,  }\item[{int}]{counter }\end{DoxyParamCaption})}
+
+
+
+Updates the game state each timer tick. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em game} & Pointer to the game structure. \\
+\hline
+{\em h\+\_\+res} & Horizontal resolution. \\
+\hline
+{\em v\+\_\+res} & Vertical resolution. \\
+\hline
+{\em counter} & Timer counter. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if success, non-\/zero if there was an error. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{game_8c_source_l00134}{134}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+
+\Hypertarget{game_8h_a22598cc602304f6bd3003ee6b47b2aa9}\label{game_8h_a22598cc602304f6bd3003ee6b47b2aa9} 
+\index{game.h@{game.h}!timer\_update\_post\_event\_game@{timer\_update\_post\_event\_game}}
+\index{timer\_update\_post\_event\_game@{timer\_update\_post\_event\_game}!game.h@{game.h}}
+\doxysubsubsection{\texorpdfstring{timer\_update\_post\_event\_game()}{timer\_update\_post\_event\_game()}}
+{\footnotesize\ttfamily void timer\+\_\+update\+\_\+post\+\_\+event\+\_\+game (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{game }\end{DoxyParamCaption})}
+
+
+
+Updates post-\/event state in the game. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em game} & Pointer to the game structure. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{game_8c_source_l00347}{347}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+

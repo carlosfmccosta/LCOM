@@ -1,0 +1,35 @@
+var enemy_8h =
+[
+    [ "enemy", "structenemy.html", "structenemy" ],
+    [ "ADD_ENEMIES", "enemy_8h.html#a561f256703d28b417755a70009f7ce7e", null ],
+    [ "ENEMY_SHOOT_COOLDOWN_BASE_TICKS", "enemy_8h.html#a807555d86821d0d29c3460eb1dfd0e11", null ],
+    [ "ENEMY_SHOOT_COOLDOWN_RANDOM_TICKS", "enemy_8h.html#a0a0577c17eddc8b075238f5d294e9a1a", null ],
+    [ "ENEMY_SPEED", "enemy_8h.html#a918e3124d6f55628dce6a99d2a615be6", null ],
+    [ "INITIAL_ENEMIES", "enemy_8h.html#adb18b8413bff2b6bb3c17c4d1f628b88", null ],
+    [ "MAX_ENEMIES", "enemy_8h.html#a544651f3405cff79c40d898a8e54f507", null ],
+    [ "SPAWN_DISTANCE", "enemy_8h.html#aa08c5ec673bc587f11be32ab62c55e75", null ],
+    [ "enemy_t", "enemy_8h.html#aa72127f30fec41dd9cbd716e9b45b104", null ],
+    [ "enemy_action", "enemy_8h.html#a3088a4f5a602cb63c923b7699f1d630e", [
+      [ "E_WALK", "enemy_8h.html#a3088a4f5a602cb63c923b7699f1d630eaaf0a3b9da6db383fa1c9f90c47e8495a", null ],
+      [ "E_SHOOT", "enemy_8h.html#a3088a4f5a602cb63c923b7699f1d630ea41f9499ad9ce4297f717c906fb23edf3", null ],
+      [ "E_IDLE", "enemy_8h.html#a3088a4f5a602cb63c923b7699f1d630eaeffa62ca88ca7da081e62824f4e4be4f", null ]
+    ] ],
+    [ "create_enemies", "enemy_8h.html#ace97291e39a6fc0aba49bf13b44e8d9b", null ],
+    [ "destroy_enemies", "enemy_8h.html#ab48e92fc9083f0a516abc2197eebe147", null ],
+    [ "destroy_enemy", "enemy_8h.html#a10f116708a038dd9e0b8538c22be8548", null ],
+    [ "draw_enemies", "enemy_8h.html#a7ab08964af37850cddb6e5d30cc8b068", null ],
+    [ "draw_enemy_sprite", "enemy_8h.html#a5245e59a85eeaa499397101a102e3429", null ],
+    [ "enemy_check_bounds", "enemy_8h.html#a14d129a5c36808da0b7645247b432059", null ],
+    [ "enemy_draw", "enemy_8h.html#a4352c579378d0110c4c149c5edacd21d", null ],
+    [ "enemy_init", "enemy_8h.html#ab0dda8589ab2cb2915aa925c4060b997", null ],
+    [ "enemy_move", "enemy_8h.html#ad398941a42d84bfc249716cb72b3d448", null ],
+    [ "get_enemy_height", "enemy_8h.html#a58cc84469cc6e0b8e0a506800b83f2dc", null ],
+    [ "get_enemy_pos", "enemy_8h.html#a026a3fcf9c54f98035edb36ab6400b5a", null ],
+    [ "get_enemy_sprite", "enemy_8h.html#a9ecd50c7173297db5c3aed121570fd5f", null ],
+    [ "get_enemy_width", "enemy_8h.html#a7a5d543dcfc348fc54900b7e82d78de5", null ],
+    [ "move_enemies", "enemy_8h.html#abc125cfe89a7f8c84166402adf408286", null ],
+    [ "set_enemy_act", "enemy_8h.html#aae6ce6441f9a863a5698a9456ae8a25d", null ],
+    [ "set_enemy_flip_on_shoot", "enemy_8h.html#a3e7cf8180cca1b8d3f842c828fda8d88", null ],
+    [ "set_enemy_pos", "enemy_8h.html#a8a5719f3149d52759a3825be290990b0", null ],
+    [ "enemy_xpm", "enemy_8h.html#a3d3f5e609b2df505d706adab3f71c1de", null ]
+];

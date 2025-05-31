@@ -1,0 +1,463 @@
+\doxysection{src/view/write\+\_\+name.h File Reference}
+\hypertarget{write__name_8h}{}\label{write__name_8h}\index{src/view/write\_name.h@{src/view/write\_name.h}}
+
+
+Declares the write name page UI and its operations.  
+
+
+{\ttfamily \#include "{}model/sprite.\+h"{}}\newline
+{\ttfamily \#include "{}text.\+h"{}}\newline
+{\ttfamily \#include "{}assets/ui.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{write__name_8h_add8a0998b6c89b4a37eaa8bf4da644dd}{MAX\+\_\+\+NAME\+\_\+\+CHARS}}~10
+\begin{DoxyCompactList}\small\item\em Maximum number of characters allowed for the player\textquotesingle{}s name. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef struct \mbox{\hyperlink{structwrite__name}{write\+\_\+name}} \mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{write__name_8h_a0f8e1f6277fc307d174a4c6b1349ea85}{create\+\_\+write\+\_\+name\+\_\+page}} (const char \texorpdfstring{$\ast$}{*}title, const char \texorpdfstring{$\ast$}{*}cue, const char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}options, void(\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}callbacks)(void), unsigned int size, unsigned h\+\_\+res, unsigned v\+\_\+res)
+\begin{DoxyCompactList}\small\item\em Creates a write name page. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{write__name_8h_a145ae67c527ef27b510ce665c4b83392}{draw\+\_\+write\+\_\+name\+\_\+page}} (\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ad7454b885c17779816b871b61ecf076e}{page}})
+\begin{DoxyCompactList}\small\item\em Draws the write name page on the screen. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{write__name_8h_a9bf00d1b8f21345faa6ffcc9e597d79b}{destroy\+\_\+write\+\_\+name\+\_\+page}} (\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ad7454b885c17779816b871b61ecf076e}{page}})
+\begin{DoxyCompactList}\small\item\em Destroys a write name page and frees its resources. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{write__name_8h_a922f1ec45a0e3525a5ac08c51a3a13a7}{get\+\_\+player\+\_\+name}} (\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ad7454b885c17779816b871b61ecf076e}{page}})
+\begin{DoxyCompactList}\small\item\em Gets the player\textquotesingle{}s name entered on the page. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{write__name_8h_aad253f749dff88fd0470ac4c3f5f8a8e}{is\+\_\+writing}} (\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ad7454b885c17779816b871b61ecf076e}{page}})
+\begin{DoxyCompactList}\small\item\em Checks if the page is currently in writing mode. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{write__name_8h_a2e84f91ea86a2ef0d3969042b766e576}{set\+\_\+page\+\_\+writing}} (\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ad7454b885c17779816b871b61ecf076e}{page}}, bool writing)
+\begin{DoxyCompactList}\small\item\em Sets the writing mode of the page. \end{DoxyCompactList}\item 
+uint16\+\_\+t \mbox{\hyperlink{write__name_8h_a20a579039d1fd8cf9a6b6ec4b8a58d81}{get\+\_\+page\+\_\+title\+\_\+y}} (const \mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ad7454b885c17779816b871b61ecf076e}{page}})
+\begin{DoxyCompactList}\small\item\em Gets the Y position of the page title. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{write__name_8h_a7e976524670a3e04790af3267c416f39}{get\+\_\+page\+\_\+option}} (\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ad7454b885c17779816b871b61ecf076e}{page}})
+\begin{DoxyCompactList}\small\item\em Gets the sprite for the menu option background. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{write__name_8h_ae6a1c19bf88f45cec3bf76a59f54f24e}{get\+\_\+page\+\_\+size}} (\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ad7454b885c17779816b871b61ecf076e}{page}})
+\begin{DoxyCompactList}\small\item\em Gets the number of options in the write name page. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{write__name_8h_a1df78d5887d5f110505d6e0fc555bc85}{set\+\_\+page\+\_\+opt}} (\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ad7454b885c17779816b871b61ecf076e}{page}}, int opt)
+\begin{DoxyCompactList}\small\item\em Sets the currently selected menu option index. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{write__name_8h_a7840be16525d676a057751cc9050dec5}{get\+\_\+page\+\_\+opt}} (\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ad7454b885c17779816b871b61ecf076e}{page}})
+\begin{DoxyCompactList}\small\item\em Gets the currently selected menu option index. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{write__name_8h_a2d1be714d49408780b83bbc3a42ca3a7}{get\+\_\+name\+\_\+lenght}} (const \mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ad7454b885c17779816b871b61ecf076e}{page}})
+\begin{DoxyCompactList}\small\item\em Gets the current length of the player\textquotesingle{}s name. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{write__name_8h_a100ee4be5618120fca8aad4e38cfb3fd}{set\+\_\+name\+\_\+lenght}} (\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ad7454b885c17779816b871b61ecf076e}{page}}, unsigned int len)
+\begin{DoxyCompactList}\small\item\em Sets the current length of the player\textquotesingle{}s name. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structposition__t}{position\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{write__name_8h_a9378e0ebfea9763188903c3fac9e5af7}{get\+\_\+page\+\_\+cur\+\_\+pos}} (\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ad7454b885c17779816b871b61ecf076e}{page}})
+\begin{DoxyCompactList}\small\item\em Gets the position for the cursor on the write name page. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{text_8h_ab8b633d1c95b75912dd4220aec9b9460}{text\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{write__name_8h_ab0d63bec9d9e7816327dd871bcb97c16}{get\+\_\+page\+\_\+text}} (\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ad7454b885c17779816b871b61ecf076e}{page}})
+\begin{DoxyCompactList}\small\item\em Gets the text object used for rendering on the write name page. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+void(\texorpdfstring{$\ast$}{*})(void) \mbox{\hyperlink{write__name_8h_a32675f6eddfb52c814c7a252d7e8dba8}{get\+\_\+page\+\_\+callback}} (\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ad7454b885c17779816b871b61ecf076e}{page}}, unsigned int opt)
+\begin{DoxyCompactList}\small\item\em Gets the callback function for a given menu option. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Declares the write name page UI and its operations. 
+
+Provides the interface for creating, destroying, and drawing the write name page, as well as accessing and modifying the player\textquotesingle{}s name, options, callbacks, and cursor position. 
+
+Definition in file \mbox{\hyperlink{write__name_8h_source}{write\+\_\+name.\+h}}.
+
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{write__name_8h_add8a0998b6c89b4a37eaa8bf4da644dd}\label{write__name_8h_add8a0998b6c89b4a37eaa8bf4da644dd} 
+\index{write\_name.h@{write\_name.h}!MAX\_NAME\_CHARS@{MAX\_NAME\_CHARS}}
+\index{MAX\_NAME\_CHARS@{MAX\_NAME\_CHARS}!write\_name.h@{write\_name.h}}
+\doxysubsubsection{\texorpdfstring{MAX\_NAME\_CHARS}{MAX\_NAME\_CHARS}}
+{\footnotesize\ttfamily \#define MAX\+\_\+\+NAME\+\_\+\+CHARS~10}
+
+
+
+Maximum number of characters allowed for the player\textquotesingle{}s name. 
+
+
+
+Definition at line \mbox{\hyperlink{write__name_8h_source_l00023}{23}} of file \mbox{\hyperlink{write__name_8h_source}{write\+\_\+name.\+h}}.
+
+
+
+\doxysubsection{Typedef Documentation}
+\Hypertarget{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}\label{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7} 
+\index{write\_name.h@{write\_name.h}!write\_name\_t@{write\_name\_t}}
+\index{write\_name\_t@{write\_name\_t}!write\_name.h@{write\_name.h}}
+\doxysubsubsection{\texorpdfstring{write\_name\_t}{write\_name\_t}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{structwrite__name}{write\+\_\+name}} \mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}}}
+
+
+
+Definition at line \mbox{\hyperlink{write__name_8h_source_l00020}{20}} of file \mbox{\hyperlink{write__name_8h_source}{write\+\_\+name.\+h}}.
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{write__name_8h_a0f8e1f6277fc307d174a4c6b1349ea85}\label{write__name_8h_a0f8e1f6277fc307d174a4c6b1349ea85} 
+\index{write\_name.h@{write\_name.h}!create\_write\_name\_page@{create\_write\_name\_page}}
+\index{create\_write\_name\_page@{create\_write\_name\_page}!write\_name.h@{write\_name.h}}
+\doxysubsubsection{\texorpdfstring{create\_write\_name\_page()}{create\_write\_name\_page()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*} create\+\_\+write\+\_\+name\+\_\+page (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{title,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{cue,  }\item[{const char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{options,  }\item[{void(\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*})(void)}]{callbacks,  }\item[{unsigned int}]{size,  }\item[{unsigned}]{h\+\_\+res,  }\item[{unsigned}]{v\+\_\+res }\end{DoxyParamCaption})}
+
+
+
+Creates a write name page. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em title} & Title string for the page. \\
+\hline
+{\em cue} & Cue string ("{}\+Write your name\+:"{}). \\
+\hline
+{\em options} & Array of option strings. \\
+\hline
+{\em callbacks} & Array of callback functions for each option. \\
+\hline
+{\em size} & Number of options. \\
+\hline
+{\em h\+\_\+res} & Horizontal resolution of the screen. \\
+\hline
+{\em v\+\_\+res} & Vertical resolution of the screen. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the created write name page, or NULL on failure. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{write__name_8c_source_l00019}{19}} of file \mbox{\hyperlink{write__name_8c_source}{write\+\_\+name.\+c}}.
+
+\Hypertarget{write__name_8h_a9bf00d1b8f21345faa6ffcc9e597d79b}\label{write__name_8h_a9bf00d1b8f21345faa6ffcc9e597d79b} 
+\index{write\_name.h@{write\_name.h}!destroy\_write\_name\_page@{destroy\_write\_name\_page}}
+\index{destroy\_write\_name\_page@{destroy\_write\_name\_page}!write\_name.h@{write\_name.h}}
+\doxysubsubsection{\texorpdfstring{destroy\_write\_name\_page()}{destroy\_write\_name\_page()}}
+{\footnotesize\ttfamily void destroy\+\_\+write\+\_\+name\+\_\+page (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{page }\end{DoxyParamCaption})}
+
+
+
+Destroys a write name page and frees its resources. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em page} & Pointer to the write name page to destroy. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{write__name_8c_source_l00090}{90}} of file \mbox{\hyperlink{write__name_8c_source}{write\+\_\+name.\+c}}.
+
+\Hypertarget{write__name_8h_a145ae67c527ef27b510ce665c4b83392}\label{write__name_8h_a145ae67c527ef27b510ce665c4b83392} 
+\index{write\_name.h@{write\_name.h}!draw\_write\_name\_page@{draw\_write\_name\_page}}
+\index{draw\_write\_name\_page@{draw\_write\_name\_page}!write\_name.h@{write\_name.h}}
+\doxysubsubsection{\texorpdfstring{draw\_write\_name\_page()}{draw\_write\_name\_page()}}
+{\footnotesize\ttfamily int draw\+\_\+write\+\_\+name\+\_\+page (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{page }\end{DoxyParamCaption})}
+
+
+
+Draws the write name page on the screen. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em page} & Pointer to the write name page. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero on error. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{write__name_8c_source_l00127}{127}} of file \mbox{\hyperlink{write__name_8c_source}{write\+\_\+name.\+c}}.
+
+\Hypertarget{write__name_8h_a2d1be714d49408780b83bbc3a42ca3a7}\label{write__name_8h_a2d1be714d49408780b83bbc3a42ca3a7} 
+\index{write\_name.h@{write\_name.h}!get\_name\_lenght@{get\_name\_lenght}}
+\index{get\_name\_lenght@{get\_name\_lenght}!write\_name.h@{write\_name.h}}
+\doxysubsubsection{\texorpdfstring{get\_name\_lenght()}{get\_name\_lenght()}}
+{\footnotesize\ttfamily unsigned int get\+\_\+name\+\_\+lenght (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{page }\end{DoxyParamCaption})}
+
+
+
+Gets the current length of the player\textquotesingle{}s name. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em page} & Pointer to the write name page. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Length of the name. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{write__name_8c_source_l00252}{252}} of file \mbox{\hyperlink{write__name_8c_source}{write\+\_\+name.\+c}}.
+
+\Hypertarget{write__name_8h_a9378e0ebfea9763188903c3fac9e5af7}\label{write__name_8h_a9378e0ebfea9763188903c3fac9e5af7} 
+\index{write\_name.h@{write\_name.h}!get\_page\_cur\_pos@{get\_page\_cur\_pos}}
+\index{get\_page\_cur\_pos@{get\_page\_cur\_pos}!write\_name.h@{write\_name.h}}
+\doxysubsubsection{\texorpdfstring{get\_page\_cur\_pos()}{get\_page\_cur\_pos()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structposition__t}{position\+\_\+t}} \texorpdfstring{$\ast$}{*} get\+\_\+page\+\_\+cur\+\_\+pos (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{page }\end{DoxyParamCaption})}
+
+
+
+Gets the position for the cursor on the write name page. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em page} & Pointer to the write name page. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the cursor position. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{write__name_8c_source_l00260}{260}} of file \mbox{\hyperlink{write__name_8c_source}{write\+\_\+name.\+c}}.
+
+\Hypertarget{write__name_8h_a7840be16525d676a057751cc9050dec5}\label{write__name_8h_a7840be16525d676a057751cc9050dec5} 
+\index{write\_name.h@{write\_name.h}!get\_page\_opt@{get\_page\_opt}}
+\index{get\_page\_opt@{get\_page\_opt}!write\_name.h@{write\_name.h}}
+\doxysubsubsection{\texorpdfstring{get\_page\_opt()}{get\_page\_opt()}}
+{\footnotesize\ttfamily unsigned int get\+\_\+page\+\_\+opt (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{page }\end{DoxyParamCaption})}
+
+
+
+Gets the currently selected menu option index. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em page} & Pointer to the write name page. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Index of the selected option. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{write__name_8c_source_l00225}{225}} of file \mbox{\hyperlink{write__name_8c_source}{write\+\_\+name.\+c}}.
+
+\Hypertarget{write__name_8h_a7e976524670a3e04790af3267c416f39}\label{write__name_8h_a7e976524670a3e04790af3267c416f39} 
+\index{write\_name.h@{write\_name.h}!get\_page\_option@{get\_page\_option}}
+\index{get\_page\_option@{get\_page\_option}!write\_name.h@{write\_name.h}}
+\doxysubsubsection{\texorpdfstring{get\_page\_option()}{get\_page\_option()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*} get\+\_\+page\+\_\+option (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{page }\end{DoxyParamCaption})}
+
+
+
+Gets the sprite for the menu option background. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em page} & Pointer to the write name page. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the option sprite. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{write__name_8c_source_l00244}{244}} of file \mbox{\hyperlink{write__name_8c_source}{write\+\_\+name.\+c}}.
+
+\Hypertarget{write__name_8h_ae6a1c19bf88f45cec3bf76a59f54f24e}\label{write__name_8h_ae6a1c19bf88f45cec3bf76a59f54f24e} 
+\index{write\_name.h@{write\_name.h}!get\_page\_size@{get\_page\_size}}
+\index{get\_page\_size@{get\_page\_size}!write\_name.h@{write\_name.h}}
+\doxysubsubsection{\texorpdfstring{get\_page\_size()}{get\_page\_size()}}
+{\footnotesize\ttfamily unsigned int get\+\_\+page\+\_\+size (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{page }\end{DoxyParamCaption})}
+
+
+
+Gets the number of options in the write name page. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em page} & Pointer to the write name page. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Number of options. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{write__name_8c_source_l00233}{233}} of file \mbox{\hyperlink{write__name_8c_source}{write\+\_\+name.\+c}}.
+
+\Hypertarget{write__name_8h_ab0d63bec9d9e7816327dd871bcb97c16}\label{write__name_8h_ab0d63bec9d9e7816327dd871bcb97c16} 
+\index{write\_name.h@{write\_name.h}!get\_page\_text@{get\_page\_text}}
+\index{get\_page\_text@{get\_page\_text}!write\_name.h@{write\_name.h}}
+\doxysubsubsection{\texorpdfstring{get\_page\_text()}{get\_page\_text()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{text_8h_ab8b633d1c95b75912dd4220aec9b9460}{text\+\_\+t}} \texorpdfstring{$\ast$}{*} get\+\_\+page\+\_\+text (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{page }\end{DoxyParamCaption})}
+
+
+
+Gets the text object used for rendering on the write name page. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em page} & Pointer to the write name page. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the text object. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{write__name_8c_source_l00264}{264}} of file \mbox{\hyperlink{write__name_8c_source}{write\+\_\+name.\+c}}.
+
+\Hypertarget{write__name_8h_a20a579039d1fd8cf9a6b6ec4b8a58d81}\label{write__name_8h_a20a579039d1fd8cf9a6b6ec4b8a58d81} 
+\index{write\_name.h@{write\_name.h}!get\_page\_title\_y@{get\_page\_title\_y}}
+\index{get\_page\_title\_y@{get\_page\_title\_y}!write\_name.h@{write\_name.h}}
+\doxysubsubsection{\texorpdfstring{get\_page\_title\_y()}{get\_page\_title\_y()}}
+{\footnotesize\ttfamily uint16\+\_\+t get\+\_\+page\+\_\+title\+\_\+y (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{page }\end{DoxyParamCaption})}
+
+
+
+Gets the Y position of the page title. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em page} & Pointer to the write name page. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Y position in pixels. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{write__name_8c_source_l00248}{248}} of file \mbox{\hyperlink{write__name_8c_source}{write\+\_\+name.\+c}}.
+
+\Hypertarget{write__name_8h_a922f1ec45a0e3525a5ac08c51a3a13a7}\label{write__name_8h_a922f1ec45a0e3525a5ac08c51a3a13a7} 
+\index{write\_name.h@{write\_name.h}!get\_player\_name@{get\_player\_name}}
+\index{get\_player\_name@{get\_player\_name}!write\_name.h@{write\_name.h}}
+\doxysubsubsection{\texorpdfstring{get\_player\_name()}{get\_player\_name()}}
+{\footnotesize\ttfamily char \texorpdfstring{$\ast$}{*} get\+\_\+player\+\_\+name (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{page }\end{DoxyParamCaption})}
+
+
+
+Gets the player\textquotesingle{}s name entered on the page. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em page} & Pointer to the write name page. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the player\textquotesingle{}s name string. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{write__name_8c_source_l00213}{213}} of file \mbox{\hyperlink{write__name_8c_source}{write\+\_\+name.\+c}}.
+
+\Hypertarget{write__name_8h_aad253f749dff88fd0470ac4c3f5f8a8e}\label{write__name_8h_aad253f749dff88fd0470ac4c3f5f8a8e} 
+\index{write\_name.h@{write\_name.h}!is\_writing@{is\_writing}}
+\index{is\_writing@{is\_writing}!write\_name.h@{write\_name.h}}
+\doxysubsubsection{\texorpdfstring{is\_writing()}{is\_writing()}}
+{\footnotesize\ttfamily bool is\+\_\+writing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{page }\end{DoxyParamCaption})}
+
+
+
+Checks if the page is currently in writing mode. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em page} & Pointer to the write name page. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if writing, false otherwise. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{write__name_8c_source_l00217}{217}} of file \mbox{\hyperlink{write__name_8c_source}{write\+\_\+name.\+c}}.
+
+\Hypertarget{write__name_8h_a100ee4be5618120fca8aad4e38cfb3fd}\label{write__name_8h_a100ee4be5618120fca8aad4e38cfb3fd} 
+\index{write\_name.h@{write\_name.h}!set\_name\_lenght@{set\_name\_lenght}}
+\index{set\_name\_lenght@{set\_name\_lenght}!write\_name.h@{write\_name.h}}
+\doxysubsubsection{\texorpdfstring{set\_name\_lenght()}{set\_name\_lenght()}}
+{\footnotesize\ttfamily void set\+\_\+name\+\_\+lenght (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{page,  }\item[{unsigned int}]{len }\end{DoxyParamCaption})}
+
+
+
+Sets the current length of the player\textquotesingle{}s name. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em page} & Pointer to the write name page. \\
+\hline
+{\em len} & Length to set. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{write__name_8c_source_l00256}{256}} of file \mbox{\hyperlink{write__name_8c_source}{write\+\_\+name.\+c}}.
+
+\Hypertarget{write__name_8h_a1df78d5887d5f110505d6e0fc555bc85}\label{write__name_8h_a1df78d5887d5f110505d6e0fc555bc85} 
+\index{write\_name.h@{write\_name.h}!set\_page\_opt@{set\_page\_opt}}
+\index{set\_page\_opt@{set\_page\_opt}!write\_name.h@{write\_name.h}}
+\doxysubsubsection{\texorpdfstring{set\_page\_opt()}{set\_page\_opt()}}
+{\footnotesize\ttfamily void set\+\_\+page\+\_\+opt (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{page,  }\item[{int}]{opt }\end{DoxyParamCaption})}
+
+
+
+Sets the currently selected menu option index. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em page} & Pointer to the write name page. \\
+\hline
+{\em opt} & Index to set as selected. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{write__name_8c_source_l00229}{229}} of file \mbox{\hyperlink{write__name_8c_source}{write\+\_\+name.\+c}}.
+
+\Hypertarget{write__name_8h_a2e84f91ea86a2ef0d3969042b766e576}\label{write__name_8h_a2e84f91ea86a2ef0d3969042b766e576} 
+\index{write\_name.h@{write\_name.h}!set\_page\_writing@{set\_page\_writing}}
+\index{set\_page\_writing@{set\_page\_writing}!write\_name.h@{write\_name.h}}
+\doxysubsubsection{\texorpdfstring{set\_page\_writing()}{set\_page\_writing()}}
+{\footnotesize\ttfamily void set\+\_\+page\+\_\+writing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{page,  }\item[{bool}]{writing }\end{DoxyParamCaption})}
+
+
+
+Sets the writing mode of the page. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em page} & Pointer to the write name page. \\
+\hline
+{\em writing} & true to enable writing mode, false to disable. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{write__name_8c_source_l00221}{221}} of file \mbox{\hyperlink{write__name_8c_source}{write\+\_\+name.\+c}}.
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{write__name_8h_a32675f6eddfb52c814c7a252d7e8dba8}\label{write__name_8h_a32675f6eddfb52c814c7a252d7e8dba8} 
+\index{write\_name.h@{write\_name.h}!get\_page\_callback@{get\_page\_callback}}
+\index{get\_page\_callback@{get\_page\_callback}!write\_name.h@{write\_name.h}}
+\doxysubsubsection{\texorpdfstring{get\_page\_callback}{get\_page\_callback}}
+{\footnotesize\ttfamily void(\texorpdfstring{$\ast$}{*})(void) get\+\_\+page\+\_\+callback(\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ad7454b885c17779816b871b61ecf076e}{page}}, unsigned int opt) (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{page,  }\item[{unsigned int}]{opt }\end{DoxyParamCaption})}
+
+
+
+Gets the callback function for a given menu option. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em page} & Pointer to the write name page. \\
+\hline
+{\em opt} & Option index. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Function pointer for the option\textquotesingle{}s callback. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{write__name_8h_source_l00092}{92}} of file \mbox{\hyperlink{write__name_8h_source}{write\+\_\+name.\+h}}.
+

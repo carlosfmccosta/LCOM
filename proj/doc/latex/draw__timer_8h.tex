@@ -1,0 +1,170 @@
+\doxysection{src/view/draw\+\_\+timer.h File Reference}
+\hypertarget{draw__timer_8h}{}\label{draw__timer_8h}\index{src/view/draw\_timer.h@{src/view/draw\_timer.h}}
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include "{}assets/numbers.\+h"{}}\newline
+{\ttfamily \#include "{}model/sprite.\+h"{}}\newline
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef struct \mbox{\hyperlink{structdraw__timer}{draw\+\_\+timer}} \mbox{\hyperlink{draw__timer_8h_aeb1602f54b17296d3d529c6b85937cc9}{draw\+\_\+timer\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{draw__timer_8h_aeb1602f54b17296d3d529c6b85937cc9}{draw\+\_\+timer\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{draw__timer_8h_a9070a3ceee702d972ae93fabc2f3db56}{create\+\_\+timer}} (uint16\+\_\+t x, uint16\+\_\+t y)
+\begin{DoxyCompactList}\small\item\em Creates timer sprites with digits and colon at given position. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{draw__timer_8h_a66f1f890475d0314c9c32b0f55323a23}{destroy\+\_\+timer}} (\mbox{\hyperlink{draw__timer_8h_aeb1602f54b17296d3d529c6b85937cc9}{draw\+\_\+timer\+\_\+t}} \texorpdfstring{$\ast$}{*}ts)
+\begin{DoxyCompactList}\small\item\em Destroys the timer sprites and frees associated resources. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{draw__timer_8h_acd693e706b794a9dd3da970bd608852b}{draw\+\_\+timer}} (\mbox{\hyperlink{draw__timer_8h_aeb1602f54b17296d3d529c6b85937cc9}{draw\+\_\+timer\+\_\+t}} \texorpdfstring{$\ast$}{*}ts, uint8\+\_\+t \mbox{\hyperlink{game_8c_a00a531a34a1d603329df5778f1203ab6}{hours}}, uint8\+\_\+t minutes, uint8\+\_\+t seconds, uint16\+\_\+t x, uint16\+\_\+t y)
+\begin{DoxyCompactList}\small\item\em Draws the timer (HH\+:\+MM\+:SS) at specified position. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{draw__timer_8h_a10c43591607223cc0db0b4a509173698}{draw\+\_\+digit}} (\mbox{\hyperlink{draw__timer_8h_aeb1602f54b17296d3d529c6b85937cc9}{draw\+\_\+timer\+\_\+t}} \texorpdfstring{$\ast$}{*}ts, uint8\+\_\+t digit, uint16\+\_\+t px, uint16\+\_\+t py)
+\begin{DoxyCompactList}\small\item\em Draws a single digit sprite at the specified position. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{draw__timer_8h_a2571c314f16e883bd108102144f5b3ad}{draw\+\_\+colon}} (\mbox{\hyperlink{draw__timer_8h_aeb1602f54b17296d3d529c6b85937cc9}{draw\+\_\+timer\+\_\+t}} \texorpdfstring{$\ast$}{*}ts, uint16\+\_\+t px, uint16\+\_\+t py)
+\begin{DoxyCompactList}\small\item\em Draws the colon sprite at the specified position. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Typedef Documentation}
+\Hypertarget{draw__timer_8h_aeb1602f54b17296d3d529c6b85937cc9}\label{draw__timer_8h_aeb1602f54b17296d3d529c6b85937cc9} 
+\index{draw\_timer.h@{draw\_timer.h}!draw\_timer\_t@{draw\_timer\_t}}
+\index{draw\_timer\_t@{draw\_timer\_t}!draw\_timer.h@{draw\_timer.h}}
+\doxysubsubsection{\texorpdfstring{draw\_timer\_t}{draw\_timer\_t}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{structdraw__timer}{draw\+\_\+timer}} \mbox{\hyperlink{draw__timer_8h_aeb1602f54b17296d3d529c6b85937cc9}{draw\+\_\+timer\+\_\+t}}}
+
+
+
+Definition at line \mbox{\hyperlink{draw__timer_8h_source_l00014}{14}} of file \mbox{\hyperlink{draw__timer_8h_source}{draw\+\_\+timer.\+h}}.
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{draw__timer_8h_a9070a3ceee702d972ae93fabc2f3db56}\label{draw__timer_8h_a9070a3ceee702d972ae93fabc2f3db56} 
+\index{draw\_timer.h@{draw\_timer.h}!create\_timer@{create\_timer}}
+\index{create\_timer@{create\_timer}!draw\_timer.h@{draw\_timer.h}}
+\doxysubsubsection{\texorpdfstring{create\_timer()}{create\_timer()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{draw__timer_8h_aeb1602f54b17296d3d529c6b85937cc9}{draw\+\_\+timer\+\_\+t}} \texorpdfstring{$\ast$}{*} create\+\_\+timer (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{x,  }\item[{uint16\+\_\+t}]{y }\end{DoxyParamCaption})}
+
+
+
+Creates timer sprites with digits and colon at given position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Initial x-\/coordinate for sprites. \\
+\hline
+{\em y} & Initial y-\/coordinate for sprites. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+draw\+\_\+timer\+\_\+t\texorpdfstring{$\ast$}{*} Pointer to created timer sprites struct, or NULL on failure. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{draw__timer_8c_source_l00008}{8}} of file \mbox{\hyperlink{draw__timer_8c_source}{draw\+\_\+timer.\+c}}.
+
+\Hypertarget{draw__timer_8h_a66f1f890475d0314c9c32b0f55323a23}\label{draw__timer_8h_a66f1f890475d0314c9c32b0f55323a23} 
+\index{draw\_timer.h@{draw\_timer.h}!destroy\_timer@{destroy\_timer}}
+\index{destroy\_timer@{destroy\_timer}!draw\_timer.h@{draw\_timer.h}}
+\doxysubsubsection{\texorpdfstring{destroy\_timer()}{destroy\_timer()}}
+{\footnotesize\ttfamily void destroy\+\_\+timer (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{draw__timer_8h_aeb1602f54b17296d3d529c6b85937cc9}{draw\+\_\+timer\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ts }\end{DoxyParamCaption})}
+
+
+
+Destroys the timer sprites and frees associated resources. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ts} & Pointer to draw\+\_\+timer\+\_\+t to destroy. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{draw__timer_8c_source_l00034}{34}} of file \mbox{\hyperlink{draw__timer_8c_source}{draw\+\_\+timer.\+c}}.
+
+\Hypertarget{draw__timer_8h_a2571c314f16e883bd108102144f5b3ad}\label{draw__timer_8h_a2571c314f16e883bd108102144f5b3ad} 
+\index{draw\_timer.h@{draw\_timer.h}!draw\_colon@{draw\_colon}}
+\index{draw\_colon@{draw\_colon}!draw\_timer.h@{draw\_timer.h}}
+\doxysubsubsection{\texorpdfstring{draw\_colon()}{draw\_colon()}}
+{\footnotesize\ttfamily int draw\+\_\+colon (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{draw__timer_8h_aeb1602f54b17296d3d529c6b85937cc9}{draw\+\_\+timer\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ts,  }\item[{uint16\+\_\+t}]{px,  }\item[{uint16\+\_\+t}]{py }\end{DoxyParamCaption})}
+
+
+
+Draws the colon sprite at the specified position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ts} & Pointer to timer\+\_\+sprites\+\_\+t with colon sprite. \\
+\hline
+{\em px} & X-\/coordinate to draw the colon. \\
+\hline
+{\em py} & Y-\/coordinate to draw the colon. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int 0 on success, non-\/zero on failure 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{draw__timer_8c_source_l00085}{85}} of file \mbox{\hyperlink{draw__timer_8c_source}{draw\+\_\+timer.\+c}}.
+
+\Hypertarget{draw__timer_8h_a10c43591607223cc0db0b4a509173698}\label{draw__timer_8h_a10c43591607223cc0db0b4a509173698} 
+\index{draw\_timer.h@{draw\_timer.h}!draw\_digit@{draw\_digit}}
+\index{draw\_digit@{draw\_digit}!draw\_timer.h@{draw\_timer.h}}
+\doxysubsubsection{\texorpdfstring{draw\_digit()}{draw\_digit()}}
+{\footnotesize\ttfamily int draw\+\_\+digit (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{draw__timer_8h_aeb1602f54b17296d3d529c6b85937cc9}{draw\+\_\+timer\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ts,  }\item[{uint8\+\_\+t}]{digit,  }\item[{uint16\+\_\+t}]{px,  }\item[{uint16\+\_\+t}]{py }\end{DoxyParamCaption})}
+
+
+
+Draws a single digit sprite at the specified position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ts} & Pointer to draw\+\_\+timer\+\_\+t with digit sprites. \\
+\hline
+{\em digit} & Digit to draw (0-\/9). \\
+\hline
+{\em px} & X-\/coordinate to draw the digit. \\
+\hline
+{\em py} & Y-\/coordinate to draw the digit. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int 0 on success, non-\/zero on failure 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{draw__timer_8c_source_l00077}{77}} of file \mbox{\hyperlink{draw__timer_8c_source}{draw\+\_\+timer.\+c}}.
+
+\Hypertarget{draw__timer_8h_acd693e706b794a9dd3da970bd608852b}\label{draw__timer_8h_acd693e706b794a9dd3da970bd608852b} 
+\index{draw\_timer.h@{draw\_timer.h}!draw\_timer@{draw\_timer}}
+\index{draw\_timer@{draw\_timer}!draw\_timer.h@{draw\_timer.h}}
+\doxysubsubsection{\texorpdfstring{draw\_timer()}{draw\_timer()}}
+{\footnotesize\ttfamily int \mbox{\hyperlink{structdraw__timer}{draw\+\_\+timer}} (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{draw__timer_8h_aeb1602f54b17296d3d529c6b85937cc9}{draw\+\_\+timer\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{ts,  }\item[{uint8\+\_\+t}]{hours,  }\item[{uint8\+\_\+t}]{minutes,  }\item[{uint8\+\_\+t}]{seconds,  }\item[{uint16\+\_\+t}]{x,  }\item[{uint16\+\_\+t}]{y }\end{DoxyParamCaption})}
+
+
+
+Draws the timer (HH\+:\+MM\+:SS) at specified position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ts} & Pointer to draw\+\_\+timer\+\_\+t containing digit and colon sprites. \\
+\hline
+{\em hours} & Hours to display (0-\/23). \\
+\hline
+{\em minutes} & Minutes to display (0-\/59). \\
+\hline
+{\em seconds} & Seconds to display (0-\/59). \\
+\hline
+{\em x} & Starting x-\/coordinate for drawing. \\
+\hline
+{\em y} & Starting y-\/coordinate for drawing. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int 0 on success, non-\/zero on failure 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{draw__timer_8c_source_l00045}{45}} of file \mbox{\hyperlink{draw__timer_8c_source}{draw\+\_\+timer.\+c}}.
+

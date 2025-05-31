@@ -1,0 +1,344 @@
+\doxysection{src/view/menu.h File Reference}
+\hypertarget{menu_8h}{}\label{menu_8h}\index{src/view/menu.h@{src/view/menu.h}}
+
+
+Declares the menu UI and its operations.  
+
+
+{\ttfamily \#include "{}model/sprite.\+h"{}}\newline
+{\ttfamily \#include "{}text.\+h"{}}\newline
+{\ttfamily \#include "{}assets/ui.\+h"{}}\newline
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef struct \mbox{\hyperlink{structmenu}{menu}} \mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{menu_8h_a7e287fab47ab27f850789e58eebdbe69}{create\+\_\+menu}} (const char \texorpdfstring{$\ast$}{*}title\+\_\+str, const char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}options, void(\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}func)(void), unsigned int size, uint16\+\_\+t h\+\_\+res, uint16\+\_\+t v\+\_\+res)
+\begin{DoxyCompactList}\small\item\em Creates a menu with the given title, options, and callback functions. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{menu_8h_a590a9448b287dec2b5afe57f276d3fec}{change\+\_\+menu\+\_\+opt}} (\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structmenu}{menu}}, unsigned int opt)
+\begin{DoxyCompactList}\small\item\em Changes the currently selected menu option. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{menu_8h_a7b731c832d8ebb8c0ba69741bcc25019}{destroy\+\_\+menu}} (\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structmenu}{menu}})
+\begin{DoxyCompactList}\small\item\em Destroys a menu and frees its resources. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{menu_8h_a5738d1db3ecfcac3d49a3e1a75cf9dad}{draw\+\_\+menu}} (\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structmenu}{menu}})
+\begin{DoxyCompactList}\small\item\em Draws the menu on the screen. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{menu_8h_a9dd5ac77f76394e66c61c786f35defab}{get\+\_\+menu\+\_\+opt}} (\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structmenu}{menu}})
+\begin{DoxyCompactList}\small\item\em Gets the currently selected menu option index. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{menu_8h_ad7ef4c6d53ee80b2cf07802fae04ceea}{set\+\_\+menu\+\_\+opt}} (\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structmenu}{menu}}, unsigned int opt)
+\begin{DoxyCompactList}\small\item\em Sets the currently selected menu option index. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{menu_8h_aa4ae4da7505f530efc374b7d813e1b72}{get\+\_\+menu\+\_\+size}} (\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structmenu}{menu}})
+\begin{DoxyCompactList}\small\item\em Gets the number of options in the menu. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{menu_8h_a95f840d831b7e7d39ad92296985d6a03}{get\+\_\+menu\+\_\+option}} (\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structmenu}{menu}})
+\begin{DoxyCompactList}\small\item\em Gets the sprite for the menu option background. \end{DoxyCompactList}\item 
+uint16\+\_\+t \mbox{\hyperlink{menu_8h_ae12e42f0aadf14a3491bc178b2fdfe42}{get\+\_\+menu\+\_\+x\+\_\+pos}} (\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structmenu}{menu}})
+\begin{DoxyCompactList}\small\item\em Gets the horizontal position for menu options. \end{DoxyCompactList}\item 
+uint16\+\_\+t \mbox{\hyperlink{menu_8h_a2f3b91f0e678e6ecdc65ee12eef3b433}{get\+\_\+menu\+\_\+opt\+\_\+vertical\+\_\+offset}} (\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structmenu}{menu}})
+\begin{DoxyCompactList}\small\item\em Gets the vertical offset between menu options. \end{DoxyCompactList}\item 
+uint16\+\_\+t \mbox{\hyperlink{menu_8h_a4c322b07bd10e3454eace7526ed5421b}{get\+\_\+menu\+\_\+title\+\_\+y}} (const \mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structmenu}{menu}})
+\begin{DoxyCompactList}\small\item\em Gets the Y position of the menu title. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+void(\texorpdfstring{$\ast$}{*})(void) \mbox{\hyperlink{menu_8h_aeaf5a847a2faa15b5e903525852fbc6c}{get\+\_\+menu\+\_\+callback}} (\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structmenu}{menu}}, unsigned int opt)
+\begin{DoxyCompactList}\small\item\em Gets the callback function for a given menu option. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Declares the menu UI and its operations. 
+
+Provides the interface for creating, destroying, and drawing menus, as well as accessing menu options, callbacks, and layout properties. 
+
+Definition in file \mbox{\hyperlink{menu_8h_source}{menu.\+h}}.
+
+
+
+\doxysubsection{Typedef Documentation}
+\Hypertarget{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}\label{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc} 
+\index{menu.h@{menu.h}!menu\_t@{menu\_t}}
+\index{menu\_t@{menu\_t}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{menu\_t}{menu\_t}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{structmenu}{menu}} \mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}}}
+
+
+
+Definition at line \mbox{\hyperlink{menu_8h_source_l00020}{20}} of file \mbox{\hyperlink{menu_8h_source}{menu.\+h}}.
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{menu_8h_a590a9448b287dec2b5afe57f276d3fec}\label{menu_8h_a590a9448b287dec2b5afe57f276d3fec} 
+\index{menu.h@{menu.h}!change\_menu\_opt@{change\_menu\_opt}}
+\index{change\_menu\_opt@{change\_menu\_opt}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{change\_menu\_opt()}{change\_menu\_opt()}}
+{\footnotesize\ttfamily void change\+\_\+menu\+\_\+opt (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{menu,  }\item[{unsigned int}]{opt }\end{DoxyParamCaption})}
+
+
+
+Changes the currently selected menu option. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em menu} & Pointer to the menu. \\
+\hline
+{\em opt} & Index of the option to select. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{menu_8c_source_l00075}{75}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+
+\Hypertarget{menu_8h_a7e287fab47ab27f850789e58eebdbe69}\label{menu_8h_a7e287fab47ab27f850789e58eebdbe69} 
+\index{menu.h@{menu.h}!create\_menu@{create\_menu}}
+\index{create\_menu@{create\_menu}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{create\_menu()}{create\_menu()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*} create\+\_\+menu (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{title\+\_\+str,  }\item[{const char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{options,  }\item[{void(\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*})(void)}]{func,  }\item[{unsigned int}]{size,  }\item[{uint16\+\_\+t}]{h\+\_\+res,  }\item[{uint16\+\_\+t}]{v\+\_\+res }\end{DoxyParamCaption})}
+
+
+
+Creates a menu with the given title, options, and callback functions. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em title\+\_\+str} & The menu title string. \\
+\hline
+{\em options} & Array of option strings. \\
+\hline
+{\em func} & Array of callback functions for each option. \\
+\hline
+{\em size} & Number of options. \\
+\hline
+{\em h\+\_\+res} & Horizontal resolution of the screen. \\
+\hline
+{\em v\+\_\+res} & Vertical resolution of the screen. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the created menu, or NULL on failure. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{menu_8c_source_l00017}{17}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+
+\Hypertarget{menu_8h_a7b731c832d8ebb8c0ba69741bcc25019}\label{menu_8h_a7b731c832d8ebb8c0ba69741bcc25019} 
+\index{menu.h@{menu.h}!destroy\_menu@{destroy\_menu}}
+\index{destroy\_menu@{destroy\_menu}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{destroy\_menu()}{destroy\_menu()}}
+{\footnotesize\ttfamily void destroy\+\_\+menu (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{menu }\end{DoxyParamCaption})}
+
+
+
+Destroys a menu and frees its resources. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em menu} & Pointer to the menu to destroy. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{menu_8c_source_l00079}{79}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+
+\Hypertarget{menu_8h_a5738d1db3ecfcac3d49a3e1a75cf9dad}\label{menu_8h_a5738d1db3ecfcac3d49a3e1a75cf9dad} 
+\index{menu.h@{menu.h}!draw\_menu@{draw\_menu}}
+\index{draw\_menu@{draw\_menu}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{draw\_menu()}{draw\_menu()}}
+{\footnotesize\ttfamily int draw\+\_\+menu (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{menu }\end{DoxyParamCaption})}
+
+
+
+Draws the menu on the screen. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em menu} & Pointer to the menu. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero on error. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{menu_8c_source_l00116}{116}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+
+\Hypertarget{menu_8h_a9dd5ac77f76394e66c61c786f35defab}\label{menu_8h_a9dd5ac77f76394e66c61c786f35defab} 
+\index{menu.h@{menu.h}!get\_menu\_opt@{get\_menu\_opt}}
+\index{get\_menu\_opt@{get\_menu\_opt}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{get\_menu\_opt()}{get\_menu\_opt()}}
+{\footnotesize\ttfamily unsigned int get\+\_\+menu\+\_\+opt (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{menu }\end{DoxyParamCaption})}
+
+
+
+Gets the currently selected menu option index. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em menu} & Pointer to the menu. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Index of the selected option. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{menu_8c_source_l00189}{189}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+
+\Hypertarget{menu_8h_a2f3b91f0e678e6ecdc65ee12eef3b433}\label{menu_8h_a2f3b91f0e678e6ecdc65ee12eef3b433} 
+\index{menu.h@{menu.h}!get\_menu\_opt\_vertical\_offset@{get\_menu\_opt\_vertical\_offset}}
+\index{get\_menu\_opt\_vertical\_offset@{get\_menu\_opt\_vertical\_offset}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{get\_menu\_opt\_vertical\_offset()}{get\_menu\_opt\_vertical\_offset()}}
+{\footnotesize\ttfamily uint16\+\_\+t get\+\_\+menu\+\_\+opt\+\_\+vertical\+\_\+offset (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{menu }\end{DoxyParamCaption})}
+
+
+
+Gets the vertical offset between menu options. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em menu} & Pointer to the menu. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Vertical offset in pixels. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{menu_8c_source_l00220}{220}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+
+\Hypertarget{menu_8h_a95f840d831b7e7d39ad92296985d6a03}\label{menu_8h_a95f840d831b7e7d39ad92296985d6a03} 
+\index{menu.h@{menu.h}!get\_menu\_option@{get\_menu\_option}}
+\index{get\_menu\_option@{get\_menu\_option}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{get\_menu\_option()}{get\_menu\_option()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*} get\+\_\+menu\+\_\+option (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{menu }\end{DoxyParamCaption})}
+
+
+
+Gets the sprite for the menu option background. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em menu} & Pointer to the menu. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the option sprite. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{menu_8c_source_l00208}{208}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+
+\Hypertarget{menu_8h_aa4ae4da7505f530efc374b7d813e1b72}\label{menu_8h_aa4ae4da7505f530efc374b7d813e1b72} 
+\index{menu.h@{menu.h}!get\_menu\_size@{get\_menu\_size}}
+\index{get\_menu\_size@{get\_menu\_size}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{get\_menu\_size()}{get\_menu\_size()}}
+{\footnotesize\ttfamily unsigned int get\+\_\+menu\+\_\+size (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{menu }\end{DoxyParamCaption})}
+
+
+
+Gets the number of options in the menu. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em menu} & Pointer to the menu. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Number of options. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{menu_8c_source_l00197}{197}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+
+\Hypertarget{menu_8h_a4c322b07bd10e3454eace7526ed5421b}\label{menu_8h_a4c322b07bd10e3454eace7526ed5421b} 
+\index{menu.h@{menu.h}!get\_menu\_title\_y@{get\_menu\_title\_y}}
+\index{get\_menu\_title\_y@{get\_menu\_title\_y}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{get\_menu\_title\_y()}{get\_menu\_title\_y()}}
+{\footnotesize\ttfamily uint16\+\_\+t get\+\_\+menu\+\_\+title\+\_\+y (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{menu }\end{DoxyParamCaption})}
+
+
+
+Gets the Y position of the menu title. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em menu} & Pointer to the menu. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Y position in pixels. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{menu_8c_source_l00216}{216}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+
+\Hypertarget{menu_8h_ae12e42f0aadf14a3491bc178b2fdfe42}\label{menu_8h_ae12e42f0aadf14a3491bc178b2fdfe42} 
+\index{menu.h@{menu.h}!get\_menu\_x\_pos@{get\_menu\_x\_pos}}
+\index{get\_menu\_x\_pos@{get\_menu\_x\_pos}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{get\_menu\_x\_pos()}{get\_menu\_x\_pos()}}
+{\footnotesize\ttfamily uint16\+\_\+t get\+\_\+menu\+\_\+x\+\_\+pos (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{menu }\end{DoxyParamCaption})}
+
+
+
+Gets the horizontal position for menu options. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em menu} & Pointer to the menu. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+X position in pixels. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{menu_8c_source_l00212}{212}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+
+\Hypertarget{menu_8h_ad7ef4c6d53ee80b2cf07802fae04ceea}\label{menu_8h_ad7ef4c6d53ee80b2cf07802fae04ceea} 
+\index{menu.h@{menu.h}!set\_menu\_opt@{set\_menu\_opt}}
+\index{set\_menu\_opt@{set\_menu\_opt}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{set\_menu\_opt()}{set\_menu\_opt()}}
+{\footnotesize\ttfamily void set\+\_\+menu\+\_\+opt (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{menu,  }\item[{unsigned int}]{opt }\end{DoxyParamCaption})}
+
+
+
+Sets the currently selected menu option index. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em menu} & Pointer to the menu. \\
+\hline
+{\em opt} & Index to set as selected. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{menu_8c_source_l00193}{193}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{menu_8h_aeaf5a847a2faa15b5e903525852fbc6c}\label{menu_8h_aeaf5a847a2faa15b5e903525852fbc6c} 
+\index{menu.h@{menu.h}!get\_menu\_callback@{get\_menu\_callback}}
+\index{get\_menu\_callback@{get\_menu\_callback}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{get\_menu\_callback}{get\_menu\_callback}}
+{\footnotesize\ttfamily void(\texorpdfstring{$\ast$}{*})(void) get\+\_\+menu\+\_\+callback(\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structmenu}{menu}}, unsigned int opt) (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{menu,  }\item[{unsigned int}]{opt }\end{DoxyParamCaption})}
+
+
+
+Gets the callback function for a given menu option. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em menu} & Pointer to the menu. \\
+\hline
+{\em opt} & Option index. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Function pointer for the option\textquotesingle{}s callback. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{menu_8h_source_l00081}{81}} of file \mbox{\hyperlink{menu_8h_source}{menu.\+h}}.
+

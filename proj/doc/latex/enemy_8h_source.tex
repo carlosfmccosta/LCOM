@@ -1,0 +1,87 @@
+\doxysection{enemy.\+h}
+\hypertarget{enemy_8h_source}{}\label{enemy_8h_source}\index{src/model/enemy.h@{src/model/enemy.h}}
+\mbox{\hyperlink{enemy_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ \_ENEMY\_H\_}}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ \_ENEMY\_H\_}}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{sprite_8h}{sprite.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{player_8h}{player.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{wall_8h}{wall.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{enemy_2walk_8h}{assets/enemy/walk.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00010}00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{enemy_2idle_8h}{assets/enemy/idle.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00011}00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{enemy_2shoot_8h}{assets/enemy/shoot.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00013}00013\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structenemy}{enemy}};}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00018}\mbox{\hyperlink{enemy_8h_a3088a4f5a602cb63c923b7699f1d630e}{00018}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00019}\mbox{\hyperlink{enemy_8h_a3088a4f5a602cb63c923b7699f1d630eaaf0a3b9da6db383fa1c9f90c47e8495a}{00019}}\ \ \ \ \ \mbox{\hyperlink{enemy_8h_a3088a4f5a602cb63c923b7699f1d630eaaf0a3b9da6db383fa1c9f90c47e8495a}{E\_WALK}},\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00020}\mbox{\hyperlink{enemy_8h_a3088a4f5a602cb63c923b7699f1d630ea41f9499ad9ce4297f717c906fb23edf3}{00020}}\ \ \ \ \ \mbox{\hyperlink{enemy_8h_a3088a4f5a602cb63c923b7699f1d630ea41f9499ad9ce4297f717c906fb23edf3}{E\_SHOOT}},\ \ \ \ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00021}00021\ \ \ \ \ \mbox{\hyperlink{enemy_8h_a3088a4f5a602cb63c923b7699f1d630eaeffa62ca88ca7da081e62824f4e4be4f}{E\_IDLE}}\ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00022}\mbox{\hyperlink{enemy_8h_a3088a4f5a602cb63c923b7699f1d630eaeffa62ca88ca7da081e62824f4e4be4f}{00022}}\ \}\ \mbox{\hyperlink{enemy_8h_a3088a4f5a602cb63c923b7699f1d630e}{enemy\_action}};}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00027}\mbox{\hyperlink{structenemy}{00027}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structenemy}{enemy}}\ \{\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00028}\mbox{\hyperlink{structenemy_a6fc4b9075e111fcbd48b0cbbcfed2154}{00028}}\ \ \ \ \ \mbox{\hyperlink{enemy_8h_a3088a4f5a602cb63c923b7699f1d630e}{enemy\_action}}\ \mbox{\hyperlink{structenemy_a6fc4b9075e111fcbd48b0cbbcfed2154}{act}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00029}\mbox{\hyperlink{structenemy_adacb2dc686af0545dfa21e3579464d1e}{00029}}\ \ \ \ \ \mbox{\hyperlink{structsprite}{sprite\_t}}\ *\mbox{\hyperlink{structenemy_adacb2dc686af0545dfa21e3579464d1e}{walk}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00030}\mbox{\hyperlink{structenemy_ad7ec32403758cdf320dcd9ae922e1945}{00030}}\ \ \ \ \ \mbox{\hyperlink{structsprite}{sprite\_t}}\ *\mbox{\hyperlink{structenemy_ad7ec32403758cdf320dcd9ae922e1945}{idle}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00031}\mbox{\hyperlink{structenemy_a5188064e3f33768f320cdabab697137b}{00031}}\ \ \ \ \ \mbox{\hyperlink{structsprite}{sprite\_t}}\ *\mbox{\hyperlink{structenemy_a5188064e3f33768f320cdabab697137b}{shoot}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00032}\mbox{\hyperlink{structenemy_a03c996f9fcf0e10baeb3e700be0c409a}{00032}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structenemy_a03c996f9fcf0e10baeb3e700be0c409a}{active}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00033}\mbox{\hyperlink{structenemy_ab70beb2c50a84932a1b8437d759fa5ef}{00033}}\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structenemy_ab70beb2c50a84932a1b8437d759fa5ef}{shoot\_cooldown\_timer}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00034}\mbox{\hyperlink{structenemy_a886d551d5381dc3e53f17825ffc51641}{00034}}\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structenemy_a886d551d5381dc3e53f17825ffc51641}{direction}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00035}\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{00035}}\ \}\ \mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\_t}};}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00038}\mbox{\hyperlink{enemy_8h_a918e3124d6f55628dce6a99d2a615be6}{00038}}\ \textcolor{preprocessor}{\#define\ ENEMY\_SPEED\ 5}}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00041}\mbox{\hyperlink{enemy_8h_adb18b8413bff2b6bb3c17c4d1f628b88}{00041}}\ \textcolor{preprocessor}{\#define\ INITIAL\_ENEMIES\ 5}}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00042}00042\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00044}\mbox{\hyperlink{enemy_8h_a561f256703d28b417755a70009f7ce7e}{00044}}\ \textcolor{preprocessor}{\#define\ ADD\_ENEMIES\ 3}}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00047}\mbox{\hyperlink{enemy_8h_a544651f3405cff79c40d898a8e54f507}{00047}}\ \textcolor{preprocessor}{\#define\ MAX\_ENEMIES\ 150}}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00050}\mbox{\hyperlink{enemy_8h_aa08c5ec673bc587f11be32ab62c55e75}{00050}}\ \textcolor{preprocessor}{\#define\ SPAWN\_DISTANCE\ 100}}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00051}00051\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00053}\mbox{\hyperlink{enemy_8h_a807555d86821d0d29c3460eb1dfd0e11}{00053}}\ \textcolor{preprocessor}{\#define\ ENEMY\_SHOOT\_COOLDOWN\_BASE\_TICKS\ 180}}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00054}00054\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00056}\mbox{\hyperlink{enemy_8h_a0a0577c17eddc8b075238f5d294e9a1a}{00056}}\ \textcolor{preprocessor}{\#define\ ENEMY\_SHOOT\_COOLDOWN\_RANDOM\_TICKS\ 60}}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00059}00059\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{enemy_8h_a3d3f5e609b2df505d706adab3f71c1de}{enemy\_xpm}}[];}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00068}00068\ \mbox{\hyperlink{structenemy}{enemy\_t}}*\ \mbox{\hyperlink{enemy_8h_ab0dda8589ab2cb2915aa925c4060b997}{enemy\_init}}(int16\_t\ start\_x,\ int16\_t\ start\_y);}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00069}00069\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00075}00075\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{enemy_8h_a10f116708a038dd9e0b8538c22be8548}{destroy\_enemy}}(\mbox{\hyperlink{structenemy}{enemy\_t}}\ *\mbox{\hyperlink{structenemy}{enemy}});}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00076}00076\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00085}00085\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{enemy_8h_ad398941a42d84bfc249716cb72b3d448}{enemy\_move}}(\mbox{\hyperlink{structenemy}{enemy\_t}}\ *\mbox{\hyperlink{structenemy}{enemy}},\ \mbox{\hyperlink{structwall__array__t}{wall\_array\_t}}\ *wall\_arr,\ \mbox{\hyperlink{structplayer}{player\_t}}\ *\mbox{\hyperlink{structplayer}{player}},\ \mbox{\hyperlink{structenemy}{enemy\_t}}\ **enemy\_arr);}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00086}00086\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00093}00093\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{enemy_8h_a4352c579378d0110c4c149c5edacd21d}{enemy\_draw}}(\mbox{\hyperlink{structenemy}{enemy\_t}}\ *\mbox{\hyperlink{structenemy}{enemy}});}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00094}00094\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00101}00101\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{enemy_8h_a5245e59a85eeaa499397101a102e3429}{draw\_enemy\_sprite}}(\mbox{\hyperlink{structsprite}{sprite\_t}}\ *sp);\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00102}00102\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00110}00110\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{enemy_8h_a14d129a5c36808da0b7645247b432059}{enemy\_check\_bounds}}(\mbox{\hyperlink{structenemy}{enemy\_t}}\ *\mbox{\hyperlink{structenemy}{enemy}},\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ screen\_width,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ screen\_height);}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00111}00111\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00118}00118\ uint16\_t\ \mbox{\hyperlink{enemy_8h_a7a5d543dcfc348fc54900b7e82d78de5}{get\_enemy\_width}}(\mbox{\hyperlink{structenemy}{enemy\_t}}\ *\mbox{\hyperlink{structenemy}{enemy}});}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00119}00119\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00126}00126\ uint16\_t\ \mbox{\hyperlink{enemy_8h_a58cc84469cc6e0b8e0a506800b83f2dc}{get\_enemy\_height}}(\mbox{\hyperlink{structenemy}{enemy\_t}}\ *\mbox{\hyperlink{structenemy}{enemy}});}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00127}00127\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00134}00134\ \mbox{\hyperlink{structposition__t}{position\_t}}\ *\ \mbox{\hyperlink{enemy_8h_a026a3fcf9c54f98035edb36ab6400b5a}{get\_enemy\_pos}}(\mbox{\hyperlink{structenemy}{enemy\_t}}\ *\mbox{\hyperlink{structenemy}{enemy}});}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00135}00135\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00147}00147\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{enemy_8h_ace97291e39a6fc0aba49bf13b44e8d9b}{create\_enemies}}(\mbox{\hyperlink{structenemy}{enemy\_t}}**\ enemy\_arr,\ \textcolor{keywordtype}{int}\ num,\ \mbox{\hyperlink{structwall__array__t}{wall\_array\_t}}\ *wall\_arr,\ \mbox{\hyperlink{structposition__t}{position\_t}}*\ player\_pos,\textcolor{keywordtype}{unsigned}\ vres,\textcolor{keywordtype}{unsigned}\ hres);}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00148}00148\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00154}00154\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{enemy_8h_ab48e92fc9083f0a516abc2197eebe147}{destroy\_enemies}}(\mbox{\hyperlink{structenemy}{enemy\_t}}**\ enemy\_arr);}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00155}00155\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00162}00162\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{enemy_8h_a7ab08964af37850cddb6e5d30cc8b068}{draw\_enemies}}(\mbox{\hyperlink{structenemy}{enemy\_t}}**\ enemy\_arr);}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00163}00163\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00173}00173\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{enemy_8h_abc125cfe89a7f8c84166402adf408286}{move\_enemies}}(\mbox{\hyperlink{structenemy}{enemy\_t}}**\ enemy\_arr,\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ screen\_width,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ screen\_height,\ \mbox{\hyperlink{structwall__array__t}{wall\_array\_t}}\ *wall\_arr,\ \mbox{\hyperlink{structplayer}{player\_t}}\ *\mbox{\hyperlink{structplayer}{player}});}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00174}00174\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00181}00181\ \mbox{\hyperlink{structsprite}{sprite\_t}}*\ \mbox{\hyperlink{enemy_8h_a9ecd50c7173297db5c3aed121570fd5f}{get\_enemy\_sprite}}(\mbox{\hyperlink{structenemy}{enemy\_t}}\ *\mbox{\hyperlink{structenemy}{enemy}});}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00182}00182\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00189}00189\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{enemy_8h_aae6ce6441f9a863a5698a9456ae8a25d}{set\_enemy\_act}}(\mbox{\hyperlink{structenemy}{enemy\_t}}\ *\mbox{\hyperlink{structenemy}{enemy}},\ \mbox{\hyperlink{enemy_8h_a3088a4f5a602cb63c923b7699f1d630e}{enemy\_action}}\ act);}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00190}00190\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00197}00197\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{enemy_8h_a3e7cf8180cca1b8d3f842c828fda8d88}{set\_enemy\_flip\_on\_shoot}}(\mbox{\hyperlink{structenemy}{enemy\_t}}\ *\mbox{\hyperlink{structenemy}{enemy}},\ \textcolor{keywordtype}{bool}\ flip);}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00198}00198\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00206}00206\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{enemy_8h_a8a5719f3149d52759a3825be290990b0}{set\_enemy\_pos}}(\mbox{\hyperlink{structenemy}{enemy\_t}}\ *\mbox{\hyperlink{structenemy}{enemy}},\ uint16\_t\ x,\ uint16\_t\ y);}
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00207}00207\ }
+\DoxyCodeLine{\Hypertarget{enemy_8h_source_l00208}00208\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_ENEMY\_H\_}}
+
+\end{DoxyCode}

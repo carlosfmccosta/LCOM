@@ -1,0 +1,55 @@
+\doxysection{src/controller/video\+\_\+gr/video\+\_\+gr.c File Reference}
+\hypertarget{video__gr_8c}{}\label{video__gr_8c}\index{src/controller/video\_gr/video\_gr.c@{src/controller/video\_gr/video\_gr.c}}
+{\ttfamily \#include "{}video\+\_\+gr.\+h"{}}\newline
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include $<$lcom/liblm.\+h$>$}\newline
+{\ttfamily \#include $<$lcom/vbe.\+h$>$}\newline
+{\ttfamily \#include $<$machine/int86.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$sys/mman.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \texorpdfstring{$\ast$}{*}() \mbox{\hyperlink{group__video_gafa0e432c3ebeefc29a59abc4d22918df}{vg\+\_\+init}} (uint16\+\_\+t mode)
+\begin{DoxyCompactList}\small\item\em Initializes the video graphics in the specified mode. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{group__video_ga08c498ffeb0a3962e3b7711b57397741}{vg\+\_\+draw\+\_\+pixel}} (uint16\+\_\+t x, uint16\+\_\+t y, uint32\+\_\+t color)
+\begin{DoxyCompactList}\small\item\em Draws a pixel on the back buffer. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{group__video_ga5e5b25bd525250f61f40b9e9f212d5e6}{vg\+\_\+draw\+\_\+hline}} (uint16\+\_\+t x, uint16\+\_\+t y, uint16\+\_\+t len, uint32\+\_\+t color)
+\begin{DoxyCompactList}\small\item\em Draws a horizontal line on the back buffer. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{group__video_ga99d2da2559e11200c6b40c469e9977ec}{vg\+\_\+draw\+\_\+rectangle}} (uint16\+\_\+t x, uint16\+\_\+t y, uint16\+\_\+t width, uint16\+\_\+t height, uint32\+\_\+t color)
+\begin{DoxyCompactList}\small\item\em Draws a filled rectangle on the back buffer. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group__video_ga3ccae7145553c16a7698f03498f387f7}{vg\+\_\+fill}} (uint32\+\_\+t color)
+\begin{DoxyCompactList}\small\item\em Fills the entire back buffer with a color. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__video_ga538adbd814cf651058075b0fee617ab8}{vg\+\_\+copy\+\_\+buffer}} ()
+\begin{DoxyCompactList}\small\item\em Copies the back buffer content to VRAM. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{group__video_gab66a2b4bf0822be45c7615cbc49b05d6}{draw\+\_\+xpm}} (xpm\+\_\+image\+\_\+t img, uint16\+\_\+t x, uint16\+\_\+t y, bool flip)
+\begin{DoxyCompactList}\small\item\em Draws an XPM image on the back buffer. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{group__video_ga48bd1bc00cb2f450effa7077c8995c00}{get\+\_\+hres}} ()
+\begin{DoxyCompactList}\small\item\em Returns the horizontal resolution. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{group__video_ga3a16486efc6b78145ebb82ced0903c53}{get\+\_\+vres}} ()
+\begin{DoxyCompactList}\small\item\em Returns the vertical resolution. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{group__video_ga74940314543182800b2ec867fc0116f2}{get\+\_\+bytes\+\_\+per\+\_\+pixel}} ()
+\begin{DoxyCompactList}\small\item\em Returns the bytes per pixel. \end{DoxyCompactList}\item 
+uint8\+\_\+t \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__video_gae4424456fa502226a6484e469cab2570}{get\+\_\+back\+\_\+buffer}} ()
+\begin{DoxyCompactList}\small\item\em Returns a pointer to the back buffer. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{group__video_gaa1760ecec40a4954e21cde99f5090595}{get\+\_\+vram\+\_\+size}} ()
+\begin{DoxyCompactList}\small\item\em Returns the size of the VRAM and back buffer. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{group__video_ga4a9d1972123365923ce2903dd9919b4b}{color\+\_\+mode}} \mbox{\hyperlink{video__gr_8c_abcc611372ce66a303ae19b6859293e6d}{c\+\_\+mode}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{video__gr_8c_abcc611372ce66a303ae19b6859293e6d}\label{video__gr_8c_abcc611372ce66a303ae19b6859293e6d} 
+\index{video\_gr.c@{video\_gr.c}!c\_mode@{c\_mode}}
+\index{c\_mode@{c\_mode}!video\_gr.c@{video\_gr.c}}
+\doxysubsubsection{\texorpdfstring{c\_mode}{c\_mode}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{group__video_ga4a9d1972123365923ce2903dd9919b4b}{color\+\_\+mode}} c\+\_\+mode}
+
+
+
+Definition at line \mbox{\hyperlink{video__gr_8c_source_l00018}{18}} of file \mbox{\hyperlink{video__gr_8c_source}{video\+\_\+gr.\+c}}.
+

@@ -1,0 +1,24 @@
+\doxysection{src/controller/\+KBC/mouse/mouse.h File Reference}
+\hypertarget{mouse_8h}{}\label{mouse_8h}\index{src/controller/KBC/mouse/mouse.h@{src/controller/KBC/mouse/mouse.h}}
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include "{}../i8042.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int() \mbox{\hyperlink{group__mouse_gac382bc4c209152fed23fe4649b40d0fb}{mouse\+\_\+subscribe\+\_\+int}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}bit\+\_\+no\+\_\+mouse)
+\begin{DoxyCompactList}\small\item\em Subscribes and enables mouse interrupts. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{group__mouse_ga3ecf823d80520009ae5e0d76ae40a3c3}{mouse\+\_\+unsubscribe\+\_\+int}} ()
+\begin{DoxyCompactList}\small\item\em Unsubscribes mouse interrupts. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{group__mouse_gab04b852a23b5e98c392dd2a24e715948}{mouse\+\_\+nable\+\_\+data\+\_\+reporting}} ()
+\begin{DoxyCompactList}\small\item\em Enables mouse data reporting. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{group__mouse_ga7e311379d4d64f88873ef8ade5c82a25}{mouse\+\_\+disable\+\_\+data\+\_\+reporting}} ()
+\begin{DoxyCompactList}\small\item\em Disables mouse data reporting. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{group__mouse_gadce7a7604f8b0782158b70bf728eb411}{mouse\+\_\+write\+\_\+cmd}} (uint8\+\_\+t cmd)
+\begin{DoxyCompactList}\small\item\em Writes a command byte to the mouse. \end{DoxyCompactList}\item 
+void() \mbox{\hyperlink{group__mouse_ga210374b50462acdedab00df64d5cea3c}{mouse\+\_\+ih}} ()
+\begin{DoxyCompactList}\small\item\em Mouse interrupt handler. \end{DoxyCompactList}\item 
+void() \mbox{\hyperlink{group__mouse_ga5ea080c52697bebdc03ef268f6122d59}{handle\+\_\+buttons}} (struct packet \mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}})
+\begin{DoxyCompactList}\small\item\em Updates the current mouse event based on button state or movement. \end{DoxyCompactList}\item 
+struct packet \mbox{\hyperlink{group__mouse_gae730a36c89b3eb399a67aa22797a1c26}{get\+\_\+mouse\+\_\+packet}} ()
+\begin{DoxyCompactList}\small\item\em Gets the latest mouse packet. \end{DoxyCompactList}\end{DoxyCompactItemize}

@@ -1,0 +1,216 @@
+\doxysection{keyboard}
+\hypertarget{group__keyboard}{}\label{group__keyboard}\index{keyboard@{keyboard}}
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structkey}{key}}
+\begin{DoxyCompactList}\small\item\em Structure representing a key and its scancode data. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int() \mbox{\hyperlink{group__keyboard_ga4ac9231a99a664d6a9f0b69767e0d707}{kbd\+\_\+subscribe\+\_\+int}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}bit\+\_\+no)
+\begin{DoxyCompactList}\small\item\em Subscribes and enables Keyboard interrupts. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{group__keyboard_gaee0a7b54ee426fade9c780418d110fe0}{kbd\+\_\+unsubscribe\+\_\+int}} ()
+\begin{DoxyCompactList}\small\item\em Unsubscribes Keyboard interrupts. \end{DoxyCompactList}\item 
+void() \mbox{\hyperlink{group__keyboard_gacbc36f3d8171f432186683e604b2eb7f}{kbd\+\_\+int\+\_\+handler}} ()
+\begin{DoxyCompactList}\small\item\em Keyboard interrupt handler. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{group__keyboard_gab3d604c3c11e2772dc2859a8a1a78647}{kbd\+\_\+read\+\_\+scancode}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{keyboard_8c_af4aead9dfdc0d2f7e93662387a21e0bc}{scan\+\_\+code}})
+\begin{DoxyCompactList}\small\item\em Reads a scancode from the keyboard controller output buffer. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{group__keyboard_ga47abf43ce72638cec0a1f61119974deb}{kbd\+\_\+code\+\_\+size}} (uint8\+\_\+t code)
+\begin{DoxyCompactList}\small\item\em Determines the size of a scancode sequence. \end{DoxyCompactList}\item 
+bool() \mbox{\hyperlink{group__keyboard_ga36f90b02e6f4dde688b75135ad932261}{kbd\+\_\+code\+\_\+make}} (uint8\+\_\+t code)
+\begin{DoxyCompactList}\small\item\em Checks whether a given scancode represents a key press (make code). \end{DoxyCompactList}\item 
+uint8\+\_\+t() \mbox{\hyperlink{group__keyboard_ga58071f6f6674840c3ca87781039bd84a}{read\+\_\+byte}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}data)
+\begin{DoxyCompactList}\small\item\em Reads a byte from the keyboard controller output buffer. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{group__keyboard_gafb6734fd45035659be20051490ff756e}{write\+\_\+byte}} (uint8\+\_\+t cmd, uint8\+\_\+t dest)
+\begin{DoxyCompactList}\small\item\em Writes a byte to the specified destination (e.\+g., command or argument register). \end{DoxyCompactList}\item 
+uint8\+\_\+t() \mbox{\hyperlink{group__keyboard_ga2c3d470627b84c4643069bcbbeed9c39}{get\+\_\+scan\+\_\+code}} ()
+\begin{DoxyCompactList}\small\item\em Retrieves the last scancode read by the interrupt handler. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Functions for handling the i8042 keyboard 
+
+\doxysubsection{Function Documentation}
+\Hypertarget{group__keyboard_ga2c3d470627b84c4643069bcbbeed9c39}\label{group__keyboard_ga2c3d470627b84c4643069bcbbeed9c39} 
+\index{keyboard@{keyboard}!get\_scan\_code@{get\_scan\_code}}
+\index{get\_scan\_code@{get\_scan\_code}!keyboard@{keyboard}}
+\doxysubsubsection{\texorpdfstring{get\_scan\_code()}{get\_scan\_code()}}
+{\footnotesize\ttfamily uint8\+\_\+t() get\+\_\+scan\+\_\+code (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Retrieves the last scancode read by the interrupt handler. 
+
+\begin{DoxyReturn}{Returns}
+The latest scancode byte stored. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{keyboard_8c_source_l00114}{114}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
+
+\Hypertarget{group__keyboard_ga36f90b02e6f4dde688b75135ad932261}\label{group__keyboard_ga36f90b02e6f4dde688b75135ad932261} 
+\index{keyboard@{keyboard}!kbd\_code\_make@{kbd\_code\_make}}
+\index{kbd\_code\_make@{kbd\_code\_make}!keyboard@{keyboard}}
+\doxysubsubsection{\texorpdfstring{kbd\_code\_make()}{kbd\_code\_make()}}
+{\footnotesize\ttfamily bool() kbd\+\_\+code\+\_\+make (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{code }\end{DoxyParamCaption})}
+
+
+
+Checks whether a given scancode represents a key press (make code). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em code} & Scancode to check. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if it\textquotesingle{}s a make code, false if it\textquotesingle{}s a break code. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{keyboard_8c_source_l00068}{68}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
+
+\Hypertarget{group__keyboard_ga47abf43ce72638cec0a1f61119974deb}\label{group__keyboard_ga47abf43ce72638cec0a1f61119974deb} 
+\index{keyboard@{keyboard}!kbd\_code\_size@{kbd\_code\_size}}
+\index{kbd\_code\_size@{kbd\_code\_size}!keyboard@{keyboard}}
+\doxysubsubsection{\texorpdfstring{kbd\_code\_size()}{kbd\_code\_size()}}
+{\footnotesize\ttfamily int() kbd\+\_\+code\+\_\+size (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{code }\end{DoxyParamCaption})}
+
+
+
+Determines the size of a scancode sequence. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em code} & First byte of the scancode. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 if it\textquotesingle{}s a single-\/byte scancode, 2 if it\textquotesingle{}s a multi-\/byte scancode. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{keyboard_8c_source_l00060}{60}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
+
+\Hypertarget{group__keyboard_gacbc36f3d8171f432186683e604b2eb7f}\label{group__keyboard_gacbc36f3d8171f432186683e604b2eb7f} 
+\index{keyboard@{keyboard}!kbd\_int\_handler@{kbd\_int\_handler}}
+\index{kbd\_int\_handler@{kbd\_int\_handler}!keyboard@{keyboard}}
+\doxysubsubsection{\texorpdfstring{kbd\_int\_handler()}{kbd\_int\_handler()}}
+{\footnotesize\ttfamily void() kbd\+\_\+int\+\_\+handler (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Keyboard interrupt handler. 
+
+Reads the scancode and stores it in a global variable. 
+
+Definition at line \mbox{\hyperlink{keyboard_8c_source_l00025}{25}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
+
+\Hypertarget{group__keyboard_gab3d604c3c11e2772dc2859a8a1a78647}\label{group__keyboard_gab3d604c3c11e2772dc2859a8a1a78647} 
+\index{keyboard@{keyboard}!kbd\_read\_scancode@{kbd\_read\_scancode}}
+\index{kbd\_read\_scancode@{kbd\_read\_scancode}!keyboard@{keyboard}}
+\doxysubsubsection{\texorpdfstring{kbd\_read\_scancode()}{kbd\_read\_scancode()}}
+{\footnotesize\ttfamily int() kbd\+\_\+read\+\_\+scancode (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{scan\+\_\+code }\end{DoxyParamCaption})}
+
+
+
+Reads a scancode from the keyboard controller output buffer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em scan\+\_\+code} & Pointer to a variable to store the scancode byte. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Return 0 upon success and 1 otherwise. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{keyboard_8c_source_l00032}{32}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
+
+\Hypertarget{group__keyboard_ga4ac9231a99a664d6a9f0b69767e0d707}\label{group__keyboard_ga4ac9231a99a664d6a9f0b69767e0d707} 
+\index{keyboard@{keyboard}!kbd\_subscribe\_int@{kbd\_subscribe\_int}}
+\index{kbd\_subscribe\_int@{kbd\_subscribe\_int}!keyboard@{keyboard}}
+\doxysubsubsection{\texorpdfstring{kbd\_subscribe\_int()}{kbd\_subscribe\_int()}}
+{\footnotesize\ttfamily int() kbd\+\_\+subscribe\+\_\+int (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{bit\+\_\+no }\end{DoxyParamCaption})}
+
+
+
+Subscribes and enables Keyboard interrupts. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em bit\+\_\+no} & Address of memory to be initialized with the bit number to be set in the mask returned upon an interrupt. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Return 0 upon success and 1 otherwise. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{keyboard_8c_source_l00008}{8}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
+
+\Hypertarget{group__keyboard_gaee0a7b54ee426fade9c780418d110fe0}\label{group__keyboard_gaee0a7b54ee426fade9c780418d110fe0} 
+\index{keyboard@{keyboard}!kbd\_unsubscribe\_int@{kbd\_unsubscribe\_int}}
+\index{kbd\_unsubscribe\_int@{kbd\_unsubscribe\_int}!keyboard@{keyboard}}
+\doxysubsubsection{\texorpdfstring{kbd\_unsubscribe\_int()}{kbd\_unsubscribe\_int()}}
+{\footnotesize\ttfamily int() kbd\+\_\+unsubscribe\+\_\+int (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Unsubscribes Keyboard interrupts. 
+
+\begin{DoxyReturn}{Returns}
+Return 0 upon success and 1 otherwise. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{keyboard_8c_source_l00017}{17}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
+
+\Hypertarget{group__keyboard_ga58071f6f6674840c3ca87781039bd84a}\label{group__keyboard_ga58071f6f6674840c3ca87781039bd84a} 
+\index{keyboard@{keyboard}!read\_byte@{read\_byte}}
+\index{read\_byte@{read\_byte}!keyboard@{keyboard}}
+\doxysubsubsection{\texorpdfstring{read\_byte()}{read\_byte()}}
+{\footnotesize\ttfamily uint8\+\_\+t() read\+\_\+byte (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{data }\end{DoxyParamCaption})}
+
+
+
+Reads a byte from the keyboard controller output buffer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em data} & Pointer to store the byte read. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Return 0 upon success and 1 otherwise. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{keyboard_8c_source_l00072}{72}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
+
+\Hypertarget{group__keyboard_gafb6734fd45035659be20051490ff756e}\label{group__keyboard_gafb6734fd45035659be20051490ff756e} 
+\index{keyboard@{keyboard}!write\_byte@{write\_byte}}
+\index{write\_byte@{write\_byte}!keyboard@{keyboard}}
+\doxysubsubsection{\texorpdfstring{write\_byte()}{write\_byte()}}
+{\footnotesize\ttfamily int() write\+\_\+byte (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{cmd,  }\item[{uint8\+\_\+t}]{dest }\end{DoxyParamCaption})}
+
+
+
+Writes a byte to the specified destination (e.\+g., command or argument register). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em cmd} & Command or argument byte to write. \\
+\hline
+{\em dest} & Destination port (e.\+g., KBC command register). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Return 0 upon success and 1 otherwise. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{keyboard_8c_source_l00096}{96}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
+

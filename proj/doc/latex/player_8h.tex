@@ -1,0 +1,585 @@
+\doxysection{src/model/player.h File Reference}
+\hypertarget{player_8h}{}\label{player_8h}\index{src/model/player.h@{src/model/player.h}}
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include "{}sprite.\+h"{}}\newline
+{\ttfamily \#include "{}assets/player/walk.\+h"{}}\newline
+{\ttfamily \#include "{}assets/player/idle.\+h"{}}\newline
+{\ttfamily \#include "{}assets/player/shoot.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{player_8h_af49bad41acef45feb40939c0cf9d5d35}{PLAYER\+\_\+\+SPEED}}~8
+\item 
+\#define \mbox{\hyperlink{player_8h_a4331843c2698da5ccb18562eb1485681}{MAX\+\_\+\+BULLETS}}~50
+\item 
+\#define \mbox{\hyperlink{player_8h_ae0dfb0840d1ae0468f5d6be6da278f17}{MAX\+\_\+\+AMMO\+\_\+\+IN\+\_\+\+MAGAZINE}}~3
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef struct \mbox{\hyperlink{structplayer}{player}} \mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{player_8h_a2f4ab7bf743142dae2e459aa18f9f1d4}{action}} \{ \mbox{\hyperlink{player_8h_a2f4ab7bf743142dae2e459aa18f9f1d4a24ce37e383aa925ca6f7cac6c6959102}{A\+\_\+\+WALK}}
+, \mbox{\hyperlink{player_8h_a2f4ab7bf743142dae2e459aa18f9f1d4ae27a02cee1bcbcf701ecc0cb3db5761e}{A\+\_\+\+SHOOT}}
+, \mbox{\hyperlink{player_8h_a2f4ab7bf743142dae2e459aa18f9f1d4a6bc8f57b169657df18121a87929bf038}{A\+\_\+\+IDLE}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enumeration of player possible actions. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{player_8h_aaae08d66672f788749cc1803f575c686}{player\+\_\+init}} (int16\+\_\+t start\+\_\+x, int16\+\_\+t start\+\_\+y)
+\begin{DoxyCompactList}\small\item\em Initializes a player at the given starting position. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{player_8h_a4431668a318e4bc6dc20c6f95b313a6b}{destroy\+\_\+player}} (\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structplayer}{player}})
+\begin{DoxyCompactList}\small\item\em Frees all allocated resources for the player. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{player_8h_a5325675382a31d64c024f3bbff7c201f}{player\+\_\+move}} (\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structplayer}{player}}, int16\+\_\+t dx, int16\+\_\+t dy)
+\begin{DoxyCompactList}\small\item\em Moves the player by the specified delta values. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{player_8h_a427ffb8fd635816e20b1e766bde67ccc}{player\+\_\+draw}} (\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structplayer}{player}})
+\begin{DoxyCompactList}\small\item\em Draws the player on the screen according to the current action. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{player_8h_a89437fa32520c1c395c6d8d83cbc024c}{draw\+\_\+player\+\_\+sprite}} (\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}sp)
+\begin{DoxyCompactList}\small\item\em Draws the given sprite, animating it if the delay allows. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{player_8h_a756c1a8e0b8b5d5e3376917938ea4f65}{player\+\_\+take\+\_\+damage}} (\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structplayer}{player}})
+\begin{DoxyCompactList}\small\item\em Applies damage to the player by reducing health by 1. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{player_8h_ac83f2743a17f528742f17bb9c481fdd3}{player\+\_\+check\+\_\+bounds}} (\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structplayer}{player}}, unsigned int screen\+\_\+width, unsigned int screen\+\_\+height)
+\begin{DoxyCompactList}\small\item\em Ensures the player remains within the screen boundaries, adjusting the position if he\textquotesingle{}s out-\/of-\/bounds. \end{DoxyCompactList}\item 
+uint16\+\_\+t \mbox{\hyperlink{player_8h_a8d6f7eb4d81caaf12b69ef1fd87f1039}{get\+\_\+player\+\_\+width}} (\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structplayer}{player}})
+\begin{DoxyCompactList}\small\item\em Gets the width of the player\textquotesingle{}s sprite according to the current action. \end{DoxyCompactList}\item 
+uint16\+\_\+t \mbox{\hyperlink{player_8h_a71c3bf1cab777c08420188beecdfd6fc}{get\+\_\+player\+\_\+height}} (\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structplayer}{player}})
+\begin{DoxyCompactList}\small\item\em Gets the height of the player\textquotesingle{}s sprite according to the current action. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structposition__t}{position\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{player_8h_a808589b5b192f51f6f02278275b2e85b}{get\+\_\+player\+\_\+pos}} (\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structplayer}{player}})
+\begin{DoxyCompactList}\small\item\em Returns a pointer to the player\textquotesingle{}s current position. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{player_8h_afc698d35010db3f481f712b90f4572d9}{get\+\_\+player\+\_\+health}} (\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structplayer}{player}})
+\begin{DoxyCompactList}\small\item\em Returns the current health of the player. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{player_8h_a66207b99449ad4d425b07d9b05781c87}{get\+\_\+player\+\_\+sprite}} (\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structplayer}{player}})
+\begin{DoxyCompactList}\small\item\em Gets the sprite associated with the player\textquotesingle{}s current action. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{player_8h_a6eb6e772a6a8274dc2d6f09eb68e079a}{get\+\_\+player\+\_\+is\+\_\+reloading}} (\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structplayer}{player}})
+\begin{DoxyCompactList}\small\item\em Returns whether the player is currently reloading. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{player_8h_a388615fc6c1ad79bc9031e276061ea02}{set\+\_\+player\+\_\+is\+\_\+reloading}} (\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structplayer}{player}}, bool is\+\_\+reloading)
+\begin{DoxyCompactList}\small\item\em Sets the reloading state of the player. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{player_8h_af9a2a13747e6bfe1465004529e270b80}{get\+\_\+player\+\_\+current\+\_\+ammo\+\_\+in\+\_\+magazine}} (\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structplayer}{player}})
+\begin{DoxyCompactList}\small\item\em Returns the amount of ammo currently in the player\textquotesingle{}s magazine. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{player_8h_a0a11d74316684562d2053e60ed8279f0}{set\+\_\+player\+\_\+current\+\_\+ammo\+\_\+in\+\_\+magazine}} (\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structplayer}{player}}, unsigned int ammo)
+\begin{DoxyCompactList}\small\item\em Sets the current ammo count in the player\textquotesingle{}s magazine. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{player_8h_a0db3c482f82c0efdea5f4022f26dfe28}{set\+\_\+player\+\_\+act}} (\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structplayer}{player}}, \mbox{\hyperlink{player_8h_a2f4ab7bf743142dae2e459aa18f9f1d4}{action}} act)
+\begin{DoxyCompactList}\small\item\em Sets the player\textquotesingle{}s current action. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{player_8h_a92feb13b4a00bef1ee4968551f1364f5}{set\+\_\+player\+\_\+flip\+\_\+on\+\_\+shoot}} (\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structplayer}{player}}, bool flip)
+\begin{DoxyCompactList}\small\item\em Sets sprite flip status (horizontal mirroring) for idle and shooting sprites. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{player_8h_a6f25183196756340c0b9c2e15d2db1e4}{set\+\_\+player\+\_\+idle}} (\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structplayer}{player}})
+\begin{DoxyCompactList}\small\item\em Sets the player to idle if the current animation has finished playing. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{player_8h_ac4f6fc57d54d689f46c7a2f12dc26839}{set\+\_\+player\+\_\+pos}} (\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structplayer}{player}}, uint16\+\_\+t x, uint16\+\_\+t y)
+\begin{DoxyCompactList}\small\item\em Sets the player\textquotesingle{}s position for all associated sprites. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{player_8h_ae0dfb0840d1ae0468f5d6be6da278f17}\label{player_8h_ae0dfb0840d1ae0468f5d6be6da278f17} 
+\index{player.h@{player.h}!MAX\_AMMO\_IN\_MAGAZINE@{MAX\_AMMO\_IN\_MAGAZINE}}
+\index{MAX\_AMMO\_IN\_MAGAZINE@{MAX\_AMMO\_IN\_MAGAZINE}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{MAX\_AMMO\_IN\_MAGAZINE}{MAX\_AMMO\_IN\_MAGAZINE}}
+{\footnotesize\ttfamily \#define MAX\+\_\+\+AMMO\+\_\+\+IN\+\_\+\+MAGAZINE~3}
+
+
+
+Definition at line \mbox{\hyperlink{player_8h_source_l00021}{21}} of file \mbox{\hyperlink{player_8h_source}{player.\+h}}.
+
+\Hypertarget{player_8h_a4331843c2698da5ccb18562eb1485681}\label{player_8h_a4331843c2698da5ccb18562eb1485681} 
+\index{player.h@{player.h}!MAX\_BULLETS@{MAX\_BULLETS}}
+\index{MAX\_BULLETS@{MAX\_BULLETS}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{MAX\_BULLETS}{MAX\_BULLETS}}
+{\footnotesize\ttfamily \#define MAX\+\_\+\+BULLETS~50}
+
+
+
+Definition at line \mbox{\hyperlink{player_8h_source_l00018}{18}} of file \mbox{\hyperlink{player_8h_source}{player.\+h}}.
+
+\Hypertarget{player_8h_af49bad41acef45feb40939c0cf9d5d35}\label{player_8h_af49bad41acef45feb40939c0cf9d5d35} 
+\index{player.h@{player.h}!PLAYER\_SPEED@{PLAYER\_SPEED}}
+\index{PLAYER\_SPEED@{PLAYER\_SPEED}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{PLAYER\_SPEED}{PLAYER\_SPEED}}
+{\footnotesize\ttfamily \#define PLAYER\+\_\+\+SPEED~8}
+
+
+
+Definition at line \mbox{\hyperlink{player_8h_source_l00015}{15}} of file \mbox{\hyperlink{player_8h_source}{player.\+h}}.
+
+
+
+\doxysubsection{Typedef Documentation}
+\Hypertarget{player_8h_a9df65ef34efcf40007091fa0e679ea0c}\label{player_8h_a9df65ef34efcf40007091fa0e679ea0c} 
+\index{player.h@{player.h}!player\_t@{player\_t}}
+\index{player\_t@{player\_t}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{player\_t}{player\_t}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{structplayer}{player}} \mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}}}
+
+
+
+Definition at line \mbox{\hyperlink{player_8h_source_l00012}{12}} of file \mbox{\hyperlink{player_8h_source}{player.\+h}}.
+
+
+
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{player_8h_a2f4ab7bf743142dae2e459aa18f9f1d4}\label{player_8h_a2f4ab7bf743142dae2e459aa18f9f1d4} 
+\index{player.h@{player.h}!action@{action}}
+\index{action@{action}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{action}{action}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{player_8h_a2f4ab7bf743142dae2e459aa18f9f1d4}{action}}}
+
+
+
+Enumeration of player possible actions. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{A\_WALK@{A\_WALK}!player.h@{player.h}}\index{player.h@{player.h}!A\_WALK@{A\_WALK}}}\Hypertarget{player_8h_a2f4ab7bf743142dae2e459aa18f9f1d4a24ce37e383aa925ca6f7cac6c6959102}\label{player_8h_a2f4ab7bf743142dae2e459aa18f9f1d4a24ce37e383aa925ca6f7cac6c6959102} 
+A\+\_\+\+WALK&Player walking action \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{A\_SHOOT@{A\_SHOOT}!player.h@{player.h}}\index{player.h@{player.h}!A\_SHOOT@{A\_SHOOT}}}\Hypertarget{player_8h_a2f4ab7bf743142dae2e459aa18f9f1d4ae27a02cee1bcbcf701ecc0cb3db5761e}\label{player_8h_a2f4ab7bf743142dae2e459aa18f9f1d4ae27a02cee1bcbcf701ecc0cb3db5761e} 
+A\+\_\+\+SHOOT&Player shooting action \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{A\_IDLE@{A\_IDLE}!player.h@{player.h}}\index{player.h@{player.h}!A\_IDLE@{A\_IDLE}}}\Hypertarget{player_8h_a2f4ab7bf743142dae2e459aa18f9f1d4a6bc8f57b169657df18121a87929bf038}\label{player_8h_a2f4ab7bf743142dae2e459aa18f9f1d4a6bc8f57b169657df18121a87929bf038} 
+A\+\_\+\+IDLE&Player idle action \\
+\hline
+
+\end{DoxyEnumFields}
+
+
+Definition at line \mbox{\hyperlink{player_8h_source_l00027}{27}} of file \mbox{\hyperlink{player_8h_source}{player.\+h}}.
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{player_8h_a4431668a318e4bc6dc20c6f95b313a6b}\label{player_8h_a4431668a318e4bc6dc20c6f95b313a6b} 
+\index{player.h@{player.h}!destroy\_player@{destroy\_player}}
+\index{destroy\_player@{destroy\_player}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{destroy\_player()}{destroy\_player()}}
+{\footnotesize\ttfamily void destroy\+\_\+player (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{player }\end{DoxyParamCaption})}
+
+
+
+Frees all allocated resources for the player. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player to destroy. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{player_8c_source_l00063}{63}} of file \mbox{\hyperlink{player_8c_source}{player.\+c}}.
+
+\Hypertarget{player_8h_a89437fa32520c1c395c6d8d83cbc024c}\label{player_8h_a89437fa32520c1c395c6d8d83cbc024c} 
+\index{player.h@{player.h}!draw\_player\_sprite@{draw\_player\_sprite}}
+\index{draw\_player\_sprite@{draw\_player\_sprite}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{draw\_player\_sprite()}{draw\_player\_sprite()}}
+{\footnotesize\ttfamily int draw\+\_\+player\+\_\+sprite (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sp }\end{DoxyParamCaption})}
+
+
+
+Draws the given sprite, animating it if the delay allows. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sp} & Pointer to the sprite to draw. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if successful, 1 otherwise. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{player_8c_source_l00124}{124}} of file \mbox{\hyperlink{player_8c_source}{player.\+c}}.
+
+\Hypertarget{player_8h_af9a2a13747e6bfe1465004529e270b80}\label{player_8h_af9a2a13747e6bfe1465004529e270b80} 
+\index{player.h@{player.h}!get\_player\_current\_ammo\_in\_magazine@{get\_player\_current\_ammo\_in\_magazine}}
+\index{get\_player\_current\_ammo\_in\_magazine@{get\_player\_current\_ammo\_in\_magazine}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{get\_player\_current\_ammo\_in\_magazine()}{get\_player\_current\_ammo\_in\_magazine()}}
+{\footnotesize\ttfamily unsigned int get\+\_\+player\+\_\+current\+\_\+ammo\+\_\+in\+\_\+magazine (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{player }\end{DoxyParamCaption})}
+
+
+
+Returns the amount of ammo currently in the player\textquotesingle{}s magazine. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Number of bullets in the magazine. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{player_8c_source_l00218}{218}} of file \mbox{\hyperlink{player_8c_source}{player.\+c}}.
+
+\Hypertarget{player_8h_afc698d35010db3f481f712b90f4572d9}\label{player_8h_afc698d35010db3f481f712b90f4572d9} 
+\index{player.h@{player.h}!get\_player\_health@{get\_player\_health}}
+\index{get\_player\_health@{get\_player\_health}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{get\_player\_health()}{get\_player\_health()}}
+{\footnotesize\ttfamily unsigned int get\+\_\+player\+\_\+health (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{player }\end{DoxyParamCaption})}
+
+
+
+Returns the current health of the player. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Current health value. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{player_8c_source_l00174}{174}} of file \mbox{\hyperlink{player_8c_source}{player.\+c}}.
+
+\Hypertarget{player_8h_a71c3bf1cab777c08420188beecdfd6fc}\label{player_8h_a71c3bf1cab777c08420188beecdfd6fc} 
+\index{player.h@{player.h}!get\_player\_height@{get\_player\_height}}
+\index{get\_player\_height@{get\_player\_height}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{get\_player\_height()}{get\_player\_height()}}
+{\footnotesize\ttfamily uint16\+\_\+t get\+\_\+player\+\_\+height (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{player }\end{DoxyParamCaption})}
+
+
+
+Gets the height of the player\textquotesingle{}s sprite according to the current action. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Height of the sprite in pixels. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{player_8c_source_l00150}{150}} of file \mbox{\hyperlink{player_8c_source}{player.\+c}}.
+
+\Hypertarget{player_8h_a6eb6e772a6a8274dc2d6f09eb68e079a}\label{player_8h_a6eb6e772a6a8274dc2d6f09eb68e079a} 
+\index{player.h@{player.h}!get\_player\_is\_reloading@{get\_player\_is\_reloading}}
+\index{get\_player\_is\_reloading@{get\_player\_is\_reloading}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{get\_player\_is\_reloading()}{get\_player\_is\_reloading()}}
+{\footnotesize\ttfamily bool get\+\_\+player\+\_\+is\+\_\+reloading (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{player }\end{DoxyParamCaption})}
+
+
+
+Returns whether the player is currently reloading. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if reloading, false otherwise. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{player_8c_source_l00210}{210}} of file \mbox{\hyperlink{player_8c_source}{player.\+c}}.
+
+\Hypertarget{player_8h_a808589b5b192f51f6f02278275b2e85b}\label{player_8h_a808589b5b192f51f6f02278275b2e85b} 
+\index{player.h@{player.h}!get\_player\_pos@{get\_player\_pos}}
+\index{get\_player\_pos@{get\_player\_pos}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{get\_player\_pos()}{get\_player\_pos()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structposition__t}{position\+\_\+t}} \texorpdfstring{$\ast$}{*} get\+\_\+player\+\_\+pos (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{player }\end{DoxyParamCaption})}
+
+
+
+Returns a pointer to the player\textquotesingle{}s current position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the \doxylink{structposition__t}{position\+\_\+t} struct. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{player_8c_source_l00162}{162}} of file \mbox{\hyperlink{player_8c_source}{player.\+c}}.
+
+\Hypertarget{player_8h_a66207b99449ad4d425b07d9b05781c87}\label{player_8h_a66207b99449ad4d425b07d9b05781c87} 
+\index{player.h@{player.h}!get\_player\_sprite@{get\_player\_sprite}}
+\index{get\_player\_sprite@{get\_player\_sprite}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{get\_player\_sprite()}{get\_player\_sprite()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*} get\+\_\+player\+\_\+sprite (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{player }\end{DoxyParamCaption})}
+
+
+
+Gets the sprite associated with the player\textquotesingle{}s current action. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the sprite\+\_\+t. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{player_8c_source_l00198}{198}} of file \mbox{\hyperlink{player_8c_source}{player.\+c}}.
+
+\Hypertarget{player_8h_a8d6f7eb4d81caaf12b69ef1fd87f1039}\label{player_8h_a8d6f7eb4d81caaf12b69ef1fd87f1039} 
+\index{player.h@{player.h}!get\_player\_width@{get\_player\_width}}
+\index{get\_player\_width@{get\_player\_width}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{get\_player\_width()}{get\_player\_width()}}
+{\footnotesize\ttfamily uint16\+\_\+t get\+\_\+player\+\_\+width (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{player }\end{DoxyParamCaption})}
+
+
+
+Gets the width of the player\textquotesingle{}s sprite according to the current action. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Width of the sprite in pixels. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{player_8c_source_l00138}{138}} of file \mbox{\hyperlink{player_8c_source}{player.\+c}}.
+
+\Hypertarget{player_8h_ac83f2743a17f528742f17bb9c481fdd3}\label{player_8h_ac83f2743a17f528742f17bb9c481fdd3} 
+\index{player.h@{player.h}!player\_check\_bounds@{player\_check\_bounds}}
+\index{player\_check\_bounds@{player\_check\_bounds}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{player\_check\_bounds()}{player\_check\_bounds()}}
+{\footnotesize\ttfamily void player\+\_\+check\+\_\+bounds (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{player,  }\item[{unsigned int}]{screen\+\_\+width,  }\item[{unsigned int}]{screen\+\_\+height }\end{DoxyParamCaption})}
+
+
+
+Ensures the player remains within the screen boundaries, adjusting the position if he\textquotesingle{}s out-\/of-\/bounds. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player. \\
+\hline
+{\em screen\+\_\+width} & Width of the game screen in pixels. \\
+\hline
+{\em screen\+\_\+height} & Height of the game screen in pixels. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{player_8c_source_l00179}{179}} of file \mbox{\hyperlink{player_8c_source}{player.\+c}}.
+
+\Hypertarget{player_8h_a427ffb8fd635816e20b1e766bde67ccc}\label{player_8h_a427ffb8fd635816e20b1e766bde67ccc} 
+\index{player.h@{player.h}!player\_draw@{player\_draw}}
+\index{player\_draw@{player\_draw}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{player\_draw()}{player\_draw()}}
+{\footnotesize\ttfamily int player\+\_\+draw (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{player }\end{DoxyParamCaption})}
+
+
+
+Draws the player on the screen according to the current action. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if successful, 1 otherwise. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{player_8c_source_l00097}{97}} of file \mbox{\hyperlink{player_8c_source}{player.\+c}}.
+
+\Hypertarget{player_8h_aaae08d66672f788749cc1803f575c686}\label{player_8h_aaae08d66672f788749cc1803f575c686} 
+\index{player.h@{player.h}!player\_init@{player\_init}}
+\index{player\_init@{player\_init}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{player\_init()}{player\_init()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*} player\+\_\+init (\begin{DoxyParamCaption}\item[{int16\+\_\+t}]{start\+\_\+x,  }\item[{int16\+\_\+t}]{start\+\_\+y }\end{DoxyParamCaption})}
+
+
+
+Initializes a player at the given starting position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em start\+\_\+x} & Initial X coordinate of the player. \\
+\hline
+{\em start\+\_\+y} & Initial Y coordinate of the player. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the initialized player\+\_\+t struct or NULL on failure. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{player_8c_source_l00015}{15}} of file \mbox{\hyperlink{player_8c_source}{player.\+c}}.
+
+\Hypertarget{player_8h_a5325675382a31d64c024f3bbff7c201f}\label{player_8h_a5325675382a31d64c024f3bbff7c201f} 
+\index{player.h@{player.h}!player\_move@{player\_move}}
+\index{player\_move@{player\_move}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{player\_move()}{player\_move()}}
+{\footnotesize\ttfamily void player\+\_\+move (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{player,  }\item[{int16\+\_\+t}]{dx,  }\item[{int16\+\_\+t}]{dy }\end{DoxyParamCaption})}
+
+
+
+Moves the player by the specified delta values. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player. \\
+\hline
+{\em dx} & Change in X position. \\
+\hline
+{\em dy} & Change in Y position. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{player_8c_source_l00079}{79}} of file \mbox{\hyperlink{player_8c_source}{player.\+c}}.
+
+\Hypertarget{player_8h_a756c1a8e0b8b5d5e3376917938ea4f65}\label{player_8h_a756c1a8e0b8b5d5e3376917938ea4f65} 
+\index{player.h@{player.h}!player\_take\_damage@{player\_take\_damage}}
+\index{player\_take\_damage@{player\_take\_damage}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{player\_take\_damage()}{player\_take\_damage()}}
+{\footnotesize\ttfamily void player\+\_\+take\+\_\+damage (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{player }\end{DoxyParamCaption})}
+
+
+
+Applies damage to the player by reducing health by 1. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{player_8c_source_l00073}{73}} of file \mbox{\hyperlink{player_8c_source}{player.\+c}}.
+
+\Hypertarget{player_8h_a0db3c482f82c0efdea5f4022f26dfe28}\label{player_8h_a0db3c482f82c0efdea5f4022f26dfe28} 
+\index{player.h@{player.h}!set\_player\_act@{set\_player\_act}}
+\index{set\_player\_act@{set\_player\_act}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{set\_player\_act()}{set\_player\_act()}}
+{\footnotesize\ttfamily void set\+\_\+player\+\_\+act (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{player,  }\item[{\mbox{\hyperlink{player_8h_a2f4ab7bf743142dae2e459aa18f9f1d4}{action}}}]{act }\end{DoxyParamCaption})}
+
+
+
+Sets the player\textquotesingle{}s current action. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player. \\
+\hline
+{\em act} & New action to set. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{player_8c_source_l00226}{226}} of file \mbox{\hyperlink{player_8c_source}{player.\+c}}.
+
+\Hypertarget{player_8h_a0a11d74316684562d2053e60ed8279f0}\label{player_8h_a0a11d74316684562d2053e60ed8279f0} 
+\index{player.h@{player.h}!set\_player\_current\_ammo\_in\_magazine@{set\_player\_current\_ammo\_in\_magazine}}
+\index{set\_player\_current\_ammo\_in\_magazine@{set\_player\_current\_ammo\_in\_magazine}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{set\_player\_current\_ammo\_in\_magazine()}{set\_player\_current\_ammo\_in\_magazine()}}
+{\footnotesize\ttfamily void set\+\_\+player\+\_\+current\+\_\+ammo\+\_\+in\+\_\+magazine (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{player,  }\item[{unsigned int}]{ammo }\end{DoxyParamCaption})}
+
+
+
+Sets the current ammo count in the player\textquotesingle{}s magazine. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player. \\
+\hline
+{\em ammo} & New ammo count. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{player_8c_source_l00222}{222}} of file \mbox{\hyperlink{player_8c_source}{player.\+c}}.
+
+\Hypertarget{player_8h_a92feb13b4a00bef1ee4968551f1364f5}\label{player_8h_a92feb13b4a00bef1ee4968551f1364f5} 
+\index{player.h@{player.h}!set\_player\_flip\_on\_shoot@{set\_player\_flip\_on\_shoot}}
+\index{set\_player\_flip\_on\_shoot@{set\_player\_flip\_on\_shoot}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{set\_player\_flip\_on\_shoot()}{set\_player\_flip\_on\_shoot()}}
+{\footnotesize\ttfamily void set\+\_\+player\+\_\+flip\+\_\+on\+\_\+shoot (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{player,  }\item[{bool}]{flip }\end{DoxyParamCaption})}
+
+
+
+Sets sprite flip status (horizontal mirroring) for idle and shooting sprites. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player. \\
+\hline
+{\em flip} & True to flip sprites horizontally, false to reset. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{player_8c_source_l00230}{230}} of file \mbox{\hyperlink{player_8c_source}{player.\+c}}.
+
+\Hypertarget{player_8h_a6f25183196756340c0b9c2e15d2db1e4}\label{player_8h_a6f25183196756340c0b9c2e15d2db1e4} 
+\index{player.h@{player.h}!set\_player\_idle@{set\_player\_idle}}
+\index{set\_player\_idle@{set\_player\_idle}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{set\_player\_idle()}{set\_player\_idle()}}
+{\footnotesize\ttfamily void set\+\_\+player\+\_\+idle (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{player }\end{DoxyParamCaption})}
+
+
+
+Sets the player to idle if the current animation has finished playing. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{player_8c_source_l00235}{235}} of file \mbox{\hyperlink{player_8c_source}{player.\+c}}.
+
+\Hypertarget{player_8h_a388615fc6c1ad79bc9031e276061ea02}\label{player_8h_a388615fc6c1ad79bc9031e276061ea02} 
+\index{player.h@{player.h}!set\_player\_is\_reloading@{set\_player\_is\_reloading}}
+\index{set\_player\_is\_reloading@{set\_player\_is\_reloading}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{set\_player\_is\_reloading()}{set\_player\_is\_reloading()}}
+{\footnotesize\ttfamily void set\+\_\+player\+\_\+is\+\_\+reloading (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{player,  }\item[{bool}]{is\+\_\+reloading }\end{DoxyParamCaption})}
+
+
+
+Sets the reloading state of the player. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player. \\
+\hline
+{\em is\+\_\+reloading} & New reloading state. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{player_8c_source_l00214}{214}} of file \mbox{\hyperlink{player_8c_source}{player.\+c}}.
+
+\Hypertarget{player_8h_ac4f6fc57d54d689f46c7a2f12dc26839}\label{player_8h_ac4f6fc57d54d689f46c7a2f12dc26839} 
+\index{player.h@{player.h}!set\_player\_pos@{set\_player\_pos}}
+\index{set\_player\_pos@{set\_player\_pos}!player.h@{player.h}}
+\doxysubsubsection{\texorpdfstring{set\_player\_pos()}{set\_player\_pos()}}
+{\footnotesize\ttfamily void set\+\_\+player\+\_\+pos (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{player,  }\item[{uint16\+\_\+t}]{x,  }\item[{uint16\+\_\+t}]{y }\end{DoxyParamCaption})}
+
+
+
+Sets the player\textquotesingle{}s position for all associated sprites. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Pointer to the player. \\
+\hline
+{\em x} & New X coordinate. \\
+\hline
+{\em y} & New Y coordinate. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{player_8c_source_l00254}{254}} of file \mbox{\hyperlink{player_8c_source}{player.\+c}}.
+

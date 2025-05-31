@@ -1,0 +1,165 @@
+\doxysection{src/view/leaderboard.h File Reference}
+\hypertarget{leaderboard_8h}{}\label{leaderboard_8h}\index{src/view/leaderboard.h@{src/view/leaderboard.h}}
+{\ttfamily \#include "{}model/sprite.\+h"{}}\newline
+{\ttfamily \#include "{}assets/letters.\+h"{}}\newline
+{\ttfamily \#include "{}write\+\_\+name.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structleaderboard__t}{leaderboard\+\_\+t}}
+\begin{DoxyCompactList}\small\item\em Structure representing a leaderboard entry. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{leaderboard_8h_a3099ab87e3ae3bc1b1c1c2ff38072c31}{MAX\+\_\+\+TOP}}~10
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{leaderboard_8h_ac473ba3a141ca00c639f69711db7ad58}{get\+\_\+info\+\_\+lb}} (const char \texorpdfstring{$\ast$}{*}filename, \mbox{\hyperlink{structleaderboard__t}{leaderboard\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{leaderboard_8h_ac0b1c7944f0833a5b822f8dea0b152eb}{entries}})
+\begin{DoxyCompactList}\small\item\em Reads leaderboard information from a file into the entries array. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{leaderboard_8h_aa6a6fd463b9d4f172a3891918571230b}{update\+\_\+lb}} (int score, const char \texorpdfstring{$\ast$}{*}name)
+\begin{DoxyCompactList}\small\item\em Updates the leaderboard with a new score and player name, sorts and trims the list. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{leaderboard_8h_a4295297cff44ce9ded3a0af85a28b0a3}{save\+\_\+lb}} (const char \texorpdfstring{$\ast$}{*}filename)
+\begin{DoxyCompactList}\small\item\em Saves the current leaderboard entries to the leaderboard\textquotesingle{}s file. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{leaderboard_8h_ad4a8d057447102ce6d3c1c4f6c032ae9}{free\+\_\+lb}} ()
+\begin{DoxyCompactList}\small\item\em Frees memory allocated for player names in the leaderboard. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{leaderboard_8h_a6ae162dcee0c0e595eba9fee778c6f58}{main\+\_\+leaderboard}} (int score, const char \texorpdfstring{$\ast$}{*}name)
+\begin{DoxyCompactList}\small\item\em "{}\+Super"{} leaderboard function. It loads, updates, and saves the leaderboard \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structleaderboard__t}{leaderboard\+\_\+t}} \mbox{\hyperlink{leaderboard_8h_ac0b1c7944f0833a5b822f8dea0b152eb}{entries}} \mbox{[}\mbox{\hyperlink{leaderboard_8h_a3099ab87e3ae3bc1b1c1c2ff38072c31}{MAX\+\_\+\+TOP}}+1\mbox{]}
+\begin{DoxyCompactList}\small\item\em Global array containing leaderboard entries. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{leaderboard_8h_a3099ab87e3ae3bc1b1c1c2ff38072c31}\label{leaderboard_8h_a3099ab87e3ae3bc1b1c1c2ff38072c31} 
+\index{leaderboard.h@{leaderboard.h}!MAX\_TOP@{MAX\_TOP}}
+\index{MAX\_TOP@{MAX\_TOP}!leaderboard.h@{leaderboard.h}}
+\doxysubsubsection{\texorpdfstring{MAX\_TOP}{MAX\_TOP}}
+{\footnotesize\ttfamily \#define MAX\+\_\+\+TOP~10}
+
+
+
+Definition at line \mbox{\hyperlink{leaderboard_8h_source_l00010}{10}} of file \mbox{\hyperlink{leaderboard_8h_source}{leaderboard.\+h}}.
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{leaderboard_8h_ad4a8d057447102ce6d3c1c4f6c032ae9}\label{leaderboard_8h_ad4a8d057447102ce6d3c1c4f6c032ae9} 
+\index{leaderboard.h@{leaderboard.h}!free\_lb@{free\_lb}}
+\index{free\_lb@{free\_lb}!leaderboard.h@{leaderboard.h}}
+\doxysubsubsection{\texorpdfstring{free\_lb()}{free\_lb()}}
+{\footnotesize\ttfamily void free\+\_\+lb (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Frees memory allocated for player names in the leaderboard. 
+
+
+
+Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00067}{67}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
+
+\Hypertarget{leaderboard_8h_ac473ba3a141ca00c639f69711db7ad58}\label{leaderboard_8h_ac473ba3a141ca00c639f69711db7ad58} 
+\index{leaderboard.h@{leaderboard.h}!get\_info\_lb@{get\_info\_lb}}
+\index{get\_info\_lb@{get\_info\_lb}!leaderboard.h@{leaderboard.h}}
+\doxysubsubsection{\texorpdfstring{get\_info\_lb()}{get\_info\_lb()}}
+{\footnotesize\ttfamily int get\+\_\+info\+\_\+lb (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename,  }\item[{\mbox{\hyperlink{structleaderboard__t}{leaderboard\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{entries }\end{DoxyParamCaption})}
+
+
+
+Reads leaderboard information from a file into the entries array. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Path to the file storing the leaderboard \\
+\hline
+{\em entries} & Array to store the read entries \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Returns 0 on success, 1 if file opening fails 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00006}{6}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
+
+\Hypertarget{leaderboard_8h_a6ae162dcee0c0e595eba9fee778c6f58}\label{leaderboard_8h_a6ae162dcee0c0e595eba9fee778c6f58} 
+\index{leaderboard.h@{leaderboard.h}!main\_leaderboard@{main\_leaderboard}}
+\index{main\_leaderboard@{main\_leaderboard}!leaderboard.h@{leaderboard.h}}
+\doxysubsubsection{\texorpdfstring{main\_leaderboard()}{main\_leaderboard()}}
+{\footnotesize\ttfamily void main\+\_\+leaderboard (\begin{DoxyParamCaption}\item[{int}]{score,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name }\end{DoxyParamCaption})}
+
+
+
+"{}\+Super"{} leaderboard function. It loads, updates, and saves the leaderboard 
+
+
+\begin{DoxyParams}{Parameters}
+{\em score} & Player\textquotesingle{}s score \\
+\hline
+{\em name} & Player\textquotesingle{}s name \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00073}{73}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
+
+\Hypertarget{leaderboard_8h_a4295297cff44ce9ded3a0af85a28b0a3}\label{leaderboard_8h_a4295297cff44ce9ded3a0af85a28b0a3} 
+\index{leaderboard.h@{leaderboard.h}!save\_lb@{save\_lb}}
+\index{save\_lb@{save\_lb}!leaderboard.h@{leaderboard.h}}
+\doxysubsubsection{\texorpdfstring{save\_lb()}{save\_lb()}}
+{\footnotesize\ttfamily void save\+\_\+lb (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename }\end{DoxyParamCaption})}
+
+
+
+Saves the current leaderboard entries to the leaderboard\textquotesingle{}s file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Path to the file to save the leaderboard \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00053}{53}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
+
+\Hypertarget{leaderboard_8h_aa6a6fd463b9d4f172a3891918571230b}\label{leaderboard_8h_aa6a6fd463b9d4f172a3891918571230b} 
+\index{leaderboard.h@{leaderboard.h}!update\_lb@{update\_lb}}
+\index{update\_lb@{update\_lb}!leaderboard.h@{leaderboard.h}}
+\doxysubsubsection{\texorpdfstring{update\_lb()}{update\_lb()}}
+{\footnotesize\ttfamily void update\+\_\+lb (\begin{DoxyParamCaption}\item[{int}]{score,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{name }\end{DoxyParamCaption})}
+
+
+
+Updates the leaderboard with a new score and player name, sorts and trims the list. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em score} & Player\textquotesingle{}s score \\
+\hline
+{\em name} & Player\textquotesingle{}s name \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00037}{37}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{leaderboard_8h_ac0b1c7944f0833a5b822f8dea0b152eb}\label{leaderboard_8h_ac0b1c7944f0833a5b822f8dea0b152eb} 
+\index{leaderboard.h@{leaderboard.h}!entries@{entries}}
+\index{entries@{entries}!leaderboard.h@{leaderboard.h}}
+\doxysubsubsection{\texorpdfstring{entries}{entries}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structleaderboard__t}{leaderboard\+\_\+t}} entries\mbox{[}\mbox{\hyperlink{leaderboard_8h_a3099ab87e3ae3bc1b1c1c2ff38072c31}{MAX\+\_\+\+TOP}}+1\mbox{]}}
+
+
+
+Global array containing leaderboard entries. 
+
+
+
+Definition at line \mbox{\hyperlink{leaderboard_8h_source_l00023}{23}} of file \mbox{\hyperlink{leaderboard_8h_source}{leaderboard.\+h}}.
+

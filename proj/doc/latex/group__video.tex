@@ -1,0 +1,373 @@
+\doxysection{video}
+\hypertarget{group__video}{}\label{group__video}\index{video@{video}}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef enum \mbox{\hyperlink{group__video_ga4a9d1972123365923ce2903dd9919b4b}{color\+\_\+mode}} \mbox{\hyperlink{group__video_gafdcc74f274a3c566e00ea2520050a044}{color\+\_\+mode}}
+\begin{DoxyCompactList}\small\item\em Color mode used by the video graphics. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{group__video_ga4a9d1972123365923ce2903dd9919b4b}{color\+\_\+mode}} \{ \mbox{\hyperlink{group__video_gga4a9d1972123365923ce2903dd9919b4ba1ea328a644e627283a35716a54108248}{DIRECT}}
+, \mbox{\hyperlink{group__video_gga4a9d1972123365923ce2903dd9919b4baeaae2e6fdaac294e7173777f0e4d56ce}{INDEXED}}
+, \mbox{\hyperlink{group__video_gga4a9d1972123365923ce2903dd9919b4badbf1dee1b8cd7ea3c82661943c7b74f4}{OTHER}}
+ \}
+\begin{DoxyCompactList}\small\item\em Color mode used by the video graphics. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \texorpdfstring{$\ast$}{*}() \mbox{\hyperlink{group__video_gafa0e432c3ebeefc29a59abc4d22918df}{vg\+\_\+init}} (uint16\+\_\+t mode)
+\begin{DoxyCompactList}\small\item\em Initializes the video graphics in the specified mode. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{group__video_ga5e5b25bd525250f61f40b9e9f212d5e6}{vg\+\_\+draw\+\_\+hline}} (uint16\+\_\+t x, uint16\+\_\+t y, uint16\+\_\+t len, uint32\+\_\+t color)
+\begin{DoxyCompactList}\small\item\em Draws a horizontal line on the back buffer. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{group__video_ga08c498ffeb0a3962e3b7711b57397741}{vg\+\_\+draw\+\_\+pixel}} (uint16\+\_\+t x, uint16\+\_\+t y, uint32\+\_\+t color)
+\begin{DoxyCompactList}\small\item\em Draws a pixel on the back buffer. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{group__video_ga99d2da2559e11200c6b40c469e9977ec}{vg\+\_\+draw\+\_\+rectangle}} (uint16\+\_\+t x, uint16\+\_\+t y, uint16\+\_\+t width, uint16\+\_\+t height, uint32\+\_\+t color)
+\begin{DoxyCompactList}\small\item\em Draws a filled rectangle on the back buffer. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{group__video_gac71c57d6dd24c02b1581e4e917852c57}{vg\+\_\+draw\+\_\+rectangles}} (uint8\+\_\+t no\+\_\+rectangles, uint32\+\_\+t first, uint8\+\_\+t step)
+\begin{DoxyCompactList}\small\item\em Draws multiple rectangles (pattern) -\/ function not fully documented. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{group__video_ga3ccae7145553c16a7698f03498f387f7}{vg\+\_\+fill}} (uint32\+\_\+t color)
+\begin{DoxyCompactList}\small\item\em Fills the entire back buffer with a color. \end{DoxyCompactList}\item 
+void() \mbox{\hyperlink{group__video_ga538adbd814cf651058075b0fee617ab8}{vg\+\_\+copy\+\_\+buffer}} ()
+\begin{DoxyCompactList}\small\item\em Copies the back buffer content to VRAM. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{group__video_gab66a2b4bf0822be45c7615cbc49b05d6}{draw\+\_\+xpm}} (xpm\+\_\+image\+\_\+t img, uint16\+\_\+t x, uint16\+\_\+t y, bool flip)
+\begin{DoxyCompactList}\small\item\em Draws an XPM image on the back buffer. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{group__video_ga48bd1bc00cb2f450effa7077c8995c00}{get\+\_\+hres}} ()
+\begin{DoxyCompactList}\small\item\em Returns the horizontal resolution. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{group__video_ga3a16486efc6b78145ebb82ced0903c53}{get\+\_\+vres}} ()
+\begin{DoxyCompactList}\small\item\em Returns the vertical resolution. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{group__video_ga74940314543182800b2ec867fc0116f2}{get\+\_\+bytes\+\_\+per\+\_\+pixel}} ()
+\begin{DoxyCompactList}\small\item\em Returns the bytes per pixel. \end{DoxyCompactList}\item 
+uint8\+\_\+t \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{group__video_gae4424456fa502226a6484e469cab2570}{get\+\_\+back\+\_\+buffer}} ()
+\begin{DoxyCompactList}\small\item\em Returns a pointer to the back buffer. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{group__video_gaa1760ecec40a4954e21cde99f5090595}{get\+\_\+vram\+\_\+size}} ()
+\begin{DoxyCompactList}\small\item\em Returns the size of the VRAM and back buffer. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Functions for using the video graphics 
+
+\doxysubsection{Typedef Documentation}
+\Hypertarget{group__video_gafdcc74f274a3c566e00ea2520050a044}\label{group__video_gafdcc74f274a3c566e00ea2520050a044} 
+\index{video@{video}!color\_mode@{color\_mode}}
+\index{color\_mode@{color\_mode}!video@{video}}
+\doxysubsubsection{\texorpdfstring{color\_mode}{color\_mode}}
+{\footnotesize\ttfamily typedef enum \mbox{\hyperlink{group__video_ga4a9d1972123365923ce2903dd9919b4b}{color\+\_\+mode}} \mbox{\hyperlink{group__video_ga4a9d1972123365923ce2903dd9919b4b}{color\+\_\+mode}}}
+
+
+
+Color mode used by the video graphics. 
+
+
+
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{group__video_ga4a9d1972123365923ce2903dd9919b4b}\label{group__video_ga4a9d1972123365923ce2903dd9919b4b} 
+\index{video@{video}!color\_mode@{color\_mode}}
+\index{color\_mode@{color\_mode}!video@{video}}
+\doxysubsubsection{\texorpdfstring{color\_mode}{color\_mode}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{group__video_ga4a9d1972123365923ce2903dd9919b4b}{color\+\_\+mode}}}
+
+
+
+Color mode used by the video graphics. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DIRECT@{DIRECT}!video@{video}}\index{video@{video}!DIRECT@{DIRECT}}}\Hypertarget{group__video_gga4a9d1972123365923ce2903dd9919b4ba1ea328a644e627283a35716a54108248}\label{group__video_gga4a9d1972123365923ce2903dd9919b4ba1ea328a644e627283a35716a54108248} 
+DIRECT&Direct color mode \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{INDEXED@{INDEXED}!video@{video}}\index{video@{video}!INDEXED@{INDEXED}}}\Hypertarget{group__video_gga4a9d1972123365923ce2903dd9919b4baeaae2e6fdaac294e7173777f0e4d56ce}\label{group__video_gga4a9d1972123365923ce2903dd9919b4baeaae2e6fdaac294e7173777f0e4d56ce} 
+INDEXED&Indexed color mode \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{OTHER@{OTHER}!video@{video}}\index{video@{video}!OTHER@{OTHER}}}\Hypertarget{group__video_gga4a9d1972123365923ce2903dd9919b4badbf1dee1b8cd7ea3c82661943c7b74f4}\label{group__video_gga4a9d1972123365923ce2903dd9919b4badbf1dee1b8cd7ea3c82661943c7b74f4} 
+OTHER&Other color mode \\
+\hline
+
+\end{DoxyEnumFields}
+
+
+Definition at line \mbox{\hyperlink{video__gr_8h_source_l00018}{18}} of file \mbox{\hyperlink{video__gr_8h_source}{video\+\_\+gr.\+h}}.
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{group__video_gab66a2b4bf0822be45c7615cbc49b05d6}\label{group__video_gab66a2b4bf0822be45c7615cbc49b05d6} 
+\index{video@{video}!draw\_xpm@{draw\_xpm}}
+\index{draw\_xpm@{draw\_xpm}!video@{video}}
+\doxysubsubsection{\texorpdfstring{draw\_xpm()}{draw\_xpm()}}
+{\footnotesize\ttfamily int() draw\+\_\+xpm (\begin{DoxyParamCaption}\item[{xpm\+\_\+image\+\_\+t}]{img,  }\item[{uint16\+\_\+t}]{x,  }\item[{uint16\+\_\+t}]{y,  }\item[{bool}]{flip }\end{DoxyParamCaption})}
+
+
+
+Draws an XPM image on the back buffer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em img} & The XPM image. \\
+\hline
+{\em x} & Top-\/left x coordinate. \\
+\hline
+{\em y} & Top-\/left y coordinate. \\
+\hline
+{\em flip} & Whether to flip the image horizontally. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success and 1 if failed. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{video__gr_8c_source_l00189}{189}} of file \mbox{\hyperlink{video__gr_8c_source}{video\+\_\+gr.\+c}}.
+
+\Hypertarget{group__video_gae4424456fa502226a6484e469cab2570}\label{group__video_gae4424456fa502226a6484e469cab2570} 
+\index{video@{video}!get\_back\_buffer@{get\_back\_buffer}}
+\index{get\_back\_buffer@{get\_back\_buffer}!video@{video}}
+\doxysubsubsection{\texorpdfstring{get\_back\_buffer()}{get\_back\_buffer()}}
+{\footnotesize\ttfamily uint8\+\_\+t \texorpdfstring{$\ast$}{*} get\+\_\+back\+\_\+buffer (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Returns a pointer to the back buffer. 
+
+\begin{DoxyReturn}{Returns}
+Pointer to the back buffer. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{video__gr_8c_source_l00230}{230}} of file \mbox{\hyperlink{video__gr_8c_source}{video\+\_\+gr.\+c}}.
+
+\Hypertarget{group__video_ga74940314543182800b2ec867fc0116f2}\label{group__video_ga74940314543182800b2ec867fc0116f2} 
+\index{video@{video}!get\_bytes\_per\_pixel@{get\_bytes\_per\_pixel}}
+\index{get\_bytes\_per\_pixel@{get\_bytes\_per\_pixel}!video@{video}}
+\doxysubsubsection{\texorpdfstring{get\_bytes\_per\_pixel()}{get\_bytes\_per\_pixel()}}
+{\footnotesize\ttfamily unsigned int get\+\_\+bytes\+\_\+per\+\_\+pixel (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Returns the bytes per pixel. 
+
+\begin{DoxyReturn}{Returns}
+Number of bytes per pixel. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{video__gr_8c_source_l00228}{228}} of file \mbox{\hyperlink{video__gr_8c_source}{video\+\_\+gr.\+c}}.
+
+\Hypertarget{group__video_ga48bd1bc00cb2f450effa7077c8995c00}\label{group__video_ga48bd1bc00cb2f450effa7077c8995c00} 
+\index{video@{video}!get\_hres@{get\_hres}}
+\index{get\_hres@{get\_hres}!video@{video}}
+\doxysubsubsection{\texorpdfstring{get\_hres()}{get\_hres()}}
+{\footnotesize\ttfamily unsigned int get\+\_\+hres (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Returns the horizontal resolution. 
+
+\begin{DoxyReturn}{Returns}
+Horizontal resolution in pixels. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{video__gr_8c_source_l00226}{226}} of file \mbox{\hyperlink{video__gr_8c_source}{video\+\_\+gr.\+c}}.
+
+\Hypertarget{group__video_gaa1760ecec40a4954e21cde99f5090595}\label{group__video_gaa1760ecec40a4954e21cde99f5090595} 
+\index{video@{video}!get\_vram\_size@{get\_vram\_size}}
+\index{get\_vram\_size@{get\_vram\_size}!video@{video}}
+\doxysubsubsection{\texorpdfstring{get\_vram\_size()}{get\_vram\_size()}}
+{\footnotesize\ttfamily size\+\_\+t get\+\_\+vram\+\_\+size (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Returns the size of the VRAM and back buffer. 
+
+\begin{DoxyReturn}{Returns}
+Size in bytes. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{video__gr_8c_source_l00234}{234}} of file \mbox{\hyperlink{video__gr_8c_source}{video\+\_\+gr.\+c}}.
+
+\Hypertarget{group__video_ga3a16486efc6b78145ebb82ced0903c53}\label{group__video_ga3a16486efc6b78145ebb82ced0903c53} 
+\index{video@{video}!get\_vres@{get\_vres}}
+\index{get\_vres@{get\_vres}!video@{video}}
+\doxysubsubsection{\texorpdfstring{get\_vres()}{get\_vres()}}
+{\footnotesize\ttfamily unsigned int get\+\_\+vres (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Returns the vertical resolution. 
+
+\begin{DoxyReturn}{Returns}
+Vertical resolution in pixels. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{video__gr_8c_source_l00227}{227}} of file \mbox{\hyperlink{video__gr_8c_source}{video\+\_\+gr.\+c}}.
+
+\Hypertarget{group__video_ga538adbd814cf651058075b0fee617ab8}\label{group__video_ga538adbd814cf651058075b0fee617ab8} 
+\index{video@{video}!vg\_copy\_buffer@{vg\_copy\_buffer}}
+\index{vg\_copy\_buffer@{vg\_copy\_buffer}!video@{video}}
+\doxysubsubsection{\texorpdfstring{vg\_copy\_buffer()}{vg\_copy\_buffer()}}
+{\footnotesize\ttfamily void() vg\+\_\+copy\+\_\+buffer (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Copies the back buffer content to VRAM. 
+
+
+
+Definition at line \mbox{\hyperlink{video__gr_8c_source_l00182}{182}} of file \mbox{\hyperlink{video__gr_8c_source}{video\+\_\+gr.\+c}}.
+
+\Hypertarget{group__video_ga5e5b25bd525250f61f40b9e9f212d5e6}\label{group__video_ga5e5b25bd525250f61f40b9e9f212d5e6} 
+\index{video@{video}!vg\_draw\_hline@{vg\_draw\_hline}}
+\index{vg\_draw\_hline@{vg\_draw\_hline}!video@{video}}
+\doxysubsubsection{\texorpdfstring{vg\_draw\_hline()}{vg\_draw\_hline()}}
+{\footnotesize\ttfamily int() vg\+\_\+draw\+\_\+hline (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{x,  }\item[{uint16\+\_\+t}]{y,  }\item[{uint16\+\_\+t}]{len,  }\item[{uint32\+\_\+t}]{color }\end{DoxyParamCaption})}
+
+
+
+Draws a horizontal line on the back buffer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Starting x coordinate. \\
+\hline
+{\em y} & Y coordinate. \\
+\hline
+{\em len} & Length of the line. \\
+\hline
+{\em color} & Color to draw with. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success and 1 if failed. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{video__gr_8c_source_l00117}{117}} of file \mbox{\hyperlink{video__gr_8c_source}{video\+\_\+gr.\+c}}.
+
+\Hypertarget{group__video_ga08c498ffeb0a3962e3b7711b57397741}\label{group__video_ga08c498ffeb0a3962e3b7711b57397741} 
+\index{video@{video}!vg\_draw\_pixel@{vg\_draw\_pixel}}
+\index{vg\_draw\_pixel@{vg\_draw\_pixel}!video@{video}}
+\doxysubsubsection{\texorpdfstring{vg\_draw\_pixel()}{vg\_draw\_pixel()}}
+{\footnotesize\ttfamily int() vg\+\_\+draw\+\_\+pixel (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{x,  }\item[{uint16\+\_\+t}]{y,  }\item[{uint32\+\_\+t}]{color }\end{DoxyParamCaption})}
+
+
+
+Draws a pixel on the back buffer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & X coordinate. \\
+\hline
+{\em y} & Y coordinate. \\
+\hline
+{\em color} & Color of the pixel. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success and 1 if failed. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{video__gr_8c_source_l00104}{104}} of file \mbox{\hyperlink{video__gr_8c_source}{video\+\_\+gr.\+c}}.
+
+\Hypertarget{group__video_ga99d2da2559e11200c6b40c469e9977ec}\label{group__video_ga99d2da2559e11200c6b40c469e9977ec} 
+\index{video@{video}!vg\_draw\_rectangle@{vg\_draw\_rectangle}}
+\index{vg\_draw\_rectangle@{vg\_draw\_rectangle}!video@{video}}
+\doxysubsubsection{\texorpdfstring{vg\_draw\_rectangle()}{vg\_draw\_rectangle()}}
+{\footnotesize\ttfamily int() vg\+\_\+draw\+\_\+rectangle (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{x,  }\item[{uint16\+\_\+t}]{y,  }\item[{uint16\+\_\+t}]{width,  }\item[{uint16\+\_\+t}]{height,  }\item[{uint32\+\_\+t}]{color }\end{DoxyParamCaption})}
+
+
+
+Draws a filled rectangle on the back buffer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Top-\/left x coordinate. \\
+\hline
+{\em y} & Top-\/left y coordinate. \\
+\hline
+{\em width} & Width of the rectangle. \\
+\hline
+{\em height} & Height of the rectangle. \\
+\hline
+{\em color} & Color to fill. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success and 1 if failed. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{video__gr_8c_source_l00139}{139}} of file \mbox{\hyperlink{video__gr_8c_source}{video\+\_\+gr.\+c}}.
+
+\Hypertarget{group__video_gac71c57d6dd24c02b1581e4e917852c57}\label{group__video_gac71c57d6dd24c02b1581e4e917852c57} 
+\index{video@{video}!vg\_draw\_rectangles@{vg\_draw\_rectangles}}
+\index{vg\_draw\_rectangles@{vg\_draw\_rectangles}!video@{video}}
+\doxysubsubsection{\texorpdfstring{vg\_draw\_rectangles()}{vg\_draw\_rectangles()}}
+{\footnotesize\ttfamily int() vg\+\_\+draw\+\_\+rectangles (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{no\+\_\+rectangles,  }\item[{uint32\+\_\+t}]{first,  }\item[{uint8\+\_\+t}]{step }\end{DoxyParamCaption})}
+
+
+
+Draws multiple rectangles (pattern) -\/ function not fully documented. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em no\+\_\+rectangles} & Number of rectangles. \\
+\hline
+{\em first} & Starting color. \\
+\hline
+{\em step} & Color step increment. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success and 1 if failed. 
+\end{DoxyReturn}
+\Hypertarget{group__video_ga3ccae7145553c16a7698f03498f387f7}\label{group__video_ga3ccae7145553c16a7698f03498f387f7} 
+\index{video@{video}!vg\_fill@{vg\_fill}}
+\index{vg\_fill@{vg\_fill}!video@{video}}
+\doxysubsubsection{\texorpdfstring{vg\_fill()}{vg\_fill()}}
+{\footnotesize\ttfamily int() vg\+\_\+fill (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{color }\end{DoxyParamCaption})}
+
+
+
+Fills the entire back buffer with a color. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em color} & Color to fill with. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success and 1 if failed. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{video__gr_8c_source_l00159}{159}} of file \mbox{\hyperlink{video__gr_8c_source}{video\+\_\+gr.\+c}}.
+
+\Hypertarget{group__video_gafa0e432c3ebeefc29a59abc4d22918df}\label{group__video_gafa0e432c3ebeefc29a59abc4d22918df} 
+\index{video@{video}!vg\_init@{vg\_init}}
+\index{vg\_init@{vg\_init}!video@{video}}
+\doxysubsubsection{\texorpdfstring{vg\_init()}{vg\_init()}}
+{\footnotesize\ttfamily void \texorpdfstring{$\ast$}{*}() vg\+\_\+init (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{mode }\end{DoxyParamCaption})}
+
+
+
+Initializes the video graphics in the specified mode. 
+
+Maps video memory and allocates a back buffer for double buffering.
+
+
+\begin{DoxyParams}{Parameters}
+{\em mode} & The VBE mode to set. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the mapped VRAM if successful, NULL otherwise. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{video__gr_8c_source_l00027}{27}} of file \mbox{\hyperlink{video__gr_8c_source}{video\+\_\+gr.\+c}}.
+

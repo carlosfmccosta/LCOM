@@ -1,0 +1,177 @@
+\doxysection{src/queue.h File Reference}
+\hypertarget{queue_8h}{}\label{queue_8h}\index{src/queue.h@{src/queue.h}}
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef struct \mbox{\hyperlink{structqueue}{queue}} \mbox{\hyperlink{queue_8h_aa8acf648f3b0c69d7e132fcc61dc58c7}{queue\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{queue_8h_aa8acf648f3b0c69d7e132fcc61dc58c7}{queue\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{queue_8h_ace77f5b59eee4a3264632a61385720a8}{new\+\_\+queue}} (unsigned int size, int elem\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Creates a new queue. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{queue_8h_a7b0221e1c302d1af3349ffa0a71b7c08}{delete\+\_\+queue}} (\mbox{\hyperlink{queue_8h_aa8acf648f3b0c69d7e132fcc61dc58c7}{queue\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_a82cc990a88db904d973771759e84cc1a}{q}})
+\begin{DoxyCompactList}\small\item\em Deletes a queue and frees its allocated memory. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{queue_8h_a43bb3130d47235a273915c6f23eb8a4b}{is\+\_\+empty\+\_\+queue}} (\mbox{\hyperlink{queue_8h_aa8acf648f3b0c69d7e132fcc61dc58c7}{queue\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_a82cc990a88db904d973771759e84cc1a}{q}})
+\begin{DoxyCompactList}\small\item\em Checks if a queue is empty. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{queue_8h_aa243c2628d36d3da842e980251a0a8b3}{is\+\_\+not\+\_\+empty\+\_\+queue}} (\mbox{\hyperlink{queue_8h_aa8acf648f3b0c69d7e132fcc61dc58c7}{queue\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_a82cc990a88db904d973771759e84cc1a}{q}})
+\begin{DoxyCompactList}\small\item\em Checks if a queue is not empty. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{queue_8h_a7e704e142429dd7d5eb24fe81868f91f}{put\+\_\+queue}} (\mbox{\hyperlink{queue_8h_aa8acf648f3b0c69d7e132fcc61dc58c7}{queue\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_a82cc990a88db904d973771759e84cc1a}{q}}, void \texorpdfstring{$\ast$}{*}elem)
+\begin{DoxyCompactList}\small\item\em Enqueues an element into the queue. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{queue_8h_a4070ad247f94c80ff209c08b28346bf9}{get\+\_\+queue}} (\mbox{\hyperlink{queue_8h_aa8acf648f3b0c69d7e132fcc61dc58c7}{queue\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_a82cc990a88db904d973771759e84cc1a}{q}}, void \texorpdfstring{$\ast$}{*}elem)
+\begin{DoxyCompactList}\small\item\em Dequeues the first element from the queue. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Typedef Documentation}
+\Hypertarget{queue_8h_aa8acf648f3b0c69d7e132fcc61dc58c7}\label{queue_8h_aa8acf648f3b0c69d7e132fcc61dc58c7} 
+\index{queue.h@{queue.h}!queue\_t@{queue\_t}}
+\index{queue\_t@{queue\_t}!queue.h@{queue.h}}
+\doxysubsubsection{\texorpdfstring{queue\_t}{queue\_t}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{structqueue}{queue}} \mbox{\hyperlink{queue_8h_aa8acf648f3b0c69d7e132fcc61dc58c7}{queue\+\_\+t}}}
+
+
+
+Definition at line \mbox{\hyperlink{queue_8h_source_l00013}{13}} of file \mbox{\hyperlink{queue_8h_source}{queue.\+h}}.
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{queue_8h_a7b0221e1c302d1af3349ffa0a71b7c08}\label{queue_8h_a7b0221e1c302d1af3349ffa0a71b7c08} 
+\index{queue.h@{queue.h}!delete\_queue@{delete\_queue}}
+\index{delete\_queue@{delete\_queue}!queue.h@{queue.h}}
+\doxysubsubsection{\texorpdfstring{delete\_queue()}{delete\_queue()}}
+{\footnotesize\ttfamily void delete\+\_\+queue (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{queue_8h_aa8acf648f3b0c69d7e132fcc61dc58c7}{queue\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{q }\end{DoxyParamCaption})}
+
+
+
+Deletes a queue and frees its allocated memory. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em q} & Pointer to the queue to delete. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{queue_8c_source_l00082}{82}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
+
+\Hypertarget{queue_8h_a4070ad247f94c80ff209c08b28346bf9}\label{queue_8h_a4070ad247f94c80ff209c08b28346bf9} 
+\index{queue.h@{queue.h}!get\_queue@{get\_queue}}
+\index{get\_queue@{get\_queue}!queue.h@{queue.h}}
+\doxysubsubsection{\texorpdfstring{get\_queue()}{get\_queue()}}
+{\footnotesize\ttfamily int get\+\_\+queue (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{queue_8h_aa8acf648f3b0c69d7e132fcc61dc58c7}{queue\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{q,  }\item[{void \texorpdfstring{$\ast$}{*}}]{elem }\end{DoxyParamCaption})}
+
+
+
+Dequeues the first element from the queue. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em q} & Pointer to the queue. \\
+\hline
+{\em elem} & Pointer to store the dequeued element. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, -\/1 if queue is empty. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{queue_8c_source_l00116}{116}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
+
+\Hypertarget{queue_8h_a43bb3130d47235a273915c6f23eb8a4b}\label{queue_8h_a43bb3130d47235a273915c6f23eb8a4b} 
+\index{queue.h@{queue.h}!is\_empty\_queue@{is\_empty\_queue}}
+\index{is\_empty\_queue@{is\_empty\_queue}!queue.h@{queue.h}}
+\doxysubsubsection{\texorpdfstring{is\_empty\_queue()}{is\_empty\_queue()}}
+{\footnotesize\ttfamily bool is\+\_\+empty\+\_\+queue (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{queue_8h_aa8acf648f3b0c69d7e132fcc61dc58c7}{queue\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{q }\end{DoxyParamCaption})}
+
+
+
+Checks if a queue is empty. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em q} & Pointer to the queue to delete. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 if queue is empty, 0 if not. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{queue_8c_source_l00093}{93}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
+
+\Hypertarget{queue_8h_aa243c2628d36d3da842e980251a0a8b3}\label{queue_8h_aa243c2628d36d3da842e980251a0a8b3} 
+\index{queue.h@{queue.h}!is\_not\_empty\_queue@{is\_not\_empty\_queue}}
+\index{is\_not\_empty\_queue@{is\_not\_empty\_queue}!queue.h@{queue.h}}
+\doxysubsubsection{\texorpdfstring{is\_not\_empty\_queue()}{is\_not\_empty\_queue()}}
+{\footnotesize\ttfamily bool is\+\_\+not\+\_\+empty\+\_\+queue (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{queue_8h_aa8acf648f3b0c69d7e132fcc61dc58c7}{queue\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{q }\end{DoxyParamCaption})}
+
+
+
+Checks if a queue is not empty. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em q} & Pointer to the queue to delete. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 if queue is not empty, 0 if it is. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{queue_8c_source_l00097}{97}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
+
+\Hypertarget{queue_8h_ace77f5b59eee4a3264632a61385720a8}\label{queue_8h_ace77f5b59eee4a3264632a61385720a8} 
+\index{queue.h@{queue.h}!new\_queue@{new\_queue}}
+\index{new\_queue@{new\_queue}!queue.h@{queue.h}}
+\doxysubsubsection{\texorpdfstring{new\_queue()}{new\_queue()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{queue_8h_aa8acf648f3b0c69d7e132fcc61dc58c7}{queue\+\_\+t}} \texorpdfstring{$\ast$}{*} new\+\_\+queue (\begin{DoxyParamCaption}\item[{unsigned int}]{size,  }\item[{int}]{elem\+\_\+size }\end{DoxyParamCaption})}
+
+
+
+Creates a new queue. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em size} & Initial queue size. \\
+\hline
+{\em elem\+\_\+size} & Element size. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to newly allocated queue, or NULL on failure. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{queue_8c_source_l00058}{58}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
+
+\Hypertarget{queue_8h_a7e704e142429dd7d5eb24fe81868f91f}\label{queue_8h_a7e704e142429dd7d5eb24fe81868f91f} 
+\index{queue.h@{queue.h}!put\_queue@{put\_queue}}
+\index{put\_queue@{put\_queue}!queue.h@{queue.h}}
+\doxysubsubsection{\texorpdfstring{put\_queue()}{put\_queue()}}
+{\footnotesize\ttfamily int put\+\_\+queue (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{queue_8h_aa8acf648f3b0c69d7e132fcc61dc58c7}{queue\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{q,  }\item[{void \texorpdfstring{$\ast$}{*}}]{elem }\end{DoxyParamCaption})}
+
+
+
+Enqueues an element into the queue. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em q} & Pointer to the queue. \\
+\hline
+{\em elem} & Element to enqueue. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, -\/1 if queue is full or allocation fails. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{queue_8c_source_l00101}{101}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
+

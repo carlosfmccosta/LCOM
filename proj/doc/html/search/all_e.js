@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['pack_0',['pack',['../structevent__t.html#a1aaca18c439af7dbf7784d287a5750be',1,'event_t::pack'],['../mouse_8c.html#ae818888612d45a261720e4f82f67bcf9',1,'pack:&#160;mouse.c']]],
+  ['page_1',['page',['../main_8c.html#ad7454b885c17779816b871b61ecf076e',1,'main.c']]],
+  ['pause_5fmenu_2',['PAUSE_MENU',['../state_8h.html#aa0aafed44fec19806d8f9ad834be1248a24915ae526675a41cfb378d20b1513f6',1,'state.h']]],
+  ['player_3',['player',['../structplayer.html',1,'player'],['../structs__game.html#a375a27a30b16e14d911c9a7079072365',1,'s_game::player']]],
+  ['player_2ec_4',['player.c',['../player_8c.html',1,'']]],
+  ['player_2eh_5',['player.h',['../player_8h.html',1,'']]],
+  ['player_5fcheck_5fbounds_6',['player_check_bounds',['../player_8c.html#ac83f2743a17f528742f17bb9c481fdd3',1,'player_check_bounds(player_t *player, unsigned int screen_width, unsigned int screen_height):&#160;player.c'],['../player_8h.html#ac83f2743a17f528742f17bb9c481fdd3',1,'player_check_bounds(player_t *player, unsigned int screen_width, unsigned int screen_height):&#160;player.c']]],
+  ['player_5fdraw_7',['player_draw',['../player_8c.html#a427ffb8fd635816e20b1e766bde67ccc',1,'player_draw(player_t *player):&#160;player.c'],['../player_8h.html#a427ffb8fd635816e20b1e766bde67ccc',1,'player_draw(player_t *player):&#160;player.c']]],
+  ['player_5finit_8',['player_init',['../player_8c.html#aaae08d66672f788749cc1803f575c686',1,'player_init(int16_t start_x, int16_t start_y):&#160;player.c'],['../player_8h.html#aaae08d66672f788749cc1803f575c686',1,'player_init(int16_t start_x, int16_t start_y):&#160;player.c']]],
+  ['player_5fmove_9',['player_move',['../player_8c.html#a5325675382a31d64c024f3bbff7c201f',1,'player_move(player_t *player, int16_t dx, int16_t dy):&#160;player.c'],['../player_8h.html#a5325675382a31d64c024f3bbff7c201f',1,'player_move(player_t *player, int16_t dx, int16_t dy):&#160;player.c']]],
+  ['player_5fspeed_10',['PLAYER_SPEED',['../player_8h.html#af49bad41acef45feb40939c0cf9d5d35',1,'player.h']]],
+  ['player_5fsprite_2eh_11',['player_sprite.h',['../player__sprite_8h.html',1,'']]],
+  ['player_5ft_12',['player_t',['../player_8h.html#a9df65ef34efcf40007091fa0e679ea0c',1,'player.h']]],
+  ['player_5ftake_5fdamage_13',['player_take_damage',['../player_8c.html#a756c1a8e0b8b5d5e3376917938ea4f65',1,'player_take_damage(player_t *player):&#160;player.c'],['../player_8h.html#a756c1a8e0b8b5d5e3376917938ea4f65',1,'player_take_damage(player_t *player):&#160;player.c']]],
+  ['points_14',['points',['../structleaderboard__t.html#af7f8f4a4e39e09fdb5e9f02330ecabef',1,'leaderboard_t']]],
+  ['pos_15',['pos',['../structsprite.html#af43172ef654ee5edae41b00170401dff',1,'sprite::pos'],['../structwrite__name.html#af43172ef654ee5edae41b00170401dff',1,'write_name::pos']]],
+  ['pos_5ftitle_16',['pos_title',['../structmenu.html#a7bac67b9255d27ba165e69e26803ae32',1,'menu']]],
+  ['position_2eh_17',['position.h',['../position_8h.html',1,'']]],
+  ['position_5ft_18',['position_t',['../structposition__t.html',1,'']]],
+  ['prev_5fmouse_5fbtn_19',['prev_mouse_btn',['../structevent__t.html#a751a196bc679bd2374b01dca4950ccae',1,'event_t']]],
+  ['proj_5fmain_5floop_20',['proj_main_loop',['../main_8c.html#a2a16f651eccbd248e1ad3b3b924b143b',1,'main.c']]],
+  ['put_5fqueue_21',['put_queue',['../queue_8c.html#a7e704e142429dd7d5eb24fe81868f91f',1,'put_queue(queue_t *q, void *elem):&#160;queue.c'],['../queue_8h.html#a7e704e142429dd7d5eb24fe81868f91f',1,'put_queue(queue_t *q, void *elem):&#160;queue.c']]]
+];

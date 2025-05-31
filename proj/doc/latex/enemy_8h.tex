@@ -1,0 +1,608 @@
+\doxysection{src/model/enemy.h File Reference}
+\hypertarget{enemy_8h}{}\label{enemy_8h}\index{src/model/enemy.h@{src/model/enemy.h}}
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include "{}sprite.\+h"{}}\newline
+{\ttfamily \#include "{}player.\+h"{}}\newline
+{\ttfamily \#include "{}wall.\+h"{}}\newline
+{\ttfamily \#include "{}assets/enemy/walk.\+h"{}}\newline
+{\ttfamily \#include "{}assets/enemy/idle.\+h"{}}\newline
+{\ttfamily \#include "{}assets/enemy/shoot.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structenemy}{enemy}}
+\begin{DoxyCompactList}\small\item\em Structure representing an enemy entity. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{enemy_8h_a918e3124d6f55628dce6a99d2a615be6}{ENEMY\+\_\+\+SPEED}}~5
+\item 
+\#define \mbox{\hyperlink{enemy_8h_adb18b8413bff2b6bb3c17c4d1f628b88}{INITIAL\+\_\+\+ENEMIES}}~5
+\item 
+\#define \mbox{\hyperlink{enemy_8h_a561f256703d28b417755a70009f7ce7e}{ADD\+\_\+\+ENEMIES}}~3
+\item 
+\#define \mbox{\hyperlink{enemy_8h_a544651f3405cff79c40d898a8e54f507}{MAX\+\_\+\+ENEMIES}}~150
+\item 
+\#define \mbox{\hyperlink{enemy_8h_aa08c5ec673bc587f11be32ab62c55e75}{SPAWN\+\_\+\+DISTANCE}}~100
+\item 
+\#define \mbox{\hyperlink{enemy_8h_a807555d86821d0d29c3460eb1dfd0e11}{ENEMY\+\_\+\+SHOOT\+\_\+\+COOLDOWN\+\_\+\+BASE\+\_\+\+TICKS}}~180
+\item 
+\#define \mbox{\hyperlink{enemy_8h_a0a0577c17eddc8b075238f5d294e9a1a}{ENEMY\+\_\+\+SHOOT\+\_\+\+COOLDOWN\+\_\+\+RANDOM\+\_\+\+TICKS}}~60
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef struct \mbox{\hyperlink{structenemy}{enemy}} \mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}}
+\begin{DoxyCompactList}\small\item\em Structure representing an enemy entity. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{enemy_8h_a3088a4f5a602cb63c923b7699f1d630e}{enemy\+\_\+action}} \{ \mbox{\hyperlink{enemy_8h_a3088a4f5a602cb63c923b7699f1d630eaaf0a3b9da6db383fa1c9f90c47e8495a}{E\+\_\+\+WALK}}
+, \mbox{\hyperlink{enemy_8h_a3088a4f5a602cb63c923b7699f1d630ea41f9499ad9ce4297f717c906fb23edf3}{E\+\_\+\+SHOOT}}
+, \mbox{\hyperlink{enemy_8h_a3088a4f5a602cb63c923b7699f1d630eaeffa62ca88ca7da081e62824f4e4be4f}{E\+\_\+\+IDLE}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enumeration of possible enemy actions/states. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{enemy_8h_ab0dda8589ab2cb2915aa925c4060b997}{enemy\+\_\+init}} (int16\+\_\+t start\+\_\+x, int16\+\_\+t start\+\_\+y)
+\begin{DoxyCompactList}\small\item\em Initialize a new enemy at specified position. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{enemy_8h_a10f116708a038dd9e0b8538c22be8548}{destroy\+\_\+enemy}} (\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structenemy}{enemy}})
+\begin{DoxyCompactList}\small\item\em Destroy an enemy and free its resources. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{enemy_8h_ad398941a42d84bfc249716cb72b3d448}{enemy\+\_\+move}} (\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structenemy}{enemy}}, \mbox{\hyperlink{structwall__array__t}{wall\+\_\+array\+\_\+t}} \texorpdfstring{$\ast$}{*}wall\+\_\+arr, \mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structplayer}{player}}, \mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}enemy\+\_\+arr)
+\begin{DoxyCompactList}\small\item\em Move an enemy according to its current state. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{enemy_8h_a4352c579378d0110c4c149c5edacd21d}{enemy\+\_\+draw}} (\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structenemy}{enemy}})
+\begin{DoxyCompactList}\small\item\em Draw an enemy based on its current state. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{enemy_8h_a5245e59a85eeaa499397101a102e3429}{draw\+\_\+enemy\+\_\+sprite}} (\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}sp)
+\begin{DoxyCompactList}\small\item\em Draw an enemy sprite with animation delay. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{enemy_8h_a14d129a5c36808da0b7645247b432059}{enemy\+\_\+check\+\_\+bounds}} (\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structenemy}{enemy}}, unsigned int screen\+\_\+width, unsigned int screen\+\_\+height)
+\begin{DoxyCompactList}\small\item\em Check and enforce screen boundaries for an enemy. \end{DoxyCompactList}\item 
+uint16\+\_\+t \mbox{\hyperlink{enemy_8h_a7a5d543dcfc348fc54900b7e82d78de5}{get\+\_\+enemy\+\_\+width}} (\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structenemy}{enemy}})
+\begin{DoxyCompactList}\small\item\em Get width of enemy based on current state. \end{DoxyCompactList}\item 
+uint16\+\_\+t \mbox{\hyperlink{enemy_8h_a58cc84469cc6e0b8e0a506800b83f2dc}{get\+\_\+enemy\+\_\+height}} (\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structenemy}{enemy}})
+\begin{DoxyCompactList}\small\item\em Get height of enemy based on current state. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structposition__t}{position\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{enemy_8h_a026a3fcf9c54f98035edb36ab6400b5a}{get\+\_\+enemy\+\_\+pos}} (\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structenemy}{enemy}})
+\begin{DoxyCompactList}\small\item\em Get current position of enemy. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{enemy_8h_ace97291e39a6fc0aba49bf13b44e8d9b}{create\+\_\+enemies}} (\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}enemy\+\_\+arr, int num, \mbox{\hyperlink{structwall__array__t}{wall\+\_\+array\+\_\+t}} \texorpdfstring{$\ast$}{*}wall\+\_\+arr, \mbox{\hyperlink{structposition__t}{position\+\_\+t}} \texorpdfstring{$\ast$}{*}player\+\_\+pos, unsigned vres, unsigned hres)
+\begin{DoxyCompactList}\small\item\em Create multiple enemies with proper spawning conditions. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{enemy_8h_ab48e92fc9083f0a516abc2197eebe147}{destroy\+\_\+enemies}} (\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}enemy\+\_\+arr)
+\begin{DoxyCompactList}\small\item\em Destroy all enemies in an array. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{enemy_8h_a7ab08964af37850cddb6e5d30cc8b068}{draw\+\_\+enemies}} (\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}enemy\+\_\+arr)
+\begin{DoxyCompactList}\small\item\em Draw all active enemies. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{enemy_8h_abc125cfe89a7f8c84166402adf408286}{move\+\_\+enemies}} (\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}enemy\+\_\+arr, unsigned int screen\+\_\+width, unsigned int screen\+\_\+height, \mbox{\hyperlink{structwall__array__t}{wall\+\_\+array\+\_\+t}} \texorpdfstring{$\ast$}{*}wall\+\_\+arr, \mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structplayer}{player}})
+\begin{DoxyCompactList}\small\item\em Move all active enemies. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{enemy_8h_a9ecd50c7173297db5c3aed121570fd5f}{get\+\_\+enemy\+\_\+sprite}} (\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structenemy}{enemy}})
+\begin{DoxyCompactList}\small\item\em Get the current sprite of an enemy based on its state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{enemy_8h_aae6ce6441f9a863a5698a9456ae8a25d}{set\+\_\+enemy\+\_\+act}} (\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structenemy}{enemy}}, \mbox{\hyperlink{enemy_8h_a3088a4f5a602cb63c923b7699f1d630e}{enemy\+\_\+action}} act)
+\begin{DoxyCompactList}\small\item\em Set enemy\textquotesingle{}s current action. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{enemy_8h_a3e7cf8180cca1b8d3f842c828fda8d88}{set\+\_\+enemy\+\_\+flip\+\_\+on\+\_\+shoot}} (\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structenemy}{enemy}}, bool flip)
+\begin{DoxyCompactList}\small\item\em Set sprite flip state for shooting animation. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{enemy_8h_a8a5719f3149d52759a3825be290990b0}{set\+\_\+enemy\+\_\+pos}} (\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structenemy}{enemy}}, uint16\+\_\+t x, uint16\+\_\+t y)
+\begin{DoxyCompactList}\small\item\em Set position of an enemy. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{enemy_8h_a3d3f5e609b2df505d706adab3f71c1de}{enemy\+\_\+xpm}} \mbox{[}$\,$\mbox{]}
+\begin{DoxyCompactList}\small\item\em Enemy sprite XPM. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{enemy_8h_a561f256703d28b417755a70009f7ce7e}\label{enemy_8h_a561f256703d28b417755a70009f7ce7e} 
+\index{enemy.h@{enemy.h}!ADD\_ENEMIES@{ADD\_ENEMIES}}
+\index{ADD\_ENEMIES@{ADD\_ENEMIES}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{ADD\_ENEMIES}{ADD\_ENEMIES}}
+{\footnotesize\ttfamily \#define ADD\+\_\+\+ENEMIES~3}
+
+
+
+Definition at line \mbox{\hyperlink{enemy_8h_source_l00044}{44}} of file \mbox{\hyperlink{enemy_8h_source}{enemy.\+h}}.
+
+\Hypertarget{enemy_8h_a807555d86821d0d29c3460eb1dfd0e11}\label{enemy_8h_a807555d86821d0d29c3460eb1dfd0e11} 
+\index{enemy.h@{enemy.h}!ENEMY\_SHOOT\_COOLDOWN\_BASE\_TICKS@{ENEMY\_SHOOT\_COOLDOWN\_BASE\_TICKS}}
+\index{ENEMY\_SHOOT\_COOLDOWN\_BASE\_TICKS@{ENEMY\_SHOOT\_COOLDOWN\_BASE\_TICKS}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{ENEMY\_SHOOT\_COOLDOWN\_BASE\_TICKS}{ENEMY\_SHOOT\_COOLDOWN\_BASE\_TICKS}}
+{\footnotesize\ttfamily \#define ENEMY\+\_\+\+SHOOT\+\_\+\+COOLDOWN\+\_\+\+BASE\+\_\+\+TICKS~180}
+
+
+
+Definition at line \mbox{\hyperlink{enemy_8h_source_l00053}{53}} of file \mbox{\hyperlink{enemy_8h_source}{enemy.\+h}}.
+
+\Hypertarget{enemy_8h_a0a0577c17eddc8b075238f5d294e9a1a}\label{enemy_8h_a0a0577c17eddc8b075238f5d294e9a1a} 
+\index{enemy.h@{enemy.h}!ENEMY\_SHOOT\_COOLDOWN\_RANDOM\_TICKS@{ENEMY\_SHOOT\_COOLDOWN\_RANDOM\_TICKS}}
+\index{ENEMY\_SHOOT\_COOLDOWN\_RANDOM\_TICKS@{ENEMY\_SHOOT\_COOLDOWN\_RANDOM\_TICKS}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{ENEMY\_SHOOT\_COOLDOWN\_RANDOM\_TICKS}{ENEMY\_SHOOT\_COOLDOWN\_RANDOM\_TICKS}}
+{\footnotesize\ttfamily \#define ENEMY\+\_\+\+SHOOT\+\_\+\+COOLDOWN\+\_\+\+RANDOM\+\_\+\+TICKS~60}
+
+
+
+Definition at line \mbox{\hyperlink{enemy_8h_source_l00056}{56}} of file \mbox{\hyperlink{enemy_8h_source}{enemy.\+h}}.
+
+\Hypertarget{enemy_8h_a918e3124d6f55628dce6a99d2a615be6}\label{enemy_8h_a918e3124d6f55628dce6a99d2a615be6} 
+\index{enemy.h@{enemy.h}!ENEMY\_SPEED@{ENEMY\_SPEED}}
+\index{ENEMY\_SPEED@{ENEMY\_SPEED}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{ENEMY\_SPEED}{ENEMY\_SPEED}}
+{\footnotesize\ttfamily \#define ENEMY\+\_\+\+SPEED~5}
+
+
+
+Definition at line \mbox{\hyperlink{enemy_8h_source_l00038}{38}} of file \mbox{\hyperlink{enemy_8h_source}{enemy.\+h}}.
+
+\Hypertarget{enemy_8h_adb18b8413bff2b6bb3c17c4d1f628b88}\label{enemy_8h_adb18b8413bff2b6bb3c17c4d1f628b88} 
+\index{enemy.h@{enemy.h}!INITIAL\_ENEMIES@{INITIAL\_ENEMIES}}
+\index{INITIAL\_ENEMIES@{INITIAL\_ENEMIES}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{INITIAL\_ENEMIES}{INITIAL\_ENEMIES}}
+{\footnotesize\ttfamily \#define INITIAL\+\_\+\+ENEMIES~5}
+
+
+
+Definition at line \mbox{\hyperlink{enemy_8h_source_l00041}{41}} of file \mbox{\hyperlink{enemy_8h_source}{enemy.\+h}}.
+
+\Hypertarget{enemy_8h_a544651f3405cff79c40d898a8e54f507}\label{enemy_8h_a544651f3405cff79c40d898a8e54f507} 
+\index{enemy.h@{enemy.h}!MAX\_ENEMIES@{MAX\_ENEMIES}}
+\index{MAX\_ENEMIES@{MAX\_ENEMIES}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{MAX\_ENEMIES}{MAX\_ENEMIES}}
+{\footnotesize\ttfamily \#define MAX\+\_\+\+ENEMIES~150}
+
+
+
+Definition at line \mbox{\hyperlink{enemy_8h_source_l00047}{47}} of file \mbox{\hyperlink{enemy_8h_source}{enemy.\+h}}.
+
+\Hypertarget{enemy_8h_aa08c5ec673bc587f11be32ab62c55e75}\label{enemy_8h_aa08c5ec673bc587f11be32ab62c55e75} 
+\index{enemy.h@{enemy.h}!SPAWN\_DISTANCE@{SPAWN\_DISTANCE}}
+\index{SPAWN\_DISTANCE@{SPAWN\_DISTANCE}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{SPAWN\_DISTANCE}{SPAWN\_DISTANCE}}
+{\footnotesize\ttfamily \#define SPAWN\+\_\+\+DISTANCE~100}
+
+
+
+Definition at line \mbox{\hyperlink{enemy_8h_source_l00050}{50}} of file \mbox{\hyperlink{enemy_8h_source}{enemy.\+h}}.
+
+
+
+\doxysubsection{Typedef Documentation}
+\Hypertarget{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}\label{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104} 
+\index{enemy.h@{enemy.h}!enemy\_t@{enemy\_t}}
+\index{enemy\_t@{enemy\_t}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{enemy\_t}{enemy\_t}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{structenemy}{enemy}} \mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}}}
+
+
+
+Structure representing an enemy entity. 
+
+
+
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{enemy_8h_a3088a4f5a602cb63c923b7699f1d630e}\label{enemy_8h_a3088a4f5a602cb63c923b7699f1d630e} 
+\index{enemy.h@{enemy.h}!enemy\_action@{enemy\_action}}
+\index{enemy\_action@{enemy\_action}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{enemy\_action}{enemy\_action}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{enemy_8h_a3088a4f5a602cb63c923b7699f1d630e}{enemy\+\_\+action}}}
+
+
+
+Enumeration of possible enemy actions/states. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{E\_WALK@{E\_WALK}!enemy.h@{enemy.h}}\index{enemy.h@{enemy.h}!E\_WALK@{E\_WALK}}}\Hypertarget{enemy_8h_a3088a4f5a602cb63c923b7699f1d630eaaf0a3b9da6db383fa1c9f90c47e8495a}\label{enemy_8h_a3088a4f5a602cb63c923b7699f1d630eaaf0a3b9da6db383fa1c9f90c47e8495a} 
+E\+\_\+\+WALK&Enemy is walking \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{E\_SHOOT@{E\_SHOOT}!enemy.h@{enemy.h}}\index{enemy.h@{enemy.h}!E\_SHOOT@{E\_SHOOT}}}\Hypertarget{enemy_8h_a3088a4f5a602cb63c923b7699f1d630ea41f9499ad9ce4297f717c906fb23edf3}\label{enemy_8h_a3088a4f5a602cb63c923b7699f1d630ea41f9499ad9ce4297f717c906fb23edf3} 
+E\+\_\+\+SHOOT&Enemy is shooting \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{E\_IDLE@{E\_IDLE}!enemy.h@{enemy.h}}\index{enemy.h@{enemy.h}!E\_IDLE@{E\_IDLE}}}\Hypertarget{enemy_8h_a3088a4f5a602cb63c923b7699f1d630eaeffa62ca88ca7da081e62824f4e4be4f}\label{enemy_8h_a3088a4f5a602cb63c923b7699f1d630eaeffa62ca88ca7da081e62824f4e4be4f} 
+E\+\_\+\+IDLE&Enemy is idle \\
+\hline
+
+\end{DoxyEnumFields}
+
+
+Definition at line \mbox{\hyperlink{enemy_8h_source_l00018}{18}} of file \mbox{\hyperlink{enemy_8h_source}{enemy.\+h}}.
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{enemy_8h_ace97291e39a6fc0aba49bf13b44e8d9b}\label{enemy_8h_ace97291e39a6fc0aba49bf13b44e8d9b} 
+\index{enemy.h@{enemy.h}!create\_enemies@{create\_enemies}}
+\index{create\_enemies@{create\_enemies}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{create\_enemies()}{create\_enemies()}}
+{\footnotesize\ttfamily int create\+\_\+enemies (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{enemy\+\_\+arr,  }\item[{int}]{num,  }\item[{\mbox{\hyperlink{structwall__array__t}{wall\+\_\+array\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{wall\+\_\+arr,  }\item[{\mbox{\hyperlink{structposition__t}{position\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{player\+\_\+pos,  }\item[{unsigned}]{vres,  }\item[{unsigned}]{hres }\end{DoxyParamCaption})}
+
+
+
+Create multiple enemies with proper spawning conditions. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em enemy\+\_\+arr} & Array to store created enemies \\
+\hline
+{\em num} & Number of enemies to create \\
+\hline
+{\em wall\+\_\+arr} & Array of walls for collision detection \\
+\hline
+{\em player\+\_\+pos} & Player position for spawn distance check \\
+\hline
+{\em vres} & Vertical screen resolution \\
+\hline
+{\em hres} & Horizontal screen resolution \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success and 1 on failure 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00258}{258}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+
+\Hypertarget{enemy_8h_ab48e92fc9083f0a516abc2197eebe147}\label{enemy_8h_ab48e92fc9083f0a516abc2197eebe147} 
+\index{enemy.h@{enemy.h}!destroy\_enemies@{destroy\_enemies}}
+\index{destroy\_enemies@{destroy\_enemies}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{destroy\_enemies()}{destroy\_enemies()}}
+{\footnotesize\ttfamily void destroy\+\_\+enemies (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{enemy\+\_\+arr }\end{DoxyParamCaption})}
+
+
+
+Destroy all enemies in an array. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em enemy\+\_\+arr} & Array of enemies to destroy \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00330}{330}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+
+\Hypertarget{enemy_8h_a10f116708a038dd9e0b8538c22be8548}\label{enemy_8h_a10f116708a038dd9e0b8538c22be8548} 
+\index{enemy.h@{enemy.h}!destroy\_enemy@{destroy\_enemy}}
+\index{destroy\_enemy@{destroy\_enemy}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{destroy\_enemy()}{destroy\_enemy()}}
+{\footnotesize\ttfamily void destroy\+\_\+enemy (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{enemy }\end{DoxyParamCaption})}
+
+
+
+Destroy an enemy and free its resources. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em enemy} & Enemy to destroy \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00053}{53}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+
+\Hypertarget{enemy_8h_a7ab08964af37850cddb6e5d30cc8b068}\label{enemy_8h_a7ab08964af37850cddb6e5d30cc8b068} 
+\index{enemy.h@{enemy.h}!draw\_enemies@{draw\_enemies}}
+\index{draw\_enemies@{draw\_enemies}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{draw\_enemies()}{draw\_enemies()}}
+{\footnotesize\ttfamily int draw\+\_\+enemies (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{enemy\+\_\+arr }\end{DoxyParamCaption})}
+
+
+
+Draw all active enemies. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em enemy\+\_\+arr} & Array of enemies to draw \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success and 1 on failure 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00352}{352}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+
+\Hypertarget{enemy_8h_a5245e59a85eeaa499397101a102e3429}\label{enemy_8h_a5245e59a85eeaa499397101a102e3429} 
+\index{enemy.h@{enemy.h}!draw\_enemy\_sprite@{draw\_enemy\_sprite}}
+\index{draw\_enemy\_sprite@{draw\_enemy\_sprite}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{draw\_enemy\_sprite()}{draw\_enemy\_sprite()}}
+{\footnotesize\ttfamily int draw\+\_\+enemy\+\_\+sprite (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sp }\end{DoxyParamCaption})}
+
+
+
+Draw an enemy sprite with animation delay. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sp} & Sprite to draw \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success and 1 on failure 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00188}{188}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+
+\Hypertarget{enemy_8h_a14d129a5c36808da0b7645247b432059}\label{enemy_8h_a14d129a5c36808da0b7645247b432059} 
+\index{enemy.h@{enemy.h}!enemy\_check\_bounds@{enemy\_check\_bounds}}
+\index{enemy\_check\_bounds@{enemy\_check\_bounds}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{enemy\_check\_bounds()}{enemy\_check\_bounds()}}
+{\footnotesize\ttfamily void enemy\+\_\+check\+\_\+bounds (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{enemy,  }\item[{unsigned int}]{screen\+\_\+width,  }\item[{unsigned int}]{screen\+\_\+height }\end{DoxyParamCaption})}
+
+
+
+Check and enforce screen boundaries for an enemy. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em enemy} & Enemy to check \\
+\hline
+{\em screen\+\_\+width} & Width of game screen \\
+\hline
+{\em screen\+\_\+height} & Height of game screen \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00239}{239}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+
+\Hypertarget{enemy_8h_a4352c579378d0110c4c149c5edacd21d}\label{enemy_8h_a4352c579378d0110c4c149c5edacd21d} 
+\index{enemy.h@{enemy.h}!enemy\_draw@{enemy\_draw}}
+\index{enemy\_draw@{enemy\_draw}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{enemy\_draw()}{enemy\_draw()}}
+{\footnotesize\ttfamily int enemy\+\_\+draw (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{enemy }\end{DoxyParamCaption})}
+
+
+
+Draw an enemy based on its current state. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em enemy} & Enemy to draw \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero on failure 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00161}{161}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+
+\Hypertarget{enemy_8h_ab0dda8589ab2cb2915aa925c4060b997}\label{enemy_8h_ab0dda8589ab2cb2915aa925c4060b997} 
+\index{enemy.h@{enemy.h}!enemy\_init@{enemy\_init}}
+\index{enemy\_init@{enemy\_init}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{enemy\_init()}{enemy\_init()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*} enemy\+\_\+init (\begin{DoxyParamCaption}\item[{int16\+\_\+t}]{start\+\_\+x,  }\item[{int16\+\_\+t}]{start\+\_\+y }\end{DoxyParamCaption})}
+
+
+
+Initialize a new enemy at specified position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em start\+\_\+x} & Initial x position \\
+\hline
+{\em start\+\_\+y} & Initial y position \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to created enemy, NULL on failure 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00008}{8}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+
+\Hypertarget{enemy_8h_ad398941a42d84bfc249716cb72b3d448}\label{enemy_8h_ad398941a42d84bfc249716cb72b3d448} 
+\index{enemy.h@{enemy.h}!enemy\_move@{enemy\_move}}
+\index{enemy\_move@{enemy\_move}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{enemy\_move()}{enemy\_move()}}
+{\footnotesize\ttfamily void enemy\+\_\+move (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{enemy,  }\item[{\mbox{\hyperlink{structwall__array__t}{wall\+\_\+array\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{wall\+\_\+arr,  }\item[{\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{player,  }\item[{\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{enemy\+\_\+arr }\end{DoxyParamCaption})}
+
+
+
+Move an enemy according to its current state. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em enemy} & Enemy to move \\
+\hline
+{\em wall\+\_\+arr} & Array of walls for collision detection \\
+\hline
+{\em player} & Player entity for interaction \\
+\hline
+{\em enemy\+\_\+arr} & Array of enemies for collision detection \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00062}{62}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+
+\Hypertarget{enemy_8h_a58cc84469cc6e0b8e0a506800b83f2dc}\label{enemy_8h_a58cc84469cc6e0b8e0a506800b83f2dc} 
+\index{enemy.h@{enemy.h}!get\_enemy\_height@{get\_enemy\_height}}
+\index{get\_enemy\_height@{get\_enemy\_height}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{get\_enemy\_height()}{get\_enemy\_height()}}
+{\footnotesize\ttfamily uint16\+\_\+t get\+\_\+enemy\+\_\+height (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{enemy }\end{DoxyParamCaption})}
+
+
+
+Get height of enemy based on current state. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em enemy} & Enemy to measure \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Height in pixels 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00214}{214}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+
+\Hypertarget{enemy_8h_a026a3fcf9c54f98035edb36ab6400b5a}\label{enemy_8h_a026a3fcf9c54f98035edb36ab6400b5a} 
+\index{enemy.h@{enemy.h}!get\_enemy\_pos@{get\_enemy\_pos}}
+\index{get\_enemy\_pos@{get\_enemy\_pos}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{get\_enemy\_pos()}{get\_enemy\_pos()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structposition__t}{position\+\_\+t}} \texorpdfstring{$\ast$}{*} get\+\_\+enemy\+\_\+pos (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{enemy }\end{DoxyParamCaption})}
+
+
+
+Get current position of enemy. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em enemy} & Enemy to check \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to position structure 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00226}{226}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+
+\Hypertarget{enemy_8h_a9ecd50c7173297db5c3aed121570fd5f}\label{enemy_8h_a9ecd50c7173297db5c3aed121570fd5f} 
+\index{enemy.h@{enemy.h}!get\_enemy\_sprite@{get\_enemy\_sprite}}
+\index{get\_enemy\_sprite@{get\_enemy\_sprite}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{get\_enemy\_sprite()}{get\_enemy\_sprite()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*} get\+\_\+enemy\+\_\+sprite (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{enemy }\end{DoxyParamCaption})}
+
+
+
+Get the current sprite of an enemy based on its state. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em enemy} & Enemy to check \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to current sprite 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00340}{340}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+
+\Hypertarget{enemy_8h_a7a5d543dcfc348fc54900b7e82d78de5}\label{enemy_8h_a7a5d543dcfc348fc54900b7e82d78de5} 
+\index{enemy.h@{enemy.h}!get\_enemy\_width@{get\_enemy\_width}}
+\index{get\_enemy\_width@{get\_enemy\_width}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{get\_enemy\_width()}{get\_enemy\_width()}}
+{\footnotesize\ttfamily uint16\+\_\+t get\+\_\+enemy\+\_\+width (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{enemy }\end{DoxyParamCaption})}
+
+
+
+Get width of enemy based on current state. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em enemy} & Enemy to measure \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Width in pixels 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00202}{202}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+
+\Hypertarget{enemy_8h_abc125cfe89a7f8c84166402adf408286}\label{enemy_8h_abc125cfe89a7f8c84166402adf408286} 
+\index{enemy.h@{enemy.h}!move\_enemies@{move\_enemies}}
+\index{move\_enemies@{move\_enemies}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{move\_enemies()}{move\_enemies()}}
+{\footnotesize\ttfamily void move\+\_\+enemies (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{enemy\+\_\+arr,  }\item[{unsigned int}]{screen\+\_\+width,  }\item[{unsigned int}]{screen\+\_\+height,  }\item[{\mbox{\hyperlink{structwall__array__t}{wall\+\_\+array\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{wall\+\_\+arr,  }\item[{\mbox{\hyperlink{player_8h_a9df65ef34efcf40007091fa0e679ea0c}{player\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{player }\end{DoxyParamCaption})}
+
+
+
+Move all active enemies. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em enemy\+\_\+arr} & Array of enemies to move \\
+\hline
+{\em screen\+\_\+width} & Width of game screen \\
+\hline
+{\em screen\+\_\+height} & Height of game screen \\
+\hline
+{\em wall\+\_\+arr} & Array of walls for collision detection \\
+\hline
+{\em player} & Player entity for interaction \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00362}{362}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+
+\Hypertarget{enemy_8h_aae6ce6441f9a863a5698a9456ae8a25d}\label{enemy_8h_aae6ce6441f9a863a5698a9456ae8a25d} 
+\index{enemy.h@{enemy.h}!set\_enemy\_act@{set\_enemy\_act}}
+\index{set\_enemy\_act@{set\_enemy\_act}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{set\_enemy\_act()}{set\_enemy\_act()}}
+{\footnotesize\ttfamily void set\+\_\+enemy\+\_\+act (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{enemy,  }\item[{\mbox{\hyperlink{enemy_8h_a3088a4f5a602cb63c923b7699f1d630e}{enemy\+\_\+action}}}]{act }\end{DoxyParamCaption})}
+
+
+
+Set enemy\textquotesingle{}s current action. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em enemy} & Enemy to modify \\
+\hline
+{\em act} & New action \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00371}{371}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+
+\Hypertarget{enemy_8h_a3e7cf8180cca1b8d3f842c828fda8d88}\label{enemy_8h_a3e7cf8180cca1b8d3f842c828fda8d88} 
+\index{enemy.h@{enemy.h}!set\_enemy\_flip\_on\_shoot@{set\_enemy\_flip\_on\_shoot}}
+\index{set\_enemy\_flip\_on\_shoot@{set\_enemy\_flip\_on\_shoot}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{set\_enemy\_flip\_on\_shoot()}{set\_enemy\_flip\_on\_shoot()}}
+{\footnotesize\ttfamily void set\+\_\+enemy\+\_\+flip\+\_\+on\+\_\+shoot (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{enemy,  }\item[{bool}]{flip }\end{DoxyParamCaption})}
+
+
+
+Set sprite flip state for shooting animation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em enemy} & Enemy to modify \\
+\hline
+{\em flip} & Whether to flip the sprite or not \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00375}{375}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+
+\Hypertarget{enemy_8h_a8a5719f3149d52759a3825be290990b0}\label{enemy_8h_a8a5719f3149d52759a3825be290990b0} 
+\index{enemy.h@{enemy.h}!set\_enemy\_pos@{set\_enemy\_pos}}
+\index{set\_enemy\_pos@{set\_enemy\_pos}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{set\_enemy\_pos()}{set\_enemy\_pos()}}
+{\footnotesize\ttfamily void set\+\_\+enemy\+\_\+pos (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{enemy_8h_aa72127f30fec41dd9cbd716e9b45b104}{enemy\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{enemy,  }\item[{uint16\+\_\+t}]{x,  }\item[{uint16\+\_\+t}]{y }\end{DoxyParamCaption})}
+
+
+
+Set position of an enemy. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em enemy} & Enemy to position \\
+\hline
+{\em x} & X coordinate \\
+\hline
+{\em y} & Y coordinate \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00399}{399}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{enemy_8h_a3d3f5e609b2df505d706adab3f71c1de}\label{enemy_8h_a3d3f5e609b2df505d706adab3f71c1de} 
+\index{enemy.h@{enemy.h}!enemy\_xpm@{enemy\_xpm}}
+\index{enemy\_xpm@{enemy\_xpm}!enemy.h@{enemy.h}}
+\doxysubsubsection{\texorpdfstring{enemy\_xpm}{enemy\_xpm}}
+{\footnotesize\ttfamily const char\texorpdfstring{$\ast$}{*} enemy\+\_\+xpm\mbox{[}$\,$\mbox{]}\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Enemy sprite XPM. 
+

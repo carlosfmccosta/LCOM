@@ -1,0 +1,77 @@
+\doxysection{event\+\_\+t Struct Reference}
+\hypertarget{structevent__t}{}\label{structevent__t}\index{event\_t@{event\_t}}
+
+
+Represents an input event from the keyboard or mouse.  
+
+
+
+
+{\ttfamily \#include $<$event.\+h$>$}
+
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{event_8h_a430b444c74dd3fd1472a31714ec5f1ce}{event\+\_\+type}} \mbox{\hyperlink{structevent__t_ad88d290b93da5206c65cea414e04163d}{type}}
+\item 
+struct packet \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structevent__t_a1aaca18c439af7dbf7784d287a5750be}{pack}}
+\item 
+struct \mbox{\hyperlink{structkey}{key}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structevent__t_a8ee2889f44e301ba2afd1cd57d72aa0b}{k}}
+\item 
+unsigned int \mbox{\hyperlink{structevent__t_a751a196bc679bd2374b01dca4950ccae}{prev\+\_\+mouse\+\_\+btn}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents an input event from the keyboard or mouse. 
+
+Definition at line \mbox{\hyperlink{event_8h_source_l00033}{33}} of file \mbox{\hyperlink{event_8h_source}{event.\+h}}.
+
+
+
+\doxysubsection{Field Documentation}
+\Hypertarget{structevent__t_a8ee2889f44e301ba2afd1cd57d72aa0b}\label{structevent__t_a8ee2889f44e301ba2afd1cd57d72aa0b} 
+\index{event\_t@{event\_t}!k@{k}}
+\index{k@{k}!event\_t@{event\_t}}
+\doxysubsubsection{\texorpdfstring{k}{k}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structkey}{key}}\texorpdfstring{$\ast$}{*} k}
+
+Keyboard key if the event is from the keyboard 
+
+Definition at line \mbox{\hyperlink{event_8h_source_l00036}{36}} of file \mbox{\hyperlink{event_8h_source}{event.\+h}}.
+
+\Hypertarget{structevent__t_a1aaca18c439af7dbf7784d287a5750be}\label{structevent__t_a1aaca18c439af7dbf7784d287a5750be} 
+\index{event\_t@{event\_t}!pack@{pack}}
+\index{pack@{pack}!event\_t@{event\_t}}
+\doxysubsubsection{\texorpdfstring{pack}{pack}}
+{\footnotesize\ttfamily struct packet\texorpdfstring{$\ast$}{*} pack}
+
+Mouse packet if the event is from the mouse 
+
+Definition at line \mbox{\hyperlink{event_8h_source_l00035}{35}} of file \mbox{\hyperlink{event_8h_source}{event.\+h}}.
+
+\Hypertarget{structevent__t_a751a196bc679bd2374b01dca4950ccae}\label{structevent__t_a751a196bc679bd2374b01dca4950ccae} 
+\index{event\_t@{event\_t}!prev\_mouse\_btn@{prev\_mouse\_btn}}
+\index{prev\_mouse\_btn@{prev\_mouse\_btn}!event\_t@{event\_t}}
+\doxysubsubsection{\texorpdfstring{prev\_mouse\_btn}{prev\_mouse\_btn}}
+{\footnotesize\ttfamily unsigned int prev\+\_\+mouse\+\_\+btn}
+
+Previous mouse button pressed\+: 0=none, 1=right, 2=left, 3=middle 
+
+Definition at line \mbox{\hyperlink{event_8h_source_l00037}{37}} of file \mbox{\hyperlink{event_8h_source}{event.\+h}}.
+
+\Hypertarget{structevent__t_ad88d290b93da5206c65cea414e04163d}\label{structevent__t_ad88d290b93da5206c65cea414e04163d} 
+\index{event\_t@{event\_t}!type@{type}}
+\index{type@{type}!event\_t@{event\_t}}
+\doxysubsubsection{\texorpdfstring{type}{type}}
+{\footnotesize\ttfamily \mbox{\hyperlink{event_8h_a430b444c74dd3fd1472a31714ec5f1ce}{event\+\_\+type}} type}
+
+Type of event (keyboard or mouse) 
+
+Definition at line \mbox{\hyperlink{event_8h_source_l00034}{34}} of file \mbox{\hyperlink{event_8h_source}{event.\+h}}.
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/controller/\mbox{\hyperlink{event_8h}{event.\+h}}\end{DoxyCompactItemize}

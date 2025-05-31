@@ -1,0 +1,111 @@
+\doxysection{src/view/text.c File Reference}
+\hypertarget{text_8c}{}\label{text_8c}\index{src/view/text.c@{src/view/text.c}}
+{\ttfamily \#include "{}text.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structtext}{text}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{text_8h_ab8b633d1c95b75912dd4220aec9b9460}{text\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{text_8c_af1e331fda3ba1087ad00dd0ce50b45ef}{create\+\_\+text}} (uint16\+\_\+t x, uint16\+\_\+t y)
+\begin{DoxyCompactList}\small\item\em Creates a text object at the given position. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{text_8c_aa1be763566c4be16b4db40b5c0a83d0d}{destroy\+\_\+text}} (\mbox{\hyperlink{text_8h_ab8b633d1c95b75912dd4220aec9b9460}{text\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structtext}{text}})
+\begin{DoxyCompactList}\small\item\em Destroys a text object and frees its resources. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{text_8c_ac75e847e5363f9962c8647dcfd735e4f}{draw\+\_\+text}} (\mbox{\hyperlink{text_8h_ab8b633d1c95b75912dd4220aec9b9460}{text\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structtext}{text}}, const char \texorpdfstring{$\ast$}{*}str)
+\begin{DoxyCompactList}\small\item\em Draws a string using the text object. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{text_8c_a1d2b36e1a81d940418f2753895410686}{get\+\_\+text\+\_\+sprite}} (\mbox{\hyperlink{text_8h_ab8b633d1c95b75912dd4220aec9b9460}{text\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structtext}{text}})
+\begin{DoxyCompactList}\small\item\em Gets the underlying sprite of the text object. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{text_8c_af1e331fda3ba1087ad00dd0ce50b45ef}\label{text_8c_af1e331fda3ba1087ad00dd0ce50b45ef} 
+\index{text.c@{text.c}!create\_text@{create\_text}}
+\index{create\_text@{create\_text}!text.c@{text.c}}
+\doxysubsubsection{\texorpdfstring{create\_text()}{create\_text()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{text_8h_ab8b633d1c95b75912dd4220aec9b9460}{text\+\_\+t}} \texorpdfstring{$\ast$}{*} create\+\_\+text (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{x,  }\item[{uint16\+\_\+t}]{y }\end{DoxyParamCaption})}
+
+
+
+Creates a text object at the given position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & X coordinate for the text. \\
+\hline
+{\em y} & Y coordinate for the text. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the created text object, or NULL on failure. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{text_8c_source_l00007}{7}} of file \mbox{\hyperlink{text_8c_source}{text.\+c}}.
+
+\Hypertarget{text_8c_aa1be763566c4be16b4db40b5c0a83d0d}\label{text_8c_aa1be763566c4be16b4db40b5c0a83d0d} 
+\index{text.c@{text.c}!destroy\_text@{destroy\_text}}
+\index{destroy\_text@{destroy\_text}!text.c@{text.c}}
+\doxysubsubsection{\texorpdfstring{destroy\_text()}{destroy\_text()}}
+{\footnotesize\ttfamily void destroy\+\_\+text (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{text_8h_ab8b633d1c95b75912dd4220aec9b9460}{text\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{text }\end{DoxyParamCaption})}
+
+
+
+Destroys a text object and frees its resources. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em text} & Pointer to the text object to destroy. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{text_8c_source_l00022}{22}} of file \mbox{\hyperlink{text_8c_source}{text.\+c}}.
+
+\Hypertarget{text_8c_ac75e847e5363f9962c8647dcfd735e4f}\label{text_8c_ac75e847e5363f9962c8647dcfd735e4f} 
+\index{text.c@{text.c}!draw\_text@{draw\_text}}
+\index{draw\_text@{draw\_text}!text.c@{text.c}}
+\doxysubsubsection{\texorpdfstring{draw\_text()}{draw\_text()}}
+{\footnotesize\ttfamily int draw\+\_\+text (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{text_8h_ab8b633d1c95b75912dd4220aec9b9460}{text\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{text,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{str }\end{DoxyParamCaption})}
+
+
+
+Draws a string using the text object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em text} & Pointer to the text object. \\
+\hline
+{\em str} & String to draw (A-\/Z and space only). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero on error. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{text_8c_source_l00031}{31}} of file \mbox{\hyperlink{text_8c_source}{text.\+c}}.
+
+\Hypertarget{text_8c_a1d2b36e1a81d940418f2753895410686}\label{text_8c_a1d2b36e1a81d940418f2753895410686} 
+\index{text.c@{text.c}!get\_text\_sprite@{get\_text\_sprite}}
+\index{get\_text\_sprite@{get\_text\_sprite}!text.c@{text.c}}
+\doxysubsubsection{\texorpdfstring{get\_text\_sprite()}{get\_text\_sprite()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*} get\+\_\+text\+\_\+sprite (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{text_8h_ab8b633d1c95b75912dd4220aec9b9460}{text\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{text }\end{DoxyParamCaption})}
+
+
+
+Gets the underlying sprite of the text object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em text} & Pointer to the text object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the sprite. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{text_8c_source_l00062}{62}} of file \mbox{\hyperlink{text_8c_source}{text.\+c}}.
+

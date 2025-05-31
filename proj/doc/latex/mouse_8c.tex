@@ -1,0 +1,78 @@
+\doxysection{src/controller/\+KBC/mouse/mouse.c File Reference}
+\hypertarget{mouse_8c}{}\label{mouse_8c}\index{src/controller/KBC/mouse/mouse.c@{src/controller/KBC/mouse/mouse.c}}
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include "{}mouse.\+h"{}}\newline
+{\ttfamily \#include "{}../keyboard/keyboard.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int() \mbox{\hyperlink{group__mouse_gac382bc4c209152fed23fe4649b40d0fb}{mouse\+\_\+subscribe\+\_\+int}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}bit\+\_\+no\+\_\+mouse)
+\begin{DoxyCompactList}\small\item\em Subscribes and enables mouse interrupts. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{group__mouse_ga3ecf823d80520009ae5e0d76ae40a3c3}{mouse\+\_\+unsubscribe\+\_\+int}} ()
+\begin{DoxyCompactList}\small\item\em Unsubscribes mouse interrupts. \end{DoxyCompactList}\item 
+void() \mbox{\hyperlink{group__mouse_ga210374b50462acdedab00df64d5cea3c}{mouse\+\_\+ih}} ()
+\begin{DoxyCompactList}\small\item\em Mouse interrupt handler. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{group__mouse_gadce7a7604f8b0782158b70bf728eb411}{mouse\+\_\+write\+\_\+cmd}} (uint8\+\_\+t cmd)
+\begin{DoxyCompactList}\small\item\em Writes a command byte to the mouse. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{group__mouse_gab04b852a23b5e98c392dd2a24e715948}{mouse\+\_\+nable\+\_\+data\+\_\+reporting}} ()
+\begin{DoxyCompactList}\small\item\em Enables mouse data reporting. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{group__mouse_ga7e311379d4d64f88873ef8ade5c82a25}{mouse\+\_\+disable\+\_\+data\+\_\+reporting}} ()
+\begin{DoxyCompactList}\small\item\em Disables mouse data reporting. \end{DoxyCompactList}\item 
+void() \mbox{\hyperlink{group__mouse_ga5ea080c52697bebdc03ef268f6122d59}{handle\+\_\+buttons}} (struct packet \mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}})
+\begin{DoxyCompactList}\small\item\em Updates the current mouse event based on button state or movement. \end{DoxyCompactList}\item 
+struct packet \mbox{\hyperlink{group__mouse_gae730a36c89b3eb399a67aa22797a1c26}{get\+\_\+mouse\+\_\+packet}} ()
+\begin{DoxyCompactList}\small\item\em Gets the latest mouse packet. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{mouse_8c_a0b0da21bbdff62b7b28e9af7ec3d0d76}{hook\+\_\+id\+\_\+mouse}}
+\item 
+struct packet \mbox{\hyperlink{mouse_8c_ae818888612d45a261720e4f82f67bcf9}{pack}}
+\item 
+int \mbox{\hyperlink{mouse_8c_a1cd6e67cb02b93b283710fd5f24204da}{num\+\_\+byte}} = 0
+\item 
+enum mouse\+\_\+ev\+\_\+t \mbox{\hyperlink{mouse_8c_a3e148cc9a6843fd4f23c0326816502db}{btn}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{mouse_8c_a3e148cc9a6843fd4f23c0326816502db}\label{mouse_8c_a3e148cc9a6843fd4f23c0326816502db} 
+\index{mouse.c@{mouse.c}!btn@{btn}}
+\index{btn@{btn}!mouse.c@{mouse.c}}
+\doxysubsubsection{\texorpdfstring{btn}{btn}}
+{\footnotesize\ttfamily enum mouse\+\_\+ev\+\_\+t btn}
+
+
+
+Definition at line \mbox{\hyperlink{mouse_8c_source_l00008}{8}} of file \mbox{\hyperlink{mouse_8c_source}{mouse.\+c}}.
+
+\Hypertarget{mouse_8c_a0b0da21bbdff62b7b28e9af7ec3d0d76}\label{mouse_8c_a0b0da21bbdff62b7b28e9af7ec3d0d76} 
+\index{mouse.c@{mouse.c}!hook\_id\_mouse@{hook\_id\_mouse}}
+\index{hook\_id\_mouse@{hook\_id\_mouse}!mouse.c@{mouse.c}}
+\doxysubsubsection{\texorpdfstring{hook\_id\_mouse}{hook\_id\_mouse}}
+{\footnotesize\ttfamily int hook\+\_\+id\+\_\+mouse}
+
+
+
+Definition at line \mbox{\hyperlink{mouse_8c_source_l00005}{5}} of file \mbox{\hyperlink{mouse_8c_source}{mouse.\+c}}.
+
+\Hypertarget{mouse_8c_a1cd6e67cb02b93b283710fd5f24204da}\label{mouse_8c_a1cd6e67cb02b93b283710fd5f24204da} 
+\index{mouse.c@{mouse.c}!num\_byte@{num\_byte}}
+\index{num\_byte@{num\_byte}!mouse.c@{mouse.c}}
+\doxysubsubsection{\texorpdfstring{num\_byte}{num\_byte}}
+{\footnotesize\ttfamily int num\+\_\+byte = 0}
+
+
+
+Definition at line \mbox{\hyperlink{mouse_8c_source_l00007}{7}} of file \mbox{\hyperlink{mouse_8c_source}{mouse.\+c}}.
+
+\Hypertarget{mouse_8c_ae818888612d45a261720e4f82f67bcf9}\label{mouse_8c_ae818888612d45a261720e4f82f67bcf9} 
+\index{mouse.c@{mouse.c}!pack@{pack}}
+\index{pack@{pack}!mouse.c@{mouse.c}}
+\doxysubsubsection{\texorpdfstring{pack}{pack}}
+{\footnotesize\ttfamily struct packet pack}
+
+
+
+Definition at line \mbox{\hyperlink{mouse_8c_source_l00006}{6}} of file \mbox{\hyperlink{mouse_8c_source}{mouse.\+c}}.
+

@@ -1,0 +1,268 @@
+\doxysection{src/model/sprite.c File Reference}
+\hypertarget{sprite_8c}{}\label{sprite_8c}\index{src/model/sprite.c@{src/model/sprite.c}}
+{\ttfamily \#include "{}sprite.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structsprite}{sprite}}
+\begin{DoxyCompactList}\small\item\em Represents a sprite, including its position, animation images, and current state. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{sprite_8c_a134978fb9c3831dbd5316d41b7a04f38}{create\+\_\+sprite}} (xpm\+\_\+map\+\_\+t pics\mbox{[}$\,$\mbox{]}, unsigned int size, uint16\+\_\+t x, uint16\+\_\+t y)
+\begin{DoxyCompactList}\small\item\em Creates a new sprite object from an array of XPM maps. Allocates and initializes a sprite structure with loaded XPM images. The sprite\textquotesingle{}s initial position is set to (x, y), the animation starts at frame 0. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{sprite_8c_ab78b0b42532b8c0b5322ddf0e1ed85e1}{destroy\+\_\+sprite}} (\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}sp)
+\begin{DoxyCompactList}\small\item\em Destroys a sprite and frees all associated resources. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{sprite_8c_a1e558a9ea033a7c92e6f9a92011c704d}{draw\+\_\+sprite}} (\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}sp)
+\begin{DoxyCompactList}\small\item\em Draws the current frame of the sprite at its position. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{sprite_8c_adfb754cabaa89cafd3770022c94e02d3}{draw\+\_\+sprite\+\_\+animate}} (\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}sp)
+\begin{DoxyCompactList}\small\item\em Draws the current image and advances the animation to the next image. If the last image is reached, the animation loops back to image 0. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structposition__t}{position\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{sprite_8c_abb92fb0e825e2b91271575819ef42d06}{get\+\_\+sprite\+\_\+pos}} (\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}sp)
+\begin{DoxyCompactList}\small\item\em Returns the current position of the sprite. \end{DoxyCompactList}\item 
+uint16\+\_\+t \mbox{\hyperlink{sprite_8c_ac9f2fee222d9a9aa0745547577dc7249}{get\+\_\+sprite\+\_\+height}} (\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}sp)
+\begin{DoxyCompactList}\small\item\em Gets the height in pixels of the current image of the sprite. \end{DoxyCompactList}\item 
+uint16\+\_\+t \mbox{\hyperlink{sprite_8c_ab50009a571ff7cec3f2c38393417f21f}{get\+\_\+sprite\+\_\+width}} (\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}sp)
+\begin{DoxyCompactList}\small\item\em Gets the width in pixels of the current image of the sprite. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{sprite_8c_a43f9661d27d25e73947eadbf2561e92f}{get\+\_\+sprite\+\_\+curr}} (\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}sp)
+\begin{DoxyCompactList}\small\item\em Gets the current animation image index of the sprite. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{sprite_8c_ae17983154dd0ea4d0594767239dc0f85}{get\+\_\+sprite\+\_\+size}} (\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}sp)
+\begin{DoxyCompactList}\small\item\em Gets the total number of animation images for the sprite. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{sprite_8c_a4f0ac88e52ae7e67730c6f20bc3ba3ec}{set\+\_\+sprite\+\_\+curr}} (\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}sp, unsigned int curr)
+\begin{DoxyCompactList}\small\item\em Sets the current animation image index of the sprite. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{sprite_8c_af993c6937b655685344ab88723c19759}{set\+\_\+sprite\+\_\+flip}} (\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}sp, bool flip)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{sprite_8c_a134978fb9c3831dbd5316d41b7a04f38}\label{sprite_8c_a134978fb9c3831dbd5316d41b7a04f38} 
+\index{sprite.c@{sprite.c}!create\_sprite@{create\_sprite}}
+\index{create\_sprite@{create\_sprite}!sprite.c@{sprite.c}}
+\doxysubsubsection{\texorpdfstring{create\_sprite()}{create\_sprite()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*} create\+\_\+sprite (\begin{DoxyParamCaption}\item[{xpm\+\_\+map\+\_\+t}]{pics\mbox{[}$\,$\mbox{]},  }\item[{unsigned int}]{size,  }\item[{uint16\+\_\+t}]{x,  }\item[{uint16\+\_\+t}]{y }\end{DoxyParamCaption})}
+
+
+
+Creates a new sprite object from an array of XPM maps. Allocates and initializes a sprite structure with loaded XPM images. The sprite\textquotesingle{}s initial position is set to (x, y), the animation starts at frame 0. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em pics} & Array of XPM maps for the sprite animation. \\
+\hline
+{\em size} & Number of images in the pics array. Must be \texorpdfstring{$>$}{>} 0. \\
+\hline
+{\em x} & Initial x-\/coordinate position of the sprite. \\
+\hline
+{\em y} & Initial y-\/coordinate position of the sprite. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the newly created sprite\+\_\+t on success, NULL on failure 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{sprite_8c_source_l00012}{12}} of file \mbox{\hyperlink{sprite_8c_source}{sprite.\+c}}.
+
+\Hypertarget{sprite_8c_ab78b0b42532b8c0b5322ddf0e1ed85e1}\label{sprite_8c_ab78b0b42532b8c0b5322ddf0e1ed85e1} 
+\index{sprite.c@{sprite.c}!destroy\_sprite@{destroy\_sprite}}
+\index{destroy\_sprite@{destroy\_sprite}!sprite.c@{sprite.c}}
+\doxysubsubsection{\texorpdfstring{destroy\_sprite()}{destroy\_sprite()}}
+{\footnotesize\ttfamily void destroy\+\_\+sprite (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sp }\end{DoxyParamCaption})}
+
+
+
+Destroys a sprite and frees all associated resources. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sp} & Pointer to the sprite to destroy. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{sprite_8c_source_l00064}{64}} of file \mbox{\hyperlink{sprite_8c_source}{sprite.\+c}}.
+
+\Hypertarget{sprite_8c_a1e558a9ea033a7c92e6f9a92011c704d}\label{sprite_8c_a1e558a9ea033a7c92e6f9a92011c704d} 
+\index{sprite.c@{sprite.c}!draw\_sprite@{draw\_sprite}}
+\index{draw\_sprite@{draw\_sprite}!sprite.c@{sprite.c}}
+\doxysubsubsection{\texorpdfstring{draw\_sprite()}{draw\_sprite()}}
+{\footnotesize\ttfamily int draw\+\_\+sprite (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sp }\end{DoxyParamCaption})}
+
+
+
+Draws the current frame of the sprite at its position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sp} & Pointer to the sprite to draw. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if drawing succeeds, non-\/zero otherwise 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{sprite_8c_source_l00079}{79}} of file \mbox{\hyperlink{sprite_8c_source}{sprite.\+c}}.
+
+\Hypertarget{sprite_8c_adfb754cabaa89cafd3770022c94e02d3}\label{sprite_8c_adfb754cabaa89cafd3770022c94e02d3} 
+\index{sprite.c@{sprite.c}!draw\_sprite\_animate@{draw\_sprite\_animate}}
+\index{draw\_sprite\_animate@{draw\_sprite\_animate}!sprite.c@{sprite.c}}
+\doxysubsubsection{\texorpdfstring{draw\_sprite\_animate()}{draw\_sprite\_animate()}}
+{\footnotesize\ttfamily int draw\+\_\+sprite\+\_\+animate (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sp }\end{DoxyParamCaption})}
+
+
+
+Draws the current image and advances the animation to the next image. If the last image is reached, the animation loops back to image 0. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sp} & Pointer to the sprite to animate and draw. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 if drawing succeeds, non-\/zero otherwise. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{sprite_8c_source_l00089}{89}} of file \mbox{\hyperlink{sprite_8c_source}{sprite.\+c}}.
+
+\Hypertarget{sprite_8c_a43f9661d27d25e73947eadbf2561e92f}\label{sprite_8c_a43f9661d27d25e73947eadbf2561e92f} 
+\index{sprite.c@{sprite.c}!get\_sprite\_curr@{get\_sprite\_curr}}
+\index{get\_sprite\_curr@{get\_sprite\_curr}!sprite.c@{sprite.c}}
+\doxysubsubsection{\texorpdfstring{get\_sprite\_curr()}{get\_sprite\_curr()}}
+{\footnotesize\ttfamily unsigned int get\+\_\+sprite\+\_\+curr (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sp }\end{DoxyParamCaption})}
+
+
+
+Gets the current animation image index of the sprite. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sp} & Pointer to the sprite. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Current imgage index. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{sprite_8c_source_l00117}{117}} of file \mbox{\hyperlink{sprite_8c_source}{sprite.\+c}}.
+
+\Hypertarget{sprite_8c_ac9f2fee222d9a9aa0745547577dc7249}\label{sprite_8c_ac9f2fee222d9a9aa0745547577dc7249} 
+\index{sprite.c@{sprite.c}!get\_sprite\_height@{get\_sprite\_height}}
+\index{get\_sprite\_height@{get\_sprite\_height}!sprite.c@{sprite.c}}
+\doxysubsubsection{\texorpdfstring{get\_sprite\_height()}{get\_sprite\_height()}}
+{\footnotesize\ttfamily uint16\+\_\+t get\+\_\+sprite\+\_\+height (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sp }\end{DoxyParamCaption})}
+
+
+
+Gets the height in pixels of the current image of the sprite. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sp} & Pointer to the sprite. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Height of the current sprite image in pixels. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{sprite_8c_source_l00109}{109}} of file \mbox{\hyperlink{sprite_8c_source}{sprite.\+c}}.
+
+\Hypertarget{sprite_8c_abb92fb0e825e2b91271575819ef42d06}\label{sprite_8c_abb92fb0e825e2b91271575819ef42d06} 
+\index{sprite.c@{sprite.c}!get\_sprite\_pos@{get\_sprite\_pos}}
+\index{get\_sprite\_pos@{get\_sprite\_pos}!sprite.c@{sprite.c}}
+\doxysubsubsection{\texorpdfstring{get\_sprite\_pos()}{get\_sprite\_pos()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structposition__t}{position\+\_\+t}} \texorpdfstring{$\ast$}{*} get\+\_\+sprite\+\_\+pos (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sp }\end{DoxyParamCaption})}
+
+
+
+Returns the current position of the sprite. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sp} & Pointer to the sprite. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the \doxylink{structposition__t}{position\+\_\+t} structure representing sprite position. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{sprite_8c_source_l00105}{105}} of file \mbox{\hyperlink{sprite_8c_source}{sprite.\+c}}.
+
+\Hypertarget{sprite_8c_ae17983154dd0ea4d0594767239dc0f85}\label{sprite_8c_ae17983154dd0ea4d0594767239dc0f85} 
+\index{sprite.c@{sprite.c}!get\_sprite\_size@{get\_sprite\_size}}
+\index{get\_sprite\_size@{get\_sprite\_size}!sprite.c@{sprite.c}}
+\doxysubsubsection{\texorpdfstring{get\_sprite\_size()}{get\_sprite\_size()}}
+{\footnotesize\ttfamily unsigned int get\+\_\+sprite\+\_\+size (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sp }\end{DoxyParamCaption})}
+
+
+
+Gets the total number of animation images for the sprite. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sp} & Pointer to the sprite. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Number of images in the animation. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{sprite_8c_source_l00121}{121}} of file \mbox{\hyperlink{sprite_8c_source}{sprite.\+c}}.
+
+\Hypertarget{sprite_8c_ab50009a571ff7cec3f2c38393417f21f}\label{sprite_8c_ab50009a571ff7cec3f2c38393417f21f} 
+\index{sprite.c@{sprite.c}!get\_sprite\_width@{get\_sprite\_width}}
+\index{get\_sprite\_width@{get\_sprite\_width}!sprite.c@{sprite.c}}
+\doxysubsubsection{\texorpdfstring{get\_sprite\_width()}{get\_sprite\_width()}}
+{\footnotesize\ttfamily uint16\+\_\+t get\+\_\+sprite\+\_\+width (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sp }\end{DoxyParamCaption})}
+
+
+
+Gets the width in pixels of the current image of the sprite. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sp} & Pointer to the sprite. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Width of the current sprite image in pixels. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{sprite_8c_source_l00113}{113}} of file \mbox{\hyperlink{sprite_8c_source}{sprite.\+c}}.
+
+\Hypertarget{sprite_8c_a4f0ac88e52ae7e67730c6f20bc3ba3ec}\label{sprite_8c_a4f0ac88e52ae7e67730c6f20bc3ba3ec} 
+\index{sprite.c@{sprite.c}!set\_sprite\_curr@{set\_sprite\_curr}}
+\index{set\_sprite\_curr@{set\_sprite\_curr}!sprite.c@{sprite.c}}
+\doxysubsubsection{\texorpdfstring{set\_sprite\_curr()}{set\_sprite\_curr()}}
+{\footnotesize\ttfamily void set\+\_\+sprite\+\_\+curr (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sp,  }\item[{unsigned int}]{curr }\end{DoxyParamCaption})}
+
+
+
+Sets the current animation image index of the sprite. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sp} & Pointer to the sprite. \\
+\hline
+{\em curr} & The image index to set as current. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{sprite_8c_source_l00126}{126}} of file \mbox{\hyperlink{sprite_8c_source}{sprite.\+c}}.
+
+\Hypertarget{sprite_8c_af993c6937b655685344ab88723c19759}\label{sprite_8c_af993c6937b655685344ab88723c19759} 
+\index{sprite.c@{sprite.c}!set\_sprite\_flip@{set\_sprite\_flip}}
+\index{set\_sprite\_flip@{set\_sprite\_flip}!sprite.c@{sprite.c}}
+\doxysubsubsection{\texorpdfstring{set\_sprite\_flip()}{set\_sprite\_flip()}}
+{\footnotesize\ttfamily void set\+\_\+sprite\+\_\+flip (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sp,  }\item[{bool}]{flip }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{sprite_8c_source_l00130}{130}} of file \mbox{\hyperlink{sprite_8c_source}{sprite.\+c}}.
+

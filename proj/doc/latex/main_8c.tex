@@ -1,0 +1,373 @@
+\doxysection{src/main.c File Reference}
+\hypertarget{main_8c}{}\label{main_8c}\index{src/main.c@{src/main.c}}
+
+
+Entry point and main loop for the game application.  
+
+
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$controller/\+KBC/keyboard/keyboard.\+h$>$}\newline
+{\ttfamily \#include $<$controller/\+KBC/mouse/mouse.\+h$>$}\newline
+{\ttfamily \#include $<$controller/timer/timer.\+h$>$}\newline
+{\ttfamily \#include $<$controller/video\+\_\+gr/video\+\_\+gr.\+h$>$}\newline
+{\ttfamily \#include "{}controller/game.\+h"{}}\newline
+{\ttfamily \#include "{}controller/state.\+h"{}}\newline
+{\ttfamily \#include "{}view/leaderboard.\+h"{}}\newline
+{\ttfamily \#include "{}view/leaderboard\+\_\+page.\+h"{}}\newline
+{\ttfamily \#include "{}view/menu.\+h"{}}\newline
+{\ttfamily \#include "{}view/write\+\_\+name.\+h"{}}\newline
+{\ttfamily \#include $<$controller/event.\+h$>$}\newline
+{\ttfamily \#include $<$queue.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{main_8c_aca96d6bd10d9a1eca2363540f9d3f5a8}{ANIM\+\_\+\+DELAY}}~6
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{main_8c_a0ddf1224851353fc92bfbff6f499fa97}{main}} (int argc, char \texorpdfstring{$\ast$}{*}argv\mbox{[}$\,$\mbox{]})
+\item 
+int \mbox{\hyperlink{main_8c_adb873dc3613b921f4e9ab97a5faf0a27}{cleanup}} ()
+\item 
+void \mbox{\hyperlink{main_8c_a8ddbb5ca0e20037f2c0447ea9c6d5ef0}{move\+\_\+cursor}} (unsigned h\+\_\+res, unsigned v\+\_\+res, struct packet current\+\_\+mouse\+\_\+pack)
+\begin{DoxyCompactList}\small\item\em Moves the cursor sprite according to mouse input, with boundary checks. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main_8c_a671b58f5509a3a9fa692bacccfc32cc9}{start\+\_\+game}} ()
+\begin{DoxyCompactList}\small\item\em Sets the game state to START\+\_\+\+GAME. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main_8c_adc76e0e1d8cad47d2120cf018e47dae8}{continue\+\_\+game}} ()
+\begin{DoxyCompactList}\small\item\em Sets the game state to CONTINUE\+\_\+\+GAME. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main_8c_aac8a31a4d5dd31b3e4285cbf046a91c2}{exit\+\_\+app}} ()
+\begin{DoxyCompactList}\small\item\em Sets the game state to EXIT. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main_8c_a885611589f6294afada89fe88362e863}{main\+\_\+menu}} ()
+\begin{DoxyCompactList}\small\item\em Sets the game state to GO\+\_\+\+TO\+\_\+\+MAIN\+\_\+\+MENU. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main_8c_ab797bf8d53690a154ac9f307864b6575}{leaderboard\+\_\+save}} ()
+\begin{DoxyCompactList}\small\item\em Saves the player\textquotesingle{}s score and name to the leaderboard and transitions to the leaderboard state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main_8c_a06db7459eafddc65bccd51c3e35a6b3a}{leaderboard\+\_\+edit}} ()
+\begin{DoxyCompactList}\small\item\em Enables writing mode for the leaderboard name entry and updates the cursor position. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{main_8c_a2a16f651eccbd248e1ad3b3b924b143b}{proj\+\_\+main\+\_\+loop}} (int argc, char \texorpdfstring{$\ast$}{*}argv\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Main event loop for the game. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{main_8c_a617a47c70795bcff659815ad0efd2266}{counter}}
+\begin{DoxyCompactList}\small\item\em Current timer counter, incremented by timer interrupts. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{state_8h_aa0aafed44fec19806d8f9ad834be1248}{state\+\_\+t}} \mbox{\hyperlink{main_8c_a499e7824037af983d0524a98081e7f0b}{state}}
+\begin{DoxyCompactList}\small\item\em Current application state. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{main_8c_aa88f2950f5cfe5b86c148833618f9095}{menu}} = NULL
+\begin{DoxyCompactList}\small\item\em Pointer to the main menu structure. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}} = NULL
+\begin{DoxyCompactList}\small\item\em Pointer to the current game instance. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{queue_8h_aa8acf648f3b0c69d7e132fcc61dc58c7}{queue\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{main_8c_a82cc990a88db904d973771759e84cc1a}{q}} = NULL
+\begin{DoxyCompactList}\small\item\em Pointer to the event queue. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{main_8c_a1c4b3b7f131971a6db6b6fb571db185a}{cursor\+\_\+sprite}} = NULL
+\begin{DoxyCompactList}\small\item\em Pointer to the cursor sprite. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{main_8c_ad7454b885c17779816b871b61ecf076e}{page}} = NULL
+\begin{DoxyCompactList}\small\item\em Pointer to the write name page (for entering player names). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{leaderboard__page_8h_a68ef581435b073c26c4c9803bbd44b6f}{lb\+\_\+page\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{main_8c_a107feae1851d13e90350e9d1945bbac6}{lb\+\_\+page}} = NULL
+\begin{DoxyCompactList}\small\item\em Pointer to the leaderboard page. \end{DoxyCompactList}\item 
+unsigned int \mbox{\hyperlink{main_8c_a6f55c88620db4a47886ac377f03e6dbb}{anim\+\_\+delay}} = 0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Entry point and main loop for the game application. 
+
+Handles initialization, main event loop, state transitions, and cleanup. Manages global resources such as menus, game state, event queue, and cursor. 
+
+Definition in file \mbox{\hyperlink{main_8c_source}{main.\+c}}.
+
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{main_8c_aca96d6bd10d9a1eca2363540f9d3f5a8}\label{main_8c_aca96d6bd10d9a1eca2363540f9d3f5a8} 
+\index{main.c@{main.c}!ANIM\_DELAY@{ANIM\_DELAY}}
+\index{ANIM\_DELAY@{ANIM\_DELAY}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{ANIM\_DELAY}{ANIM\_DELAY}}
+{\footnotesize\ttfamily \#define ANIM\+\_\+\+DELAY~6}
+
+
+
+Definition at line \mbox{\hyperlink{main_8c_source_l00071}{71}} of file \mbox{\hyperlink{main_8c_source}{main.\+c}}.
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{main_8c_adb873dc3613b921f4e9ab97a5faf0a27}\label{main_8c_adb873dc3613b921f4e9ab97a5faf0a27} 
+\index{main.c@{main.c}!cleanup@{cleanup}}
+\index{cleanup@{cleanup}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{cleanup()}{cleanup()}}
+{\footnotesize\ttfamily int cleanup (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{main_8c_source_l00098}{98}} of file \mbox{\hyperlink{main_8c_source}{main.\+c}}.
+
+\Hypertarget{main_8c_adc76e0e1d8cad47d2120cf018e47dae8}\label{main_8c_adc76e0e1d8cad47d2120cf018e47dae8} 
+\index{main.c@{main.c}!continue\_game@{continue\_game}}
+\index{continue\_game@{continue\_game}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{continue\_game()}{continue\_game()}}
+{\footnotesize\ttfamily void continue\+\_\+game (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Sets the game state to CONTINUE\+\_\+\+GAME. 
+
+
+
+Definition at line \mbox{\hyperlink{main_8c_source_l00224}{224}} of file \mbox{\hyperlink{main_8c_source}{main.\+c}}.
+
+\Hypertarget{main_8c_aac8a31a4d5dd31b3e4285cbf046a91c2}\label{main_8c_aac8a31a4d5dd31b3e4285cbf046a91c2} 
+\index{main.c@{main.c}!exit\_app@{exit\_app}}
+\index{exit\_app@{exit\_app}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{exit\_app()}{exit\_app()}}
+{\footnotesize\ttfamily void exit\+\_\+app (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Sets the game state to EXIT. 
+
+
+
+Definition at line \mbox{\hyperlink{main_8c_source_l00231}{231}} of file \mbox{\hyperlink{main_8c_source}{main.\+c}}.
+
+\Hypertarget{main_8c_a06db7459eafddc65bccd51c3e35a6b3a}\label{main_8c_a06db7459eafddc65bccd51c3e35a6b3a} 
+\index{main.c@{main.c}!leaderboard\_edit@{leaderboard\_edit}}
+\index{leaderboard\_edit@{leaderboard\_edit}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{leaderboard\_edit()}{leaderboard\_edit()}}
+{\footnotesize\ttfamily void leaderboard\+\_\+edit (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Enables writing mode for the leaderboard name entry and updates the cursor position. 
+
+
+
+Definition at line \mbox{\hyperlink{main_8c_source_l00255}{255}} of file \mbox{\hyperlink{main_8c_source}{main.\+c}}.
+
+\Hypertarget{main_8c_ab797bf8d53690a154ac9f307864b6575}\label{main_8c_ab797bf8d53690a154ac9f307864b6575} 
+\index{main.c@{main.c}!leaderboard\_save@{leaderboard\_save}}
+\index{leaderboard\_save@{leaderboard\_save}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{leaderboard\_save()}{leaderboard\_save()}}
+{\footnotesize\ttfamily void leaderboard\+\_\+save (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Saves the player\textquotesingle{}s score and name to the leaderboard and transitions to the leaderboard state. 
+
+
+
+Definition at line \mbox{\hyperlink{main_8c_source_l00245}{245}} of file \mbox{\hyperlink{main_8c_source}{main.\+c}}.
+
+\Hypertarget{main_8c_a0ddf1224851353fc92bfbff6f499fa97}\label{main_8c_a0ddf1224851353fc92bfbff6f499fa97} 
+\index{main.c@{main.c}!main@{main}}
+\index{main@{main}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}\item[{int}]{argc,  }\item[{char \texorpdfstring{$\ast$}{*}}]{argv\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{main_8c_source_l00074}{74}} of file \mbox{\hyperlink{main_8c_source}{main.\+c}}.
+
+\Hypertarget{main_8c_a885611589f6294afada89fe88362e863}\label{main_8c_a885611589f6294afada89fe88362e863} 
+\index{main.c@{main.c}!main\_menu@{main\_menu}}
+\index{main\_menu@{main\_menu}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{main\_menu()}{main\_menu()}}
+{\footnotesize\ttfamily void main\+\_\+menu (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Sets the game state to GO\+\_\+\+TO\+\_\+\+MAIN\+\_\+\+MENU. 
+
+
+
+Definition at line \mbox{\hyperlink{main_8c_source_l00238}{238}} of file \mbox{\hyperlink{main_8c_source}{main.\+c}}.
+
+\Hypertarget{main_8c_a8ddbb5ca0e20037f2c0447ea9c6d5ef0}\label{main_8c_a8ddbb5ca0e20037f2c0447ea9c6d5ef0} 
+\index{main.c@{main.c}!move\_cursor@{move\_cursor}}
+\index{move\_cursor@{move\_cursor}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{move\_cursor()}{move\_cursor()}}
+{\footnotesize\ttfamily void move\+\_\+cursor (\begin{DoxyParamCaption}\item[{unsigned}]{h\+\_\+res,  }\item[{unsigned}]{v\+\_\+res,  }\item[{struct packet}]{current\+\_\+mouse\+\_\+pack }\end{DoxyParamCaption})}
+
+
+
+Moves the cursor sprite according to mouse input, with boundary checks. 
+
+Updates the cursor\textquotesingle{}s position based on mouse movement, ensuring it stays within screen bounds. 
+\begin{DoxyParams}{Parameters}
+{\em h\+\_\+res} & Horizontal resolution of the screen. \\
+\hline
+{\em v\+\_\+res} & Vertical resolution of the screen. \\
+\hline
+{\em current\+\_\+mouse\+\_\+pack} & Mouse packet with movement data. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{main_8c_source_l00194}{194}} of file \mbox{\hyperlink{main_8c_source}{main.\+c}}.
+
+\Hypertarget{main_8c_a2a16f651eccbd248e1ad3b3b924b143b}\label{main_8c_a2a16f651eccbd248e1ad3b3b924b143b} 
+\index{main.c@{main.c}!proj\_main\_loop@{proj\_main\_loop}}
+\index{proj\_main\_loop@{proj\_main\_loop}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{proj\_main\_loop()}{proj\_main\_loop()}}
+{\footnotesize\ttfamily int() proj\+\_\+main\+\_\+loop (\begin{DoxyParamCaption}\item[{int}]{argc,  }\item[{char \texorpdfstring{$\ast$}{*}}]{argv\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Main event loop for the game. 
+
+Initializes graphics mode, sets up menus, event queue, and cursor. Handles hardware interrupts, state transitions, event processing, and drawing. 
+\begin{DoxyParams}{Parameters}
+{\em argc} & Argument count. \\
+\hline
+{\em argv} & Argument vector. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero on error. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{main_8c_source_l00281}{281}} of file \mbox{\hyperlink{main_8c_source}{main.\+c}}.
+
+\Hypertarget{main_8c_a671b58f5509a3a9fa692bacccfc32cc9}\label{main_8c_a671b58f5509a3a9fa692bacccfc32cc9} 
+\index{main.c@{main.c}!start\_game@{start\_game}}
+\index{start\_game@{start\_game}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{start\_game()}{start\_game()}}
+{\footnotesize\ttfamily void start\+\_\+game (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Sets the game state to START\+\_\+\+GAME. 
+
+
+
+Definition at line \mbox{\hyperlink{main_8c_source_l00217}{217}} of file \mbox{\hyperlink{main_8c_source}{main.\+c}}.
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{main_8c_a6f55c88620db4a47886ac377f03e6dbb}\label{main_8c_a6f55c88620db4a47886ac377f03e6dbb} 
+\index{main.c@{main.c}!anim\_delay@{anim\_delay}}
+\index{anim\_delay@{anim\_delay}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{anim\_delay}{anim\_delay}}
+{\footnotesize\ttfamily unsigned int anim\+\_\+delay = 0}
+
+
+
+Definition at line \mbox{\hyperlink{main_8c_source_l00072}{72}} of file \mbox{\hyperlink{main_8c_source}{main.\+c}}.
+
+\Hypertarget{main_8c_a617a47c70795bcff659815ad0efd2266}\label{main_8c_a617a47c70795bcff659815ad0efd2266} 
+\index{main.c@{main.c}!counter@{counter}}
+\index{counter@{counter}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{counter}{counter}}
+{\footnotesize\ttfamily int counter\hspace{0.3cm}{\ttfamily [extern]}}
+
+
+
+Current timer counter, incremented by timer interrupts. 
+
+
+
+Definition at line \mbox{\hyperlink{timer_8c_source_l00008}{8}} of file \mbox{\hyperlink{timer_8c_source}{timer.\+c}}.
+
+\Hypertarget{main_8c_a1c4b3b7f131971a6db6b6fb571db185a}\label{main_8c_a1c4b3b7f131971a6db6b6fb571db185a} 
+\index{main.c@{main.c}!cursor\_sprite@{cursor\_sprite}}
+\index{cursor\_sprite@{cursor\_sprite}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{cursor\_sprite}{cursor\_sprite}}
+{\footnotesize\ttfamily \mbox{\hyperlink{sprite_8h_aab4f7e34894259f3dc700a86476c02bf}{sprite\+\_\+t}}\texorpdfstring{$\ast$}{*} cursor\+\_\+sprite = NULL}
+
+
+
+Pointer to the cursor sprite. 
+
+
+
+Definition at line \mbox{\hyperlink{main_8c_source_l00059}{59}} of file \mbox{\hyperlink{main_8c_source}{main.\+c}}.
+
+\Hypertarget{main_8c_a76176e88b0b13650fed2c5f873eb7d45}\label{main_8c_a76176e88b0b13650fed2c5f873eb7d45} 
+\index{main.c@{main.c}!game@{game}}
+\index{game@{game}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{game}{game}}
+{\footnotesize\ttfamily \mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{game\+\_\+t}}\texorpdfstring{$\ast$}{*} game = NULL}
+
+
+
+Pointer to the current game instance. 
+
+
+
+Definition at line \mbox{\hyperlink{main_8c_source_l00049}{49}} of file \mbox{\hyperlink{main_8c_source}{main.\+c}}.
+
+\Hypertarget{main_8c_a107feae1851d13e90350e9d1945bbac6}\label{main_8c_a107feae1851d13e90350e9d1945bbac6} 
+\index{main.c@{main.c}!lb\_page@{lb\_page}}
+\index{lb\_page@{lb\_page}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{lb\_page}{lb\_page}}
+{\footnotesize\ttfamily \mbox{\hyperlink{leaderboard__page_8h_a68ef581435b073c26c4c9803bbd44b6f}{lb\+\_\+page\+\_\+t}}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structlb__page}{lb\+\_\+page}} = NULL}
+
+
+
+Pointer to the leaderboard page. 
+
+
+
+Definition at line \mbox{\hyperlink{main_8c_source_l00069}{69}} of file \mbox{\hyperlink{main_8c_source}{main.\+c}}.
+
+\Hypertarget{main_8c_aa88f2950f5cfe5b86c148833618f9095}\label{main_8c_aa88f2950f5cfe5b86c148833618f9095} 
+\index{main.c@{main.c}!menu@{menu}}
+\index{menu@{menu}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{menu}{menu}}
+{\footnotesize\ttfamily \mbox{\hyperlink{menu_8h_a7734d9a31cbf2d656a242fbf0a5bc3fc}{menu\+\_\+t}}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structmenu}{menu}} = NULL}
+
+
+
+Pointer to the main menu structure. 
+
+
+
+Definition at line \mbox{\hyperlink{main_8c_source_l00044}{44}} of file \mbox{\hyperlink{main_8c_source}{main.\+c}}.
+
+\Hypertarget{main_8c_ad7454b885c17779816b871b61ecf076e}\label{main_8c_ad7454b885c17779816b871b61ecf076e} 
+\index{main.c@{main.c}!page@{page}}
+\index{page@{page}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{page}{page}}
+{\footnotesize\ttfamily \mbox{\hyperlink{write__name_8h_ae81e537c5ed109ecaa3a7e7349ca33e7}{write\+\_\+name\+\_\+t}}\texorpdfstring{$\ast$}{*} page = NULL}
+
+
+
+Pointer to the write name page (for entering player names). 
+
+
+
+Definition at line \mbox{\hyperlink{main_8c_source_l00064}{64}} of file \mbox{\hyperlink{main_8c_source}{main.\+c}}.
+
+\Hypertarget{main_8c_a82cc990a88db904d973771759e84cc1a}\label{main_8c_a82cc990a88db904d973771759e84cc1a} 
+\index{main.c@{main.c}!q@{q}}
+\index{q@{q}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{q}{q}}
+{\footnotesize\ttfamily \mbox{\hyperlink{queue_8h_aa8acf648f3b0c69d7e132fcc61dc58c7}{queue\+\_\+t}}\texorpdfstring{$\ast$}{*} q = NULL}
+
+
+
+Pointer to the event queue. 
+
+
+
+Definition at line \mbox{\hyperlink{main_8c_source_l00054}{54}} of file \mbox{\hyperlink{main_8c_source}{main.\+c}}.
+
+\Hypertarget{main_8c_a499e7824037af983d0524a98081e7f0b}\label{main_8c_a499e7824037af983d0524a98081e7f0b} 
+\index{main.c@{main.c}!state@{state}}
+\index{state@{state}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{state}{state}}
+{\footnotesize\ttfamily \mbox{\hyperlink{state_8h_aa0aafed44fec19806d8f9ad834be1248}{state\+\_\+t}} state}
+
+
+
+Current application state. 
+
+
+
+Definition at line \mbox{\hyperlink{main_8c_source_l00039}{39}} of file \mbox{\hyperlink{main_8c_source}{main.\+c}}.
+
