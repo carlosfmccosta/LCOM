@@ -1,3 +1,9 @@
+/**
+ * @file utils.c
+ * @brief Implementation of utility functions.
+ *
+ * This file contains the implementation of utility functions used throughout the project.
+ */
 #include <lcom/lcf.h>
 
 #include <stdint.h>

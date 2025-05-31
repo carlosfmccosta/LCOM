@@ -1,3 +1,10 @@
+/**
+ * @file wall.h
+ * @brief Interface for wall entity management.
+ *
+ * This header provides the structure and functions for creating, drawing, and destroying walls,
+ * as well as collision detection and loading walls from level data.
+ */
 #ifndef __WALL_H
 #define __WALL_H
 

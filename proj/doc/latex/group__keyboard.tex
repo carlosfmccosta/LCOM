@@ -1,5 +1,10 @@
 \doxysection{keyboard}
 \hypertarget{group__keyboard}{}\label{group__keyboard}\index{keyboard@{keyboard}}
+
+
+Functions for handling the i8042 keyboard.  
+
+
 \doxysubsubsection*{Data Structures}
 \begin{DoxyCompactItemize}
 \item 
@@ -26,10 +31,19 @@ int() \mbox{\hyperlink{group__keyboard_gafb6734fd45035659be20051490ff756e}{write
 \begin{DoxyCompactList}\small\item\em Writes a byte to the specified destination (e.\+g., command or argument register). \end{DoxyCompactList}\item 
 uint8\+\_\+t() \mbox{\hyperlink{group__keyboard_ga2c3d470627b84c4643069bcbbeed9c39}{get\+\_\+scan\+\_\+code}} ()
 \begin{DoxyCompactList}\small\item\em Retrieves the last scancode read by the interrupt handler. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{group__keyboard_ga46e4c05d20a047ec169f60d3167e912e}{bytes}} \mbox{[}2\mbox{]}
+\item 
+int \mbox{\hyperlink{group__keyboard_ga439227feff9d7f55384e8780cfc2eb82}{size}}
+\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
-Functions for handling the i8042 keyboard 
+Functions for handling the i8042 keyboard. 
+
+
 
 \doxysubsection{Function Documentation}
 \Hypertarget{group__keyboard_ga2c3d470627b84c4643069bcbbeed9c39}\label{group__keyboard_ga2c3d470627b84c4643069bcbbeed9c39} 
@@ -47,7 +61,7 @@ The latest scancode byte stored.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{keyboard_8c_source_l00114}{114}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
+Definition at line \mbox{\hyperlink{keyboard_8c_source_l00121}{121}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
 
 \Hypertarget{group__keyboard_ga36f90b02e6f4dde688b75135ad932261}\label{group__keyboard_ga36f90b02e6f4dde688b75135ad932261} 
 \index{keyboard@{keyboard}!kbd\_code\_make@{kbd\_code\_make}}
@@ -69,7 +83,7 @@ true if it\textquotesingle{}s a make code, false if it\textquotesingle{}s a brea
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{keyboard_8c_source_l00068}{68}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
+Definition at line \mbox{\hyperlink{keyboard_8c_source_l00075}{75}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
 
 \Hypertarget{group__keyboard_ga47abf43ce72638cec0a1f61119974deb}\label{group__keyboard_ga47abf43ce72638cec0a1f61119974deb} 
 \index{keyboard@{keyboard}!kbd\_code\_size@{kbd\_code\_size}}
@@ -91,7 +105,7 @@ Determines the size of a scancode sequence.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{keyboard_8c_source_l00060}{60}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
+Definition at line \mbox{\hyperlink{keyboard_8c_source_l00067}{67}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
 
 \Hypertarget{group__keyboard_gacbc36f3d8171f432186683e604b2eb7f}\label{group__keyboard_gacbc36f3d8171f432186683e604b2eb7f} 
 \index{keyboard@{keyboard}!kbd\_int\_handler@{kbd\_int\_handler}}
@@ -105,7 +119,7 @@ Keyboard interrupt handler.
 
 Reads the scancode and stores it in a global variable. 
 
-Definition at line \mbox{\hyperlink{keyboard_8c_source_l00025}{25}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
+Definition at line \mbox{\hyperlink{keyboard_8c_source_l00032}{32}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
 
 \Hypertarget{group__keyboard_gab3d604c3c11e2772dc2859a8a1a78647}\label{group__keyboard_gab3d604c3c11e2772dc2859a8a1a78647} 
 \index{keyboard@{keyboard}!kbd\_read\_scancode@{kbd\_read\_scancode}}
@@ -127,7 +141,7 @@ Return 0 upon success and 1 otherwise.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{keyboard_8c_source_l00032}{32}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
+Definition at line \mbox{\hyperlink{keyboard_8c_source_l00039}{39}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
 
 \Hypertarget{group__keyboard_ga4ac9231a99a664d6a9f0b69767e0d707}\label{group__keyboard_ga4ac9231a99a664d6a9f0b69767e0d707} 
 \index{keyboard@{keyboard}!kbd\_subscribe\_int@{kbd\_subscribe\_int}}
@@ -149,7 +163,7 @@ Return 0 upon success and 1 otherwise.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{keyboard_8c_source_l00008}{8}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
+Definition at line \mbox{\hyperlink{keyboard_8c_source_l00015}{15}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
 
 \Hypertarget{group__keyboard_gaee0a7b54ee426fade9c780418d110fe0}\label{group__keyboard_gaee0a7b54ee426fade9c780418d110fe0} 
 \index{keyboard@{keyboard}!kbd\_unsubscribe\_int@{kbd\_unsubscribe\_int}}
@@ -166,7 +180,7 @@ Return 0 upon success and 1 otherwise.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{keyboard_8c_source_l00017}{17}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
+Definition at line \mbox{\hyperlink{keyboard_8c_source_l00024}{24}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
 
 \Hypertarget{group__keyboard_ga58071f6f6674840c3ca87781039bd84a}\label{group__keyboard_ga58071f6f6674840c3ca87781039bd84a} 
 \index{keyboard@{keyboard}!read\_byte@{read\_byte}}
@@ -188,7 +202,7 @@ Return 0 upon success and 1 otherwise.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{keyboard_8c_source_l00072}{72}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
+Definition at line \mbox{\hyperlink{keyboard_8c_source_l00079}{79}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
 
 \Hypertarget{group__keyboard_gafb6734fd45035659be20051490ff756e}\label{group__keyboard_gafb6734fd45035659be20051490ff756e} 
 \index{keyboard@{keyboard}!write\_byte@{write\_byte}}
@@ -212,5 +226,28 @@ Return 0 upon success and 1 otherwise.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{keyboard_8c_source_l00096}{96}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
+Definition at line \mbox{\hyperlink{keyboard_8c_source_l00103}{103}} of file \mbox{\hyperlink{keyboard_8c_source}{keyboard.\+c}}.
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{group__keyboard_ga46e4c05d20a047ec169f60d3167e912e}\label{group__keyboard_ga46e4c05d20a047ec169f60d3167e912e} 
+\index{keyboard@{keyboard}!bytes@{bytes}}
+\index{bytes@{bytes}!keyboard@{keyboard}}
+\doxysubsubsection{\texorpdfstring{bytes}{bytes}}
+{\footnotesize\ttfamily uint8\+\_\+t bytes\mbox{[}2\mbox{]}}
+
+Scancode bytes of the key 
+
+Definition at line \mbox{\hyperlink{keyboard_8h_source_l00030}{30}} of file \mbox{\hyperlink{keyboard_8h_source}{keyboard.\+h}}.
+
+\Hypertarget{group__keyboard_ga439227feff9d7f55384e8780cfc2eb82}\label{group__keyboard_ga439227feff9d7f55384e8780cfc2eb82} 
+\index{keyboard@{keyboard}!size@{size}}
+\index{size@{size}!keyboard@{keyboard}}
+\doxysubsubsection{\texorpdfstring{size}{size}}
+{\footnotesize\ttfamily int size}
+
+Size of the scancode (1 or 2 bytes) 
+
+Definition at line \mbox{\hyperlink{keyboard_8h_source_l00031}{31}} of file \mbox{\hyperlink{keyboard_8h_source}{keyboard.\+h}}.
 

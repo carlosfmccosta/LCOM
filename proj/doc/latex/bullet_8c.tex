@@ -1,5 +1,10 @@
 \doxysection{src/model/bullet.c File Reference}
 \hypertarget{bullet_8c}{}\label{bullet_8c}\index{src/model/bullet.c@{src/model/bullet.c}}
+
+
+Implementation of bullet entity management.  
+
+
 {\ttfamily \#include "{}bullet.\+h"{}}\newline
 {\ttfamily \#include $<$stdlib.\+h$>$}\newline
 {\ttfamily \#include $<$math.\+h$>$}\newline
@@ -25,6 +30,15 @@ void \mbox{\hyperlink{bullet_8c_abcf08098da3354d105f26e317aa53442}{bullet\+\_\+c
 \begin{DoxyCompactList}\small\item\em Checks if the bullet is out of screen bounds and deactivates it if so. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
+\doxysubsection{Detailed Description}
+Implementation of bullet entity management. 
+
+This file contains the implementation of the functions declared in \doxylink{bullet_8h}{bullet.\+h}. 
+
+Definition in file \mbox{\hyperlink{bullet_8c_source}{bullet.\+c}}.
+
+
+
 \doxysubsection{Macro Definition Documentation}
 \Hypertarget{bullet_8c_a28be440143cd783bd55dd78424c0690b}\label{bullet_8c_a28be440143cd783bd55dd78424c0690b} 
 \index{bullet.c@{bullet.c}!BULLET\_SPRITE\_HEIGHT@{BULLET\_SPRITE\_HEIGHT}}
@@ -34,7 +48,7 @@ void \mbox{\hyperlink{bullet_8c_abcf08098da3354d105f26e317aa53442}{bullet\+\_\+c
 
 
 
-Definition at line \mbox{\hyperlink{bullet_8c_source_l00006}{6}} of file \mbox{\hyperlink{bullet_8c_source}{bullet.\+c}}.
+Definition at line \mbox{\hyperlink{bullet_8c_source_l00012}{12}} of file \mbox{\hyperlink{bullet_8c_source}{bullet.\+c}}.
 
 \Hypertarget{bullet_8c_a8e16b21385cc7d60bc01e3d989916ca3}\label{bullet_8c_a8e16b21385cc7d60bc01e3d989916ca3} 
 \index{bullet.c@{bullet.c}!BULLET\_SPRITE\_WIDTH@{BULLET\_SPRITE\_WIDTH}}
@@ -44,7 +58,7 @@ Definition at line \mbox{\hyperlink{bullet_8c_source_l00006}{6}} of file \mbox{\
 
 
 
-Definition at line \mbox{\hyperlink{bullet_8c_source_l00005}{5}} of file \mbox{\hyperlink{bullet_8c_source}{bullet.\+c}}.
+Definition at line \mbox{\hyperlink{bullet_8c_source_l00011}{11}} of file \mbox{\hyperlink{bullet_8c_source}{bullet.\+c}}.
 
 
 
@@ -70,7 +84,7 @@ Checks if the bullet is out of screen bounds and deactivates it if so.
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{bullet_8c_source_l00082}{82}} of file \mbox{\hyperlink{bullet_8c_source}{bullet.\+c}}.
+Definition at line \mbox{\hyperlink{bullet_8c_source_l00088}{88}} of file \mbox{\hyperlink{bullet_8c_source}{bullet.\+c}}.
 
 \Hypertarget{bullet_8c_a408e3eea384f0fba72e8cf85030174e9}\label{bullet_8c_a408e3eea384f0fba72e8cf85030174e9} 
 \index{bullet.c@{bullet.c}!bullet\_draw@{bullet\_draw}}
@@ -92,7 +106,7 @@ int 0 if successful, 1 on error (consistent with player\+\_\+draw).
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{bullet_8c_source_l00075}{75}} of file \mbox{\hyperlink{bullet_8c_source}{bullet.\+c}}.
+Definition at line \mbox{\hyperlink{bullet_8c_source_l00081}{81}} of file \mbox{\hyperlink{bullet_8c_source}{bullet.\+c}}.
 
 \Hypertarget{bullet_8c_ad5bddbcdbe10480b5fcbae98f663c80b}\label{bullet_8c_ad5bddbcdbe10480b5fcbae98f663c80b} 
 \index{bullet.c@{bullet.c}!bullet\_init@{bullet\_init}}
@@ -120,7 +134,7 @@ bullet\+\_\+t\texorpdfstring{$\ast$}{*} Pointer to the created bullet, or NULL o
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{bullet_8c_source_l00009}{9}} of file \mbox{\hyperlink{bullet_8c_source}{bullet.\+c}}.
+Definition at line \mbox{\hyperlink{bullet_8c_source_l00015}{15}} of file \mbox{\hyperlink{bullet_8c_source}{bullet.\+c}}.
 
 \Hypertarget{bullet_8c_a5c85a15a4e32c05de1fdfbac752f4ade}\label{bullet_8c_a5c85a15a4e32c05de1fdfbac752f4ade} 
 \index{bullet.c@{bullet.c}!bullet\_move@{bullet\_move}}
@@ -139,7 +153,7 @@ Moves the bullet based on its velocity.
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{bullet_8c_source_l00067}{67}} of file \mbox{\hyperlink{bullet_8c_source}{bullet.\+c}}.
+Definition at line \mbox{\hyperlink{bullet_8c_source_l00073}{73}} of file \mbox{\hyperlink{bullet_8c_source}{bullet.\+c}}.
 
 \Hypertarget{bullet_8c_a61413d363b2248118735e4dfcd72a388}\label{bullet_8c_a61413d363b2248118735e4dfcd72a388} 
 \index{bullet.c@{bullet.c}!destroy\_bullet@{destroy\_bullet}}
@@ -158,5 +172,5 @@ Destroys a bullet and frees its resources.
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{bullet_8c_source_l00057}{57}} of file \mbox{\hyperlink{bullet_8c_source}{bullet.\+c}}.
+Definition at line \mbox{\hyperlink{bullet_8c_source_l00063}{63}} of file \mbox{\hyperlink{bullet_8c_source}{bullet.\+c}}.
 

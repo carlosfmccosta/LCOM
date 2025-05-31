@@ -1,11 +1,24 @@
+/**
+ * @file queue.c
+ * @brief Implementation of circular queue management.
+ *
+ * This file contains the implementation of the functions declared in queue.h.
+ */
 #include "queue.h"
 
+/**
+ * @struct queue
+ * @brief Structure representing a circular queue.
+ *
+ * Contains a buffer for storing elements, indices for insertion and removal,
+ * the current size, element size, and the number of elements in the queue.
+ */
 struct queue {
-    void *buf;  /**< Pointer to array storing queue elements. */
-    int in, out; /**< Indices pointed by buf for inserting and removing elements. */
-    int size; /**< Size of the queue. */
-    int count; /**< Number of elements currently in the queue. */
-    int elem_size; /**< Size of each element */
+    void *buf;      /**< Pointer to array storing queue elements. */
+    int in, out;    /**< Indices for inserting and removing elements. */
+    int size;       /**< Size of the queue. */
+    int count;      /**< Number of elements currently in the queue. */
+    int elem_size;  /**< Size of each element. */
 };
 
 //_________________________________________

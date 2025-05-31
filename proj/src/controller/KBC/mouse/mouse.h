@@ -1,3 +1,13 @@
+/**
+ * @file mouse.h
+ * @brief Interface for handling i8042 mouse controller operations.
+ *
+ * This header provides functions for subscribing to mouse interrupts,
+ * handling mouse input, reading and writing bytes to the mouse controller,
+ * and interpreting mouse packets. It defines the mouse packet structure and
+ * utility functions for mouse event processing.
+ *
+ */
 #ifndef __MOUSE_H
 #define __MOUSE_H
 

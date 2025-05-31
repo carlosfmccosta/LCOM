@@ -1,3 +1,10 @@
+/**
+ * @file draw_timer.h
+ * @brief Interface for drawing and managing timer sprites.
+ *
+ * This header provides the structure and functions for creating, drawing, and destroying
+ * timer sprites, including digits and colon, for displaying a timer on the screen.
+ */
 #ifndef __DRAW_TIMER_H
 #define __DRAW_TIMER_H
 

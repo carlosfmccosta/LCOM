@@ -1,3 +1,10 @@
+/**
+ * @file keyboard.c
+ * @brief Implementation of i8042 keyboard controller operations.
+ *
+ * This file contains the implementation of the functions declared in keyboard.h.
+ */
+
 #include <lcom/lcf.h>
 #include "keyboard.h"
 

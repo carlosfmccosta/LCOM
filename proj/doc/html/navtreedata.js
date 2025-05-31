@@ -25,6 +25,7 @@
 var NAVTREE =
 [
   [ "LCOM - 2LEIC13_3", "index.html", [
+    [ "LCOM Project for group GRUPO_2LEIC13_3", "index.html", "index" ],
     [ "Topics", "topics.html", "topics" ],
     [ "Data Structures", "annotated.html", [
       [ "Data Structures", "annotated.html", "annotated_dup" ],
@@ -53,8 +54,8 @@ var NAVTREEINDEX =
 [
 "ammo_8h.html",
 "group__i8042.html#ga1b8078cdce6052eff34038cd37196d3a",
-"player_8c.html#a388615fc6c1ad79bc9031e276061ea02",
-"utils_8c.html#a6a880076cd2ec468834438b6e0c58836"
+"numbers_8h_source.html",
+"utils_8c_source.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

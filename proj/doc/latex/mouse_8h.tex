@@ -1,5 +1,10 @@
 \doxysection{src/controller/\+KBC/mouse/mouse.h File Reference}
 \hypertarget{mouse_8h}{}\label{mouse_8h}\index{src/controller/KBC/mouse/mouse.h@{src/controller/KBC/mouse/mouse.h}}
+
+
+Interface for handling i8042 mouse controller operations.  
+
+
 {\ttfamily \#include $<$stdbool.\+h$>$}\newline
 {\ttfamily \#include $<$stdint.\+h$>$}\newline
 {\ttfamily \#include "{}../i8042.\+h"{}}\newline
@@ -22,3 +27,12 @@ void() \mbox{\hyperlink{group__mouse_ga5ea080c52697bebdc03ef268f6122d59}{handle\
 \begin{DoxyCompactList}\small\item\em Updates the current mouse event based on button state or movement. \end{DoxyCompactList}\item 
 struct packet \mbox{\hyperlink{group__mouse_gae730a36c89b3eb399a67aa22797a1c26}{get\+\_\+mouse\+\_\+packet}} ()
 \begin{DoxyCompactList}\small\item\em Gets the latest mouse packet. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface for handling i8042 mouse controller operations. 
+
+This header provides functions for subscribing to mouse interrupts, handling mouse input, reading and writing bytes to the mouse controller, and interpreting mouse packets. It defines the mouse packet structure and utility functions for mouse event processing. 
+
+Definition in file \mbox{\hyperlink{mouse_8h_source}{mouse.\+h}}.
+

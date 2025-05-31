@@ -2,36 +2,37 @@
 \hypertarget{keyboard_8h_source}{}\label{keyboard_8h_source}\index{src/controller/KBC/keyboard/keyboard.h@{src/controller/KBC/keyboard/keyboard.h}}
 \mbox{\hyperlink{keyboard_8h}{Go to the documentation of this file.}}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ \_\_KEYBOARD\_H}}
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ \_\_KEYBOARD\_H}}
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00003}00003\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}../i8042.h"{}}}
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00007}00007\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00017}\mbox{\hyperlink{structkey}{00017}}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structkey}{key}}\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00018}\mbox{\hyperlink{structkey_a46e4c05d20a047ec169f60d3167e912e}{00018}}\ \ \ uint8\_t\ \mbox{\hyperlink{structkey_a46e4c05d20a047ec169f60d3167e912e}{bytes}}[2];\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00019}\mbox{\hyperlink{structkey_a439227feff9d7f55384e8780cfc2eb82}{00019}}\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structkey_a439227feff9d7f55384e8780cfc2eb82}{size}};\ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00020}00020\ \};}
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00021}00021\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00028}00028\ int\ (\mbox{\hyperlink{group__keyboard_ga4ac9231a99a664d6a9f0b69767e0d707}{kbd\_subscribe\_int}})(uint8\_t\ *bit\_no);}
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00029}00029\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00035}00035\ int\ (\mbox{\hyperlink{group__keyboard_gaee0a7b54ee426fade9c780418d110fe0}{kbd\_unsubscribe\_int}})();}
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00036}00036\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00042}00042\ void\ (\mbox{\hyperlink{group__keyboard_gacbc36f3d8171f432186683e604b2eb7f}{kbd\_int\_handler}})();}
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00043}00043\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00050}00050\ int\ (\mbox{\hyperlink{group__keyboard_gab3d604c3c11e2772dc2859a8a1a78647}{kbd\_read\_scancode}})(uint8\_t\ *\mbox{\hyperlink{keyboard_8c_af4aead9dfdc0d2f7e93662387a21e0bc}{scan\_code}});}
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00051}00051\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00058}00058\ int\ (\mbox{\hyperlink{group__keyboard_ga47abf43ce72638cec0a1f61119974deb}{kbd\_code\_size}})(uint8\_t\ code);}
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00059}00059\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00066}00066\ bool\ (\mbox{\hyperlink{group__keyboard_ga36f90b02e6f4dde688b75135ad932261}{kbd\_code\_make}})(uint8\_t\ code);}
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00067}00067\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00074}00074\ uint8\_t\ (\mbox{\hyperlink{group__keyboard_ga58071f6f6674840c3ca87781039bd84a}{read\_byte}})(uint8\_t\ *data);}
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00075}00075\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00083}00083\ int\ (\mbox{\hyperlink{group__keyboard_gafb6734fd45035659be20051490ff756e}{write\_byte}})(uint8\_t\ cmd,\ uint8\_t\ dest);}
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00084}00084\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00090}00090\ uint8\_t\ (\mbox{\hyperlink{group__keyboard_ga2c3d470627b84c4643069bcbbeed9c39}{get\_scan\_code}})();}
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00091}00091\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00094}00094\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_KEYBOARD\_H\ }}
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00012}00012\ \textcolor{preprocessor}{\#ifndef\ \_\_KEYBOARD\_H}}
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00013}00013\ \textcolor{preprocessor}{\#define\ \_\_KEYBOARD\_H}}
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00015}00015\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00016}00016\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00017}00017\ \textcolor{preprocessor}{\#include\ "{}../i8042.h"{}}}
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00029}\mbox{\hyperlink{structkey}{00029}}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structkey}{key}}\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00030}\mbox{\hyperlink{group__keyboard_ga46e4c05d20a047ec169f60d3167e912e}{00030}}\ \ \ uint8\_t\ \mbox{\hyperlink{group__keyboard_ga46e4c05d20a047ec169f60d3167e912e}{bytes}}[2];\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00031}\mbox{\hyperlink{group__keyboard_ga439227feff9d7f55384e8780cfc2eb82}{00031}}\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__keyboard_ga439227feff9d7f55384e8780cfc2eb82}{size}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00032}00032\ \};}
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00040}00040\ int\ (\mbox{\hyperlink{group__keyboard_ga4ac9231a99a664d6a9f0b69767e0d707}{kbd\_subscribe\_int}})(uint8\_t\ *bit\_no);}
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00047}00047\ int\ (\mbox{\hyperlink{group__keyboard_gaee0a7b54ee426fade9c780418d110fe0}{kbd\_unsubscribe\_int}})();}
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00054}00054\ void\ (\mbox{\hyperlink{group__keyboard_gacbc36f3d8171f432186683e604b2eb7f}{kbd\_int\_handler}})();}
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00062}00062\ int\ (\mbox{\hyperlink{group__keyboard_gab3d604c3c11e2772dc2859a8a1a78647}{kbd\_read\_scancode}})(uint8\_t\ *\mbox{\hyperlink{keyboard_8c_af4aead9dfdc0d2f7e93662387a21e0bc}{scan\_code}});}
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00070}00070\ int\ (\mbox{\hyperlink{group__keyboard_ga47abf43ce72638cec0a1f61119974deb}{kbd\_code\_size}})(uint8\_t\ code);}
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00071}00071\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00078}00078\ bool\ (\mbox{\hyperlink{group__keyboard_ga36f90b02e6f4dde688b75135ad932261}{kbd\_code\_make}})(uint8\_t\ code);}
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00079}00079\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00086}00086\ uint8\_t\ (\mbox{\hyperlink{group__keyboard_ga58071f6f6674840c3ca87781039bd84a}{read\_byte}})(uint8\_t\ *data);}
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00087}00087\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00095}00095\ int\ (\mbox{\hyperlink{group__keyboard_gafb6734fd45035659be20051490ff756e}{write\_byte}})(uint8\_t\ cmd,\ uint8\_t\ dest);}
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00096}00096\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00102}00102\ uint8\_t\ (\mbox{\hyperlink{group__keyboard_ga2c3d470627b84c4643069bcbbeed9c39}{get\_scan\_code}})();}
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00103}00103\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8h_source_l00106}00106\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_KEYBOARD\_H\ }}
 
 \end{DoxyCode}

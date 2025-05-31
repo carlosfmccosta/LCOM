@@ -96,6 +96,9 @@ $(document).ready(function(){initNavTree('queue_8h.html',''); initResizable(); }
   <div class="headertitle"><div class="title">queue.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Interface for circular queue management.  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;stdlib.h&gt;</code><br />
 <code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
@@ -129,7 +132,12 @@ Functions</h2></td></tr>
 <tr class="memdesc:a4070ad247f94c80ff209c08b28346bf9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dequeues the first element from the queue.  <br /></td></tr>
 <tr class="separator:a4070ad247f94c80ff209c08b28346bf9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Typedef Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Interface for circular queue management. </p>
+<p>This header provides the structure and functions for creating, using, and destroying a circular queue, including enqueue, dequeue, and utility operations. </p>
+
+<p class="definition">Definition in file <a class="el" href="queue_8h_source.html">queue.h</a>.</p>
+</div><h2 class="groupheader">Typedef Documentation</h2>
 <a id="aa8acf648f3b0c69d7e132fcc61dc58c7" name="aa8acf648f3b0c69d7e132fcc61dc58c7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa8acf648f3b0c69d7e132fcc61dc58c7">&#9670;&#160;</a></span>queue_t</h2>
 
@@ -142,7 +150,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="queue_8h_source.html#l00013">13</a> of file <a class="el" href="queue_8h_source.html">queue.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="queue_8h_source.html#l00020">20</a> of file <a class="el" href="queue_8h_source.html">queue.h</a>.</p>
 
 </div>
 </div>
@@ -171,7 +179,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="queue_8c_source.html#l00082">82</a> of file <a class="el" href="queue_8c_source.html">queue.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="queue_8c_source.html#l00095">95</a> of file <a class="el" href="queue_8c_source.html">queue.c</a>.</p>
 
 </div>
 </div>
@@ -211,7 +219,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, -1 if queue is empty. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="queue_8c_source.html#l00116">116</a> of file <a class="el" href="queue_8c_source.html">queue.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="queue_8c_source.html#l00129">129</a> of file <a class="el" href="queue_8c_source.html">queue.c</a>.</p>
 
 </div>
 </div>
@@ -240,7 +248,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>1 if queue is empty, 0 if not. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="queue_8c_source.html#l00093">93</a> of file <a class="el" href="queue_8c_source.html">queue.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="queue_8c_source.html#l00106">106</a> of file <a class="el" href="queue_8c_source.html">queue.c</a>.</p>
 
 </div>
 </div>
@@ -269,7 +277,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>1 if queue is not empty, 0 if it is. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="queue_8c_source.html#l00097">97</a> of file <a class="el" href="queue_8c_source.html">queue.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="queue_8c_source.html#l00110">110</a> of file <a class="el" href="queue_8c_source.html">queue.c</a>.</p>
 
 </div>
 </div>
@@ -309,7 +317,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to newly allocated queue, or NULL on failure. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="queue_8c_source.html#l00058">58</a> of file <a class="el" href="queue_8c_source.html">queue.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="queue_8c_source.html#l00071">71</a> of file <a class="el" href="queue_8c_source.html">queue.c</a>.</p>
 
 </div>
 </div>
@@ -349,7 +357,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, -1 if queue is full or allocation fails. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="queue_8c_source.html#l00101">101</a> of file <a class="el" href="queue_8c_source.html">queue.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="queue_8c_source.html#l00114">114</a> of file <a class="el" href="queue_8c_source.html">queue.c</a>.</p>
 
 </div>
 </div>

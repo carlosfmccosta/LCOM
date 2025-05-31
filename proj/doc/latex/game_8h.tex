@@ -1,5 +1,10 @@
 \doxysection{src/controller/game.h File Reference}
 \hypertarget{game_8h}{}\label{game_8h}\index{src/controller/game.h@{src/controller/game.h}}
+
+
+Interface for managing the main game state and entities.  
+
+
 {\ttfamily \#include "{}assets/ammo.\+h"{}}\newline
 {\ttfamily \#include "{}assets/cursor.\+h"{}}\newline
 {\ttfamily \#include "{}view/draw\+\_\+timer.\+h"{}}\newline
@@ -44,6 +49,15 @@ unsigned int \mbox{\hyperlink{game_8h_a4bf76b60731588a24e5e918fb250f9e2}{get\+\_
 \begin{DoxyCompactList}\small\item\em Gets the array of enemies in the game. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
+\doxysubsection{Detailed Description}
+Interface for managing the main game state and entities. 
+
+This header provides functions for creating, updating, drawing, and destroying the game, as well as accessing game entities such as the player, walls, bullets, and enemies. 
+
+Definition in file \mbox{\hyperlink{game_8h_source}{game.\+h}}.
+
+
+
 \doxysubsection{Typedef Documentation}
 \Hypertarget{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}\label{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4} 
 \index{game.h@{game.h}!game\_t@{game\_t}}
@@ -53,7 +67,7 @@ unsigned int \mbox{\hyperlink{game_8h_a4bf76b60731588a24e5e918fb250f9e2}{get\+\_
 
 
 
-Definition at line \mbox{\hyperlink{game_8h_source_l00019}{19}} of file \mbox{\hyperlink{game_8h_source}{game.\+h}}.
+Definition at line \mbox{\hyperlink{game_8h_source_l00026}{26}} of file \mbox{\hyperlink{game_8h_source}{game.\+h}}.
 
 
 
@@ -80,7 +94,7 @@ true if the sprites collide, false otherwise.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{game_8c_source_l00392}{392}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+Definition at line \mbox{\hyperlink{game_8c_source_l00405}{405}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
 
 \Hypertarget{game_8h_a0f9768d1dffc8d36a7c7fae47e0dfdd9}\label{game_8h_a0f9768d1dffc8d36a7c7fae47e0dfdd9} 
 \index{game.h@{game.h}!create\_game@{create\_game}}
@@ -104,7 +118,7 @@ Pointer to the initialized game structure.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{game_8c_source_l00022}{22}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+Definition at line \mbox{\hyperlink{game_8c_source_l00035}{35}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
 
 \Hypertarget{game_8h_abff3587b5193ba537e86704fee5ef2d2}\label{game_8h_abff3587b5193ba537e86704fee5ef2d2} 
 \index{game.h@{game.h}!destroy\_game@{destroy\_game}}
@@ -123,7 +137,7 @@ Frees all memory associated with the game.
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{game_8c_source_l00362}{362}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+Definition at line \mbox{\hyperlink{game_8c_source_l00375}{375}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
 
 \Hypertarget{game_8h_af2e28a5665039e981620f3617e613435}\label{game_8h_af2e28a5665039e981620f3617e613435} 
 \index{game.h@{game.h}!draw\_game@{draw\_game}}
@@ -145,7 +159,7 @@ Draws all the elements of the game on the screen.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{game_8c_source_l00274}{274}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+Definition at line \mbox{\hyperlink{game_8c_source_l00287}{287}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
 
 \Hypertarget{game_8h_a6994a345ceec320b3c056bd9899ae184}\label{game_8h_a6994a345ceec320b3c056bd9899ae184} 
 \index{game.h@{game.h}!game\_idle@{game\_idle}}
@@ -164,7 +178,7 @@ Updates the game when it is idle (no input or timer).
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{game_8c_source_l00358}{358}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+Definition at line \mbox{\hyperlink{game_8c_source_l00371}{371}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
 
 \Hypertarget{game_8h_a273ce2fbc3e31f903e3c71530b7fa0b5}\label{game_8h_a273ce2fbc3e31f903e3c71530b7fa0b5} 
 \index{game.h@{game.h}!get\_game\_bullets@{get\_game\_bullets}}
@@ -186,7 +200,7 @@ Array of pointers to bullets.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{game_8c_source_l00388}{388}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+Definition at line \mbox{\hyperlink{game_8c_source_l00401}{401}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
 
 \Hypertarget{game_8h_a082ae75ee887b9c75e3014448eb10f11}\label{game_8h_a082ae75ee887b9c75e3014448eb10f11} 
 \index{game.h@{game.h}!get\_game\_enemies@{get\_game\_enemies}}
@@ -208,7 +222,7 @@ Array of pointers to enemies.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{game_8c_source_l00343}{343}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+Definition at line \mbox{\hyperlink{game_8c_source_l00356}{356}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
 
 \Hypertarget{game_8h_ac88747cbe4655a5fec4631ead4ff66e8}\label{game_8h_ac88747cbe4655a5fec4631ead4ff66e8} 
 \index{game.h@{game.h}!get\_game\_player@{get\_game\_player}}
@@ -230,7 +244,7 @@ Pointer to the player object.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{game_8c_source_l00380}{380}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+Definition at line \mbox{\hyperlink{game_8c_source_l00393}{393}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
 
 \Hypertarget{game_8h_a4bf76b60731588a24e5e918fb250f9e2}\label{game_8h_a4bf76b60731588a24e5e918fb250f9e2} 
 \index{game.h@{game.h}!get\_game\_score@{get\_game\_score}}
@@ -252,7 +266,7 @@ The current score.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{game_8c_source_l00335}{335}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+Definition at line \mbox{\hyperlink{game_8c_source_l00348}{348}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
 
 \Hypertarget{game_8h_a8250cbb6cc37dce6e5039d99732102d0}\label{game_8h_a8250cbb6cc37dce6e5039d99732102d0} 
 \index{game.h@{game.h}!get\_game\_wall\_arr@{get\_game\_wall\_arr}}
@@ -274,7 +288,7 @@ The wall array used in the game.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{game_8c_source_l00384}{384}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+Definition at line \mbox{\hyperlink{game_8c_source_l00397}{397}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
 
 \Hypertarget{game_8h_ac9d51fea0d4478d26002f79b9a273f96}\label{game_8h_ac9d51fea0d4478d26002f79b9a273f96} 
 \index{game.h@{game.h}!timer\_update\_game@{timer\_update\_game}}
@@ -302,7 +316,7 @@ Updates the game state each timer tick.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{game_8c_source_l00134}{134}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+Definition at line \mbox{\hyperlink{game_8c_source_l00147}{147}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
 
 \Hypertarget{game_8h_a22598cc602304f6bd3003ee6b47b2aa9}\label{game_8h_a22598cc602304f6bd3003ee6b47b2aa9} 
 \index{game.h@{game.h}!timer\_update\_post\_event\_game@{timer\_update\_post\_event\_game}}
@@ -321,5 +335,5 @@ Updates post-\/event state in the game.
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{game_8c_source_l00347}{347}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
+Definition at line \mbox{\hyperlink{game_8c_source_l00360}{360}} of file \mbox{\hyperlink{game_8c_source}{game.\+c}}.
 

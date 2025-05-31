@@ -1,8 +1,22 @@
+/**
+ * @file leaderboard_page.c
+ * @brief Implementation of leaderboard page management.
+ *
+ * This file contains the implementation of the functions declared in leaderboard_page.h.
+ */
 #include "leaderboard_page.h"
 
 extern leaderboard_t entries[MAX_TOP+1];
 extern int num_players;
 
+/**
+ * @struct lb_page
+ * @brief Structure representing the leaderboard page.
+ *
+ * Holds the sprites and data needed to render the leaderboard page, including
+ * the menu option sprite, text for titles and names, digit sprites for scores,
+ * the position of the title, and a callback function for the menu option.
+ */
 struct lb_page {
   sprite_t *option;        /**< Sprite for the menu option */
   text_t *text;            /**< Text for rendering leaderboard titles and names */

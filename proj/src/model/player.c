@@ -1,15 +1,28 @@
+/**
+ * @file player.c
+ * @brief Implementation of player entity management.
+ *
+ * This file contains the implementation of the functions declared in player.h.
+ */
 #include "player.h"
 
 unsigned int delay = 0;
 
+/**
+ * @struct player
+ * @brief Structure representing the player entity.
+ *
+ * Contains the player's current action, animation sprites (walk, idle, shoot),
+ * reloading state, current ammo, and health.
+ */
 struct player {
-  action act;
-  sprite_t *walk;
-  sprite_t *idle;
-  sprite_t *shoot;
-  bool is_reloading;
-  unsigned int current_ammo_in_magazine;
-  unsigned int health;
+  action act;                           /**< Current action/state of the player */
+  sprite_t *walk;                       /**< Sprite for walking animation */
+  sprite_t *idle;                       /**< Sprite for idle animation */
+  sprite_t *shoot;                      /**< Sprite for shooting animation */
+  bool is_reloading;                    /**< Whether the player is currently reloading */
+  unsigned int current_ammo_in_magazine;/**< Current ammo in the magazine */
+  unsigned int health;                  /**< Player's health */
 };
 
 player_t *player_init(int16_t start_x, int16_t start_y) {

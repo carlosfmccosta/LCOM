@@ -7,7 +7,7 @@
  */
 
 
- #ifndef __ENEMY_WALK_H
+#ifndef __ENEMY_WALK_H
 #define __ENEMY_WALK_H
 
 

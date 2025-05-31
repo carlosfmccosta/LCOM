@@ -1,3 +1,10 @@
+/**
+ * @file event.h
+ * @brief Interface for handling input events from keyboard and mouse across different game states.
+ *
+ * This header defines the event structure and provides functions for creating and handling
+ * keyboard and mouse events in various game states.
+ */
 #ifndef __EVENT_H
 #define __EVENT_H
 

@@ -1,5 +1,10 @@
 \doxysection{src/controller/\+KBC/keyboard/keyboard.h File Reference}
 \hypertarget{keyboard_8h}{}\label{keyboard_8h}\index{src/controller/KBC/keyboard/keyboard.h@{src/controller/KBC/keyboard/keyboard.h}}
+
+
+Interface for handling i8042 keyboard controller operations.  
+
+
 {\ttfamily \#include $<$stdbool.\+h$>$}\newline
 {\ttfamily \#include $<$stdint.\+h$>$}\newline
 {\ttfamily \#include "{}../i8042.\+h"{}}\newline
@@ -29,3 +34,12 @@ int() \mbox{\hyperlink{group__keyboard_gafb6734fd45035659be20051490ff756e}{write
 \begin{DoxyCompactList}\small\item\em Writes a byte to the specified destination (e.\+g., command or argument register). \end{DoxyCompactList}\item 
 uint8\+\_\+t() \mbox{\hyperlink{group__keyboard_ga2c3d470627b84c4643069bcbbeed9c39}{get\+\_\+scan\+\_\+code}} ()
 \begin{DoxyCompactList}\small\item\em Retrieves the last scancode read by the interrupt handler. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface for handling i8042 keyboard controller operations. 
+
+This header provides functions for subscribing to keyboard interrupts, handling keyboard input, reading and writing bytes to the keyboard controller, and interpreting scancodes. It defines the key structure and utility functions for scancode processing. 
+
+Definition in file \mbox{\hyperlink{keyboard_8h_source}{keyboard.\+h}}.
+

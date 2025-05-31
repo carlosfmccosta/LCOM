@@ -1,5 +1,10 @@
 \doxysection{src/view/leaderboard.h File Reference}
 \hypertarget{leaderboard_8h}{}\label{leaderboard_8h}\index{src/view/leaderboard.h@{src/view/leaderboard.h}}
+
+
+Interface for leaderboard management.  
+
+
 {\ttfamily \#include "{}model/sprite.\+h"{}}\newline
 {\ttfamily \#include "{}assets/letters.\+h"{}}\newline
 {\ttfamily \#include "{}write\+\_\+name.\+h"{}}\newline
@@ -33,6 +38,15 @@ void \mbox{\hyperlink{leaderboard_8h_a6ae162dcee0c0e595eba9fee778c6f58}{main\+\_
 \begin{DoxyCompactList}\small\item\em Global array containing leaderboard entries. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
+\doxysubsection{Detailed Description}
+Interface for leaderboard management. 
+
+This header provides the structure and functions for reading, updating, saving, and freeing leaderboard entries, as well as handling player scores and names. 
+
+Definition in file \mbox{\hyperlink{leaderboard_8h_source}{leaderboard.\+h}}.
+
+
+
 \doxysubsection{Macro Definition Documentation}
 \Hypertarget{leaderboard_8h_a3099ab87e3ae3bc1b1c1c2ff38072c31}\label{leaderboard_8h_a3099ab87e3ae3bc1b1c1c2ff38072c31} 
 \index{leaderboard.h@{leaderboard.h}!MAX\_TOP@{MAX\_TOP}}
@@ -42,7 +56,7 @@ void \mbox{\hyperlink{leaderboard_8h_a6ae162dcee0c0e595eba9fee778c6f58}{main\+\_
 
 
 
-Definition at line \mbox{\hyperlink{leaderboard_8h_source_l00010}{10}} of file \mbox{\hyperlink{leaderboard_8h_source}{leaderboard.\+h}}.
+Definition at line \mbox{\hyperlink{leaderboard_8h_source_l00017}{17}} of file \mbox{\hyperlink{leaderboard_8h_source}{leaderboard.\+h}}.
 
 
 
@@ -59,7 +73,7 @@ Frees memory allocated for player names in the leaderboard.
 
 
 
-Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00067}{67}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
+Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00073}{73}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
 
 \Hypertarget{leaderboard_8h_ac473ba3a141ca00c639f69711db7ad58}\label{leaderboard_8h_ac473ba3a141ca00c639f69711db7ad58} 
 \index{leaderboard.h@{leaderboard.h}!get\_info\_lb@{get\_info\_lb}}
@@ -83,7 +97,7 @@ Returns 0 on success, 1 if file opening fails
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00006}{6}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
+Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00012}{12}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
 
 \Hypertarget{leaderboard_8h_a6ae162dcee0c0e595eba9fee778c6f58}\label{leaderboard_8h_a6ae162dcee0c0e595eba9fee778c6f58} 
 \index{leaderboard.h@{leaderboard.h}!main\_leaderboard@{main\_leaderboard}}
@@ -104,7 +118,7 @@ Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00006}{6}} of file \m
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00073}{73}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
+Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00079}{79}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
 
 \Hypertarget{leaderboard_8h_a4295297cff44ce9ded3a0af85a28b0a3}\label{leaderboard_8h_a4295297cff44ce9ded3a0af85a28b0a3} 
 \index{leaderboard.h@{leaderboard.h}!save\_lb@{save\_lb}}
@@ -123,7 +137,7 @@ Saves the current leaderboard entries to the leaderboard\textquotesingle{}s file
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00053}{53}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
+Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00059}{59}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
 
 \Hypertarget{leaderboard_8h_aa6a6fd463b9d4f172a3891918571230b}\label{leaderboard_8h_aa6a6fd463b9d4f172a3891918571230b} 
 \index{leaderboard.h@{leaderboard.h}!update\_lb@{update\_lb}}
@@ -144,7 +158,7 @@ Updates the leaderboard with a new score and player name, sorts and trims the li
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00037}{37}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
+Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00043}{43}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
 
 
 
@@ -161,5 +175,5 @@ Global array containing leaderboard entries.
 
 
 
-Definition at line \mbox{\hyperlink{leaderboard_8h_source_l00023}{23}} of file \mbox{\hyperlink{leaderboard_8h_source}{leaderboard.\+h}}.
+Definition at line \mbox{\hyperlink{leaderboard_8h_source_l00030}{30}} of file \mbox{\hyperlink{leaderboard_8h_source}{leaderboard.\+h}}.
 

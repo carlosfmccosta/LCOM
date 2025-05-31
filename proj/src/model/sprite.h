@@ -8,6 +8,9 @@
 /**
  * @file sprite.h
  * @brief Functions and data structures for creating and managing sprites.
+ * 
+ * This header defines the sprite_t structure and provides functions for creating,
+ * destroying, drawing, and animating sprites.
  */
 
  /**

@@ -1,11 +1,16 @@
 \doxysection{src/view/leaderboard\+\_\+page.c File Reference}
 \hypertarget{leaderboard__page_8c}{}\label{leaderboard__page_8c}\index{src/view/leaderboard\_page.c@{src/view/leaderboard\_page.c}}
+
+
+Implementation of leaderboard page management.  
+
+
 {\ttfamily \#include "{}leaderboard\+\_\+page.\+h"{}}\newline
 \doxysubsubsection*{Data Structures}
 \begin{DoxyCompactItemize}
 \item 
 struct \mbox{\hyperlink{structlb__page}{lb\+\_\+page}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Structure representing the leaderboard page. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
@@ -26,6 +31,15 @@ int \mbox{\hyperlink{leaderboard__page_8c_af732655d138393c1fb49a0da38413560}{num
 \item 
 void(\texorpdfstring{$\ast$}{*})(void) \mbox{\hyperlink{leaderboard__page_8c_a0fd82646d452e682714ec2220ce3d38a}{get\+\_\+lb\+\_\+func}} (\mbox{\hyperlink{leaderboard__page_8h_a68ef581435b073c26c4c9803bbd44b6f}{lb\+\_\+page\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structlb__page}{lb\+\_\+page}})
 \end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementation of leaderboard page management. 
+
+This file contains the implementation of the functions declared in \doxylink{leaderboard__page_8h}{leaderboard\+\_\+page.\+h}. 
+
+Definition in file \mbox{\hyperlink{leaderboard__page_8c_source}{leaderboard\+\_\+page.\+c}}.
+
 
 
 \doxysubsection{Function Documentation}
@@ -53,7 +67,7 @@ Pointer to the created leaderboard page, or NULL on failure.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{leaderboard__page_8c_source_l00014}{14}} of file \mbox{\hyperlink{leaderboard__page_8c_source}{leaderboard\+\_\+page.\+c}}.
+Definition at line \mbox{\hyperlink{leaderboard__page_8c_source_l00028}{28}} of file \mbox{\hyperlink{leaderboard__page_8c_source}{leaderboard\+\_\+page.\+c}}.
 
 \Hypertarget{leaderboard__page_8c_aebf905e7f0ffcd3d6d94d1fdf5ffb559}\label{leaderboard__page_8c_aebf905e7f0ffcd3d6d94d1fdf5ffb559} 
 \index{leaderboard\_page.c@{leaderboard\_page.c}!destroy\_lb\_page@{destroy\_lb\_page}}
@@ -72,7 +86,7 @@ Destroys a leaderboard page and frees its resources.
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{leaderboard__page_8c_source_l00078}{78}} of file \mbox{\hyperlink{leaderboard__page_8c_source}{leaderboard\+\_\+page.\+c}}.
+Definition at line \mbox{\hyperlink{leaderboard__page_8c_source_l00092}{92}} of file \mbox{\hyperlink{leaderboard__page_8c_source}{leaderboard\+\_\+page.\+c}}.
 
 \Hypertarget{leaderboard__page_8c_a26a223b0606e00452a5ec13b67fbf753}\label{leaderboard__page_8c_a26a223b0606e00452a5ec13b67fbf753} 
 \index{leaderboard\_page.c@{leaderboard\_page.c}!draw\_leaderboard@{draw\_leaderboard}}
@@ -94,7 +108,7 @@ Draws the leaderboard page on the screen.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{leaderboard__page_8c_source_l00098}{98}} of file \mbox{\hyperlink{leaderboard__page_8c_source}{leaderboard\+\_\+page.\+c}}.
+Definition at line \mbox{\hyperlink{leaderboard__page_8c_source_l00112}{112}} of file \mbox{\hyperlink{leaderboard__page_8c_source}{leaderboard\+\_\+page.\+c}}.
 
 \Hypertarget{leaderboard__page_8c_af55651039dfc15c019a24c68effcfa25}\label{leaderboard__page_8c_af55651039dfc15c019a24c68effcfa25} 
 \index{leaderboard\_page.c@{leaderboard\_page.c}!get\_lb\_option@{get\_lb\_option}}
@@ -116,7 +130,7 @@ Pointer to the option sprite.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{leaderboard__page_8c_source_l00189}{189}} of file \mbox{\hyperlink{leaderboard__page_8c_source}{leaderboard\+\_\+page.\+c}}.
+Definition at line \mbox{\hyperlink{leaderboard__page_8c_source_l00203}{203}} of file \mbox{\hyperlink{leaderboard__page_8c_source}{leaderboard\+\_\+page.\+c}}.
 
 
 
@@ -133,7 +147,7 @@ Global array containing leaderboard entries.
 
 
 
-Definition at line \mbox{\hyperlink{leaderboard_8h_source_l00023}{23}} of file \mbox{\hyperlink{leaderboard_8h_source}{leaderboard.\+h}}.
+Definition at line \mbox{\hyperlink{leaderboard_8h_source_l00030}{30}} of file \mbox{\hyperlink{leaderboard_8h_source}{leaderboard.\+h}}.
 
 \Hypertarget{leaderboard__page_8c_a0fd82646d452e682714ec2220ce3d38a}\label{leaderboard__page_8c_a0fd82646d452e682714ec2220ce3d38a} 
 \index{leaderboard\_page.c@{leaderboard\_page.c}!get\_lb\_func@{get\_lb\_func}}
@@ -143,7 +157,7 @@ Definition at line \mbox{\hyperlink{leaderboard_8h_source_l00023}{23}} of file \
 
 
 
-Definition at line \mbox{\hyperlink{leaderboard__page_8c_source_l00185}{185}} of file \mbox{\hyperlink{leaderboard__page_8c_source}{leaderboard\+\_\+page.\+c}}.
+Definition at line \mbox{\hyperlink{leaderboard__page_8c_source_l00199}{199}} of file \mbox{\hyperlink{leaderboard__page_8c_source}{leaderboard\+\_\+page.\+c}}.
 
 \Hypertarget{leaderboard__page_8c_af732655d138393c1fb49a0da38413560}\label{leaderboard__page_8c_af732655d138393c1fb49a0da38413560} 
 \index{leaderboard\_page.c@{leaderboard\_page.c}!num\_players@{num\_players}}
@@ -153,5 +167,5 @@ Definition at line \mbox{\hyperlink{leaderboard__page_8c_source_l00185}{185}} of
 
 
 
-Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00004}{4}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
+Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00010}{10}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
 

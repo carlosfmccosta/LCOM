@@ -1,3 +1,10 @@
+/**
+ * @file timer.c
+ * @brief Implementation of i8254 timer controller operations.
+ *
+ * This file contains the implementation of the functions declared in timer.h.
+ */
+
 #include <lcom/lcf.h>
 #include <lcom/timer.h>
 

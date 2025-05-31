@@ -1,3 +1,9 @@
+/**
+ * @file bullet.c
+ * @brief Implementation of bullet entity management.
+ *
+ * This file contains the implementation of the functions declared in bullet.h.
+ */
 #include "bullet.h"
 #include <stdlib.h> 
 #include <math.h>   

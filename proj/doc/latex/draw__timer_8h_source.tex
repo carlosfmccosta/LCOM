@@ -2,28 +2,29 @@
 \hypertarget{draw__timer_8h_source}{}\label{draw__timer_8h_source}\index{src/view/draw\_timer.h@{src/view/draw\_timer.h}}
 \mbox{\hyperlink{draw__timer_8h}{Go to the documentation of this file.}}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ \_\_DRAW\_TIMER\_H}}
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ \_\_DRAW\_TIMER\_H}}
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00003}00003\ }
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <lcom/lcf.h>}}
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{numbers_8h}{assets/numbers.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{sprite_8h}{model/sprite.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00009}00009\ }
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00013}00013\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structdraw__timer}{draw\_timer}};}
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00014}\mbox{\hyperlink{draw__timer_8h_aeb1602f54b17296d3d529c6b85937cc9}{00014}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structdraw__timer}{draw\_timer}}\ \mbox{\hyperlink{structdraw__timer}{draw\_timer\_t}};}
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00015}00015\ }
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00023}00023\ \mbox{\hyperlink{structdraw__timer}{draw\_timer\_t}}*\ \mbox{\hyperlink{draw__timer_8h_a9070a3ceee702d972ae93fabc2f3db56}{create\_timer}}(uint16\_t\ x,\ uint16\_t\ y);}
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00024}00024\ }
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00030}00030\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{draw__timer_8h_a66f1f890475d0314c9c32b0f55323a23}{destroy\_timer}}(\mbox{\hyperlink{structdraw__timer}{draw\_timer\_t}}*\ ts);}
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00008}00008\ \textcolor{preprocessor}{\#ifndef\ \_\_DRAW\_TIMER\_H}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00009}00009\ \textcolor{preprocessor}{\#define\ \_\_DRAW\_TIMER\_H}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00011}00011\ \textcolor{preprocessor}{\#include\ <lcom/lcf.h>}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00012}00012\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00014}00014\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{numbers_8h}{assets/numbers.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00015}00015\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{sprite_8h}{model/sprite.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00020}00020\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structdraw__timer}{draw\_timer}};}
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00021}\mbox{\hyperlink{draw__timer_8h_aeb1602f54b17296d3d529c6b85937cc9}{00021}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structdraw__timer}{draw\_timer}}\ \mbox{\hyperlink{structdraw__timer}{draw\_timer\_t}};}
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00030}00030\ \mbox{\hyperlink{structdraw__timer}{draw\_timer\_t}}*\ \mbox{\hyperlink{draw__timer_8h_a9070a3ceee702d972ae93fabc2f3db56}{create\_timer}}(uint16\_t\ x,\ uint16\_t\ y);}
 \DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00031}00031\ }
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00043}00043\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structdraw__timer}{draw\_timer}}(\mbox{\hyperlink{structdraw__timer}{draw\_timer\_t}}*\ ts,\ uint8\_t\ \mbox{\hyperlink{game_8c_a00a531a34a1d603329df5778f1203ab6}{hours}},\ uint8\_t\ minutes,\ uint8\_t\ seconds,\ uint16\_t\ x,\ uint16\_t\ y);}
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00044}00044\ }
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00054}00054\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{draw__timer_8h_a10c43591607223cc0db0b4a509173698}{draw\_digit}}(\mbox{\hyperlink{structdraw__timer}{draw\_timer\_t}}*\ ts,\ uint8\_t\ digit,\ uint16\_t\ px,\ uint16\_t\ py);}
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00055}00055\ }
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00064}00064\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{draw__timer_8h_a2571c314f16e883bd108102144f5b3ad}{draw\_colon}}(\mbox{\hyperlink{structdraw__timer}{draw\_timer\_t}}*\ ts,\ uint16\_t\ px,\ uint16\_t\ py);}
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00065}00065\ }
-\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00066}00066\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_DRAW\_TIMER\_H}}
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00037}00037\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{draw__timer_8h_a66f1f890475d0314c9c32b0f55323a23}{destroy\_timer}}(\mbox{\hyperlink{structdraw__timer}{draw\_timer\_t}}*\ ts);}
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00050}00050\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structdraw__timer}{draw\_timer}}(\mbox{\hyperlink{structdraw__timer}{draw\_timer\_t}}*\ ts,\ uint8\_t\ \mbox{\hyperlink{game_8c_a00a531a34a1d603329df5778f1203ab6}{hours}},\ uint8\_t\ minutes,\ uint8\_t\ seconds,\ uint16\_t\ x,\ uint16\_t\ y);}
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00051}00051\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00061}00061\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{draw__timer_8h_a10c43591607223cc0db0b4a509173698}{draw\_digit}}(\mbox{\hyperlink{structdraw__timer}{draw\_timer\_t}}*\ ts,\ uint8\_t\ digit,\ uint16\_t\ px,\ uint16\_t\ py);}
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00062}00062\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00071}00071\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{draw__timer_8h_a2571c314f16e883bd108102144f5b3ad}{draw\_colon}}(\mbox{\hyperlink{structdraw__timer}{draw\_timer\_t}}*\ ts,\ uint16\_t\ px,\ uint16\_t\ py);}
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00072}00072\ }
+\DoxyCodeLine{\Hypertarget{draw__timer_8h_source_l00073}00073\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_DRAW\_TIMER\_H}}
 
 \end{DoxyCode}

@@ -1,5 +1,10 @@
 \doxysection{queue Struct Reference}
 \hypertarget{structqueue}{}\label{structqueue}\index{queue@{queue}}
+
+
+Structure representing a circular queue.  
+
+
 \doxysubsubsection*{Data Fields}
 \begin{DoxyCompactItemize}
 \item 
@@ -18,9 +23,11 @@ int \mbox{\hyperlink{structqueue_aaa5d5d7c29ab3d943e9938a77cc7752c}{elem\+\_\+si
 
 
 \doxysubsection{Detailed Description}
+Structure representing a circular queue. 
 
+Contains a buffer for storing elements, indices for insertion and removal, the current size, element size, and the number of elements in the queue. 
 
-Definition at line \mbox{\hyperlink{queue_8c_source_l00003}{3}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
+Definition at line \mbox{\hyperlink{queue_8c_source_l00016}{16}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
 
 
 
@@ -33,7 +40,7 @@ Definition at line \mbox{\hyperlink{queue_8c_source_l00003}{3}} of file \mbox{\h
 
 Pointer to array storing queue elements. 
 
-Definition at line \mbox{\hyperlink{queue_8c_source_l00004}{4}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
+Definition at line \mbox{\hyperlink{queue_8c_source_l00017}{17}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
 
 \Hypertarget{structqueue_ad43c3812e6d13e0518d9f8b8f463ffcf}\label{structqueue_ad43c3812e6d13e0518d9f8b8f463ffcf} 
 \index{queue@{queue}!count@{count}}
@@ -43,7 +50,7 @@ Definition at line \mbox{\hyperlink{queue_8c_source_l00004}{4}} of file \mbox{\h
 
 Number of elements currently in the queue. 
 
-Definition at line \mbox{\hyperlink{queue_8c_source_l00007}{7}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
+Definition at line \mbox{\hyperlink{queue_8c_source_l00020}{20}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
 
 \Hypertarget{structqueue_aaa5d5d7c29ab3d943e9938a77cc7752c}\label{structqueue_aaa5d5d7c29ab3d943e9938a77cc7752c} 
 \index{queue@{queue}!elem\_size@{elem\_size}}
@@ -51,9 +58,9 @@ Definition at line \mbox{\hyperlink{queue_8c_source_l00007}{7}} of file \mbox{\h
 \doxysubsubsection{\texorpdfstring{elem\_size}{elem\_size}}
 {\footnotesize\ttfamily int elem\+\_\+size}
 
-Size of each element 
+Size of each element. 
 
-Definition at line \mbox{\hyperlink{queue_8c_source_l00008}{8}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
+Definition at line \mbox{\hyperlink{queue_8c_source_l00021}{21}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
 
 \Hypertarget{structqueue_a26aeebe75887b4360c73659342f5dc61}\label{structqueue_a26aeebe75887b4360c73659342f5dc61} 
 \index{queue@{queue}!in@{in}}
@@ -63,7 +70,7 @@ Definition at line \mbox{\hyperlink{queue_8c_source_l00008}{8}} of file \mbox{\h
 
 
 
-Definition at line \mbox{\hyperlink{queue_8c_source_l00005}{5}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
+Definition at line \mbox{\hyperlink{queue_8c_source_l00018}{18}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
 
 \Hypertarget{structqueue_aa8000eda101cade7c6c4b913fce0cc9c}\label{structqueue_aa8000eda101cade7c6c4b913fce0cc9c} 
 \index{queue@{queue}!out@{out}}
@@ -71,9 +78,9 @@ Definition at line \mbox{\hyperlink{queue_8c_source_l00005}{5}} of file \mbox{\h
 \doxysubsubsection{\texorpdfstring{out}{out}}
 {\footnotesize\ttfamily int out}
 
-Indices pointed by buf for inserting and removing elements. 
+Indices for inserting and removing elements. 
 
-Definition at line \mbox{\hyperlink{queue_8c_source_l00005}{5}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
+Definition at line \mbox{\hyperlink{queue_8c_source_l00018}{18}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
 
 \Hypertarget{structqueue_a439227feff9d7f55384e8780cfc2eb82}\label{structqueue_a439227feff9d7f55384e8780cfc2eb82} 
 \index{queue@{queue}!size@{size}}
@@ -83,7 +90,7 @@ Definition at line \mbox{\hyperlink{queue_8c_source_l00005}{5}} of file \mbox{\h
 
 Size of the queue. 
 
-Definition at line \mbox{\hyperlink{queue_8c_source_l00006}{6}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
+Definition at line \mbox{\hyperlink{queue_8c_source_l00019}{19}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
 
 
 

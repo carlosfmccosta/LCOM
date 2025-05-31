@@ -1,3 +1,10 @@
+/**
+ * @file enemy.h
+ * @brief Interface for enemy entity management.
+ *
+ * This header provides the structure and functions for creating, updating, drawing,
+ * and destroying enemies, as well as handling their actions and interactions in the game.
+ */
 #ifndef _ENEMY_H_
 #define _ENEMY_H_
 

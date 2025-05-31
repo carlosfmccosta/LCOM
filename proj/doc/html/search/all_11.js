@@ -24,7 +24,7 @@ var searchData=
   ['shoot_21',['shoot',['../structenemy.html#a5188064e3f33768f320cdabab697137b',1,'enemy::shoot'],['../structplayer.html#a5188064e3f33768f320cdabab697137b',1,'player::shoot']]],
   ['shoot_2eh_22',['shoot.h',['../player_2shoot_8h.html',1,'(Global Namespace)'],['../enemy_2shoot_8h.html',1,'(Global Namespace)']]],
   ['shoot_5fcooldown_5ftimer_23',['shoot_cooldown_timer',['../structenemy.html#ab70beb2c50a84932a1b8437d759fa5ef',1,'enemy']]],
-  ['size_24',['size',['../structwrite__name.html#aac913b3a1f6ef005d66bf7a84428773e',1,'write_name::size'],['../structmenu.html#aac913b3a1f6ef005d66bf7a84428773e',1,'menu::size'],['../structqueue.html#a439227feff9d7f55384e8780cfc2eb82',1,'queue::size'],['../structsprite.html#aac913b3a1f6ef005d66bf7a84428773e',1,'sprite::size'],['../structkey.html#a439227feff9d7f55384e8780cfc2eb82',1,'key::size']]],
+  ['size_24',['size',['../structwrite__name.html#aac913b3a1f6ef005d66bf7a84428773e',1,'write_name::size'],['../structmenu.html#aac913b3a1f6ef005d66bf7a84428773e',1,'menu::size'],['../structqueue.html#a439227feff9d7f55384e8780cfc2eb82',1,'queue::size'],['../structsprite.html#aac913b3a1f6ef005d66bf7a84428773e',1,'sprite::size'],['../group__keyboard.html#ga439227feff9d7f55384e8780cfc2eb82',1,'key::size']]],
   ['sp_25',['sp',['../structtext.html#a4dcede72ab108aeb89b5e16454f9b861',1,'text']]],
   ['spawn_5fdistance_26',['SPAWN_DISTANCE',['../enemy_8h.html#aa08c5ec673bc587f11be32ab62c55e75',1,'enemy.h']]],
   ['speaker_5fctrl_27',['SPEAKER_CTRL',['../group__i8254.html#ga51b3a5e3d4811ca063fe25e35560ab40',1,'i8254.h']]],

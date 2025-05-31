@@ -1,5 +1,10 @@
 \doxysection{src/model/enemy.c File Reference}
 \hypertarget{enemy_8c}{}\label{enemy_8c}\index{src/model/enemy.c@{src/model/enemy.c}}
+
+
+Implementation of enemy entity management.  
+
+
 {\ttfamily \#include "{}enemy.\+h"{}}\newline
 {\ttfamily \#include $<$math.\+h$>$}\newline
 \doxysubsubsection*{Functions}
@@ -50,6 +55,15 @@ int \mbox{\hyperlink{enemy_8c_adf91e410df6439700bfc371776d07c7e}{enemies}} = 0
 \end{DoxyCompactItemize}
 
 
+\doxysubsection{Detailed Description}
+Implementation of enemy entity management. 
+
+This file contains the implementation of the functions declared in \doxylink{enemy_8h}{enemy.\+h}. 
+
+Definition in file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+
+
+
 \doxysubsection{Function Documentation}
 \Hypertarget{enemy_8c_ace97291e39a6fc0aba49bf13b44e8d9b}\label{enemy_8c_ace97291e39a6fc0aba49bf13b44e8d9b} 
 \index{enemy.c@{enemy.c}!create\_enemies@{create\_enemies}}
@@ -81,7 +95,7 @@ Create multiple enemies with proper spawning conditions.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{enemy_8c_source_l00258}{258}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00264}{264}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
 
 \Hypertarget{enemy_8c_ab48e92fc9083f0a516abc2197eebe147}\label{enemy_8c_ab48e92fc9083f0a516abc2197eebe147} 
 \index{enemy.c@{enemy.c}!destroy\_enemies@{destroy\_enemies}}
@@ -100,7 +114,7 @@ Destroy all enemies in an array.
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{enemy_8c_source_l00330}{330}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00336}{336}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
 
 \Hypertarget{enemy_8c_a10f116708a038dd9e0b8538c22be8548}\label{enemy_8c_a10f116708a038dd9e0b8538c22be8548} 
 \index{enemy.c@{enemy.c}!destroy\_enemy@{destroy\_enemy}}
@@ -119,7 +133,7 @@ Destroy an enemy and free its resources.
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{enemy_8c_source_l00053}{53}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00059}{59}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
 
 \Hypertarget{enemy_8c_a7ab08964af37850cddb6e5d30cc8b068}\label{enemy_8c_a7ab08964af37850cddb6e5d30cc8b068} 
 \index{enemy.c@{enemy.c}!draw\_enemies@{draw\_enemies}}
@@ -141,7 +155,7 @@ Draw all active enemies.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{enemy_8c_source_l00352}{352}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00358}{358}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
 
 \Hypertarget{enemy_8c_a5245e59a85eeaa499397101a102e3429}\label{enemy_8c_a5245e59a85eeaa499397101a102e3429} 
 \index{enemy.c@{enemy.c}!draw\_enemy\_sprite@{draw\_enemy\_sprite}}
@@ -163,7 +177,7 @@ Draw an enemy sprite with animation delay.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{enemy_8c_source_l00188}{188}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00194}{194}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
 
 \Hypertarget{enemy_8c_a14d129a5c36808da0b7645247b432059}\label{enemy_8c_a14d129a5c36808da0b7645247b432059} 
 \index{enemy.c@{enemy.c}!enemy\_check\_bounds@{enemy\_check\_bounds}}
@@ -186,7 +200,7 @@ Check and enforce screen boundaries for an enemy.
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{enemy_8c_source_l00239}{239}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00245}{245}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
 
 \Hypertarget{enemy_8c_a4352c579378d0110c4c149c5edacd21d}\label{enemy_8c_a4352c579378d0110c4c149c5edacd21d} 
 \index{enemy.c@{enemy.c}!enemy\_draw@{enemy\_draw}}
@@ -208,7 +222,7 @@ Draw an enemy based on its current state.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{enemy_8c_source_l00161}{161}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00167}{167}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
 
 \Hypertarget{enemy_8c_ab0dda8589ab2cb2915aa925c4060b997}\label{enemy_8c_ab0dda8589ab2cb2915aa925c4060b997} 
 \index{enemy.c@{enemy.c}!enemy\_init@{enemy\_init}}
@@ -232,7 +246,7 @@ Pointer to created enemy, NULL on failure
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{enemy_8c_source_l00008}{8}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00014}{14}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
 
 \Hypertarget{enemy_8c_ad398941a42d84bfc249716cb72b3d448}\label{enemy_8c_ad398941a42d84bfc249716cb72b3d448} 
 \index{enemy.c@{enemy.c}!enemy\_move@{enemy\_move}}
@@ -257,7 +271,7 @@ Move an enemy according to its current state.
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{enemy_8c_source_l00062}{62}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00068}{68}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
 
 \Hypertarget{enemy_8c_a58cc84469cc6e0b8e0a506800b83f2dc}\label{enemy_8c_a58cc84469cc6e0b8e0a506800b83f2dc} 
 \index{enemy.c@{enemy.c}!get\_enemy\_height@{get\_enemy\_height}}
@@ -279,7 +293,7 @@ Height in pixels
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{enemy_8c_source_l00214}{214}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00220}{220}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
 
 \Hypertarget{enemy_8c_a026a3fcf9c54f98035edb36ab6400b5a}\label{enemy_8c_a026a3fcf9c54f98035edb36ab6400b5a} 
 \index{enemy.c@{enemy.c}!get\_enemy\_pos@{get\_enemy\_pos}}
@@ -301,7 +315,7 @@ Pointer to position structure
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{enemy_8c_source_l00226}{226}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00232}{232}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
 
 \Hypertarget{enemy_8c_a9ecd50c7173297db5c3aed121570fd5f}\label{enemy_8c_a9ecd50c7173297db5c3aed121570fd5f} 
 \index{enemy.c@{enemy.c}!get\_enemy\_sprite@{get\_enemy\_sprite}}
@@ -323,7 +337,7 @@ Pointer to current sprite
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{enemy_8c_source_l00340}{340}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00346}{346}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
 
 \Hypertarget{enemy_8c_a7a5d543dcfc348fc54900b7e82d78de5}\label{enemy_8c_a7a5d543dcfc348fc54900b7e82d78de5} 
 \index{enemy.c@{enemy.c}!get\_enemy\_width@{get\_enemy\_width}}
@@ -345,7 +359,7 @@ Width in pixels
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{enemy_8c_source_l00202}{202}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00208}{208}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
 
 \Hypertarget{enemy_8c_abc125cfe89a7f8c84166402adf408286}\label{enemy_8c_abc125cfe89a7f8c84166402adf408286} 
 \index{enemy.c@{enemy.c}!move\_enemies@{move\_enemies}}
@@ -372,7 +386,7 @@ Move all active enemies.
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{enemy_8c_source_l00362}{362}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00368}{368}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
 
 \Hypertarget{enemy_8c_aae6ce6441f9a863a5698a9456ae8a25d}\label{enemy_8c_aae6ce6441f9a863a5698a9456ae8a25d} 
 \index{enemy.c@{enemy.c}!set\_enemy\_act@{set\_enemy\_act}}
@@ -393,7 +407,7 @@ Set enemy\textquotesingle{}s current action.
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{enemy_8c_source_l00371}{371}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00377}{377}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
 
 \Hypertarget{enemy_8c_a3e7cf8180cca1b8d3f842c828fda8d88}\label{enemy_8c_a3e7cf8180cca1b8d3f842c828fda8d88} 
 \index{enemy.c@{enemy.c}!set\_enemy\_flip\_on\_shoot@{set\_enemy\_flip\_on\_shoot}}
@@ -414,7 +428,7 @@ Set sprite flip state for shooting animation.
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{enemy_8c_source_l00375}{375}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00381}{381}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
 
 \Hypertarget{enemy_8c_ae26f5e307e33ad17e99c5d9c81c1b2c2}\label{enemy_8c_ae26f5e307e33ad17e99c5d9c81c1b2c2} 
 \index{enemy.c@{enemy.c}!set\_enemy\_idle@{set\_enemy\_idle}}
@@ -424,7 +438,7 @@ Definition at line \mbox{\hyperlink{enemy_8c_source_l00375}{375}} of file \mbox{
 
 
 
-Definition at line \mbox{\hyperlink{enemy_8c_source_l00380}{380}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00386}{386}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
 
 \Hypertarget{enemy_8c_a8a5719f3149d52759a3825be290990b0}\label{enemy_8c_a8a5719f3149d52759a3825be290990b0} 
 \index{enemy.c@{enemy.c}!set\_enemy\_pos@{set\_enemy\_pos}}
@@ -447,7 +461,7 @@ Set position of an enemy.
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{enemy_8c_source_l00399}{399}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00405}{405}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
 
 
 
@@ -460,7 +474,7 @@ Definition at line \mbox{\hyperlink{enemy_8c_source_l00399}{399}} of file \mbox{
 
 
 
-Definition at line \mbox{\hyperlink{enemy_8c_source_l00004}{4}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00010}{10}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
 
 \Hypertarget{enemy_8c_adf91e410df6439700bfc371776d07c7e}\label{enemy_8c_adf91e410df6439700bfc371776d07c7e} 
 \index{enemy.c@{enemy.c}!enemies@{enemies}}
@@ -470,5 +484,5 @@ Definition at line \mbox{\hyperlink{enemy_8c_source_l00004}{4}} of file \mbox{\h
 
 
 
-Definition at line \mbox{\hyperlink{enemy_8c_source_l00006}{6}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
+Definition at line \mbox{\hyperlink{enemy_8c_source_l00012}{12}} of file \mbox{\hyperlink{enemy_8c_source}{enemy.\+c}}.
 

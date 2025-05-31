@@ -1,3 +1,9 @@
+/**
+ * @file enemy.c
+ * @brief Implementation of enemy entity management.
+ *
+ * This file contains the implementation of the functions declared in enemy.h.
+ */
 #include "enemy.h"
 #include <math.h>
 

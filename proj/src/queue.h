@@ -1,3 +1,10 @@
+/**
+ * @file queue.h
+ * @brief Interface for circular queue management.
+ *
+ * This header provides the structure and functions for creating, using, and destroying
+ * a circular queue, including enqueue, dequeue, and utility operations.
+ */
 #ifndef QUEUE_H
 #define QUEUE_H
 

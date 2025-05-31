@@ -1,3 +1,9 @@
+/**
+ * @file health_bar.c
+ * @brief Implementation of health bar drawing.
+ *
+ * This file contains the implementation of the function declared in health_bar.h.
+ */
 #include "health_bar.h"
 
 int draw_health_bar(unsigned int health, sprite_t *h_bar) {

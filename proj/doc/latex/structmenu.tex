@@ -1,5 +1,10 @@
 \doxysection{menu Struct Reference}
 \hypertarget{structmenu}{}\label{structmenu}\index{menu@{menu}}
+
+
+Represents a menu with a title, options, and corresponding actions.  
+
+
 \doxysubsubsection*{Data Fields}
 \begin{DoxyCompactItemize}
 \item 
@@ -28,9 +33,11 @@ unsigned int \mbox{\hyperlink{structmenu_aac913b3a1f6ef005d66bf7a84428773e}{size
 
 
 \doxysubsection{Detailed Description}
+Represents a menu with a title, options, and corresponding actions. 
 
+Contains pointers to the text object, option/background sprites, title and option strings, callback functions, layout properties, and the current selection state. 
 
-Definition at line \mbox{\hyperlink{menu_8c_source_l00003}{3}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+Definition at line \mbox{\hyperlink{menu_8c_source_l00016}{16}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
 
 
 
@@ -43,7 +50,7 @@ Definition at line \mbox{\hyperlink{menu_8c_source_l00003}{3}} of file \mbox{\hy
 
 Background sprite for the menu. 
 
-Definition at line \mbox{\hyperlink{menu_8c_source_l00006}{6}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+Definition at line \mbox{\hyperlink{menu_8c_source_l00019}{19}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
 
 \Hypertarget{structmenu_adb32d74df457eb89ad7ce2bc44c94fde}\label{structmenu_adb32d74df457eb89ad7ce2bc44c94fde} 
 \index{menu@{menu}!callbacks@{callbacks}}
@@ -53,7 +60,7 @@ Definition at line \mbox{\hyperlink{menu_8c_source_l00006}{6}} of file \mbox{\hy
 
 Array of function pointers for each option. 
 
-Definition at line \mbox{\hyperlink{menu_8c_source_l00009}{9}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+Definition at line \mbox{\hyperlink{menu_8c_source_l00022}{22}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
 
 \Hypertarget{structmenu_a17725aeb39344b17ca68668015c0c800}\label{structmenu_a17725aeb39344b17ca68668015c0c800} 
 \index{menu@{menu}!opt@{opt}}
@@ -63,7 +70,7 @@ Definition at line \mbox{\hyperlink{menu_8c_source_l00009}{9}} of file \mbox{\hy
 
 Currently selected option. 
 
-Definition at line \mbox{\hyperlink{menu_8c_source_l00013}{13}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+Definition at line \mbox{\hyperlink{menu_8c_source_l00026}{26}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
 
 \Hypertarget{structmenu_ab302a15fd4e42fed9d678800dfd6e2d8}\label{structmenu_ab302a15fd4e42fed9d678800dfd6e2d8} 
 \index{menu@{menu}!opt\_vertical\_offset@{opt\_vertical\_offset}}
@@ -73,7 +80,7 @@ Definition at line \mbox{\hyperlink{menu_8c_source_l00013}{13}} of file \mbox{\h
 
 Vertical offset for option placement. 
 
-Definition at line \mbox{\hyperlink{menu_8c_source_l00010}{10}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+Definition at line \mbox{\hyperlink{menu_8c_source_l00023}{23}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
 
 \Hypertarget{structmenu_a84f98be5374eee0333eedc8bee962cdc}\label{structmenu_a84f98be5374eee0333eedc8bee962cdc} 
 \index{menu@{menu}!option@{option}}
@@ -83,7 +90,7 @@ Definition at line \mbox{\hyperlink{menu_8c_source_l00010}{10}} of file \mbox{\h
 
 Background for each option. 
 
-Definition at line \mbox{\hyperlink{menu_8c_source_l00005}{5}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+Definition at line \mbox{\hyperlink{menu_8c_source_l00018}{18}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
 
 \Hypertarget{structmenu_a935e3970169860767161a1b88fe8ed1b}\label{structmenu_a935e3970169860767161a1b88fe8ed1b} 
 \index{menu@{menu}!options@{options}}
@@ -93,7 +100,7 @@ Definition at line \mbox{\hyperlink{menu_8c_source_l00005}{5}} of file \mbox{\hy
 
 Array of strings representing the options. 
 
-Definition at line \mbox{\hyperlink{menu_8c_source_l00008}{8}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+Definition at line \mbox{\hyperlink{menu_8c_source_l00021}{21}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
 
 \Hypertarget{structmenu_a7bac67b9255d27ba165e69e26803ae32}\label{structmenu_a7bac67b9255d27ba165e69e26803ae32} 
 \index{menu@{menu}!pos\_title@{pos\_title}}
@@ -103,7 +110,7 @@ Definition at line \mbox{\hyperlink{menu_8c_source_l00008}{8}} of file \mbox{\hy
 
 Position of the title. 
 
-Definition at line \mbox{\hyperlink{menu_8c_source_l00012}{12}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+Definition at line \mbox{\hyperlink{menu_8c_source_l00025}{25}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
 
 \Hypertarget{structmenu_aac913b3a1f6ef005d66bf7a84428773e}\label{structmenu_aac913b3a1f6ef005d66bf7a84428773e} 
 \index{menu@{menu}!size@{size}}
@@ -113,7 +120,7 @@ Definition at line \mbox{\hyperlink{menu_8c_source_l00012}{12}} of file \mbox{\h
 
 Total options in the menu. 
 
-Definition at line \mbox{\hyperlink{menu_8c_source_l00014}{14}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+Definition at line \mbox{\hyperlink{menu_8c_source_l00027}{27}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
 
 \Hypertarget{structmenu_a7916a299ec352a15d6baeed308ae0d18}\label{structmenu_a7916a299ec352a15d6baeed308ae0d18} 
 \index{menu@{menu}!text@{text}}
@@ -123,7 +130,7 @@ Definition at line \mbox{\hyperlink{menu_8c_source_l00014}{14}} of file \mbox{\h
 
 Text sprite to draw text. 
 
-Definition at line \mbox{\hyperlink{menu_8c_source_l00004}{4}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+Definition at line \mbox{\hyperlink{menu_8c_source_l00017}{17}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
 
 \Hypertarget{structmenu_a8214780964530800368b406c681fd1d9}\label{structmenu_a8214780964530800368b406c681fd1d9} 
 \index{menu@{menu}!title@{title}}
@@ -133,7 +140,7 @@ Definition at line \mbox{\hyperlink{menu_8c_source_l00004}{4}} of file \mbox{\hy
 
 Title of the menu. 
 
-Definition at line \mbox{\hyperlink{menu_8c_source_l00007}{7}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+Definition at line \mbox{\hyperlink{menu_8c_source_l00020}{20}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
 
 \Hypertarget{structmenu_ac71bd9deb3801b55b5033e025d1f48f0}\label{structmenu_ac71bd9deb3801b55b5033e025d1f48f0} 
 \index{menu@{menu}!x\_pos@{x\_pos}}
@@ -143,7 +150,7 @@ Definition at line \mbox{\hyperlink{menu_8c_source_l00007}{7}} of file \mbox{\hy
 
 Horizontal position for all options. 
 
-Definition at line \mbox{\hyperlink{menu_8c_source_l00011}{11}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
+Definition at line \mbox{\hyperlink{menu_8c_source_l00024}{24}} of file \mbox{\hyperlink{menu_8c_source}{menu.\+c}}.
 
 
 

@@ -1,3 +1,10 @@
+/**
+ * @file bullet.h
+ * @brief Interface for bullet entity management.
+ *
+ * This header provides the structure and functions for creating, updating, drawing,
+ * and destroying bullets, as well as checking their bounds in the game.
+ */
 #ifndef __BULLET_H
 #define __BULLET_H
 

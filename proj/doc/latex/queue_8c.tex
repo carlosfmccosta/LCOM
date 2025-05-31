@@ -1,11 +1,16 @@
 \doxysection{src/queue.c File Reference}
 \hypertarget{queue_8c}{}\label{queue_8c}\index{src/queue.c@{src/queue.c}}
+
+
+Implementation of circular queue management.  
+
+
 {\ttfamily \#include "{}queue.\+h"{}}\newline
 \doxysubsubsection*{Data Structures}
 \begin{DoxyCompactItemize}
 \item 
 struct \mbox{\hyperlink{structqueue}{queue}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Structure representing a circular queue. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
@@ -21,6 +26,15 @@ int \mbox{\hyperlink{queue_8c_a7e704e142429dd7d5eb24fe81868f91f}{put\+\_\+queue}
 \begin{DoxyCompactList}\small\item\em Enqueues an element into the queue. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{queue_8c_a4070ad247f94c80ff209c08b28346bf9}{get\+\_\+queue}} (\mbox{\hyperlink{queue_8h_aa8acf648f3b0c69d7e132fcc61dc58c7}{queue\+\_\+t}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_a82cc990a88db904d973771759e84cc1a}{q}}, void \texorpdfstring{$\ast$}{*}elem)
 \begin{DoxyCompactList}\small\item\em Dequeues the first element from the queue. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementation of circular queue management. 
+
+This file contains the implementation of the functions declared in \doxylink{queue_8h}{queue.\+h}. 
+
+Definition in file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
+
 
 
 \doxysubsection{Function Documentation}
@@ -41,7 +55,7 @@ Deletes a queue and frees its allocated memory.
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{queue_8c_source_l00082}{82}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
+Definition at line \mbox{\hyperlink{queue_8c_source_l00095}{95}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
 
 \Hypertarget{queue_8c_a4070ad247f94c80ff209c08b28346bf9}\label{queue_8c_a4070ad247f94c80ff209c08b28346bf9} 
 \index{queue.c@{queue.c}!get\_queue@{get\_queue}}
@@ -65,7 +79,7 @@ Dequeues the first element from the queue.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{queue_8c_source_l00116}{116}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
+Definition at line \mbox{\hyperlink{queue_8c_source_l00129}{129}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
 
 \Hypertarget{queue_8c_a43bb3130d47235a273915c6f23eb8a4b}\label{queue_8c_a43bb3130d47235a273915c6f23eb8a4b} 
 \index{queue.c@{queue.c}!is\_empty\_queue@{is\_empty\_queue}}
@@ -87,7 +101,7 @@ Checks if a queue is empty.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{queue_8c_source_l00093}{93}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
+Definition at line \mbox{\hyperlink{queue_8c_source_l00106}{106}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
 
 \Hypertarget{queue_8c_aa243c2628d36d3da842e980251a0a8b3}\label{queue_8c_aa243c2628d36d3da842e980251a0a8b3} 
 \index{queue.c@{queue.c}!is\_not\_empty\_queue@{is\_not\_empty\_queue}}
@@ -109,7 +123,7 @@ Checks if a queue is not empty.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{queue_8c_source_l00097}{97}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
+Definition at line \mbox{\hyperlink{queue_8c_source_l00110}{110}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
 
 \Hypertarget{queue_8c_ace77f5b59eee4a3264632a61385720a8}\label{queue_8c_ace77f5b59eee4a3264632a61385720a8} 
 \index{queue.c@{queue.c}!new\_queue@{new\_queue}}
@@ -133,7 +147,7 @@ Pointer to newly allocated queue, or NULL on failure.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{queue_8c_source_l00058}{58}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
+Definition at line \mbox{\hyperlink{queue_8c_source_l00071}{71}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
 
 \Hypertarget{queue_8c_a7e704e142429dd7d5eb24fe81868f91f}\label{queue_8c_a7e704e142429dd7d5eb24fe81868f91f} 
 \index{queue.c@{queue.c}!put\_queue@{put\_queue}}
@@ -157,5 +171,5 @@ Enqueues an element into the queue.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{queue_8c_source_l00101}{101}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
+Definition at line \mbox{\hyperlink{queue_8c_source_l00114}{114}} of file \mbox{\hyperlink{queue_8c_source}{queue.\+c}}.
 

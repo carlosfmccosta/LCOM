@@ -1,12 +1,22 @@
+/**
+ * @file i8042.h
+ * @brief Constants and macros for programming the i8042 Keyboard and Mouse controller.
+ *
+ * This header defines IRQ lines, register addresses, command bytes, status bits,
+ * and command/response codes for interfacing with the i8042 controller used for
+ * keyboard and mouse operations.
+ *
+ */
 #ifndef _LCOM_I8042_H_
 #define _LCOM_I8042_H_
 
 #include <lcom/lcf.h>
 
 /** @defgroup i8042 i8042
+ * 
+ * @brief Constants for programming the i8042 Keyboard and Mouse
+ * 
  * @{
- *
- * Constants for programming the i8042 Keyboard and Mouse
  */
 
 /* Keyboard Controller IRQ lines */

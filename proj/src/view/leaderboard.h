@@ -1,3 +1,10 @@
+/**
+ * @file leaderboard.h
+ * @brief Interface for leaderboard management.
+ *
+ * This header provides the structure and functions for reading, updating, saving,
+ * and freeing leaderboard entries, as well as handling player scores and names.
+ */
 #ifndef _LEADERBORD_H_
 #define _LEADERBORD_H_
 

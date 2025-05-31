@@ -1,3 +1,11 @@
+/**
+ * @file enemy_sprite.h
+ * @brief Contains XPM data for unused enemy sprite.
+ *
+ * This file provides the XPM pixel map for rendering the initial enemy sprite.
+ * Later in development, this sprite was replaced with a more complex one.
+ */
+
 #ifndef __ENEMY_SPRITE_H
 #define __ENEMY_SPRITE_H
 

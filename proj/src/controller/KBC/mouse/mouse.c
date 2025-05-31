@@ -1,3 +1,10 @@
+/**
+ * @file mouse.c
+ * @brief Implementation of i8042 mouse controller operations.
+ *
+ * This file contains the implementation of the functions declared in mouse.h.
+ */
+
 #include <lcom/lcf.h>
 #include "mouse.h"
 #include "../keyboard/keyboard.h"

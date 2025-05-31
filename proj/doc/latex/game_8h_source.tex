@@ -2,47 +2,48 @@
 \hypertarget{game_8h_source}{}\label{game_8h_source}\index{src/controller/game.h@{src/controller/game.h}}
 \mbox{\hyperlink{game_8h}{Go to the documentation of this file.}}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ \_\_GAME\_H}}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ \_\_GAME\_H}}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00003}00003\ }
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{ammo_8h}{assets/ammo.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{cursor_8h}{assets/cursor.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{draw__timer_8h}{view/draw\_timer.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{health__bar_8h}{view/health\_bar.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00008}00008\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{bullet_8h}{model/bullet.h}}>}}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00009}00009\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{enemy_8h}{model/enemy.h}}>}}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{player_8h}{model/player.h}}>}}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00011}00011\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{wall_8h}{model/wall.h}}>}}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00012}00012\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{queue_8h}{queue.h}}>}}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00013}00013\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{state_8h}{state.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00014}00014\ }
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00018}00018\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structs__game}{s\_game}};}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00019}\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{00019}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structs__game}{s\_game}}\ \mbox{\hyperlink{structs__game}{game\_t}};}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00020}00020\ }
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00028}00028\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{game_8h_ada4994749dbb1c87ffe2d7da1e1472a6}{check\_collision}}(\mbox{\hyperlink{structsprite}{sprite\_t}}\ *sp1,\ \mbox{\hyperlink{structsprite}{sprite\_t}}\ *sp2);}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00029}00029\ }
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00037}00037\ \mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{game_8h_a0f9768d1dffc8d36a7c7fae47e0dfdd9}{create\_game}}(\textcolor{keywordtype}{unsigned}\ v\_res,\ \textcolor{keywordtype}{unsigned}\ h\_res);}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00038}00038\ }
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00048}00048\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{game_8h_ac9d51fea0d4478d26002f79b9a273f96}{timer\_update\_game}}(\mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}},\ \textcolor{keywordtype}{unsigned}\ h\_res,\ \textcolor{keywordtype}{unsigned}\ v\_res,\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{timer_8c_a617a47c70795bcff659815ad0efd2266}{counter}});}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00049}00049\ }
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00056}00056\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{game_8h_af2e28a5665039e981620f3617e613435}{draw\_game}}(\mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}});}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00057}00057\ }
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00063}00063\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{game_8h_a22598cc602304f6bd3003ee6b47b2aa9}{timer\_update\_post\_event\_game}}(\mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}});}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00008}00008\ \textcolor{preprocessor}{\#ifndef\ \_\_GAME\_H}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00009}00009\ \textcolor{preprocessor}{\#define\ \_\_GAME\_H}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00011}00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{ammo_8h}{assets/ammo.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00012}00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{cursor_8h}{assets/cursor.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00013}00013\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{draw__timer_8h}{view/draw\_timer.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00014}00014\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{health__bar_8h}{view/health\_bar.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00015}00015\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{bullet_8h}{model/bullet.h}}>}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00016}00016\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{enemy_8h}{model/enemy.h}}>}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00017}00017\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{player_8h}{model/player.h}}>}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00018}00018\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{wall_8h}{model/wall.h}}>}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00019}00019\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{queue_8h}{queue.h}}>}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00020}00020\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{state_8h}{state.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00025}00025\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structs__game}{s\_game}};}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00026}\mbox{\hyperlink{game_8h_ae4d258c30b6ae5085dbab8ec98c0dfb4}{00026}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structs__game}{s\_game}}\ \mbox{\hyperlink{structs__game}{game\_t}};}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00035}00035\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{game_8h_ada4994749dbb1c87ffe2d7da1e1472a6}{check\_collision}}(\mbox{\hyperlink{structsprite}{sprite\_t}}\ *sp1,\ \mbox{\hyperlink{structsprite}{sprite\_t}}\ *sp2);}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00044}00044\ \mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{game_8h_a0f9768d1dffc8d36a7c7fae47e0dfdd9}{create\_game}}(\textcolor{keywordtype}{unsigned}\ v\_res,\ \textcolor{keywordtype}{unsigned}\ h\_res);}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00055}00055\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{game_8h_ac9d51fea0d4478d26002f79b9a273f96}{timer\_update\_game}}(\mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}},\ \textcolor{keywordtype}{unsigned}\ h\_res,\ \textcolor{keywordtype}{unsigned}\ v\_res,\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{timer_8c_a617a47c70795bcff659815ad0efd2266}{counter}});}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00063}00063\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{game_8h_af2e28a5665039e981620f3617e613435}{draw\_game}}(\mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}});}
 \DoxyCodeLine{\Hypertarget{game_8h_source_l00064}00064\ }
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00070}00070\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{game_8h_a6994a345ceec320b3c056bd9899ae184}{game\_idle}}(\mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}});}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00070}00070\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{game_8h_a22598cc602304f6bd3003ee6b47b2aa9}{timer\_update\_post\_event\_game}}(\mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}});}
 \DoxyCodeLine{\Hypertarget{game_8h_source_l00071}00071\ }
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00077}00077\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{game_8h_abff3587b5193ba537e86704fee5ef2d2}{destroy\_game}}(\mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}});}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00077}00077\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{game_8h_a6994a345ceec320b3c056bd9899ae184}{game\_idle}}(\mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}});}
 \DoxyCodeLine{\Hypertarget{game_8h_source_l00078}00078\ }
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00085}00085\ \mbox{\hyperlink{structplayer}{player\_t}}\ *\mbox{\hyperlink{game_8h_ac88747cbe4655a5fec4631ead4ff66e8}{get\_game\_player}}(\mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}});}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00086}00086\ }
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00093}00093\ \mbox{\hyperlink{structwall__array__t}{wall\_array\_t}}\ \mbox{\hyperlink{game_8h_a8250cbb6cc37dce6e5039d99732102d0}{get\_game\_wall\_arr}}(\mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}});}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00094}00094\ }
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00101}00101\ \mbox{\hyperlink{structbullet__t}{bullet\_t}}\ **\mbox{\hyperlink{game_8h_a273ce2fbc3e31f903e3c71530b7fa0b5}{get\_game\_bullets}}(\mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}});}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00102}00102\ }
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00109}00109\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{game_8h_a4bf76b60731588a24e5e918fb250f9e2}{get\_game\_score}}(\mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}});}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00110}00110\ }
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00117}00117\ \mbox{\hyperlink{structenemy}{enemy\_t}}\ **\mbox{\hyperlink{game_8h_a082ae75ee887b9c75e3014448eb10f11}{get\_game\_enemies}}(\mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}});}
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00118}00118\ }
-\DoxyCodeLine{\Hypertarget{game_8h_source_l00119}00119\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00084}00084\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{game_8h_abff3587b5193ba537e86704fee5ef2d2}{destroy\_game}}(\mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}});}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00085}00085\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00092}00092\ \mbox{\hyperlink{structplayer}{player\_t}}\ *\mbox{\hyperlink{game_8h_ac88747cbe4655a5fec4631ead4ff66e8}{get\_game\_player}}(\mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}});}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00093}00093\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00100}00100\ \mbox{\hyperlink{structwall__array__t}{wall\_array\_t}}\ \mbox{\hyperlink{game_8h_a8250cbb6cc37dce6e5039d99732102d0}{get\_game\_wall\_arr}}(\mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}});}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00101}00101\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00108}00108\ \mbox{\hyperlink{structbullet__t}{bullet\_t}}\ **\mbox{\hyperlink{game_8h_a273ce2fbc3e31f903e3c71530b7fa0b5}{get\_game\_bullets}}(\mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}});}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00109}00109\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00116}00116\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{game_8h_a4bf76b60731588a24e5e918fb250f9e2}{get\_game\_score}}(\mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}});}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00117}00117\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00124}00124\ \mbox{\hyperlink{structenemy}{enemy\_t}}\ **\mbox{\hyperlink{game_8h_a082ae75ee887b9c75e3014448eb10f11}{get\_game\_enemies}}(\mbox{\hyperlink{structs__game}{game\_t}}\ *\mbox{\hyperlink{main_8c_a76176e88b0b13650fed2c5f873eb7d45}{game}});}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00125}00125\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00126}00126\ \textcolor{preprocessor}{\#endif}}
 
 \end{DoxyCode}

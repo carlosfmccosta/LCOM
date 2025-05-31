@@ -1,3 +1,11 @@
+/**
+ * @file player.h
+ * @brief Interface for player entity management.
+ *
+ * This header provides the structure and functions for creating, updating, drawing,
+ * and destroying the player, as well as handling player actions, movement, health,
+ * ammo, and sprite management.
+ */
 #ifndef __PLAYER_H
 #define __PLAYER_H
 

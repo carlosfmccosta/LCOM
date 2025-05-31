@@ -1,3 +1,10 @@
+/**
+ * @file event.c
+ * @brief Implementation of input event handling for keyboard and mouse.
+ * 
+ * This file contains the implementation of the functions declared in event.h.
+ */ 
+
 #include "event.h"
 
 extern int reload_timer_ticks;

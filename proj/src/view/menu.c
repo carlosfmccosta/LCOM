@@ -1,5 +1,18 @@
+/**
+ * @file menu.c
+ * @brief Implementation of menu management.
+ *
+ * This file contains the implementation of the functions declared in menu.h.
+ */
 #include "menu.h"
 
+/**
+ * @struct menu
+ * @brief Represents a menu with a title, options, and corresponding actions.
+ *
+ * Contains pointers to the text object, option/background sprites, title and option strings,
+ * callback functions, layout properties, and the current selection state.
+ */
 struct menu {
   text_t* text;                 /**< Text sprite to draw text. */
   sprite_t* option;             /**< Background for each option. */

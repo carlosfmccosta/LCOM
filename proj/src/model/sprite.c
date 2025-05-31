@@ -1,3 +1,9 @@
+/**
+ * @file sprite.c
+ * @brief Implementation of sprite management.
+ *
+ * This file contains the implementation of the functions declared in sprite.h.
+ */
 #include "sprite.h"
 
 struct sprite {

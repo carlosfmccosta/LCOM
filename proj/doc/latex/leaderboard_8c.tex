@@ -1,5 +1,10 @@
 \doxysection{src/view/leaderboard.c File Reference}
 \hypertarget{leaderboard_8c}{}\label{leaderboard_8c}\index{src/view/leaderboard.c@{src/view/leaderboard.c}}
+
+
+Implementation of leaderboard management.  
+
+
 {\ttfamily \#include "{}leaderboard.\+h"{}}\newline
 {\ttfamily \#include $<$stdlib.\+h$>$}\newline
 \doxysubsubsection*{Functions}
@@ -24,6 +29,15 @@ int \mbox{\hyperlink{leaderboard_8c_af732655d138393c1fb49a0da38413560}{num\+\_\+
 \end{DoxyCompactItemize}
 
 
+\doxysubsection{Detailed Description}
+Implementation of leaderboard management. 
+
+This file contains the implementation of the functions declared in \doxylink{leaderboard_8h}{leaderboard.\+h}. 
+
+Definition in file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
+
+
+
 \doxysubsection{Function Documentation}
 \Hypertarget{leaderboard_8c_a281d5c4719b3e58cc74415efd8f841a3}\label{leaderboard_8c_a281d5c4719b3e58cc74415efd8f841a3} 
 \index{leaderboard.c@{leaderboard.c}!compare\_desc@{compare\_desc}}
@@ -33,7 +47,7 @@ int \mbox{\hyperlink{leaderboard_8c_af732655d138393c1fb49a0da38413560}{num\+\_\+
 
 
 
-Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00031}{31}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
+Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00037}{37}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
 
 \Hypertarget{leaderboard_8c_ad4a8d057447102ce6d3c1c4f6c032ae9}\label{leaderboard_8c_ad4a8d057447102ce6d3c1c4f6c032ae9} 
 \index{leaderboard.c@{leaderboard.c}!free\_lb@{free\_lb}}
@@ -47,7 +61,7 @@ Frees memory allocated for player names in the leaderboard.
 
 
 
-Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00067}{67}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
+Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00073}{73}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
 
 \Hypertarget{leaderboard_8c_ac473ba3a141ca00c639f69711db7ad58}\label{leaderboard_8c_ac473ba3a141ca00c639f69711db7ad58} 
 \index{leaderboard.c@{leaderboard.c}!get\_info\_lb@{get\_info\_lb}}
@@ -71,7 +85,7 @@ Returns 0 on success, 1 if file opening fails
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00006}{6}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
+Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00012}{12}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
 
 \Hypertarget{leaderboard_8c_a6ae162dcee0c0e595eba9fee778c6f58}\label{leaderboard_8c_a6ae162dcee0c0e595eba9fee778c6f58} 
 \index{leaderboard.c@{leaderboard.c}!main\_leaderboard@{main\_leaderboard}}
@@ -92,7 +106,7 @@ Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00006}{6}} of file \m
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00073}{73}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
+Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00079}{79}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
 
 \Hypertarget{leaderboard_8c_a4295297cff44ce9ded3a0af85a28b0a3}\label{leaderboard_8c_a4295297cff44ce9ded3a0af85a28b0a3} 
 \index{leaderboard.c@{leaderboard.c}!save\_lb@{save\_lb}}
@@ -111,7 +125,7 @@ Saves the current leaderboard entries to the leaderboard\textquotesingle{}s file
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00053}{53}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
+Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00059}{59}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
 
 \Hypertarget{leaderboard_8c_aa6a6fd463b9d4f172a3891918571230b}\label{leaderboard_8c_aa6a6fd463b9d4f172a3891918571230b} 
 \index{leaderboard.c@{leaderboard.c}!update\_lb@{update\_lb}}
@@ -132,7 +146,7 @@ Updates the leaderboard with a new score and player name, sorts and trims the li
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00037}{37}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
+Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00043}{43}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
 
 
 
@@ -145,5 +159,5 @@ Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00037}{37}} of file \
 
 
 
-Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00004}{4}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
+Definition at line \mbox{\hyperlink{leaderboard_8c_source_l00010}{10}} of file \mbox{\hyperlink{leaderboard_8c_source}{leaderboard.\+c}}.
 

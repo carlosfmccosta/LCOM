@@ -1,7 +1,19 @@
+/**
+ * @file text.c
+ * @brief Implementation of text rendering and management.
+ *
+ * This file contains the implementation of the functions declared in text.h.
+ */
 #include "text.h"
 
+/**
+ * @struct text
+ * @brief Structure representing a text object for rendering.
+ *
+ * Contains a pointer to a sprite used for drawing characters on the screen.
+ */
 struct text {
-  sprite_t* sp;
+  sprite_t* sp; /**< Sprite used for rendering text characters. */
 };
 
 text_t *create_text(uint16_t x, uint16_t y) {

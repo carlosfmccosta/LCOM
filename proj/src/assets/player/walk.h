@@ -1,5 +1,5 @@
 /**
- * @file shoot.h
+ * @file walk.h
  * @brief Contains XPM data for player walking animation frames.
  *
  * Each array represents a different frame of the player's walking animation.

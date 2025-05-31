@@ -97,6 +97,9 @@ $(document).ready(function(){initNavTree('leaderboard__page_8c.html',''); initRe
   <div class="headertitle"><div class="title">leaderboard_page.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Implementation of leaderboard page management.  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="leaderboard__page_8h_source.html">leaderboard_page.h</a>&quot;</code><br />
 </div>
 <p><a href="leaderboard__page_8c_source.html">Go to the source code of this file.</a></p>
@@ -104,6 +107,7 @@ $(document).ready(function(){initNavTree('leaderboard__page_8c.html',''); initRe
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Data Structures</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlb__page.html">lb_page</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Structure representing the leaderboard page.  <a href="structlb__page.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
@@ -131,7 +135,12 @@ Variables</h2></td></tr>
 <tr class="memitem:a0fd82646d452e682714ec2220ce3d38a" id="r_a0fd82646d452e682714ec2220ce3d38a"><td class="memItemLeft" align="right" valign="top">void(*)(void)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="leaderboard__page_8c.html#a0fd82646d452e682714ec2220ce3d38a">get_lb_func</a> (<a class="el" href="leaderboard__page_8h.html#a68ef581435b073c26c4c9803bbd44b6f">lb_page_t</a> *<a class="el" href="structlb__page.html">lb_page</a>)</td></tr>
 <tr class="separator:a0fd82646d452e682714ec2220ce3d38a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Function Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Implementation of leaderboard page management. </p>
+<p>This file contains the implementation of the functions declared in <a class="el" href="leaderboard__page_8h.html" title="Declares the leaderboard page UI and its operations.">leaderboard_page.h</a>. </p>
+
+<p class="definition">Definition in file <a class="el" href="leaderboard__page_8c_source.html">leaderboard_page.c</a>.</p>
+</div><h2 class="groupheader">Function Documentation</h2>
 <a id="ac39f427d72faa7a5d8ccd34a8aba0239" name="ac39f427d72faa7a5d8ccd34a8aba0239"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac39f427d72faa7a5d8ccd34a8aba0239">&#9670;&#160;</a></span>create_lb_page()</h2>
 
@@ -175,7 +184,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the created leaderboard page, or NULL on failure. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="leaderboard__page_8c_source.html#l00014">14</a> of file <a class="el" href="leaderboard__page_8c_source.html">leaderboard_page.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="leaderboard__page_8c_source.html#l00028">28</a> of file <a class="el" href="leaderboard__page_8c_source.html">leaderboard_page.c</a>.</p>
 
 </div>
 </div>
@@ -198,12 +207,12 @@ Variables</h2></td></tr>
 <p>Destroys a leaderboard page and frees its resources. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname"><a class="el" href="structlb__page.html">lb_page</a></td><td>Pointer to the leaderboard page to destroy. </td></tr>
+    <tr><td class="paramname"><a class="el" href="structlb__page.html" title="Structure representing the leaderboard page.">lb_page</a></td><td>Pointer to the leaderboard page to destroy. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="leaderboard__page_8c_source.html#l00078">78</a> of file <a class="el" href="leaderboard__page_8c_source.html">leaderboard_page.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="leaderboard__page_8c_source.html#l00092">92</a> of file <a class="el" href="leaderboard__page_8c_source.html">leaderboard_page.c</a>.</p>
 
 </div>
 </div>
@@ -226,13 +235,13 @@ Variables</h2></td></tr>
 <p>Draws the leaderboard page on the screen. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname"><a class="el" href="structlb__page.html">lb_page</a></td><td>Pointer to the leaderboard page. </td></tr>
+    <tr><td class="paramname"><a class="el" href="structlb__page.html" title="Structure representing the leaderboard page.">lb_page</a></td><td>Pointer to the leaderboard page. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, non-zero on error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="leaderboard__page_8c_source.html#l00098">98</a> of file <a class="el" href="leaderboard__page_8c_source.html">leaderboard_page.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="leaderboard__page_8c_source.html#l00112">112</a> of file <a class="el" href="leaderboard__page_8c_source.html">leaderboard_page.c</a>.</p>
 
 </div>
 </div>
@@ -255,13 +264,13 @@ Variables</h2></td></tr>
 <p>Gets the menu option sprite for the leaderboard page. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname"><a class="el" href="structlb__page.html">lb_page</a></td><td>Pointer to the leaderboard page. </td></tr>
+    <tr><td class="paramname"><a class="el" href="structlb__page.html" title="Structure representing the leaderboard page.">lb_page</a></td><td>Pointer to the leaderboard page. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the option sprite. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="leaderboard__page_8c_source.html#l00189">189</a> of file <a class="el" href="leaderboard__page_8c_source.html">leaderboard_page.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="leaderboard__page_8c_source.html#l00203">203</a> of file <a class="el" href="leaderboard__page_8c_source.html">leaderboard_page.c</a>.</p>
 
 </div>
 </div>
@@ -288,7 +297,7 @@ Variables</h2></td></tr>
 
 <p>Global array containing leaderboard entries. </p>
 
-<p class="definition">Definition at line <a class="el" href="leaderboard_8h_source.html#l00023">23</a> of file <a class="el" href="leaderboard_8h_source.html">leaderboard.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="leaderboard_8h_source.html#l00030">30</a> of file <a class="el" href="leaderboard_8h_source.html">leaderboard.h</a>.</p>
 
 </div>
 </div>
@@ -308,7 +317,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="leaderboard__page_8c_source.html#l00185">185</a> of file <a class="el" href="leaderboard__page_8c_source.html">leaderboard_page.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="leaderboard__page_8c_source.html#l00199">199</a> of file <a class="el" href="leaderboard__page_8c_source.html">leaderboard_page.c</a>.</p>
 
 </div>
 </div>
@@ -332,7 +341,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="leaderboard_8c_source.html#l00004">4</a> of file <a class="el" href="leaderboard_8c_source.html">leaderboard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="leaderboard_8c_source.html#l00010">10</a> of file <a class="el" href="leaderboard_8c_source.html">leaderboard.c</a>.</p>
 
 </div>
 </div>

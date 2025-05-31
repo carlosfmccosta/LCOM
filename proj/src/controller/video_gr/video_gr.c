@@ -1,3 +1,9 @@
+/**
+ * @file video_gr.c
+ * @brief Implementation of video graphics operations.
+ *
+ * This file contains the implementation of the functions declared in video_gr.h.
+ */
 #include "video_gr.h"
 #include <lcom/lcf.h>
 #include <lcom/liblm.h>

@@ -1,3 +1,14 @@
+/**
+ * @file keyboard.h
+ * @brief Interface for handling i8042 keyboard controller operations.
+ *
+ * This header provides functions for subscribing to keyboard interrupts,
+ * handling keyboard input, reading and writing bytes to the keyboard controller,
+ * and interpreting scancodes. It defines the key structure and utility functions
+ * for scancode processing.
+ *
+ */
+
 #ifndef __KEYBOARD_H
 #define __KEYBOARD_H
 
@@ -8,7 +19,8 @@
 /** @defgroup keyboard keyboard
  * @{
  *
- * Functions for handling the i8042 keyboard
+ * @brief Functions for handling the i8042 keyboard
+ * @{
  */
 
 /**

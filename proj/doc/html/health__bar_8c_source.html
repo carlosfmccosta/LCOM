@@ -98,33 +98,34 @@ $(document).ready(function(){initNavTree('health__bar_8c_source.html',''); initR
   <div class="headertitle"><div class="title">health_bar.c</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="health__bar_8c.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="health__bar_8h.html">health_bar.h</a>&quot;</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
-<div class="foldopen" id="foldopen00003" data-start="{" data-end="}">
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno"><a class="line" href="health__bar_8c.html#abc28dfb9d2966b6c2f37b2e87daccc0c">    3</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="health__bar_8c.html#abc28dfb9d2966b6c2f37b2e87daccc0c">draw_health_bar</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> health, <a class="code hl_struct" href="structsprite.html">sprite_t</a> *h_bar) {</div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span>  <span class="keyword">const</span> uint16_t spacing = 30;</div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>  <a class="code hl_struct" href="structposition__t.html">position_t</a> *pos = <a class="code hl_function" href="sprite_8c.html#abb92fb0e825e2b91271575819ef42d06">get_sprite_pos</a>(h_bar);</div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span>  <span class="keyword">const</span> int16_t px = pos-&gt;<a class="code hl_variable" href="structposition__t.html#ae1c2d516777e6b42af0d281c9ecc7375">x</a>;</div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>  <span class="keywordflow">while</span> (health &gt; 0) {</div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="sprite_8c.html#a1e558a9ea033a7c92e6f9a92011c704d">draw_sprite</a>(h_bar)) {</div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>      <span class="keywordflow">return</span> 1;</div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    }</div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    pos-&gt;<a class="code hl_variable" href="structposition__t.html#ae1c2d516777e6b42af0d281c9ecc7375">x</a> += spacing;</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    health--;</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>  }</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>  pos-&gt;<a class="code hl_variable" href="structposition__t.html#ae1c2d516777e6b42af0d281c9ecc7375">x</a> = px;</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>}</div>
+<a href="health__bar_8c.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;<a class="code" href="health__bar_8h.html">health_bar.h</a>&quot;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="foldopen" id="foldopen00009" data-start="{" data-end="}">
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="health__bar_8c.html#abc28dfb9d2966b6c2f37b2e87daccc0c">    9</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="health__bar_8c.html#abc28dfb9d2966b6c2f37b2e87daccc0c">draw_health_bar</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> health, <a class="code hl_struct" href="structsprite.html">sprite_t</a> *h_bar) {</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>  <span class="keyword">const</span> uint16_t spacing = 30;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>  <a class="code hl_struct" href="structposition__t.html">position_t</a> *pos = <a class="code hl_function" href="sprite_8c.html#abb92fb0e825e2b91271575819ef42d06">get_sprite_pos</a>(h_bar);</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>  <span class="keyword">const</span> int16_t px = pos-&gt;<a class="code hl_variable" href="structposition__t.html#ae1c2d516777e6b42af0d281c9ecc7375">x</a>;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>  <span class="keywordflow">while</span> (health &gt; 0) {</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="sprite_8c.html#a1e558a9ea033a7c92e6f9a92011c704d">draw_sprite</a>(h_bar)) {</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>      <span class="keywordflow">return</span> 1;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    }</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    pos-&gt;<a class="code hl_variable" href="structposition__t.html#ae1c2d516777e6b42af0d281c9ecc7375">x</a> += spacing;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    health--;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>  }</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  pos-&gt;<a class="code hl_variable" href="structposition__t.html#ae1c2d516777e6b42af0d281c9ecc7375">x</a> = px;</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>}</div>
 </div>
-<div class="ttc" id="ahealth__bar_8c_html_abc28dfb9d2966b6c2f37b2e87daccc0c"><div class="ttname"><a href="health__bar_8c.html#abc28dfb9d2966b6c2f37b2e87daccc0c">draw_health_bar</a></div><div class="ttdeci">int draw_health_bar(unsigned int health, sprite_t *h_bar)</div><div class="ttdoc">Draws the health bar on the screen.</div><div class="ttdef"><b>Definition</b> <a href="health__bar_8c_source.html#l00003">health_bar.c:3</a></div></div>
+<div class="ttc" id="ahealth__bar_8c_html_abc28dfb9d2966b6c2f37b2e87daccc0c"><div class="ttname"><a href="health__bar_8c.html#abc28dfb9d2966b6c2f37b2e87daccc0c">draw_health_bar</a></div><div class="ttdeci">int draw_health_bar(unsigned int health, sprite_t *h_bar)</div><div class="ttdoc">Draws the health bar on the screen.</div><div class="ttdef"><b>Definition</b> <a href="health__bar_8c_source.html#l00009">health_bar.c:9</a></div></div>
 <div class="ttc" id="ahealth__bar_8h_html"><div class="ttname"><a href="health__bar_8h.html">health_bar.h</a></div><div class="ttdoc">Declares the function to draw the health bar using heart sprites.</div></div>
-<div class="ttc" id="asprite_8c_html_a1e558a9ea033a7c92e6f9a92011c704d"><div class="ttname"><a href="sprite_8c.html#a1e558a9ea033a7c92e6f9a92011c704d">draw_sprite</a></div><div class="ttdeci">int draw_sprite(sprite_t *sp)</div><div class="ttdoc">Draws the current frame of the sprite at its position.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00079">sprite.c:79</a></div></div>
-<div class="ttc" id="asprite_8c_html_abb92fb0e825e2b91271575819ef42d06"><div class="ttname"><a href="sprite_8c.html#abb92fb0e825e2b91271575819ef42d06">get_sprite_pos</a></div><div class="ttdeci">position_t * get_sprite_pos(sprite_t *sp)</div><div class="ttdoc">Returns the current position of the sprite.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00105">sprite.c:105</a></div></div>
-<div class="ttc" id="astructposition__t_html"><div class="ttname"><a href="structposition__t.html">position_t</a></div><div class="ttdoc">Represents a 2D position with x and y coordinates.</div><div class="ttdef"><b>Definition</b> <a href="position_8h_source.html#l00009">position.h:9</a></div></div>
-<div class="ttc" id="astructposition__t_html_ae1c2d516777e6b42af0d281c9ecc7375"><div class="ttname"><a href="structposition__t.html#ae1c2d516777e6b42af0d281c9ecc7375">position_t::x</a></div><div class="ttdeci">int16_t x</div><div class="ttdef"><b>Definition</b> <a href="position_8h_source.html#l00010">position.h:10</a></div></div>
-<div class="ttc" id="astructsprite_html"><div class="ttname"><a href="structsprite.html">sprite</a></div><div class="ttdoc">Represents a sprite, including its position, animation images, and current state.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00003">sprite.c:3</a></div></div>
+<div class="ttc" id="asprite_8c_html_a1e558a9ea033a7c92e6f9a92011c704d"><div class="ttname"><a href="sprite_8c.html#a1e558a9ea033a7c92e6f9a92011c704d">draw_sprite</a></div><div class="ttdeci">int draw_sprite(sprite_t *sp)</div><div class="ttdoc">Draws the current frame of the sprite at its position.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00085">sprite.c:85</a></div></div>
+<div class="ttc" id="asprite_8c_html_abb92fb0e825e2b91271575819ef42d06"><div class="ttname"><a href="sprite_8c.html#abb92fb0e825e2b91271575819ef42d06">get_sprite_pos</a></div><div class="ttdeci">position_t * get_sprite_pos(sprite_t *sp)</div><div class="ttdoc">Returns the current position of the sprite.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00111">sprite.c:111</a></div></div>
+<div class="ttc" id="astructposition__t_html"><div class="ttname"><a href="structposition__t.html">position_t</a></div><div class="ttdoc">Represents a 2D position with x and y coordinates.</div><div class="ttdef"><b>Definition</b> <a href="position_8h_source.html#l00015">position.h:15</a></div></div>
+<div class="ttc" id="astructposition__t_html_ae1c2d516777e6b42af0d281c9ecc7375"><div class="ttname"><a href="structposition__t.html#ae1c2d516777e6b42af0d281c9ecc7375">position_t::x</a></div><div class="ttdeci">int16_t x</div><div class="ttdef"><b>Definition</b> <a href="position_8h_source.html#l00016">position.h:16</a></div></div>
+<div class="ttc" id="astructsprite_html"><div class="ttname"><a href="structsprite.html">sprite</a></div><div class="ttdoc">Represents a sprite, including its position, animation images, and current state.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00009">sprite.c:9</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

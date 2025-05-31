@@ -2,45 +2,46 @@
 \hypertarget{wall_8h_source}{}\label{wall_8h_source}\index{src/model/wall.h@{src/model/wall.h}}
 \mbox{\hyperlink{wall_8h}{Go to the documentation of this file.}}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ \_\_WALL\_H}}
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ \_\_WALL\_H}}
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00003}00003\ }
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{sprite_8h}{sprite.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{wall__sprite_8h}{assets/wall\_sprite.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00009}00009\ }
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00013}00013\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structwall}{wall}};}
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00014}\mbox{\hyperlink{wall_8h_abae495705ac189b630531452c3f347ea}{00014}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structwall}{wall}}\ \mbox{\hyperlink{structwall}{wall\_t}};}
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00015}00015\ }
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00019}\mbox{\hyperlink{structwall__array__t}{00019}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00020}\mbox{\hyperlink{structwall__array__t_a3b682aecfa91c8543dbc30e2f83a9936}{00020}}\ \ \ \ \ \mbox{\hyperlink{structwall}{wall\_t}}\ **\mbox{\hyperlink{structwall__array__t_a3b682aecfa91c8543dbc30e2f83a9936}{walls}};\ }
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00021}\mbox{\hyperlink{structwall__array__t_ad43c3812e6d13e0518d9f8b8f463ffcf}{00021}}\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structwall__array__t_ad43c3812e6d13e0518d9f8b8f463ffcf}{count}};\ \ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00022}00022\ \}\ \mbox{\hyperlink{structwall__array__t}{wall\_array\_t}};}
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00023}00023\ }
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00031}00031\ \mbox{\hyperlink{structwall}{wall\_t}}*\ \mbox{\hyperlink{wall_8h_ade75de8a9175b435b76e9ad72fb7bbbd}{wall\_init}}(int16\_t\ start\_x,\ int16\_t\ start\_y);}
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00032}00032\ }
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00038}00038\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{wall_8h_afa776a077cdb1085ea9436dd5a82e81d}{destroy\_wall}}(\mbox{\hyperlink{structwall}{wall\_t}}\ *\mbox{\hyperlink{structwall}{wall}});}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00008}00008\ \textcolor{preprocessor}{\#ifndef\ \_\_WALL\_H}}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00009}00009\ \textcolor{preprocessor}{\#define\ \_\_WALL\_H}}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00011}00011\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00012}00012\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00014}00014\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{sprite_8h}{sprite.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00015}00015\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{wall__sprite_8h}{assets/wall\_sprite.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00020}00020\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structwall}{wall}};}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00021}\mbox{\hyperlink{wall_8h_abae495705ac189b630531452c3f347ea}{00021}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structwall}{wall}}\ \mbox{\hyperlink{structwall}{wall\_t}};}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00026}\mbox{\hyperlink{structwall__array__t}{00026}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00027}\mbox{\hyperlink{structwall__array__t_a3b682aecfa91c8543dbc30e2f83a9936}{00027}}\ \ \ \ \ \mbox{\hyperlink{structwall}{wall\_t}}\ **\mbox{\hyperlink{structwall__array__t_a3b682aecfa91c8543dbc30e2f83a9936}{walls}};\ }
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00028}\mbox{\hyperlink{structwall__array__t_ad43c3812e6d13e0518d9f8b8f463ffcf}{00028}}\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structwall__array__t_ad43c3812e6d13e0518d9f8b8f463ffcf}{count}};\ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00029}00029\ \}\ \mbox{\hyperlink{structwall__array__t}{wall\_array\_t}};}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00038}00038\ \mbox{\hyperlink{structwall}{wall\_t}}*\ \mbox{\hyperlink{wall_8h_ade75de8a9175b435b76e9ad72fb7bbbd}{wall\_init}}(int16\_t\ start\_x,\ int16\_t\ start\_y);}
 \DoxyCodeLine{\Hypertarget{wall_8h_source_l00039}00039\ }
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00046}00046\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{wall_8h_a082de41ff01ae92b62247da9aefc2e0e}{wall\_draw}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structwall}{wall\_t}}\ *\mbox{\hyperlink{structwall}{wall}});\ }
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00047}00047\ }
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00057}00057\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{wall_8h_a0196bd2496319bf9a7062380c4290a3f}{collides\_with\_any\_wall}}(\mbox{\hyperlink{structsprite}{sprite\_t}}\ *sp,\ \mbox{\hyperlink{structwall__array__t}{wall\_array\_t}}\ *wall\_arr,\ \textcolor{keywordtype}{int}\ *dx,\ \textcolor{keywordtype}{int}\ *dy);}
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00058}00058\ }
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00065}00065\ uint16\_t\ \mbox{\hyperlink{wall_8h_a22d471d0c14e5572b0b3518df9f4d631}{get\_wall\_width}}(\mbox{\hyperlink{structwall}{wall\_t}}\ *\mbox{\hyperlink{structwall}{wall}});}
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00066}00066\ }
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00073}00073\ uint16\_t\ \mbox{\hyperlink{wall_8h_a6bc1e623f5b233dce5671264941c2dfb}{get\_wall\_height}}(\mbox{\hyperlink{structwall}{wall\_t}}\ *\mbox{\hyperlink{structwall}{wall}});}
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00074}00074\ }
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00081}00081\ \mbox{\hyperlink{structposition__t}{position\_t}}\ *\ \mbox{\hyperlink{wall_8h_ab2982c589d4e6f90a820653d1c60b3ad}{get\_wall\_pos}}(\mbox{\hyperlink{structwall}{wall\_t}}\ *\mbox{\hyperlink{structwall}{wall}});}
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00082}00082\ }
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00092}00092\ \mbox{\hyperlink{structwall__array__t}{wall\_array\_t}}\ \mbox{\hyperlink{wall_8h_a41dffb09460efbee316512ebc86c7315}{load\_walls\_from\_array}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ **level,\ \textcolor{keywordtype}{int}\ rows,\ \textcolor{keywordtype}{int}\ tile\_width,\ \textcolor{keywordtype}{int}\ tile\_height);}
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00093}00093\ }
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00100}00100\ \mbox{\hyperlink{structsprite}{sprite\_t}}*\ \mbox{\hyperlink{wall_8h_ad7278fb8724c38e0a543a20359190470}{get\_wall\_sprite}}(\mbox{\hyperlink{structwall}{wall\_t}}\ *\mbox{\hyperlink{structwall}{wall}});}
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00101}00101\ }
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00105}00105\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{wall_8h_aaad06416fda2f646090413351d01925d}{level1}}[];}
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00106}00106\ }
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00110}00110\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{wall_8h_aa2124b52e9e2caef044175181d9a0d45}{LEVEL1\_ROWS}};}
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00111}00111\ }
-\DoxyCodeLine{\Hypertarget{wall_8h_source_l00112}00112\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\_\_WALL\_H}}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00045}00045\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{wall_8h_afa776a077cdb1085ea9436dd5a82e81d}{destroy\_wall}}(\mbox{\hyperlink{structwall}{wall\_t}}\ *\mbox{\hyperlink{structwall}{wall}});}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00046}00046\ }
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00053}00053\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{wall_8h_a082de41ff01ae92b62247da9aefc2e0e}{wall\_draw}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structwall}{wall\_t}}\ *\mbox{\hyperlink{structwall}{wall}});\ }
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00054}00054\ }
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00064}00064\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{wall_8h_a0196bd2496319bf9a7062380c4290a3f}{collides\_with\_any\_wall}}(\mbox{\hyperlink{structsprite}{sprite\_t}}\ *sp,\ \mbox{\hyperlink{structwall__array__t}{wall\_array\_t}}\ *wall\_arr,\ \textcolor{keywordtype}{int}\ *dx,\ \textcolor{keywordtype}{int}\ *dy);}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00072}00072\ uint16\_t\ \mbox{\hyperlink{wall_8h_a22d471d0c14e5572b0b3518df9f4d631}{get\_wall\_width}}(\mbox{\hyperlink{structwall}{wall\_t}}\ *\mbox{\hyperlink{structwall}{wall}});}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00073}00073\ }
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00080}00080\ uint16\_t\ \mbox{\hyperlink{wall_8h_a6bc1e623f5b233dce5671264941c2dfb}{get\_wall\_height}}(\mbox{\hyperlink{structwall}{wall\_t}}\ *\mbox{\hyperlink{structwall}{wall}});}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00081}00081\ }
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00088}00088\ \mbox{\hyperlink{structposition__t}{position\_t}}\ *\ \mbox{\hyperlink{wall_8h_ab2982c589d4e6f90a820653d1c60b3ad}{get\_wall\_pos}}(\mbox{\hyperlink{structwall}{wall\_t}}\ *\mbox{\hyperlink{structwall}{wall}});}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00089}00089\ }
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00099}00099\ \mbox{\hyperlink{structwall__array__t}{wall\_array\_t}}\ \mbox{\hyperlink{wall_8h_a41dffb09460efbee316512ebc86c7315}{load\_walls\_from\_array}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ **level,\ \textcolor{keywordtype}{int}\ rows,\ \textcolor{keywordtype}{int}\ tile\_width,\ \textcolor{keywordtype}{int}\ tile\_height);}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00100}00100\ }
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00107}00107\ \mbox{\hyperlink{structsprite}{sprite\_t}}*\ \mbox{\hyperlink{wall_8h_ad7278fb8724c38e0a543a20359190470}{get\_wall\_sprite}}(\mbox{\hyperlink{structwall}{wall\_t}}\ *\mbox{\hyperlink{structwall}{wall}});}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00108}00108\ }
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00112}00112\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{wall_8h_aaad06416fda2f646090413351d01925d}{level1}}[];}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00113}00113\ }
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00117}00117\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{wall_8h_aa2124b52e9e2caef044175181d9a0d45}{LEVEL1\_ROWS}};}
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00118}00118\ }
+\DoxyCodeLine{\Hypertarget{wall_8h_source_l00119}00119\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\_\_WALL\_H}}
 
 \end{DoxyCode}

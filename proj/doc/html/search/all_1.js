@@ -17,5 +17,5 @@ var searchData=
   ['bullet_5fsprite_5fwidth_14',['BULLET_SPRITE_WIDTH',['../bullet_8c.html#a8e16b21385cc7d60bc01e3d989916ca3',1,'bullet.c']]],
   ['bullet_5ft_15',['bullet_t',['../structbullet__t.html',1,'']]],
   ['bullets_16',['bullets',['../structs__game.html#ada2af5b1a050ba43f6c419cc6889781f',1,'s_game']]],
-  ['bytes_17',['bytes',['../structkey.html#a46e4c05d20a047ec169f60d3167e912e',1,'key']]]
+  ['bytes_17',['bytes',['../group__keyboard.html#ga46e4c05d20a047ec169f60d3167e912e',1,'key']]]
 ];

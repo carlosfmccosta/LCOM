@@ -1,3 +1,9 @@
+/**
+ * @file game.c
+ * @brief Implementation of game state and entity management.
+ *
+ * This file contains the implementation of the functions declared in game.h.
+ */
 #include "game.h"
 
 // --- Reloading and Ammo Globals ---
@@ -8,15 +14,22 @@ extern int enemies;
 extern state_t state;
 uint8_t secs = 0, mins = 0, hours = 0;
 
+/**
+ * @struct s_game
+ * @brief Structure representing the main game state and entities.
+ *
+ * Contains all game entities and resources, including the player, enemies, bullets,
+ * walls, health bar, timer, ammo display, and the current score.
+ */
 struct s_game {
-  wall_array_t wall_arr;
-  player_t *player;
-  bullet_t *bullets[MAX_BULLETS];
-  enemy_t *enemy[MAX_ENEMIES];
-  sprite_t *ammo_display_sprite;
-  sprite_t *h_bar;
-  draw_timer_t *ts;
-  unsigned int score;
+  wall_array_t wall_arr;               /**< Array of walls */
+  player_t *player;                    /**< Pointer to the player */
+  bullet_t *bullets[MAX_BULLETS];      /**< Array of pointers to bullets  */
+  enemy_t *enemy[MAX_ENEMIES];         /**< Array of pointers to enemies */
+  sprite_t *ammo_display_sprite;       /**< Sprite for displaying ammo */
+  sprite_t *h_bar;                     /**< Sprite for the health bar */
+  draw_timer_t *ts;                    /**< Timer sprite for displaying time */
+  unsigned int score;                  /**< Current game score */
 };
 
 game_t *create_game(unsigned v_res, unsigned h_res) {

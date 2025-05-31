@@ -2,122 +2,123 @@
 \hypertarget{keyboard_8c_source}{}\label{keyboard_8c_source}\index{src/controller/KBC/keyboard/keyboard.c@{src/controller/KBC/keyboard/keyboard.c}}
 \mbox{\hyperlink{keyboard_8c}{Go to the documentation of this file.}}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00001}00001\ \textcolor{preprocessor}{\#include\ <lcom/lcf.h>}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00002}00002\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{keyboard_8h}{keyboard.h}}"{}}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00003}00003\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00004}\mbox{\hyperlink{keyboard_8c_af4aead9dfdc0d2f7e93662387a21e0bc}{00004}}\ uint8\_t\ \mbox{\hyperlink{keyboard_8c_af4aead9dfdc0d2f7e93662387a21e0bc}{scan\_code}};}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00005}\mbox{\hyperlink{keyboard_8c_ad4fc2d544f41a6c2751efb12dd908213}{00005}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{keyboard_8c_ad4fc2d544f41a6c2751efb12dd908213}{make}};}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00006}\mbox{\hyperlink{keyboard_8c_a96f78a87d064e47d627d222f67a8d012}{00006}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{keyboard_8c_a96f78a87d064e47d627d222f67a8d012}{hook\_id}};}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00007}00007\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00008}\mbox{\hyperlink{group__keyboard_ga4ac9231a99a664d6a9f0b69767e0d707}{00008}}\ int\ (\mbox{\hyperlink{group__keyboard_ga4ac9231a99a664d6a9f0b69767e0d707}{kbd\_subscribe\_int}})(uint8\_t\ *bit\_no)\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00009}00009\ \ \ \mbox{\hyperlink{keyboard_8c_a96f78a87d064e47d627d222f67a8d012}{hook\_id}}\ =\ *bit\_no;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00010}00010\ \ \ \textcolor{keywordflow}{if}\ (sys\_irqsetpolicy(\mbox{\hyperlink{group__i8042_ga5c1072213ce8d8cd43628c4319ae0391}{KBD\_IRQ}},\ IRQ\_REENABLE|IRQ\_EXCLUSIVE,\ \&\mbox{\hyperlink{keyboard_8c_a96f78a87d064e47d627d222f67a8d012}{hook\_id}})\ ==\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00011}00011\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00012}00012\ \ \ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00013}00013\ \ \ printf(\textcolor{stringliteral}{"{}Error:\ Subscribing\ keyboard\ failed.\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00014}00014\ \ \ \textcolor{keywordflow}{return}\ 1;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00015}00015\ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00016}00016\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00017}\mbox{\hyperlink{group__keyboard_gaee0a7b54ee426fade9c780418d110fe0}{00017}}\ int\ (\mbox{\hyperlink{group__keyboard_gaee0a7b54ee426fade9c780418d110fe0}{kbd\_unsubscribe\_int}})()\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00018}00018\ \ \ \textcolor{keywordflow}{if}\ (sys\_irqrmpolicy(\&\mbox{\hyperlink{keyboard_8c_a96f78a87d064e47d627d222f67a8d012}{hook\_id}})\ ==\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00019}00019\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00020}00020\ \ \ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00021}00021\ \ \ printf(\textcolor{stringliteral}{"{}Error:\ UnSubscribing\ keyboard\ failed.\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00022}00022\ \ \ \textcolor{keywordflow}{return}\ 1;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00023}00023\ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00024}00024\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00025}\mbox{\hyperlink{group__keyboard_gacbc36f3d8171f432186683e604b2eb7f}{00025}}\ void\ (\mbox{\hyperlink{group__keyboard_gacbc36f3d8171f432186683e604b2eb7f}{kbd\_int\_handler}})()\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00026}00026\ \ \ uint8\_t\ data;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00027}00027\ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{group__keyboard_gab3d604c3c11e2772dc2859a8a1a78647}{kbd\_read\_scancode}}(\&data))\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00028}00028\ \ \ \ \ \ \mbox{\hyperlink{keyboard_8c_af4aead9dfdc0d2f7e93662387a21e0bc}{scan\_code}}\ =\ data;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00029}00029\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00008}00008\ \textcolor{preprocessor}{\#include\ <lcom/lcf.h>}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{keyboard_8h}{keyboard.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00011}\mbox{\hyperlink{keyboard_8c_af4aead9dfdc0d2f7e93662387a21e0bc}{00011}}\ uint8\_t\ \mbox{\hyperlink{keyboard_8c_af4aead9dfdc0d2f7e93662387a21e0bc}{scan\_code}};}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00012}\mbox{\hyperlink{keyboard_8c_ad4fc2d544f41a6c2751efb12dd908213}{00012}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{keyboard_8c_ad4fc2d544f41a6c2751efb12dd908213}{make}};}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00013}\mbox{\hyperlink{keyboard_8c_a96f78a87d064e47d627d222f67a8d012}{00013}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{keyboard_8c_a96f78a87d064e47d627d222f67a8d012}{hook\_id}};}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00015}\mbox{\hyperlink{group__keyboard_ga4ac9231a99a664d6a9f0b69767e0d707}{00015}}\ int\ (\mbox{\hyperlink{group__keyboard_ga4ac9231a99a664d6a9f0b69767e0d707}{kbd\_subscribe\_int}})(uint8\_t\ *bit\_no)\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00016}00016\ \ \ \mbox{\hyperlink{keyboard_8c_a96f78a87d064e47d627d222f67a8d012}{hook\_id}}\ =\ *bit\_no;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00017}00017\ \ \ \textcolor{keywordflow}{if}\ (sys\_irqsetpolicy(\mbox{\hyperlink{group__i8042_ga5c1072213ce8d8cd43628c4319ae0391}{KBD\_IRQ}},\ IRQ\_REENABLE|IRQ\_EXCLUSIVE,\ \&\mbox{\hyperlink{keyboard_8c_a96f78a87d064e47d627d222f67a8d012}{hook\_id}})\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00018}00018\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00019}00019\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00020}00020\ \ \ printf(\textcolor{stringliteral}{"{}Error:\ Subscribing\ keyboard\ failed.\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00021}00021\ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00022}00022\ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00024}\mbox{\hyperlink{group__keyboard_gaee0a7b54ee426fade9c780418d110fe0}{00024}}\ int\ (\mbox{\hyperlink{group__keyboard_gaee0a7b54ee426fade9c780418d110fe0}{kbd\_unsubscribe\_int}})()\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00025}00025\ \ \ \textcolor{keywordflow}{if}\ (sys\_irqrmpolicy(\&\mbox{\hyperlink{keyboard_8c_a96f78a87d064e47d627d222f67a8d012}{hook\_id}})\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00026}00026\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00027}00027\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00028}00028\ \ \ printf(\textcolor{stringliteral}{"{}Error:\ UnSubscribing\ keyboard\ failed.\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00029}00029\ \ \ \textcolor{keywordflow}{return}\ 1;}
 \DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00030}00030\ \}}
 \DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00031}00031\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00032}\mbox{\hyperlink{group__keyboard_gab3d604c3c11e2772dc2859a8a1a78647}{00032}}\ int\ (\mbox{\hyperlink{group__keyboard_gab3d604c3c11e2772dc2859a8a1a78647}{kbd\_read\_scancode}})(uint8\_t\ *\mbox{\hyperlink{keyboard_8c_af4aead9dfdc0d2f7e93662387a21e0bc}{scan\_code}})\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00033}00033\ \ \ uint8\_t\ stat;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00034}00034\ \ \ \textcolor{keywordtype}{int}\ retry\ =\ 5;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00035}00035\ \ \ \textcolor{comment}{//Read\ value\ from\ KBD\ OUT\ buffer}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00036}00036\ \ \ \textcolor{keywordflow}{while}(\ retry\ >\ 0)\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00037}00037\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{utils_8c_a79a031a8611f5b2d6afa4158e92b0fb4}{util\_sys\_inb}}(\mbox{\hyperlink{group__i8042_ga6e8e75268b1c463037aa9abcbef3d44b}{KBD\_CMD\_REG}},\ \&stat))\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00038}00038\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00039}00039\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00040}00040\ \ \ \ \ \textcolor{comment}{/*\ loop\ while\ 8042\ output\ buffer\ is\ empty\ */}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00041}00041\ \ \ \ \ \textcolor{keywordflow}{if}(\ stat\ \&\ \mbox{\hyperlink{group__i8042_ga1be2d3fbd30050e3042d0513b55368a8}{ST\_OUTB}}\ )\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00042}00042\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ (stat\ \&(\mbox{\hyperlink{group__i8042_ga89e7f82a8a2f0f7cbe64d2b03b88de24}{ST\_PARE}}\ |\ \mbox{\hyperlink{group__i8042_ga31d8e296d2f762be699a403149178f0e}{ST\_TIM}}))\ ==\ 0\ )\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00043}00043\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{utils_8c_a79a031a8611f5b2d6afa4158e92b0fb4}{util\_sys\_inb}}(\mbox{\hyperlink{group__i8042_ga1ccde68b2b6d4e45b50eef1403e10bb7}{KBC\_OUT\_BUF}},\ \mbox{\hyperlink{keyboard_8c_af4aead9dfdc0d2f7e93662387a21e0bc}{scan\_code}}))\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00044}00044\ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00045}00045\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00046}00046\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{keyboard_8c_ad4fc2d544f41a6c2751efb12dd908213}{make}}\ =\ ((*\mbox{\hyperlink{keyboard_8c_af4aead9dfdc0d2f7e93662387a21e0bc}{scan\_code}}\ \&\ BIT(7))\ ==\ BIT(7));}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00047}00047\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00048}00048\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00049}00049\ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00050}00050\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Error:\ Reading\ scancode\ failed.\(\backslash\)n"{}});}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00051}00051\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00052}00052\ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00053}00053\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00054}00054\ \ \ \ \ tickdelay(micros\_to\_ticks(\mbox{\hyperlink{group__i8042_ga1a522aa19bcb695a9df30032a893bee3}{DELAY\_US}}));}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00055}00055\ \ \ \ \ retry-\/-\/;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00056}00056\ \ \ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00057}00057\ \ \ \textcolor{keywordflow}{return}\ 0;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00058}00058\ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00059}00059\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00060}\mbox{\hyperlink{group__keyboard_ga47abf43ce72638cec0a1f61119974deb}{00060}}\ int\ (\mbox{\hyperlink{group__keyboard_ga47abf43ce72638cec0a1f61119974deb}{kbd\_code\_size}})(uint8\_t\ code)\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00061}00061\ \ \ \textcolor{keywordtype}{int}\ size\ =\ 1;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00062}00062\ \ \ \textcolor{keywordflow}{if}\ (code\ ==\ \mbox{\hyperlink{group__i8042_gafd675effbbb153955925ea996874ce47}{FIRST\_BYTE\_SCANCODE}})\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00063}00063\ \ \ \ \ size\ =\ 2;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00064}00064\ \ \ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00065}00065\ \ \ \textcolor{keywordflow}{return}\ size;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00066}00066\ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00067}00067\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00068}\mbox{\hyperlink{group__keyboard_ga36f90b02e6f4dde688b75135ad932261}{00068}}\ bool\ (\mbox{\hyperlink{group__keyboard_ga36f90b02e6f4dde688b75135ad932261}{kbd\_code\_make}})(uint8\_t\ code)\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00069}00069\ \ \ \textcolor{keywordflow}{return}\ !(code\ \&\ BIT(7));}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00070}00070\ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00071}00071\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00072}\mbox{\hyperlink{group__keyboard_ga58071f6f6674840c3ca87781039bd84a}{00072}}\ uint8\_t\ (\mbox{\hyperlink{group__keyboard_ga58071f6f6674840c3ca87781039bd84a}{read\_byte}})(uint8\_t\ *data)\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00073}00073\ \ \ uint8\_t\ stat;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00074}00074\ \ \ \textcolor{keywordtype}{int}\ retry\ =\ 5;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00075}00075\ \ \ \textcolor{keywordflow}{while}(\ retry\ >\ 0\ )\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00076}00076\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{utils_8c_a79a031a8611f5b2d6afa4158e92b0fb4}{util\_sys\_inb}}(\mbox{\hyperlink{group__i8042_ga6e8e75268b1c463037aa9abcbef3d44b}{KBD\_CMD\_REG}},\ \&stat))\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00077}00077\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00078}00078\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00079}00079\ \ \ \ \ \textcolor{comment}{/*\ loop\ while\ 8042\ output\ buffer\ is\ empty\ */}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00080}00080\ \ \ \ \ \textcolor{keywordflow}{if}(\ (stat\ \&\ \mbox{\hyperlink{group__i8042_ga1be2d3fbd30050e3042d0513b55368a8}{ST\_OUTB}})\ ==\ BIT(0)\ )\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00081}00081\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{utils_8c_a79a031a8611f5b2d6afa4158e92b0fb4}{util\_sys\_inb}}(\mbox{\hyperlink{group__i8042_ga1ccde68b2b6d4e45b50eef1403e10bb7}{KBC\_OUT\_BUF}},\ data))\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00082}00082\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00083}00083\ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00084}00084\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ (stat\ \&(\mbox{\hyperlink{group__i8042_ga89e7f82a8a2f0f7cbe64d2b03b88de24}{ST\_PARE}}\ |\ \mbox{\hyperlink{group__i8042_ga31d8e296d2f762be699a403149178f0e}{ST\_TIM}}))\ ==\ 0\ )\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00085}00085\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00086}00086\ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00087}00087\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00088}00088\ \ \ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00089}00089\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00090}00090\ \ \ \ \ tickdelay(micros\_to\_ticks(\mbox{\hyperlink{group__i8042_ga1a522aa19bcb695a9df30032a893bee3}{DELAY\_US}}));}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00091}00091\ \ \ \ \ retry\ -\/-\/;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00092}00092\ \ \ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00093}00093\ \ \ \textcolor{keywordflow}{return}\ 1;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00094}00094\ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00095}00095\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00096}\mbox{\hyperlink{group__keyboard_gafb6734fd45035659be20051490ff756e}{00096}}\ int\ (\mbox{\hyperlink{group__keyboard_gafb6734fd45035659be20051490ff756e}{write\_byte}})(uint8\_t\ cmd,\ uint8\_t\ dest)\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00097}00097\ \ \ uint8\_t\ stat;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00098}00098\ \ \ \textcolor{keywordtype}{int}\ retry\ =\ 5;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00099}00099\ \ \ \textcolor{keywordflow}{while}(\ retry\ >\ 0\ )\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00100}00100\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{utils_8c_a79a031a8611f5b2d6afa4158e92b0fb4}{util\_sys\_inb}}(\mbox{\hyperlink{group__i8042_ga6e8e75268b1c463037aa9abcbef3d44b}{KBD\_CMD\_REG}},\ \&stat))\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00101}00101\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00102}00102\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00103}00103\ \ \ \ \ \textcolor{comment}{/*\ loop\ while\ 8042\ input\ buffer\ is\ not\ empty\ */}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00104}00104\ \ \ \ \ \textcolor{keywordflow}{if}(\ (stat\ \&\ \mbox{\hyperlink{group__i8042_gad4f300eed454f638aad9a67550a2a94e}{ST\_INPB}})\ ==\ 0\ )\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00105}00105\ \ \ \ \ \ \ sys\_outb(dest,\ cmd);\ \textcolor{comment}{/*\ no\ args\ command\ */}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00106}00106\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00107}00107\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00108}00108\ \ \ \ \ tickdelay(micros\_to\_ticks(\mbox{\hyperlink{group__i8042_ga1a522aa19bcb695a9df30032a893bee3}{DELAY\_US}}));}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00109}00109\ \ \ \ \ retry-\/-\/;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00110}00110\ \ \ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00111}00111\ \ \ \textcolor{keywordflow}{return}\ 0;}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00112}00112\ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00113}00113\ }
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00114}\mbox{\hyperlink{group__keyboard_ga2c3d470627b84c4643069bcbbeed9c39}{00114}}\ uint8\_t\ (\mbox{\hyperlink{group__keyboard_ga2c3d470627b84c4643069bcbbeed9c39}{get\_scan\_code}})()\ \{}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00115}00115\ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{keyboard_8c_af4aead9dfdc0d2f7e93662387a21e0bc}{scan\_code}};}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00116}00116\ \}}
-\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00117}00117\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00032}\mbox{\hyperlink{group__keyboard_gacbc36f3d8171f432186683e604b2eb7f}{00032}}\ void\ (\mbox{\hyperlink{group__keyboard_gacbc36f3d8171f432186683e604b2eb7f}{kbd\_int\_handler}})()\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00033}00033\ \ \ uint8\_t\ data;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00034}00034\ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{group__keyboard_gab3d604c3c11e2772dc2859a8a1a78647}{kbd\_read\_scancode}}(\&data))\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00035}00035\ \ \ \ \ \ \mbox{\hyperlink{keyboard_8c_af4aead9dfdc0d2f7e93662387a21e0bc}{scan\_code}}\ =\ data;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00036}00036\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00037}00037\ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00039}\mbox{\hyperlink{group__keyboard_gab3d604c3c11e2772dc2859a8a1a78647}{00039}}\ int\ (\mbox{\hyperlink{group__keyboard_gab3d604c3c11e2772dc2859a8a1a78647}{kbd\_read\_scancode}})(uint8\_t\ *\mbox{\hyperlink{keyboard_8c_af4aead9dfdc0d2f7e93662387a21e0bc}{scan\_code}})\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00040}00040\ \ \ uint8\_t\ stat;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00041}00041\ \ \ \textcolor{keywordtype}{int}\ retry\ =\ 5;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00042}00042\ \ \ \textcolor{comment}{//Read\ value\ from\ KBD\ OUT\ buffer}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00043}00043\ \ \ \textcolor{keywordflow}{while}(\ retry\ >\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00044}00044\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{utils_8c_a79a031a8611f5b2d6afa4158e92b0fb4}{util\_sys\_inb}}(\mbox{\hyperlink{group__i8042_ga6e8e75268b1c463037aa9abcbef3d44b}{KBD\_CMD\_REG}},\ \&stat))\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00045}00045\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00046}00046\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00047}00047\ \ \ \ \ \textcolor{comment}{/*\ loop\ while\ 8042\ output\ buffer\ is\ empty\ */}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00048}00048\ \ \ \ \ \textcolor{keywordflow}{if}(\ stat\ \&\ \mbox{\hyperlink{group__i8042_ga1be2d3fbd30050e3042d0513b55368a8}{ST\_OUTB}}\ )\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00049}00049\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ (stat\ \&(\mbox{\hyperlink{group__i8042_ga89e7f82a8a2f0f7cbe64d2b03b88de24}{ST\_PARE}}\ |\ \mbox{\hyperlink{group__i8042_ga31d8e296d2f762be699a403149178f0e}{ST\_TIM}}))\ ==\ 0\ )\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00050}00050\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{utils_8c_a79a031a8611f5b2d6afa4158e92b0fb4}{util\_sys\_inb}}(\mbox{\hyperlink{group__i8042_ga1ccde68b2b6d4e45b50eef1403e10bb7}{KBC\_OUT\_BUF}},\ \mbox{\hyperlink{keyboard_8c_af4aead9dfdc0d2f7e93662387a21e0bc}{scan\_code}}))\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00051}00051\ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00052}00052\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00053}00053\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{keyboard_8c_ad4fc2d544f41a6c2751efb12dd908213}{make}}\ =\ ((*\mbox{\hyperlink{keyboard_8c_af4aead9dfdc0d2f7e93662387a21e0bc}{scan\_code}}\ \&\ BIT(7))\ ==\ BIT(7));}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00054}00054\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00055}00055\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00056}00056\ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00057}00057\ \ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}Error:\ Reading\ scancode\ failed.\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00058}00058\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00059}00059\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00060}00060\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00061}00061\ \ \ \ \ tickdelay(micros\_to\_ticks(\mbox{\hyperlink{group__i8042_ga1a522aa19bcb695a9df30032a893bee3}{DELAY\_US}}));}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00062}00062\ \ \ \ \ retry-\/-\/;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00063}00063\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00064}00064\ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00065}00065\ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00067}\mbox{\hyperlink{group__keyboard_ga47abf43ce72638cec0a1f61119974deb}{00067}}\ int\ (\mbox{\hyperlink{group__keyboard_ga47abf43ce72638cec0a1f61119974deb}{kbd\_code\_size}})(uint8\_t\ code)\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00068}00068\ \ \ \textcolor{keywordtype}{int}\ size\ =\ 1;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00069}00069\ \ \ \textcolor{keywordflow}{if}\ (code\ ==\ \mbox{\hyperlink{group__i8042_gafd675effbbb153955925ea996874ce47}{FIRST\_BYTE\_SCANCODE}})\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00070}00070\ \ \ \ \ size\ =\ 2;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00071}00071\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00072}00072\ \ \ \textcolor{keywordflow}{return}\ size;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00073}00073\ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00074}00074\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00075}\mbox{\hyperlink{group__keyboard_ga36f90b02e6f4dde688b75135ad932261}{00075}}\ bool\ (\mbox{\hyperlink{group__keyboard_ga36f90b02e6f4dde688b75135ad932261}{kbd\_code\_make}})(uint8\_t\ code)\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00076}00076\ \ \ \textcolor{keywordflow}{return}\ !(code\ \&\ BIT(7));}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00077}00077\ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00078}00078\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00079}\mbox{\hyperlink{group__keyboard_ga58071f6f6674840c3ca87781039bd84a}{00079}}\ uint8\_t\ (\mbox{\hyperlink{group__keyboard_ga58071f6f6674840c3ca87781039bd84a}{read\_byte}})(uint8\_t\ *data)\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00080}00080\ \ \ uint8\_t\ stat;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00081}00081\ \ \ \textcolor{keywordtype}{int}\ retry\ =\ 5;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00082}00082\ \ \ \textcolor{keywordflow}{while}(\ retry\ >\ 0\ )\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00083}00083\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{utils_8c_a79a031a8611f5b2d6afa4158e92b0fb4}{util\_sys\_inb}}(\mbox{\hyperlink{group__i8042_ga6e8e75268b1c463037aa9abcbef3d44b}{KBD\_CMD\_REG}},\ \&stat))\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00084}00084\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00085}00085\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00086}00086\ \ \ \ \ \textcolor{comment}{/*\ loop\ while\ 8042\ output\ buffer\ is\ empty\ */}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00087}00087\ \ \ \ \ \textcolor{keywordflow}{if}(\ (stat\ \&\ \mbox{\hyperlink{group__i8042_ga1be2d3fbd30050e3042d0513b55368a8}{ST\_OUTB}})\ ==\ BIT(0)\ )\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00088}00088\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{utils_8c_a79a031a8611f5b2d6afa4158e92b0fb4}{util\_sys\_inb}}(\mbox{\hyperlink{group__i8042_ga1ccde68b2b6d4e45b50eef1403e10bb7}{KBC\_OUT\_BUF}},\ data))\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00089}00089\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00090}00090\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00091}00091\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ (stat\ \&(\mbox{\hyperlink{group__i8042_ga89e7f82a8a2f0f7cbe64d2b03b88de24}{ST\_PARE}}\ |\ \mbox{\hyperlink{group__i8042_ga31d8e296d2f762be699a403149178f0e}{ST\_TIM}}))\ ==\ 0\ )\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00092}00092\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00093}00093\ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00094}00094\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00095}00095\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00096}00096\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00097}00097\ \ \ \ \ tickdelay(micros\_to\_ticks(\mbox{\hyperlink{group__i8042_ga1a522aa19bcb695a9df30032a893bee3}{DELAY\_US}}));}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00098}00098\ \ \ \ \ retry\ -\/-\/;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00099}00099\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00100}00100\ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00101}00101\ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00102}00102\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00103}\mbox{\hyperlink{group__keyboard_gafb6734fd45035659be20051490ff756e}{00103}}\ int\ (\mbox{\hyperlink{group__keyboard_gafb6734fd45035659be20051490ff756e}{write\_byte}})(uint8\_t\ cmd,\ uint8\_t\ dest)\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00104}00104\ \ \ uint8\_t\ stat;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00105}00105\ \ \ \textcolor{keywordtype}{int}\ retry\ =\ 5;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00106}00106\ \ \ \textcolor{keywordflow}{while}(\ retry\ >\ 0\ )\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00107}00107\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{utils_8c_a79a031a8611f5b2d6afa4158e92b0fb4}{util\_sys\_inb}}(\mbox{\hyperlink{group__i8042_ga6e8e75268b1c463037aa9abcbef3d44b}{KBD\_CMD\_REG}},\ \&stat))\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00108}00108\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00109}00109\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00110}00110\ \ \ \ \ \textcolor{comment}{/*\ loop\ while\ 8042\ input\ buffer\ is\ not\ empty\ */}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00111}00111\ \ \ \ \ \textcolor{keywordflow}{if}(\ (stat\ \&\ \mbox{\hyperlink{group__i8042_gad4f300eed454f638aad9a67550a2a94e}{ST\_INPB}})\ ==\ 0\ )\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00112}00112\ \ \ \ \ \ \ sys\_outb(dest,\ cmd);\ \textcolor{comment}{/*\ no\ args\ command\ */}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00113}00113\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00114}00114\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00115}00115\ \ \ \ \ tickdelay(micros\_to\_ticks(\mbox{\hyperlink{group__i8042_ga1a522aa19bcb695a9df30032a893bee3}{DELAY\_US}}));}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00116}00116\ \ \ \ \ retry-\/-\/;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00117}00117\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00118}00118\ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00119}00119\ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00120}00120\ }
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00121}\mbox{\hyperlink{group__keyboard_ga2c3d470627b84c4643069bcbbeed9c39}{00121}}\ uint8\_t\ (\mbox{\hyperlink{group__keyboard_ga2c3d470627b84c4643069bcbbeed9c39}{get\_scan\_code}})()\ \{}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00122}00122\ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{keyboard_8c_af4aead9dfdc0d2f7e93662387a21e0bc}{scan\_code}};}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00123}00123\ \}}
+\DoxyCodeLine{\Hypertarget{keyboard_8c_source_l00124}00124\ }
 
 \end{DoxyCode}

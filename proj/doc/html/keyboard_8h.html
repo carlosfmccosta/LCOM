@@ -96,6 +96,9 @@ $(document).ready(function(){initNavTree('keyboard_8h.html',''); initResizable()
   <div class="headertitle"><div class="title">keyboard.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Interface for handling i8042 keyboard controller operations.  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;stdbool.h&gt;</code><br />
 <code>#include &lt;stdint.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="i8042_8h_source.html">../i8042.h</a>&quot;</code><br />
@@ -138,7 +141,12 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga2c3d470627b84c4643069bcbbeed9c39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves the last scancode read by the interrupt handler.  <br /></td></tr>
 <tr class="separator:ga2c3d470627b84c4643069bcbbeed9c39"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-</div><!-- contents -->
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Interface for handling i8042 keyboard controller operations. </p>
+<p>This header provides functions for subscribing to keyboard interrupts, handling keyboard input, reading and writing bytes to the keyboard controller, and interpreting scancodes. It defines the key structure and utility functions for scancode processing. </p>
+
+<p class="definition">Definition in file <a class="el" href="keyboard_8h_source.html">keyboard.h</a>.</p>
+</div></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

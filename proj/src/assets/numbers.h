@@ -1,8 +1,8 @@
 /**
  * @file numbers.h
- * @brief Contains XPM data for number and dots sprites.
+ * @brief Contains XPM data for number and colon sprites.
  *
- * This file provides XPM pixel maps for rendering digits (0-9) and the dots character,
+ * This file provides XPM pixel maps for rendering digits (0-9) and the colon character,
  * used for displaying numeric values in the game.
  */
 
@@ -170,7 +170,7 @@ static const char *nove[]={
 };
 
 /**
- * @brief XPM data for the dots character sprite.
+ * @brief XPM data for the colon character sprite.
  * 
  * This sprite is used to represent the separation between hours, minutes and seconds in the timer display.
  */

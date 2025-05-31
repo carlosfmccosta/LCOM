@@ -1,12 +1,17 @@
 \doxysection{src/model/wall.c File Reference}
 \hypertarget{wall_8c}{}\label{wall_8c}\index{src/model/wall.c@{src/model/wall.c}}
+
+
+Implementation of wall entity management.  
+
+
 {\ttfamily \#include "{}wall.\+h"{}}\newline
 {\ttfamily \#include "{}../controller/video\+\_\+gr/video\+\_\+gr.\+h"{}}\newline
 \doxysubsubsection*{Data Structures}
 \begin{DoxyCompactItemize}
 \item 
 struct \mbox{\hyperlink{structwall}{wall}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Structure representing a wall entity. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
@@ -32,9 +37,18 @@ bool \mbox{\hyperlink{wall_8c_a0196bd2496319bf9a7062380c4290a3f}{collides\+\_\+w
 \begin{DoxyCompactItemize}
 \item 
 const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{wall_8c_aaad06416fda2f646090413351d01925d}{level1}} \mbox{[}$\,$\mbox{]}
-\begin{DoxyCompactList}\small\item\em Sample level layout using \textquotesingle{}\#\textquotesingle{} as walls. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Array of strings representing the wall placement on the level. \end{DoxyCompactList}\item 
 const int \mbox{\hyperlink{wall_8c_aa2124b52e9e2caef044175181d9a0d45}{LEVEL1\+\_\+\+ROWS}} = sizeof(\mbox{\hyperlink{wall_8c_aaad06416fda2f646090413351d01925d}{level1}}) / sizeof(\mbox{\hyperlink{wall_8c_aaad06416fda2f646090413351d01925d}{level1}}\mbox{[}0\mbox{]})
 \begin{DoxyCompactList}\small\item\em Number of rows in the sample level1. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementation of wall entity management. 
+
+This file contains the implementation of the functions declared in \doxylink{wall_8h}{wall.\+h}. 
+
+Definition in file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
+
 
 
 \doxysubsection{Function Documentation}
@@ -64,7 +78,7 @@ true if collision detected, false otherwise.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{wall_8c_source_l00061}{61}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
+Definition at line \mbox{\hyperlink{wall_8c_source_l00073}{73}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
 
 \Hypertarget{wall_8c_afa776a077cdb1085ea9436dd5a82e81d}\label{wall_8c_afa776a077cdb1085ea9436dd5a82e81d} 
 \index{wall.c@{wall.c}!destroy\_wall@{destroy\_wall}}
@@ -83,7 +97,7 @@ Frees all resources associated with the wall.
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{wall_8c_source_l00030}{30}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
+Definition at line \mbox{\hyperlink{wall_8c_source_l00042}{42}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
 
 \Hypertarget{wall_8c_a6bc1e623f5b233dce5671264941c2dfb}\label{wall_8c_a6bc1e623f5b233dce5671264941c2dfb} 
 \index{wall.c@{wall.c}!get\_wall\_height@{get\_wall\_height}}
@@ -105,7 +119,7 @@ Height in pixels.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{wall_8c_source_l00049}{49}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
+Definition at line \mbox{\hyperlink{wall_8c_source_l00061}{61}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
 
 \Hypertarget{wall_8c_ab2982c589d4e6f90a820653d1c60b3ad}\label{wall_8c_ab2982c589d4e6f90a820653d1c60b3ad} 
 \index{wall.c@{wall.c}!get\_wall\_pos@{get\_wall\_pos}}
@@ -127,7 +141,7 @@ Pointer to the wall\textquotesingle{}s position structure.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{wall_8c_source_l00053}{53}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
+Definition at line \mbox{\hyperlink{wall_8c_source_l00065}{65}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
 
 \Hypertarget{wall_8c_ad7278fb8724c38e0a543a20359190470}\label{wall_8c_ad7278fb8724c38e0a543a20359190470} 
 \index{wall.c@{wall.c}!get\_wall\_sprite@{get\_wall\_sprite}}
@@ -149,7 +163,7 @@ Pointer to the wall\textquotesingle{}s sprite.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{wall_8c_source_l00057}{57}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
+Definition at line \mbox{\hyperlink{wall_8c_source_l00069}{69}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
 
 \Hypertarget{wall_8c_a22d471d0c14e5572b0b3518df9f4d631}\label{wall_8c_a22d471d0c14e5572b0b3518df9f4d631} 
 \index{wall.c@{wall.c}!get\_wall\_width@{get\_wall\_width}}
@@ -171,7 +185,7 @@ Width in pixels.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{wall_8c_source_l00045}{45}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
+Definition at line \mbox{\hyperlink{wall_8c_source_l00057}{57}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
 
 \Hypertarget{wall_8c_a41dffb09460efbee316512ebc86c7315}\label{wall_8c_a41dffb09460efbee316512ebc86c7315} 
 \index{wall.c@{wall.c}!load\_walls\_from\_array@{load\_walls\_from\_array}}
@@ -199,7 +213,7 @@ Loads walls from a level array of strings.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{wall_8c_source_l00126}{126}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
+Definition at line \mbox{\hyperlink{wall_8c_source_l00140}{140}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
 
 \Hypertarget{wall_8c_a082de41ff01ae92b62247da9aefc2e0e}\label{wall_8c_a082de41ff01ae92b62247da9aefc2e0e} 
 \index{wall.c@{wall.c}!wall\_draw@{wall\_draw}}
@@ -221,7 +235,7 @@ Draws the wall sprite.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{wall_8c_source_l00037}{37}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
+Definition at line \mbox{\hyperlink{wall_8c_source_l00049}{49}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
 
 \Hypertarget{wall_8c_ade75de8a9175b435b76e9ad72fb7bbbd}\label{wall_8c_ade75de8a9175b435b76e9ad72fb7bbbd} 
 \index{wall.c@{wall.c}!wall\_init@{wall\_init}}
@@ -245,7 +259,7 @@ Pointer to the created wall, or NULL on failure.
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{wall_8c_source_l00013}{13}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
+Definition at line \mbox{\hyperlink{wall_8c_source_l00025}{25}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
 
 
 
@@ -280,11 +294,11 @@ Definition at line \mbox{\hyperlink{wall_8c_source_l00013}{13}} of file \mbox{\h
 \end{DoxyCode}
 
 
+Array of strings representing the wall placement on the level. 
+
 Sample level layout using \textquotesingle{}\#\textquotesingle{} as walls. 
 
-
-
-Definition at line \mbox{\hyperlink{wall_8c_source_l00106}{106}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
+Definition at line \mbox{\hyperlink{wall_8c_source_l00120}{120}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
 
 \Hypertarget{wall_8c_aa2124b52e9e2caef044175181d9a0d45}\label{wall_8c_aa2124b52e9e2caef044175181d9a0d45} 
 \index{wall.c@{wall.c}!LEVEL1\_ROWS@{LEVEL1\_ROWS}}
@@ -298,5 +312,5 @@ Number of rows in the sample level1.
 
 
 
-Definition at line \mbox{\hyperlink{wall_8c_source_l00124}{124}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
+Definition at line \mbox{\hyperlink{wall_8c_source_l00138}{138}} of file \mbox{\hyperlink{wall_8c_source}{wall.\+c}}.
 

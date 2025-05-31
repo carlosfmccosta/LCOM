@@ -1,3 +1,10 @@
+/**
+ * @file video_gr.h
+ * @brief Interface for handling video graphics operations.
+ *
+ * This header provides functions for initializing video modes, drawing pixels, lines, rectangles,
+ * patterns, and XPM images, as well as managing double buffering and retrieving video mode information.
+ */
 #ifndef __VIDEO_GR_H
 #define __VIDEO_GR_H
 
@@ -7,9 +14,11 @@
 #include <lcom/xpm.h>
 
 /** @defgroup video video
+ *
+ * @brief Functions for using the video graphics
+ * 
  * @{
  *
- * Functions for using the video graphics
  */
 
 /**

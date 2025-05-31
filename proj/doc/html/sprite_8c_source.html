@@ -98,184 +98,185 @@ $(document).ready(function(){initNavTree('sprite_8c_source.html',''); initResiza
   <div class="headertitle"><div class="title">sprite.c</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="sprite_8c.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="sprite_8h.html">sprite.h</a>&quot;</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
-<div class="foldopen" id="foldopen00003" data-start="{" data-end="};">
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno"><a class="line" href="structsprite.html">    3</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structsprite.html">sprite</a> {</div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno"><a class="line" href="structsprite.html#af43172ef654ee5edae41b00170401dff">    4</a></span>  <a class="code hl_struct" href="structposition__t.html">position_t</a> *<a class="code hl_variable" href="structsprite.html#af43172ef654ee5edae41b00170401dff">pos</a>;   </div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno"><a class="line" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">    5</a></span>  <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a>; </div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno"><a class="line" href="structsprite.html#aac913b3a1f6ef005d66bf7a84428773e">    6</a></span>  <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="structsprite.html#aac913b3a1f6ef005d66bf7a84428773e">size</a>; </div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="structsprite.html#abbf09f5aacc23fbbc927f86a4f9cb165">    7</a></span>  <span class="keywordtype">bool</span> <a class="code hl_variable" href="structsprite.html#abbf09f5aacc23fbbc927f86a4f9cb165">flip</a>;         </div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="structsprite.html#ab67843354041f8b0c846e0d67d1fefc1">    8</a></span>  xpm_image_t *<a class="code hl_variable" href="structsprite.html#ab67843354041f8b0c846e0d67d1fefc1">imgs</a>; </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>};</div>
+<a href="sprite_8c.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;<a class="code" href="sprite_8h.html">sprite.h</a>&quot;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="foldopen" id="foldopen00009" data-start="{" data-end="};">
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="structsprite.html">    9</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structsprite.html">sprite</a> {</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="structsprite.html#af43172ef654ee5edae41b00170401dff">   10</a></span>  <a class="code hl_struct" href="structposition__t.html">position_t</a> *<a class="code hl_variable" href="structsprite.html#af43172ef654ee5edae41b00170401dff">pos</a>;   </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">   11</a></span>  <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a>; </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="structsprite.html#aac913b3a1f6ef005d66bf7a84428773e">   12</a></span>  <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="structsprite.html#aac913b3a1f6ef005d66bf7a84428773e">size</a>; </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="structsprite.html#abbf09f5aacc23fbbc927f86a4f9cb165">   13</a></span>  <span class="keywordtype">bool</span> <a class="code hl_variable" href="structsprite.html#abbf09f5aacc23fbbc927f86a4f9cb165">flip</a>;         </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="structsprite.html#ab67843354041f8b0c846e0d67d1fefc1">   14</a></span>  xpm_image_t *<a class="code hl_variable" href="structsprite.html#ab67843354041f8b0c846e0d67d1fefc1">imgs</a>; </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>};</div>
 </div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">/* Constructor */</span></div>
-<div class="foldopen" id="foldopen00012" data-start="{" data-end="}">
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="sprite_8c.html#a134978fb9c3831dbd5316d41b7a04f38">   12</a></span><a class="code hl_struct" href="structsprite.html">sprite_t</a> *<a class="code hl_function" href="sprite_8c.html#a134978fb9c3831dbd5316d41b7a04f38">create_sprite</a>(xpm_map_t pics[], <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> size, uint16_t x, uint16_t y) {</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>  <span class="keywordflow">if</span> (size == 0)</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>  <span class="comment">/* Create the new sprite object */</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>  <a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp = malloc(<span class="keyword">sizeof</span>(<a class="code hl_struct" href="structsprite.html">sprite_t</a>));</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>  <span class="keywordflow">if</span> (!sp) {</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>  }</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">/* Constructor */</span></div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="}">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="sprite_8c.html#a134978fb9c3831dbd5316d41b7a04f38">   18</a></span><a class="code hl_struct" href="structsprite.html">sprite_t</a> *<a class="code hl_function" href="sprite_8c.html#a134978fb9c3831dbd5316d41b7a04f38">create_sprite</a>(xpm_map_t pics[], <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> size, uint16_t x, uint16_t y) {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>  <span class="keywordflow">if</span> (size == 0)</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keywordflow">return</span> NULL;</div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  <span class="comment">/* Define the position */</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>  <a class="code hl_struct" href="structposition__t.html">position_t</a> *pos = malloc(<span class="keyword">sizeof</span>(<a class="code hl_struct" href="structposition__t.html">position_t</a>));</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>  <span class="keywordflow">if</span> (!pos) {</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    free(sp);</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  }</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  <span class="comment">/* Get the XPMs */</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  xpm_image_t *imgs_local = malloc(size * <span class="keyword">sizeof</span>(xpm_image_t));</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>  <span class="keywordflow">if</span> (!imgs_local) {</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    free(pos);</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    free(sp);</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>  }</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>  <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i = 0; i &lt; size; i++) {</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    uint8_t *sprite_data = xpm_load(pics[i], XPM_INDEXED, &amp;imgs_local[i]);</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordflow">if</span> (!sprite_data) {</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>      <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> j = 0; j &lt; i; j++) {</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        free(imgs_local[j].bytes);</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>      }</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>      free(imgs_local);</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>      free(pos);</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>      free(sp);</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>      <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    }</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    imgs_local[i].bytes = sprite_data;</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  }</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  <span class="comment">/* Assign Data to sprite */</span></div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>  sp-&gt;<a class="code hl_variable" href="structsprite.html#ab67843354041f8b0c846e0d67d1fefc1">imgs</a> = imgs_local;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  sp-&gt;<a class="code hl_variable" href="structsprite.html#af43172ef654ee5edae41b00170401dff">pos</a> = pos;</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  sp-&gt;<a class="code hl_variable" href="structsprite.html#af43172ef654ee5edae41b00170401dff">pos</a>-&gt;<a class="code hl_variable" href="structposition__t.html#ae1c2d516777e6b42af0d281c9ecc7375">x</a> = x;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  sp-&gt;<a class="code hl_variable" href="structsprite.html#af43172ef654ee5edae41b00170401dff">pos</a>-&gt;<a class="code hl_variable" href="structposition__t.html#af77b1a54442f2443cf64a4766f916bcd">y</a> = y;</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a> = 0;</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  sp-&gt;<a class="code hl_variable" href="structsprite.html#aac913b3a1f6ef005d66bf7a84428773e">size</a> = size;</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  sp-&gt;<a class="code hl_variable" href="structsprite.html#abbf09f5aacc23fbbc927f86a4f9cb165">flip</a> = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  <span class="keywordflow">return</span> sp;</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>}</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  <span class="comment">/* Create the new sprite object */</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>  <a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp = malloc(<span class="keyword">sizeof</span>(<a class="code hl_struct" href="structsprite.html">sprite_t</a>));</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>  <span class="keywordflow">if</span> (!sp) {</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>  }</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  <span class="comment">/* Define the position */</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  <a class="code hl_struct" href="structposition__t.html">position_t</a> *pos = malloc(<span class="keyword">sizeof</span>(<a class="code hl_struct" href="structposition__t.html">position_t</a>));</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  <span class="keywordflow">if</span> (!pos) {</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    free(sp);</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>  }</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>  <span class="comment">/* Get the XPMs */</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>  xpm_image_t *imgs_local = malloc(size * <span class="keyword">sizeof</span>(xpm_image_t));</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>  <span class="keywordflow">if</span> (!imgs_local) {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    free(pos);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    free(sp);</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  }</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>  <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i = 0; i &lt; size; i++) {</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    uint8_t *sprite_data = xpm_load(pics[i], XPM_INDEXED, &amp;imgs_local[i]);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordflow">if</span> (!sprite_data) {</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>      <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> j = 0; j &lt; i; j++) {</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        free(imgs_local[j].bytes);</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>      }</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>      free(imgs_local);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>      free(pos);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>      free(sp);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>      <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    }</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    imgs_local[i].bytes = sprite_data;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  }</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  <span class="comment">/* Assign Data to sprite */</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  sp-&gt;<a class="code hl_variable" href="structsprite.html#ab67843354041f8b0c846e0d67d1fefc1">imgs</a> = imgs_local;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>  sp-&gt;<a class="code hl_variable" href="structsprite.html#af43172ef654ee5edae41b00170401dff">pos</a> = pos;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  sp-&gt;<a class="code hl_variable" href="structsprite.html#af43172ef654ee5edae41b00170401dff">pos</a>-&gt;<a class="code hl_variable" href="structposition__t.html#ae1c2d516777e6b42af0d281c9ecc7375">x</a> = x;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  sp-&gt;<a class="code hl_variable" href="structsprite.html#af43172ef654ee5edae41b00170401dff">pos</a>-&gt;<a class="code hl_variable" href="structposition__t.html#af77b1a54442f2443cf64a4766f916bcd">y</a> = y;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>  sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a> = 0;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  sp-&gt;<a class="code hl_variable" href="structsprite.html#aac913b3a1f6ef005d66bf7a84428773e">size</a> = size;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  sp-&gt;<a class="code hl_variable" href="structsprite.html#abbf09f5aacc23fbbc927f86a4f9cb165">flip</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>  <span class="keywordflow">return</span> sp;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>}</div>
 </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="comment">/* Destructor */</span></div>
-<div class="foldopen" id="foldopen00064" data-start="{" data-end="}">
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="sprite_8c.html#ab78b0b42532b8c0b5322ddf0e1ed85e1">   64</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="sprite_8c.html#ab78b0b42532b8c0b5322ddf0e1ed85e1">destroy_sprite</a>(<a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp) {</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>  <span class="keywordflow">if</span> (!sp)</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>  <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i = 0; i &lt; sp-&gt;<a class="code hl_variable" href="structsprite.html#aac913b3a1f6ef005d66bf7a84428773e">size</a>; i++) {</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    free(sp-&gt;<a class="code hl_variable" href="structsprite.html#ab67843354041f8b0c846e0d67d1fefc1">imgs</a>[i].bytes);</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>  }</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>  free(sp-&gt;<a class="code hl_variable" href="structsprite.html#af43172ef654ee5edae41b00170401dff">pos</a>);</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>  free(sp-&gt;<a class="code hl_variable" href="structsprite.html#ab67843354041f8b0c846e0d67d1fefc1">imgs</a>);</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>  free(sp);</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>  sp = NULL;</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>}</div>
-</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="comment">/* Destructor */</span></div>
+<div class="foldopen" id="foldopen00070" data-start="{" data-end="}">
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="sprite_8c.html#ab78b0b42532b8c0b5322ddf0e1ed85e1">   70</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="sprite_8c.html#ab78b0b42532b8c0b5322ddf0e1ed85e1">destroy_sprite</a>(<a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp) {</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>  <span class="keywordflow">if</span> (!sp)</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>  <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i = 0; i &lt; sp-&gt;<a class="code hl_variable" href="structsprite.html#aac913b3a1f6ef005d66bf7a84428773e">size</a>; i++) {</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    free(sp-&gt;<a class="code hl_variable" href="structsprite.html#ab67843354041f8b0c846e0d67d1fefc1">imgs</a>[i].bytes);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>  }</div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="comment">/* Methods */</span></div>
-<div class="foldopen" id="foldopen00079" data-start="{" data-end="}">
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="sprite_8c.html#a1e558a9ea033a7c92e6f9a92011c704d">   79</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="sprite_8c.html#a1e558a9ea033a7c92e6f9a92011c704d">draw_sprite</a>(<a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp) {</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>  <span class="keywordflow">if</span> (!sp) {</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordflow">return</span> 1;</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>  }</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>  <span class="keywordflow">if</span> (sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a> &gt;= sp-&gt;<a class="code hl_variable" href="structsprite.html#aac913b3a1f6ef005d66bf7a84428773e">size</a>) {</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a> = 0;</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>  }</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="group__video.html#gab66a2b4bf0822be45c7615cbc49b05d6">draw_xpm</a>(sp-&gt;<a class="code hl_variable" href="structsprite.html#ab67843354041f8b0c846e0d67d1fefc1">imgs</a>[sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a>], sp-&gt;<a class="code hl_variable" href="structsprite.html#af43172ef654ee5edae41b00170401dff">pos</a>-&gt;<a class="code hl_variable" href="structposition__t.html#ae1c2d516777e6b42af0d281c9ecc7375">x</a>, sp-&gt;<a class="code hl_variable" href="structsprite.html#af43172ef654ee5edae41b00170401dff">pos</a>-&gt;<a class="code hl_variable" href="structposition__t.html#af77b1a54442f2443cf64a4766f916bcd">y</a>, sp-&gt;<a class="code hl_variable" href="structsprite.html#abbf09f5aacc23fbbc927f86a4f9cb165">flip</a>);</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>}</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>  free(sp-&gt;<a class="code hl_variable" href="structsprite.html#af43172ef654ee5edae41b00170401dff">pos</a>);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>  free(sp-&gt;<a class="code hl_variable" href="structsprite.html#ab67843354041f8b0c846e0d67d1fefc1">imgs</a>);</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>  free(sp);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>  sp = NULL;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>}</div>
 </div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
-<div class="foldopen" id="foldopen00089" data-start="{" data-end="}">
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="sprite_8c.html#adfb754cabaa89cafd3770022c94e02d3">   89</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="sprite_8c.html#adfb754cabaa89cafd3770022c94e02d3">draw_sprite_animate</a>(<a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp) {</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>  <span class="keywordflow">if</span> (sp == NULL) {</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordflow">return</span> 1;</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>  }</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>  <span class="keywordflow">if</span> (sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a> &gt;= sp-&gt;<a class="code hl_variable" href="structsprite.html#aac913b3a1f6ef005d66bf7a84428773e">size</a>) {</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a> = 0;</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>  }</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>  <span class="comment">// Draw the current frame</span></div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>  <span class="keywordtype">int</span> ret = <a class="code hl_function" href="group__video.html#gab66a2b4bf0822be45c7615cbc49b05d6">draw_xpm</a>(sp-&gt;<a class="code hl_variable" href="structsprite.html#ab67843354041f8b0c846e0d67d1fefc1">imgs</a>[sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a>], sp-&gt;<a class="code hl_variable" href="structsprite.html#af43172ef654ee5edae41b00170401dff">pos</a>-&gt;<a class="code hl_variable" href="structposition__t.html#ae1c2d516777e6b42af0d281c9ecc7375">x</a>, sp-&gt;<a class="code hl_variable" href="structsprite.html#af43172ef654ee5edae41b00170401dff">pos</a>-&gt;<a class="code hl_variable" href="structposition__t.html#af77b1a54442f2443cf64a4766f916bcd">y</a>, sp-&gt;<a class="code hl_variable" href="structsprite.html#abbf09f5aacc23fbbc927f86a4f9cb165">flip</a>);</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>  sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a>++;</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>  <span class="keywordflow">return</span> ret;</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>}</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="comment">/* Methods */</span></div>
+<div class="foldopen" id="foldopen00085" data-start="{" data-end="}">
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="sprite_8c.html#a1e558a9ea033a7c92e6f9a92011c704d">   85</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="sprite_8c.html#a1e558a9ea033a7c92e6f9a92011c704d">draw_sprite</a>(<a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp) {</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>  <span class="keywordflow">if</span> (!sp) {</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keywordflow">return</span> 1;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>  }</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>  <span class="keywordflow">if</span> (sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a> &gt;= sp-&gt;<a class="code hl_variable" href="structsprite.html#aac913b3a1f6ef005d66bf7a84428773e">size</a>) {</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a> = 0;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>  }</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="group__video.html#gab66a2b4bf0822be45c7615cbc49b05d6">draw_xpm</a>(sp-&gt;<a class="code hl_variable" href="structsprite.html#ab67843354041f8b0c846e0d67d1fefc1">imgs</a>[sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a>], sp-&gt;<a class="code hl_variable" href="structsprite.html#af43172ef654ee5edae41b00170401dff">pos</a>-&gt;<a class="code hl_variable" href="structposition__t.html#ae1c2d516777e6b42af0d281c9ecc7375">x</a>, sp-&gt;<a class="code hl_variable" href="structsprite.html#af43172ef654ee5edae41b00170401dff">pos</a>-&gt;<a class="code hl_variable" href="structposition__t.html#af77b1a54442f2443cf64a4766f916bcd">y</a>, sp-&gt;<a class="code hl_variable" href="structsprite.html#abbf09f5aacc23fbbc927f86a4f9cb165">flip</a>);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>}</div>
 </div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="comment">/* Getters */</span></div>
-<div class="foldopen" id="foldopen00105" data-start="{" data-end="}">
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="sprite_8c.html#abb92fb0e825e2b91271575819ef42d06">  105</a></span><a class="code hl_struct" href="structposition__t.html">position_t</a> *<a class="code hl_function" href="sprite_8c.html#abb92fb0e825e2b91271575819ef42d06">get_sprite_pos</a>(<a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp) {</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>  <span class="keywordflow">return</span> sp-&gt;<a class="code hl_variable" href="structsprite.html#af43172ef654ee5edae41b00170401dff">pos</a>;</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>}</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
+<div class="foldopen" id="foldopen00095" data-start="{" data-end="}">
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="sprite_8c.html#adfb754cabaa89cafd3770022c94e02d3">   95</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="sprite_8c.html#adfb754cabaa89cafd3770022c94e02d3">draw_sprite_animate</a>(<a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp) {</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>  <span class="keywordflow">if</span> (sp == NULL) {</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keywordflow">return</span> 1;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>  }</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>  <span class="keywordflow">if</span> (sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a> &gt;= sp-&gt;<a class="code hl_variable" href="structsprite.html#aac913b3a1f6ef005d66bf7a84428773e">size</a>) {</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a> = 0;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>  }</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>  <span class="comment">// Draw the current frame</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>  <span class="keywordtype">int</span> ret = <a class="code hl_function" href="group__video.html#gab66a2b4bf0822be45c7615cbc49b05d6">draw_xpm</a>(sp-&gt;<a class="code hl_variable" href="structsprite.html#ab67843354041f8b0c846e0d67d1fefc1">imgs</a>[sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a>], sp-&gt;<a class="code hl_variable" href="structsprite.html#af43172ef654ee5edae41b00170401dff">pos</a>-&gt;<a class="code hl_variable" href="structposition__t.html#ae1c2d516777e6b42af0d281c9ecc7375">x</a>, sp-&gt;<a class="code hl_variable" href="structsprite.html#af43172ef654ee5edae41b00170401dff">pos</a>-&gt;<a class="code hl_variable" href="structposition__t.html#af77b1a54442f2443cf64a4766f916bcd">y</a>, sp-&gt;<a class="code hl_variable" href="structsprite.html#abbf09f5aacc23fbbc927f86a4f9cb165">flip</a>);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>  sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a>++;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>  <span class="keywordflow">return</span> ret;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>}</div>
 </div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
-<div class="foldopen" id="foldopen00109" data-start="{" data-end="}">
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="sprite_8c.html#ac9f2fee222d9a9aa0745547577dc7249">  109</a></span>uint16_t <a class="code hl_function" href="sprite_8c.html#ac9f2fee222d9a9aa0745547577dc7249">get_sprite_height</a>(<a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp) {</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>  <span class="keywordflow">return</span> sp-&gt;<a class="code hl_variable" href="structsprite.html#ab67843354041f8b0c846e0d67d1fefc1">imgs</a>[sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a>].height;</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>}</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span><span class="comment">/* Getters */</span></div>
+<div class="foldopen" id="foldopen00111" data-start="{" data-end="}">
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno"><a class="line" href="sprite_8c.html#abb92fb0e825e2b91271575819ef42d06">  111</a></span><a class="code hl_struct" href="structposition__t.html">position_t</a> *<a class="code hl_function" href="sprite_8c.html#abb92fb0e825e2b91271575819ef42d06">get_sprite_pos</a>(<a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp) {</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>  <span class="keywordflow">return</span> sp-&gt;<a class="code hl_variable" href="structsprite.html#af43172ef654ee5edae41b00170401dff">pos</a>;</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>}</div>
 </div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
-<div class="foldopen" id="foldopen00113" data-start="{" data-end="}">
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="sprite_8c.html#ab50009a571ff7cec3f2c38393417f21f">  113</a></span>uint16_t <a class="code hl_function" href="sprite_8c.html#ab50009a571ff7cec3f2c38393417f21f">get_sprite_width</a>(<a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp) {</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>  <span class="keywordflow">return</span> sp-&gt;<a class="code hl_variable" href="structsprite.html#ab67843354041f8b0c846e0d67d1fefc1">imgs</a>[sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a>].width;</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>}</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
+<div class="foldopen" id="foldopen00115" data-start="{" data-end="}">
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="sprite_8c.html#ac9f2fee222d9a9aa0745547577dc7249">  115</a></span>uint16_t <a class="code hl_function" href="sprite_8c.html#ac9f2fee222d9a9aa0745547577dc7249">get_sprite_height</a>(<a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp) {</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>  <span class="keywordflow">return</span> sp-&gt;<a class="code hl_variable" href="structsprite.html#ab67843354041f8b0c846e0d67d1fefc1">imgs</a>[sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a>].height;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>}</div>
 </div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
-<div class="foldopen" id="foldopen00117" data-start="{" data-end="}">
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="sprite_8c.html#a43f9661d27d25e73947eadbf2561e92f">  117</a></span><span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="sprite_8c.html#a43f9661d27d25e73947eadbf2561e92f">get_sprite_curr</a>(<a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp) {</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>  <span class="keywordflow">return</span> sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a>;</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>}</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
+<div class="foldopen" id="foldopen00119" data-start="{" data-end="}">
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="sprite_8c.html#ab50009a571ff7cec3f2c38393417f21f">  119</a></span>uint16_t <a class="code hl_function" href="sprite_8c.html#ab50009a571ff7cec3f2c38393417f21f">get_sprite_width</a>(<a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp) {</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>  <span class="keywordflow">return</span> sp-&gt;<a class="code hl_variable" href="structsprite.html#ab67843354041f8b0c846e0d67d1fefc1">imgs</a>[sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a>].width;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>}</div>
 </div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
-<div class="foldopen" id="foldopen00121" data-start="{" data-end="}">
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="sprite_8c.html#ae17983154dd0ea4d0594767239dc0f85">  121</a></span><span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="sprite_8c.html#ae17983154dd0ea4d0594767239dc0f85">get_sprite_size</a>(<a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp) {</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>  <span class="keywordflow">return</span> sp-&gt;<a class="code hl_variable" href="structsprite.html#aac913b3a1f6ef005d66bf7a84428773e">size</a>;</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>}</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
+<div class="foldopen" id="foldopen00123" data-start="{" data-end="}">
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno"><a class="line" href="sprite_8c.html#a43f9661d27d25e73947eadbf2561e92f">  123</a></span><span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="sprite_8c.html#a43f9661d27d25e73947eadbf2561e92f">get_sprite_curr</a>(<a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp) {</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>  <span class="keywordflow">return</span> sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a>;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>}</div>
 </div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="comment">/* Setters */</span></div>
-<div class="foldopen" id="foldopen00126" data-start="{" data-end="}">
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno"><a class="line" href="sprite_8c.html#a4f0ac88e52ae7e67730c6f20bc3ba3ec">  126</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="sprite_8c.html#a4f0ac88e52ae7e67730c6f20bc3ba3ec">set_sprite_curr</a>(<a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> curr) {</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>  sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a> = curr;</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>}</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="foldopen" id="foldopen00127" data-start="{" data-end="}">
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="sprite_8c.html#ae17983154dd0ea4d0594767239dc0f85">  127</a></span><span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="sprite_8c.html#ae17983154dd0ea4d0594767239dc0f85">get_sprite_size</a>(<a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp) {</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>  <span class="keywordflow">return</span> sp-&gt;<a class="code hl_variable" href="structsprite.html#aac913b3a1f6ef005d66bf7a84428773e">size</a>;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>}</div>
 </div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
-<div class="foldopen" id="foldopen00130" data-start="{" data-end="}">
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="sprite_8c.html#af993c6937b655685344ab88723c19759">  130</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="sprite_8c.html#af993c6937b655685344ab88723c19759">set_sprite_flip</a>(<a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp, <span class="keywordtype">bool</span> flip) {</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>  sp-&gt;<a class="code hl_variable" href="structsprite.html#abbf09f5aacc23fbbc927f86a4f9cb165">flip</a> = flip;</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>}</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span><span class="comment">/* Setters */</span></div>
+<div class="foldopen" id="foldopen00132" data-start="{" data-end="}">
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno"><a class="line" href="sprite_8c.html#a4f0ac88e52ae7e67730c6f20bc3ba3ec">  132</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="sprite_8c.html#a4f0ac88e52ae7e67730c6f20bc3ba3ec">set_sprite_curr</a>(<a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> curr) {</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>  sp-&gt;<a class="code hl_variable" href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">curr</a> = curr;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>}</div>
 </div>
-<div class="ttc" id="agroup__video_html_gab66a2b4bf0822be45c7615cbc49b05d6"><div class="ttname"><a href="group__video.html#gab66a2b4bf0822be45c7615cbc49b05d6">draw_xpm</a></div><div class="ttdeci">int draw_xpm(xpm_image_t img, uint16_t x, uint16_t y, bool flip)</div><div class="ttdoc">Draws an XPM image on the back buffer.</div><div class="ttdef"><b>Definition</b> <a href="video__gr_8c_source.html#l00189">video_gr.c:189</a></div></div>
-<div class="ttc" id="asprite_8c_html_a134978fb9c3831dbd5316d41b7a04f38"><div class="ttname"><a href="sprite_8c.html#a134978fb9c3831dbd5316d41b7a04f38">create_sprite</a></div><div class="ttdeci">sprite_t * create_sprite(xpm_map_t pics[], unsigned int size, uint16_t x, uint16_t y)</div><div class="ttdoc">Creates a new sprite object from an array of XPM maps. Allocates and initializes a sprite structure w...</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00012">sprite.c:12</a></div></div>
-<div class="ttc" id="asprite_8c_html_a1e558a9ea033a7c92e6f9a92011c704d"><div class="ttname"><a href="sprite_8c.html#a1e558a9ea033a7c92e6f9a92011c704d">draw_sprite</a></div><div class="ttdeci">int draw_sprite(sprite_t *sp)</div><div class="ttdoc">Draws the current frame of the sprite at its position.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00079">sprite.c:79</a></div></div>
-<div class="ttc" id="asprite_8c_html_a43f9661d27d25e73947eadbf2561e92f"><div class="ttname"><a href="sprite_8c.html#a43f9661d27d25e73947eadbf2561e92f">get_sprite_curr</a></div><div class="ttdeci">unsigned int get_sprite_curr(sprite_t *sp)</div><div class="ttdoc">Gets the current animation image index of the sprite.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00117">sprite.c:117</a></div></div>
-<div class="ttc" id="asprite_8c_html_a4f0ac88e52ae7e67730c6f20bc3ba3ec"><div class="ttname"><a href="sprite_8c.html#a4f0ac88e52ae7e67730c6f20bc3ba3ec">set_sprite_curr</a></div><div class="ttdeci">void set_sprite_curr(sprite_t *sp, unsigned int curr)</div><div class="ttdoc">Sets the current animation image index of the sprite.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00126">sprite.c:126</a></div></div>
-<div class="ttc" id="asprite_8c_html_ab50009a571ff7cec3f2c38393417f21f"><div class="ttname"><a href="sprite_8c.html#ab50009a571ff7cec3f2c38393417f21f">get_sprite_width</a></div><div class="ttdeci">uint16_t get_sprite_width(sprite_t *sp)</div><div class="ttdoc">Gets the width in pixels of the current image of the sprite.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00113">sprite.c:113</a></div></div>
-<div class="ttc" id="asprite_8c_html_ab78b0b42532b8c0b5322ddf0e1ed85e1"><div class="ttname"><a href="sprite_8c.html#ab78b0b42532b8c0b5322ddf0e1ed85e1">destroy_sprite</a></div><div class="ttdeci">void destroy_sprite(sprite_t *sp)</div><div class="ttdoc">Destroys a sprite and frees all associated resources.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00064">sprite.c:64</a></div></div>
-<div class="ttc" id="asprite_8c_html_abb92fb0e825e2b91271575819ef42d06"><div class="ttname"><a href="sprite_8c.html#abb92fb0e825e2b91271575819ef42d06">get_sprite_pos</a></div><div class="ttdeci">position_t * get_sprite_pos(sprite_t *sp)</div><div class="ttdoc">Returns the current position of the sprite.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00105">sprite.c:105</a></div></div>
-<div class="ttc" id="asprite_8c_html_ac9f2fee222d9a9aa0745547577dc7249"><div class="ttname"><a href="sprite_8c.html#ac9f2fee222d9a9aa0745547577dc7249">get_sprite_height</a></div><div class="ttdeci">uint16_t get_sprite_height(sprite_t *sp)</div><div class="ttdoc">Gets the height in pixels of the current image of the sprite.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00109">sprite.c:109</a></div></div>
-<div class="ttc" id="asprite_8c_html_adfb754cabaa89cafd3770022c94e02d3"><div class="ttname"><a href="sprite_8c.html#adfb754cabaa89cafd3770022c94e02d3">draw_sprite_animate</a></div><div class="ttdeci">int draw_sprite_animate(sprite_t *sp)</div><div class="ttdoc">Draws the current image and advances the animation to the next image. If the last image is reached,...</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00089">sprite.c:89</a></div></div>
-<div class="ttc" id="asprite_8c_html_ae17983154dd0ea4d0594767239dc0f85"><div class="ttname"><a href="sprite_8c.html#ae17983154dd0ea4d0594767239dc0f85">get_sprite_size</a></div><div class="ttdeci">unsigned int get_sprite_size(sprite_t *sp)</div><div class="ttdoc">Gets the total number of animation images for the sprite.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00121">sprite.c:121</a></div></div>
-<div class="ttc" id="asprite_8c_html_af993c6937b655685344ab88723c19759"><div class="ttname"><a href="sprite_8c.html#af993c6937b655685344ab88723c19759">set_sprite_flip</a></div><div class="ttdeci">void set_sprite_flip(sprite_t *sp, bool flip)</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00130">sprite.c:130</a></div></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
+<div class="foldopen" id="foldopen00136" data-start="{" data-end="}">
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno"><a class="line" href="sprite_8c.html#af993c6937b655685344ab88723c19759">  136</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="sprite_8c.html#af993c6937b655685344ab88723c19759">set_sprite_flip</a>(<a class="code hl_struct" href="structsprite.html">sprite_t</a> *sp, <span class="keywordtype">bool</span> flip) {</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>  sp-&gt;<a class="code hl_variable" href="structsprite.html#abbf09f5aacc23fbbc927f86a4f9cb165">flip</a> = flip;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>}</div>
+</div>
+<div class="ttc" id="agroup__video_html_gab66a2b4bf0822be45c7615cbc49b05d6"><div class="ttname"><a href="group__video.html#gab66a2b4bf0822be45c7615cbc49b05d6">draw_xpm</a></div><div class="ttdeci">int draw_xpm(xpm_image_t img, uint16_t x, uint16_t y, bool flip)</div><div class="ttdoc">Draws an XPM image on the back buffer.</div><div class="ttdef"><b>Definition</b> <a href="video__gr_8c_source.html#l00195">video_gr.c:195</a></div></div>
+<div class="ttc" id="asprite_8c_html_a134978fb9c3831dbd5316d41b7a04f38"><div class="ttname"><a href="sprite_8c.html#a134978fb9c3831dbd5316d41b7a04f38">create_sprite</a></div><div class="ttdeci">sprite_t * create_sprite(xpm_map_t pics[], unsigned int size, uint16_t x, uint16_t y)</div><div class="ttdoc">Creates a new sprite object from an array of XPM maps. Allocates and initializes a sprite structure w...</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00018">sprite.c:18</a></div></div>
+<div class="ttc" id="asprite_8c_html_a1e558a9ea033a7c92e6f9a92011c704d"><div class="ttname"><a href="sprite_8c.html#a1e558a9ea033a7c92e6f9a92011c704d">draw_sprite</a></div><div class="ttdeci">int draw_sprite(sprite_t *sp)</div><div class="ttdoc">Draws the current frame of the sprite at its position.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00085">sprite.c:85</a></div></div>
+<div class="ttc" id="asprite_8c_html_a43f9661d27d25e73947eadbf2561e92f"><div class="ttname"><a href="sprite_8c.html#a43f9661d27d25e73947eadbf2561e92f">get_sprite_curr</a></div><div class="ttdeci">unsigned int get_sprite_curr(sprite_t *sp)</div><div class="ttdoc">Gets the current animation image index of the sprite.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00123">sprite.c:123</a></div></div>
+<div class="ttc" id="asprite_8c_html_a4f0ac88e52ae7e67730c6f20bc3ba3ec"><div class="ttname"><a href="sprite_8c.html#a4f0ac88e52ae7e67730c6f20bc3ba3ec">set_sprite_curr</a></div><div class="ttdeci">void set_sprite_curr(sprite_t *sp, unsigned int curr)</div><div class="ttdoc">Sets the current animation image index of the sprite.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00132">sprite.c:132</a></div></div>
+<div class="ttc" id="asprite_8c_html_ab50009a571ff7cec3f2c38393417f21f"><div class="ttname"><a href="sprite_8c.html#ab50009a571ff7cec3f2c38393417f21f">get_sprite_width</a></div><div class="ttdeci">uint16_t get_sprite_width(sprite_t *sp)</div><div class="ttdoc">Gets the width in pixels of the current image of the sprite.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00119">sprite.c:119</a></div></div>
+<div class="ttc" id="asprite_8c_html_ab78b0b42532b8c0b5322ddf0e1ed85e1"><div class="ttname"><a href="sprite_8c.html#ab78b0b42532b8c0b5322ddf0e1ed85e1">destroy_sprite</a></div><div class="ttdeci">void destroy_sprite(sprite_t *sp)</div><div class="ttdoc">Destroys a sprite and frees all associated resources.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00070">sprite.c:70</a></div></div>
+<div class="ttc" id="asprite_8c_html_abb92fb0e825e2b91271575819ef42d06"><div class="ttname"><a href="sprite_8c.html#abb92fb0e825e2b91271575819ef42d06">get_sprite_pos</a></div><div class="ttdeci">position_t * get_sprite_pos(sprite_t *sp)</div><div class="ttdoc">Returns the current position of the sprite.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00111">sprite.c:111</a></div></div>
+<div class="ttc" id="asprite_8c_html_ac9f2fee222d9a9aa0745547577dc7249"><div class="ttname"><a href="sprite_8c.html#ac9f2fee222d9a9aa0745547577dc7249">get_sprite_height</a></div><div class="ttdeci">uint16_t get_sprite_height(sprite_t *sp)</div><div class="ttdoc">Gets the height in pixels of the current image of the sprite.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00115">sprite.c:115</a></div></div>
+<div class="ttc" id="asprite_8c_html_adfb754cabaa89cafd3770022c94e02d3"><div class="ttname"><a href="sprite_8c.html#adfb754cabaa89cafd3770022c94e02d3">draw_sprite_animate</a></div><div class="ttdeci">int draw_sprite_animate(sprite_t *sp)</div><div class="ttdoc">Draws the current image and advances the animation to the next image. If the last image is reached,...</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00095">sprite.c:95</a></div></div>
+<div class="ttc" id="asprite_8c_html_ae17983154dd0ea4d0594767239dc0f85"><div class="ttname"><a href="sprite_8c.html#ae17983154dd0ea4d0594767239dc0f85">get_sprite_size</a></div><div class="ttdeci">unsigned int get_sprite_size(sprite_t *sp)</div><div class="ttdoc">Gets the total number of animation images for the sprite.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00127">sprite.c:127</a></div></div>
+<div class="ttc" id="asprite_8c_html_af993c6937b655685344ab88723c19759"><div class="ttname"><a href="sprite_8c.html#af993c6937b655685344ab88723c19759">set_sprite_flip</a></div><div class="ttdeci">void set_sprite_flip(sprite_t *sp, bool flip)</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00136">sprite.c:136</a></div></div>
 <div class="ttc" id="asprite_8h_html"><div class="ttname"><a href="sprite_8h.html">sprite.h</a></div><div class="ttdoc">Functions and data structures for creating and managing sprites.</div></div>
-<div class="ttc" id="astructposition__t_html"><div class="ttname"><a href="structposition__t.html">position_t</a></div><div class="ttdoc">Represents a 2D position with x and y coordinates.</div><div class="ttdef"><b>Definition</b> <a href="position_8h_source.html#l00009">position.h:9</a></div></div>
-<div class="ttc" id="astructposition__t_html_ae1c2d516777e6b42af0d281c9ecc7375"><div class="ttname"><a href="structposition__t.html#ae1c2d516777e6b42af0d281c9ecc7375">position_t::x</a></div><div class="ttdeci">int16_t x</div><div class="ttdef"><b>Definition</b> <a href="position_8h_source.html#l00010">position.h:10</a></div></div>
-<div class="ttc" id="astructposition__t_html_af77b1a54442f2443cf64a4766f916bcd"><div class="ttname"><a href="structposition__t.html#af77b1a54442f2443cf64a4766f916bcd">position_t::y</a></div><div class="ttdeci">int16_t y</div><div class="ttdef"><b>Definition</b> <a href="position_8h_source.html#l00011">position.h:11</a></div></div>
-<div class="ttc" id="astructsprite_html"><div class="ttname"><a href="structsprite.html">sprite</a></div><div class="ttdoc">Represents a sprite, including its position, animation images, and current state.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00003">sprite.c:3</a></div></div>
-<div class="ttc" id="astructsprite_html_a3e52e968b3a5ec362badfbbc1bfe0dd4"><div class="ttname"><a href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">sprite::curr</a></div><div class="ttdeci">unsigned int curr</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00005">sprite.c:5</a></div></div>
-<div class="ttc" id="astructsprite_html_aac913b3a1f6ef005d66bf7a84428773e"><div class="ttname"><a href="structsprite.html#aac913b3a1f6ef005d66bf7a84428773e">sprite::size</a></div><div class="ttdeci">unsigned int size</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00006">sprite.c:6</a></div></div>
-<div class="ttc" id="astructsprite_html_ab67843354041f8b0c846e0d67d1fefc1"><div class="ttname"><a href="structsprite.html#ab67843354041f8b0c846e0d67d1fefc1">sprite::imgs</a></div><div class="ttdeci">xpm_image_t * imgs</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00008">sprite.c:8</a></div></div>
-<div class="ttc" id="astructsprite_html_abbf09f5aacc23fbbc927f86a4f9cb165"><div class="ttname"><a href="structsprite.html#abbf09f5aacc23fbbc927f86a4f9cb165">sprite::flip</a></div><div class="ttdeci">bool flip</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00007">sprite.c:7</a></div></div>
-<div class="ttc" id="astructsprite_html_af43172ef654ee5edae41b00170401dff"><div class="ttname"><a href="structsprite.html#af43172ef654ee5edae41b00170401dff">sprite::pos</a></div><div class="ttdeci">position_t * pos</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00004">sprite.c:4</a></div></div>
+<div class="ttc" id="astructposition__t_html"><div class="ttname"><a href="structposition__t.html">position_t</a></div><div class="ttdoc">Represents a 2D position with x and y coordinates.</div><div class="ttdef"><b>Definition</b> <a href="position_8h_source.html#l00015">position.h:15</a></div></div>
+<div class="ttc" id="astructposition__t_html_ae1c2d516777e6b42af0d281c9ecc7375"><div class="ttname"><a href="structposition__t.html#ae1c2d516777e6b42af0d281c9ecc7375">position_t::x</a></div><div class="ttdeci">int16_t x</div><div class="ttdef"><b>Definition</b> <a href="position_8h_source.html#l00016">position.h:16</a></div></div>
+<div class="ttc" id="astructposition__t_html_af77b1a54442f2443cf64a4766f916bcd"><div class="ttname"><a href="structposition__t.html#af77b1a54442f2443cf64a4766f916bcd">position_t::y</a></div><div class="ttdeci">int16_t y</div><div class="ttdef"><b>Definition</b> <a href="position_8h_source.html#l00017">position.h:17</a></div></div>
+<div class="ttc" id="astructsprite_html"><div class="ttname"><a href="structsprite.html">sprite</a></div><div class="ttdoc">Represents a sprite, including its position, animation images, and current state.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00009">sprite.c:9</a></div></div>
+<div class="ttc" id="astructsprite_html_a3e52e968b3a5ec362badfbbc1bfe0dd4"><div class="ttname"><a href="structsprite.html#a3e52e968b3a5ec362badfbbc1bfe0dd4">sprite::curr</a></div><div class="ttdeci">unsigned int curr</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00011">sprite.c:11</a></div></div>
+<div class="ttc" id="astructsprite_html_aac913b3a1f6ef005d66bf7a84428773e"><div class="ttname"><a href="structsprite.html#aac913b3a1f6ef005d66bf7a84428773e">sprite::size</a></div><div class="ttdeci">unsigned int size</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00012">sprite.c:12</a></div></div>
+<div class="ttc" id="astructsprite_html_ab67843354041f8b0c846e0d67d1fefc1"><div class="ttname"><a href="structsprite.html#ab67843354041f8b0c846e0d67d1fefc1">sprite::imgs</a></div><div class="ttdeci">xpm_image_t * imgs</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00014">sprite.c:14</a></div></div>
+<div class="ttc" id="astructsprite_html_abbf09f5aacc23fbbc927f86a4f9cb165"><div class="ttname"><a href="structsprite.html#abbf09f5aacc23fbbc927f86a4f9cb165">sprite::flip</a></div><div class="ttdeci">bool flip</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00013">sprite.c:13</a></div></div>
+<div class="ttc" id="astructsprite_html_af43172ef654ee5edae41b00170401dff"><div class="ttname"><a href="structsprite.html#af43172ef654ee5edae41b00170401dff">sprite::pos</a></div><div class="ttdeci">position_t * pos</div><div class="ttdef"><b>Definition</b> <a href="sprite_8c_source.html#l00010">sprite.c:10</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

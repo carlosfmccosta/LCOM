@@ -1,3 +1,9 @@
+/**
+ * @file leaderboard.c
+ * @brief Implementation of leaderboard management.
+ *
+ * This file contains the implementation of the functions declared in leaderboard.h.
+ */
 #include "leaderboard.h"
 #include <stdlib.h>
 

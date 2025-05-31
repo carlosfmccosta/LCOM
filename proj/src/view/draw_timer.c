@@ -1,5 +1,18 @@
+/**
+ * @file draw_timer.c
+ * @brief Implementation of timer sprite drawing and management.
+ *
+ * This file contains the implementation of the functions declared in draw_timer.h.
+ */
 #include "draw_timer.h"
 
+/**
+ * @struct draw_timer
+ * @brief Holds the sprites used for drawing a timer (digits and colon).
+ *
+ * Contains pointers to the digit sprite (for 0-9) and the colon sprite,
+ * used to render a digital timer (HH:MM:SS) on the screen.
+ */
 struct draw_timer {
     sprite_t* digits;  /**< Sprite containing digits 0-9 */
     sprite_t* colon;   /**< Sprite containing colon symbol */

@@ -1,3 +1,10 @@
+/**
+ * @file game.h
+ * @brief Interface for managing the main game state and entities.
+ *
+ * This header provides functions for creating, updating, drawing, and destroying the game,
+ * as well as accessing game entities such as the player, walls, bullets, and enemies.
+ */
 #ifndef __GAME_H
 #define __GAME_H
 

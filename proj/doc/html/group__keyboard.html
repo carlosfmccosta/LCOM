@@ -92,10 +92,14 @@ $(document).ready(function(){initNavTree('group__keyboard.html',''); initResizab
 <div class="header">
   <div class="summary">
 <a href="#nested-classes">Data Structures</a> &#124;
-<a href="#func-members">Functions</a>  </div>
+<a href="#func-members">Functions</a> &#124;
+<a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">keyboard</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Functions for handling the i8042 keyboard.  
+<a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Data Structures</h2></td></tr>
@@ -132,9 +136,16 @@ Functions</h2></td></tr>
 <tr class="memitem:ga2c3d470627b84c4643069bcbbeed9c39" id="r_ga2c3d470627b84c4643069bcbbeed9c39"><td class="memItemLeft" align="right" valign="top">uint8_t()&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__keyboard.html#ga2c3d470627b84c4643069bcbbeed9c39">get_scan_code</a> ()</td></tr>
 <tr class="memdesc:ga2c3d470627b84c4643069bcbbeed9c39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves the last scancode read by the interrupt handler.  <br /></td></tr>
 <tr class="separator:ga2c3d470627b84c4643069bcbbeed9c39"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:ga46e4c05d20a047ec169f60d3167e912e" id="r_ga46e4c05d20a047ec169f60d3167e912e"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__keyboard.html#ga46e4c05d20a047ec169f60d3167e912e">bytes</a> [2]</td></tr>
+<tr class="separator:ga46e4c05d20a047ec169f60d3167e912e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga439227feff9d7f55384e8780cfc2eb82" id="r_ga439227feff9d7f55384e8780cfc2eb82"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__keyboard.html#ga439227feff9d7f55384e8780cfc2eb82">size</a></td></tr>
+<tr class="separator:ga439227feff9d7f55384e8780cfc2eb82"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<p>Functions for handling the i8042 keyboard </p>
+<p>Functions for handling the i8042 keyboard. </p>
 <h2 class="groupheader">Function Documentation</h2>
 <a id="ga2c3d470627b84c4643069bcbbeed9c39" name="ga2c3d470627b84c4643069bcbbeed9c39"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga2c3d470627b84c4643069bcbbeed9c39">&#9670;&#160;</a></span>get_scan_code()</h2>
@@ -154,7 +165,7 @@ Functions</h2></td></tr>
 <p>Retrieves the last scancode read by the interrupt handler. </p>
 <dl class="section return"><dt>Returns</dt><dd>The latest scancode byte stored. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="keyboard_8c_source.html#l00114">114</a> of file <a class="el" href="keyboard_8c_source.html">keyboard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="keyboard_8c_source.html#l00121">121</a> of file <a class="el" href="keyboard_8c_source.html">keyboard.c</a>.</p>
 
 </div>
 </div>
@@ -183,7 +194,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if it's a make code, false if it's a break code. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="keyboard_8c_source.html#l00068">68</a> of file <a class="el" href="keyboard_8c_source.html">keyboard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="keyboard_8c_source.html#l00075">75</a> of file <a class="el" href="keyboard_8c_source.html">keyboard.c</a>.</p>
 
 </div>
 </div>
@@ -212,7 +223,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>1 if it's a single-byte scancode, 2 if it's a multi-byte scancode. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="keyboard_8c_source.html#l00060">60</a> of file <a class="el" href="keyboard_8c_source.html">keyboard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="keyboard_8c_source.html#l00067">67</a> of file <a class="el" href="keyboard_8c_source.html">keyboard.c</a>.</p>
 
 </div>
 </div>
@@ -234,7 +245,7 @@ Functions</h2></td></tr>
 <p>Keyboard interrupt handler. </p>
 <p>Reads the scancode and stores it in a global variable. </p>
 
-<p class="definition">Definition at line <a class="el" href="keyboard_8c_source.html#l00025">25</a> of file <a class="el" href="keyboard_8c_source.html">keyboard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="keyboard_8c_source.html#l00032">32</a> of file <a class="el" href="keyboard_8c_source.html">keyboard.c</a>.</p>
 
 </div>
 </div>
@@ -263,7 +274,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Return 0 upon success and 1 otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="keyboard_8c_source.html#l00032">32</a> of file <a class="el" href="keyboard_8c_source.html">keyboard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="keyboard_8c_source.html#l00039">39</a> of file <a class="el" href="keyboard_8c_source.html">keyboard.c</a>.</p>
 
 </div>
 </div>
@@ -292,7 +303,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Return 0 upon success and 1 otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="keyboard_8c_source.html#l00008">8</a> of file <a class="el" href="keyboard_8c_source.html">keyboard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="keyboard_8c_source.html#l00015">15</a> of file <a class="el" href="keyboard_8c_source.html">keyboard.c</a>.</p>
 
 </div>
 </div>
@@ -314,7 +325,7 @@ Functions</h2></td></tr>
 <p>Unsubscribes Keyboard interrupts. </p>
 <dl class="section return"><dt>Returns</dt><dd>Return 0 upon success and 1 otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="keyboard_8c_source.html#l00017">17</a> of file <a class="el" href="keyboard_8c_source.html">keyboard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="keyboard_8c_source.html#l00024">24</a> of file <a class="el" href="keyboard_8c_source.html">keyboard.c</a>.</p>
 
 </div>
 </div>
@@ -343,7 +354,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Return 0 upon success and 1 otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="keyboard_8c_source.html#l00072">72</a> of file <a class="el" href="keyboard_8c_source.html">keyboard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="keyboard_8c_source.html#l00079">79</a> of file <a class="el" href="keyboard_8c_source.html">keyboard.c</a>.</p>
 
 </div>
 </div>
@@ -383,7 +394,42 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Return 0 upon success and 1 otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="keyboard_8c_source.html#l00096">96</a> of file <a class="el" href="keyboard_8c_source.html">keyboard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="keyboard_8c_source.html#l00103">103</a> of file <a class="el" href="keyboard_8c_source.html">keyboard.c</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="ga46e4c05d20a047ec169f60d3167e912e" name="ga46e4c05d20a047ec169f60d3167e912e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga46e4c05d20a047ec169f60d3167e912e">&#9670;&#160;</a></span>bytes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t bytes[2]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Scancode bytes of the key </p>
+
+<p class="definition">Definition at line <a class="el" href="keyboard_8h_source.html#l00030">30</a> of file <a class="el" href="keyboard_8h_source.html">keyboard.h</a>.</p>
+
+</div>
+</div>
+<a id="ga439227feff9d7f55384e8780cfc2eb82" name="ga439227feff9d7f55384e8780cfc2eb82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga439227feff9d7f55384e8780cfc2eb82">&#9670;&#160;</a></span>size</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int size</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Size of the scancode (1 or 2 bytes) </p>
+
+<p class="definition">Definition at line <a class="el" href="keyboard_8h_source.html#l00031">31</a> of file <a class="el" href="keyboard_8h_source.html">keyboard.h</a>.</p>
 
 </div>
 </div>

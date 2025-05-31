@@ -1,8 +1,20 @@
+/**
+ * @file wall.c
+ * @brief Implementation of wall entity management.
+ *
+ * This file contains the implementation of the functions declared in wall.h.
+ */
 #include "wall.h"
 #include "../controller/video_gr/video_gr.h"
 
+/**
+ * @struct wall
+ * @brief Structure representing a wall entity.
+ *
+ * Contains a pointer to the sprite used for the wall's visualization.
+ */
 struct wall {
-    sprite_t *sprite;
+    sprite_t *sprite; /**< Pointer to the sprite representing the wall */
 };
 
 
@@ -102,7 +114,9 @@ bool collides_with_any_wall(sprite_t* sp, wall_array_t* wall_arr, int *dx, int *
 }
 
 
-
+/**
+ * @brief Array of strings representing the wall placement on the level.
+ */
 const char *level1[] = {
 "######################",
 "#                    #",

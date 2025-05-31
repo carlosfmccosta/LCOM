@@ -98,6 +98,9 @@ $(document).ready(function(){initNavTree('wall_8h.html',''); initResizable(); })
   <div class="headertitle"><div class="title">wall.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Interface for wall entity management.  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;stdint.h&gt;</code><br />
 <code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &lt;stdbool.h&gt;</code><br />
@@ -156,7 +159,12 @@ Variables</h2></td></tr>
 <tr class="memdesc:aa2124b52e9e2caef044175181d9a0d45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of rows in the sample level1.  <br /></td></tr>
 <tr class="separator:aa2124b52e9e2caef044175181d9a0d45"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Typedef Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Interface for wall entity management. </p>
+<p>This header provides the structure and functions for creating, drawing, and destroying walls, as well as collision detection and loading walls from level data. </p>
+
+<p class="definition">Definition in file <a class="el" href="wall_8h_source.html">wall.h</a>.</p>
+</div><h2 class="groupheader">Typedef Documentation</h2>
 <a id="abae495705ac189b630531452c3f347ea" name="abae495705ac189b630531452c3f347ea"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abae495705ac189b630531452c3f347ea">&#9670;&#160;</a></span>wall_t</h2>
 
@@ -169,7 +177,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="wall_8h_source.html#l00014">14</a> of file <a class="el" href="wall_8h_source.html">wall.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wall_8h_source.html#l00021">21</a> of file <a class="el" href="wall_8h_source.html">wall.h</a>.</p>
 
 </div>
 </div>
@@ -224,7 +232,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if collision detected, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00061">61</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00073">73</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
 
 </div>
 </div>
@@ -252,7 +260,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00030">30</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00042">42</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
 
 </div>
 </div>
@@ -281,7 +289,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Height in pixels. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00049">49</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00061">61</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
 
 </div>
 </div>
@@ -310,7 +318,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the wall's position structure. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00053">53</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00065">65</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
 
 </div>
 </div>
@@ -339,7 +347,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the wall's sprite. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00057">57</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00069">69</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
 
 </div>
 </div>
@@ -368,7 +376,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Width in pixels. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00045">45</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00057">57</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
 
 </div>
 </div>
@@ -422,7 +430,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="structwall__array__t.html" title="Array of pointers to walls and count of walls.">wall_array_t</a> struct containing an array of wall pointers and count. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00126">126</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00140">140</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
 
 </div>
 </div>
@@ -451,7 +459,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, non-zero on failure. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00037">37</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00049">49</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
 
 </div>
 </div>
@@ -491,7 +499,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the created wall, or NULL on failure. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00013">13</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00025">25</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
 
 </div>
 </div>
@@ -517,8 +525,9 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Sample level layout using '#' as walls. </p>
+<p>Sample level layout using '#' as walls. </p>
 
-<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00106">106</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00120">120</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
 
 </div>
 </div>
@@ -544,7 +553,7 @@ Variables</h2></td></tr>
 
 <p>Number of rows in the sample level1. </p>
 
-<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00124">124</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="wall_8c_source.html#l00138">138</a> of file <a class="el" href="wall_8c_source.html">wall.c</a>.</p>
 
 </div>
 </div>

@@ -2,46 +2,47 @@
 \hypertarget{video__gr_8h_source}{}\label{video__gr_8h_source}\index{src/controller/video\_gr/video\_gr.h@{src/controller/video\_gr/video\_gr.h}}
 \mbox{\hyperlink{video__gr_8h}{Go to the documentation of this file.}}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ \_\_VIDEO\_GR\_H}}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ \_\_VIDEO\_GR\_H}}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00003}00003\ }
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00007}00007\ \textcolor{preprocessor}{\#include\ <lcom/xpm.h>}}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00008}00008\ }
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00018}\mbox{\hyperlink{group__video_ga4a9d1972123365923ce2903dd9919b4b}{00018}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{group__video_ga4a9d1972123365923ce2903dd9919b4b}{color\_mode}}\ \{}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00019}\mbox{\hyperlink{group__video_gga4a9d1972123365923ce2903dd9919b4ba1ea328a644e627283a35716a54108248}{00019}}\ \ \ \mbox{\hyperlink{group__video_gga4a9d1972123365923ce2903dd9919b4ba1ea328a644e627283a35716a54108248}{DIRECT}},\ \ }
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00020}\mbox{\hyperlink{group__video_gga4a9d1972123365923ce2903dd9919b4baeaae2e6fdaac294e7173777f0e4d56ce}{00020}}\ \ \ \mbox{\hyperlink{group__video_gga4a9d1972123365923ce2903dd9919b4baeaae2e6fdaac294e7173777f0e4d56ce}{INDEXED}},\ }
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00021}00021\ \ \ \mbox{\hyperlink{group__video_gga4a9d1972123365923ce2903dd9919b4badbf1dee1b8cd7ea3c82661943c7b74f4}{OTHER}}\ \ \ \ }
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00022}\mbox{\hyperlink{group__video_gafdcc74f274a3c566e00ea2520050a044}{00022}}\ \}\ \mbox{\hyperlink{group__video_ga4a9d1972123365923ce2903dd9919b4b}{color\_mode}};}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00023}00023\ }
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00032}00032\ \textcolor{keywordtype}{void}*\ (\mbox{\hyperlink{group__video_gafa0e432c3ebeefc29a59abc4d22918df}{vg\_init}})(uint16\_t\ mode);}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00033}00033\ }
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00043}00043\ int\ (\mbox{\hyperlink{group__video_ga5e5b25bd525250f61f40b9e9f212d5e6}{vg\_draw\_hline}})(uint16\_t\ x,\ uint16\_t\ y,\ uint16\_t\ len,\ uint32\_t\ color);}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00044}00044\ }
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00053}00053\ int\ (\mbox{\hyperlink{group__video_ga08c498ffeb0a3962e3b7711b57397741}{vg\_draw\_pixel}})(uint16\_t\ x,\ uint16\_t\ y,\ uint32\_t\ color);}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00054}00054\ }
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00065}00065\ int(\mbox{\hyperlink{group__video_ga99d2da2559e11200c6b40c469e9977ec}{vg\_draw\_rectangle}})(uint16\_t\ x,\ uint16\_t\ y,uint16\_t\ width,\ uint16\_t\ height,\ uint32\_t\ color);}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00066}00066\ }
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00075}\mbox{\hyperlink{group__video_gac71c57d6dd24c02b1581e4e917852c57}{00075}}\ int\ (\mbox{\hyperlink{group__video_gac71c57d6dd24c02b1581e4e917852c57}{vg\_draw\_rectangles}})(uint8\_t\ no\_rectangles,\ uint32\_t\ first,\ uint8\_t\ step);}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00076}00076\ }
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00083}00083\ int\ (\mbox{\hyperlink{group__video_ga3ccae7145553c16a7698f03498f387f7}{vg\_fill}})(uint32\_t\ color);}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00084}00084\ }
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00088}00088\ void\ (\mbox{\hyperlink{group__video_ga538adbd814cf651058075b0fee617ab8}{vg\_copy\_buffer}})();}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00089}00089\ }
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00099}00099\ int\ (\mbox{\hyperlink{group__video_gab66a2b4bf0822be45c7615cbc49b05d6}{draw\_xpm}})(xpm\_image\_t\ img,\ uint16\_t\ x,\ uint16\_t\ y,\ \textcolor{keywordtype}{bool}\ flip);}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00100}00100\ }
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00106}00106\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__video_ga48bd1bc00cb2f450effa7077c8995c00}{get\_hres}}();}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00107}00107\ }
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00113}00113\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__video_ga3a16486efc6b78145ebb82ced0903c53}{get\_vres}}();}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00114}00114\ }
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00120}00120\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__video_ga74940314543182800b2ec867fc0116f2}{get\_bytes\_per\_pixel}}();}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00121}00121\ }
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00127}00127\ uint8\_t*\ \mbox{\hyperlink{group__video_gae4424456fa502226a6484e469cab2570}{get\_back\_buffer}}();}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00128}00128\ }
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00134}00134\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{group__video_gaa1760ecec40a4954e21cde99f5090595}{get\_vram\_size}}();}
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00135}00135\ }
-\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00138}00138\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_VIDEO\_GR\_H}}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00008}00008\ \textcolor{preprocessor}{\#ifndef\ \_\_VIDEO\_GR\_H}}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00009}00009\ \textcolor{preprocessor}{\#define\ \_\_VIDEO\_GR\_H}}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00011}00011\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00012}00012\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00014}00014\ \textcolor{preprocessor}{\#include\ <lcom/xpm.h>}}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00027}\mbox{\hyperlink{group__video_ga4a9d1972123365923ce2903dd9919b4b}{00027}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{group__video_ga4a9d1972123365923ce2903dd9919b4b}{color\_mode}}\ \{}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00028}\mbox{\hyperlink{group__video_gga4a9d1972123365923ce2903dd9919b4ba1ea328a644e627283a35716a54108248}{00028}}\ \ \ \mbox{\hyperlink{group__video_gga4a9d1972123365923ce2903dd9919b4ba1ea328a644e627283a35716a54108248}{DIRECT}},\ \ }
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00029}\mbox{\hyperlink{group__video_gga4a9d1972123365923ce2903dd9919b4baeaae2e6fdaac294e7173777f0e4d56ce}{00029}}\ \ \ \mbox{\hyperlink{group__video_gga4a9d1972123365923ce2903dd9919b4baeaae2e6fdaac294e7173777f0e4d56ce}{INDEXED}},\ }
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00030}00030\ \ \ \mbox{\hyperlink{group__video_gga4a9d1972123365923ce2903dd9919b4badbf1dee1b8cd7ea3c82661943c7b74f4}{OTHER}}\ \ \ \ }
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00031}\mbox{\hyperlink{group__video_gafdcc74f274a3c566e00ea2520050a044}{00031}}\ \}\ \mbox{\hyperlink{group__video_ga4a9d1972123365923ce2903dd9919b4b}{color\_mode}};}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00041}00041\ \textcolor{keywordtype}{void}*\ (\mbox{\hyperlink{group__video_gafa0e432c3ebeefc29a59abc4d22918df}{vg\_init}})(uint16\_t\ mode);}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00042}00042\ }
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00052}00052\ int\ (\mbox{\hyperlink{group__video_ga5e5b25bd525250f61f40b9e9f212d5e6}{vg\_draw\_hline}})(uint16\_t\ x,\ uint16\_t\ y,\ uint16\_t\ len,\ uint32\_t\ color);}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00062}00062\ int\ (\mbox{\hyperlink{group__video_ga08c498ffeb0a3962e3b7711b57397741}{vg\_draw\_pixel}})(uint16\_t\ x,\ uint16\_t\ y,\ uint32\_t\ color);}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00074}00074\ int(\mbox{\hyperlink{group__video_ga99d2da2559e11200c6b40c469e9977ec}{vg\_draw\_rectangle}})(uint16\_t\ x,\ uint16\_t\ y,uint16\_t\ width,\ uint16\_t\ height,\ uint32\_t\ color);}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00075}00075\ }
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00084}\mbox{\hyperlink{group__video_gac71c57d6dd24c02b1581e4e917852c57}{00084}}\ int\ (\mbox{\hyperlink{group__video_gac71c57d6dd24c02b1581e4e917852c57}{vg\_draw\_rectangles}})(uint8\_t\ no\_rectangles,\ uint32\_t\ first,\ uint8\_t\ step);}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00085}00085\ }
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00092}00092\ int\ (\mbox{\hyperlink{group__video_ga3ccae7145553c16a7698f03498f387f7}{vg\_fill}})(uint32\_t\ color);}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00093}00093\ }
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00097}00097\ void\ (\mbox{\hyperlink{group__video_ga538adbd814cf651058075b0fee617ab8}{vg\_copy\_buffer}})();}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00098}00098\ }
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00108}00108\ int\ (\mbox{\hyperlink{group__video_gab66a2b4bf0822be45c7615cbc49b05d6}{draw\_xpm}})(xpm\_image\_t\ img,\ uint16\_t\ x,\ uint16\_t\ y,\ \textcolor{keywordtype}{bool}\ flip);}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00109}00109\ }
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00115}00115\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__video_ga48bd1bc00cb2f450effa7077c8995c00}{get\_hres}}();}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00116}00116\ }
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00122}00122\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__video_ga3a16486efc6b78145ebb82ced0903c53}{get\_vres}}();}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00123}00123\ }
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00129}00129\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__video_ga74940314543182800b2ec867fc0116f2}{get\_bytes\_per\_pixel}}();}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00130}00130\ }
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00136}00136\ uint8\_t*\ \mbox{\hyperlink{group__video_gae4424456fa502226a6484e469cab2570}{get\_back\_buffer}}();}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00137}00137\ }
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00143}00143\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{group__video_gaa1760ecec40a4954e21cde99f5090595}{get\_vram\_size}}();}
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00144}00144\ }
+\DoxyCodeLine{\Hypertarget{video__gr_8h_source_l00147}00147\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_VIDEO\_GR\_H}}
 
 \end{DoxyCode}

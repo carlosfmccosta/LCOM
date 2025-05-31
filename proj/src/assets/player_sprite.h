@@ -1,3 +1,11 @@
+/**
+ * @file player_sprite.h
+ * @brief Contains XPM data for unused player sprite.
+ *
+ * This file provides the XPM pixel map for rendering the initial player sprite.
+ * Later in development, this sprite was replaced with a more complex one.
+ */
+
 #ifndef __PLAYER_SPRITE_H
 #define __PLAYER_SPRITE_H
 

@@ -1,5 +1,19 @@
+/**
+ * @file write_name.c
+ * @brief Implementation of write-name page management.
+ *
+ * This file contains the implementation of the functions declared in write_name.h.
+ */
 #include "write_name.h"
 
+/**
+ * @struct write_name
+ * @brief Structure representing the write-name page.
+ *
+ * Contains all data and resources needed to render and manage the write-name page,
+ * including text objects, title and cue strings, player name, menu options, callbacks,
+ * cursor position, and state flags.
+ */
 struct write_name {
   text_t *text;             /**< Text object for rendering. */
   position_t *pos;          /**< Position for the title text. */

@@ -1,12 +1,23 @@
+/**
+ * @file i8254.h
+ * @brief Constants and macros for programming the i8254 Timer.
+ *
+ * This header defines register addresses, control words, and bit masks for
+ * interfacing with the i8254 programmable interval timer used in PC/AT systems.
+ *
+ */
+
 #ifndef _LCOM_I8254_H_
 #define _LCOM_I8254_H_
 
 #include <lcom/lcf.h>
 
 /** @defgroup i8254 i8254
+ * 
+ * @brief Constants for programming the i8254 Timer.
+ * 
  * @{
  *
- * Constants for programming the i8254 Timer. Needs to be completed.
  */
 
 #define TIMER_FREQ 1193182 /**< @brief clock frequency for timer in PC and AT */

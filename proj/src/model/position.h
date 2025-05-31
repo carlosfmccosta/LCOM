@@ -1,3 +1,9 @@
+/**
+ * @file position.h
+ * @brief Structure for representing a 2D position.
+ *
+ * This header defines the position_t struct for storing x and y coordinates.
+ */
 #ifndef __POSITION_H
 #define __POSITION_H
 
