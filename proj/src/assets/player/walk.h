@@ -1,6 +1,22 @@
+/**
+ * @file shoot.h
+ * @brief Contains XPM data for player walking animation frames.
+ *
+ * Each array represents a different frame of the player's walking animation.
+ * These are used to create sprite animations for the player entity.
+ */
+
+
+
+
 #ifndef __PLAYER_WALK_H
 #define __PLAYER_WALK_H
 
+
+
+/**
+ * @brief XPM data for player walking animation frame 1.
+ */
 static const char *walk1[] = {
 "34 70 11",
 "  0",
@@ -86,6 +102,10 @@ static const char *walk1[] = {
 " ........ &&&&&&&&&&&&&&&   &&&&&&"
 };
 
+
+/**
+ * @brief XPM data for player walking animation frame 2.
+ */
 static const char *walk2[] = {
 "36 69 12",
 "  0",
@@ -171,6 +191,10 @@ static const char *walk2[] = {
 "*   ..... ****************   *******"
 };
 
+
+/**
+ * @brief XPM data for player walking animation frame 3.
+ */
 static const char *walk3[] = {
 "30 69 11",
 "  0",
@@ -255,6 +279,10 @@ static const char *walk3[] = {
 "&&&&&   &&&&&&&&&&&& ........ "
 };
 
+
+/**
+ * @brief XPM data for player walking animation frame 4.
+ */
 static const char *walk4[] = {
 "17 70 11",
 "  0",
@@ -340,6 +368,10 @@ static const char *walk4[] = {
 "&&&&&   ........ "
 };
 
+
+/**
+ * @brief XPM data for player walking animation frame 5.
+ */
 static const char *walk5[] = {
 "25 71 11",
 "  0",
@@ -426,6 +458,10 @@ static const char *walk5[] = {
 "& ......... &&&    &&&&&&"
 };
 
+
+/**
+ * @brief XPM data for player walking animation frame 6.
+ */
 static const char *walk6[] = {
 "34 70 11",
 "  0",
@@ -511,6 +547,10 @@ static const char *walk6[] = {
 " ........ &&&&&&&&&&&&&&&   &&&&&&"
 };
 
+
+/**
+ * @brief XPM data for player walking animation frame 7.
+ */
 static const char *walk7[] = {
 "35 69 11",
 "  0",
@@ -595,6 +635,10 @@ static const char *walk7[] = {
 "&   ..... &&&&&&&&&&&&&&& ........ "
 };
 
+
+/**
+ * @brief XPM data for player walking animation frame 8.
+ */
 static const char *walk8[] = {
 "30 69 12",
 "  0",
@@ -680,6 +724,10 @@ static const char *walk8[] = {
 "*****   ************ ........ "
 };
 
+
+/**
+ * @brief XPM data for player walking animation frame 9.
+ */
 static const char *walk9[] = {
 "20 70 12",
 "  0",
@@ -766,6 +814,10 @@ static const char *walk9[] = {
 "**** .. ** ........ "
 };
 
+
+/**
+ * @brief XPM data for player walking animation frame 10.
+ */
 static const char *walk10[] = {
 "30 71 11",
 "  0",

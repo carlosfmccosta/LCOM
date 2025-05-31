@@ -4,11 +4,11 @@ extern leaderboard_t entries[MAX_TOP+1];
 extern int num_players;
 
 struct lb_page {
-  sprite_t *option;
-  text_t *text;
-  sprite_t *digits;
-  position_t *title_pos;
-  void (*func)(void);
+  sprite_t *option;        /**< Sprite for the menu option */
+  text_t *text;            /**< Text for rendering leaderboard titles and names */
+  sprite_t *digits;        /**< Sprites for rendering digit characters (scores) */
+  position_t *title_pos;   /**< Position for the leaderboard title */
+  void (*func)(void);      /**< Callback function for the menu option */
 };
 
 lb_page_t *create_lb_page(unsigned int h_res, unsigned int v_res, void (*func)(void)) {

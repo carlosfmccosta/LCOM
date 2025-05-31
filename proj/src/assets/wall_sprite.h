@@ -1,6 +1,16 @@
+/**
+ * @file wall_sprite.h
+ * @brief Contains XPM data for the wall sprite.
+ *
+ * This file provides the XPM pixel map for rendering wall tiles in the game.
+ */
+
 #ifndef __WALL_SPRITE_H
 #define __WALL_SPRITE_H
 
+/**
+ * @brief XPM data for the wall sprite.
+ */
 static const char * wall_xpm[] = {
     "48 48 5",
     "   63",

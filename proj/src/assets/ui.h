@@ -1,6 +1,17 @@
+/**
+ * @file ui.h
+ * @brief Contains XPM data for UI menu option sprites.
+ *
+ * This file provides XPM pixel maps for rendering menu options in the game's user interface,
+ * including both the default and selected menu option states.
+ */
+
 #ifndef __UI_H
 #define __UI_H
 
+/**
+ * @brief XPM data for the default menu option sprite.
+ */
 static const char *menu_option[] = {
   "95 32 4",
   "  0",
@@ -41,6 +52,9 @@ static const char *menu_option[] = {
   "                                                                                               "
 };
 
+/**
+ * @brief XPM data for the selected menu option sprite.
+ */
 static const char *menu_option_sel[] = {
   "95 32 5",
   "  0",

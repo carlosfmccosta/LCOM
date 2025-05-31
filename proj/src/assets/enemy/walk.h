@@ -1,7 +1,21 @@
-#ifndef __ENEMY_WALK_H
+/**
+ * @file walk.h
+ * @brief Contains XPM data for enemy walking animation frames.
+ *
+ * Each array represents a different frame of the enemy's walking animation.
+ * These are used to create sprite animations for the enemy entity.
+ */
+
+
+ #ifndef __ENEMY_WALK_H
 #define __ENEMY_WALK_H
 
 
+
+
+/**
+ * @brief XPM data for enemy walking animation frame 1.
+ */
 static const char *e_walk1[] = {
 "34 71 16",
 "  0",      //feito
@@ -94,6 +108,9 @@ static const char *e_walk1[] = {
 };
 
 
+/**
+ * @brief XPM data for enemy walking animation frame 2.
+ */
 static const char *e_walk2[] = {
     "38 70 16",
     "  0",      //feito
@@ -185,6 +202,9 @@ static const char *e_walk2[] = {
 };
 
 
+/**
+ * @brief XPM data for enemy walking animation frame 3.
+ */
 static const char *e_walk3[] = {
     "36 70 16",
     "  0",      //feito
@@ -275,6 +295,10 @@ static const char *e_walk3[] = {
     "     ...            .ooooooo.       "
 };
 
+
+/**
+ * @brief XPM data for enemy walking animation frame 4.
+ */
 static const char *e_walk4[] = {
     "31 71 15",
     "  0",      //feito
@@ -366,6 +390,10 @@ static const char *e_walk4[] = {
 };
 
 
+
+/**
+ * @brief XPM data for enemy walking animation frame 5.
+ */
 static const char *e_walk5[] = {
     "31 72 15",
     "  0",      //feito
@@ -458,6 +486,10 @@ static const char *e_walk5[] = {
 };
     
 
+
+/**
+ * @brief XPM data for enemy walking animation frame 6.
+ */
 static const char *e_walk6[] = {
     "36 71 15",
     "  0",      //feito
@@ -548,6 +580,11 @@ static const char *e_walk6[] = {
     ".oooooooo.               ...        "
 };    
 
+
+
+/**
+ * @brief XPM data for enemy walking animation frame 7.
+ */
 static const char *e_walk7[] = {
     "38 70 16",
     "  0",      //feito
@@ -639,6 +676,10 @@ static const char *e_walk7[] = {
 };
 
 
+
+/**
+ * @brief XPM data for enemy walking animation frame 8.
+ */
 static const char *e_walk8[] = {
     "36 70 16",
     "  0",      //feito
@@ -731,6 +772,9 @@ static const char *e_walk8[] = {
 
 
 
+/**
+ * @brief XPM data for enemy walking animation frame 9.
+ */
 static const char *e_walk9[] = {
     "31 71 16",
     "  0",      //feito
@@ -823,6 +867,10 @@ static const char *e_walk9[] = {
 };
 
 
+
+/**
+ * @brief XPM data for enemy walking animation frame 10.
+ */
 static const char *e_walk10[] = {
     "31 72 16",
     "  0",      //feito

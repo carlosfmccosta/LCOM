@@ -1,6 +1,22 @@
+/**
+ * @file shoot.h
+ * @brief Contains XPM data for player shooting animation frames.
+ *
+ * Each array represents a different frame of the player's shooting animation.
+ * These are used to create sprite animations for the player entity.
+ */
+
+
 #ifndef __PLAYER_SHOOT_H
 #define __PLAYER_SHOOT_H
 
+
+
+
+
+/**
+ * @brief XPM data for player shooting animation frame 1.
+ */
 static const char *shoot1[] = {
 "28 69 11",
 "  0",
@@ -85,6 +101,10 @@ static const char *shoot1[] = {
 "& ...... &&&&&&&&& ........ "
 };
 
+
+/**
+ * @brief XPM data for player shooting animation frame 2.
+ */
 static const char *shoot2[] = {
 "24 69 11",
 "  0",
@@ -169,6 +189,10 @@ static const char *shoot2[] = {
 "&&& ... &&&&&& ........ "
 };
 
+
+/**
+ * @brief XPM data for player shooting animation frame 3.
+ */
 static const char *shoot3[] = {
 "18 69 11",
 "  0",
@@ -253,6 +277,10 @@ static const char *shoot3[] = {
 "&&&&&      ... &&&"
 };
 
+
+/**
+ * @brief XPM data for player shooting animation frame 4.
+ */
 static const char *shoot4[] = {
 "26 68 10",
 "  0",
@@ -335,6 +363,10 @@ static const char *shoot4[] = {
 "AAAA ........ AAAAA      A"
 };
 
+
+/**
+ * @brief XPM data for player shooting animation frame 5.
+ */
 static const char *shoot5[] = {
 "33 65 10",
 "  0",
@@ -415,6 +447,10 @@ static const char *shoot5[] = {
 };
 
 
+
+/**
+ * @brief XPM data for player shooting animation frame 6.
+ */
 static const char *shoot6[] = {
 "56 64 14",
 "  0",
@@ -497,6 +533,10 @@ static const char *shoot6[] = {
 "-- ...... --------------- ........ ---------------------"
 };
 
+
+/**
+ * @brief XPM data for player shooting animation frame 7.
+ */
 static const char *shoot7[] = {
 "56 64 14",
 "  0",
@@ -579,6 +619,10 @@ static const char *shoot7[] = {
 "-- ...... --------------- ........ ---------------------"
 };
 
+
+/**
+ * @brief XPM data for player shooting animation frame 8.
+ */
 static const char *shoot8[] = {
 "58 64 15",
 "  0",
@@ -662,6 +706,10 @@ static const char *shoot8[] = {
 ";; ...... ;;;;;;;;;;;;;;; ........ ;;;;;;;;;;;;;;;;;;;;;;;"
 };
 
+
+/**
+ * @brief XPM data for player shooting animation frame 9.
+ */
 static const char *shoot9[] = {
 "68 64 17",
 "  0",
@@ -747,6 +795,10 @@ static const char *shoot9[] = {
 ">> ...... >>>>>>>>>>>>>>> ........ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
 };
 
+
+/**
+ * @brief XPM data for player shooting animation frame 10.
+ */
 static const char *shoot10[] = {
 "72 64 18",
 "  0",
@@ -833,6 +885,10 @@ static const char *shoot10[] = {
 ",, XXXXXX ,,,,,,,,,,,,,,, XXXXXXXX ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"
 };
 
+
+/**
+ * @brief XPM data for player shooting animation frame 11.
+ */
 static const char *shoot11[] = {
 "73 65 17",
 "  0",
@@ -919,6 +975,10 @@ static const char *shoot11[] = {
 ">> XXXXXX >>>>>>>>>>>>>>> XXXXXXXX >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
 };
 
+
+/**
+ * @brief XPM data for player shooting animation frame 12.
+ */
 static const char *shoot12[] = {
 "76 64 16",
 "  0",

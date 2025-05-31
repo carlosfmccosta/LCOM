@@ -1,3 +1,11 @@
+/**
+ * @file main.c
+ * @brief Entry point and main loop for the game application.
+ *
+ * Handles initialization, main event loop, state transitions, and cleanup.
+ * Manages global resources such as menus, game state, event queue, and cursor.
+ */
+
 #include <lcom/lcf.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -20,13 +28,44 @@
 #include <queue.h>
 
 // Global vars
+/**
+ * @brief Current timer counter, incremented by timer interrupts.
+ */
 extern int counter;
+
+/**
+ * @brief Current application state.
+ */
 state_t state;
+
+/**
+ * @brief Pointer to the main menu structure.
+ */
 menu_t *menu = NULL;
+
+/**
+ * @brief Pointer to the current game instance.
+ */
 game_t *game = NULL;
+
+/**
+ * @brief Pointer to the event queue.
+ */
 queue_t *q = NULL;
+
+/**
+ * @brief Pointer to the cursor sprite.
+ */
 sprite_t *cursor_sprite = NULL;
+
+/**
+ * @brief Pointer to the write name page (for entering player names).
+ */
 write_name_t *page = NULL;
+
+/**
+ * @brief Pointer to the leaderboard page.
+ */
 lb_page_t *lb_page = NULL;
 
 #define ANIM_DELAY 6
@@ -143,6 +182,15 @@ int cleanup() {
   return status;
 }
 
+
+/**
+ * @brief Moves the cursor sprite according to mouse input, with boundary checks.
+ *
+ * Updates the cursor's position based on mouse movement, ensuring it stays within screen bounds.
+ * @param h_res Horizontal resolution of the screen.
+ * @param v_res Vertical resolution of the screen.
+ * @param current_mouse_pack Mouse packet with movement data.
+ */
 void move_cursor(unsigned h_res, unsigned v_res, struct packet current_mouse_pack) {
   position_t *cursor_pos = get_sprite_pos(cursor_sprite);
 
@@ -163,22 +211,37 @@ void move_cursor(unsigned h_res, unsigned v_res, struct packet current_mouse_pac
     cursor_pos->y = v_res - c_height;
 }
 
+/**
+ * @brief Sets the game state to START_GAME.
+ */
 void start_game() {
   state = START_GAME;
 }
 
+/**
+ * @brief Sets the game state to CONTINUE_GAME.
+ */
 void continue_game() {
   state = CONTINUE_GAME;
 }
 
+/**
+ * @brief Sets the game state to EXIT.
+ */
 void exit_app() {
   state = EXIT;
 }
 
+/**
+ * @brief Sets the game state to GO_TO_MAIN_MENU.
+ */
 void main_menu() {
   state = GO_TO_MAIN_MENU;
 }
 
+/**
+ * @brief Saves the player's score and name to the leaderboard and transitions to the leaderboard state.
+ */
 void leaderboard_save() {
   char* str = get_player_name(page);
   const char* name = (str && str[0] != '\0') ? str : "UNKNOWN";
@@ -186,6 +249,9 @@ void leaderboard_save() {
   state = GO_TO_LEADERBOARD;
 }
 
+/**
+ * @brief Enables writing mode for the leaderboard name entry and updates the cursor position.
+ */
 void leaderboard_edit() {
   set_page_writing(page, true);
   set_page_opt(page, -1);
@@ -203,6 +269,15 @@ void leaderboard_edit() {
   set_sprite_curr(cursor_sprite, 1);
 }
 
+/**
+ * @brief Main event loop for the game.
+ *
+ * Initializes graphics mode, sets up menus, event queue, and cursor.
+ * Handles hardware interrupts, state transitions, event processing, and drawing.
+ * @param argc Argument count.
+ * @param argv Argument vector.
+ * @return 0 on success, non-zero on error.
+ */
 int(proj_main_loop)(int argc, char *argv[]) {
   // Set Graphics Mode
   vg_init(0x105);

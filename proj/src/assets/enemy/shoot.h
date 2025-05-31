@@ -1,7 +1,21 @@
+/**
+ * @file shoot.h
+ * @brief Contains XPM data for enemy shooting animation frames.
+ *
+ * Each array represents a different frame of the enemy's shooting animation.
+ * These are used to create sprite animations for the enemy entity.
+ */
+
 #ifndef __ENEMY_SHOOT_H
 #define __ENEMY_SHOOT_H
 
 
+
+
+
+/**
+ * @brief XPM data for enemy shooting animation frame 1.
+ */
 static const char *e_shoot1[] = {
     "47 70 24",
     "  0",
@@ -101,6 +115,9 @@ static const char *e_shoot1[] = {
 };
 
 
+/**
+ * @brief XPM data for enemy shooting animation frame 2.
+ */
 static const char *e_shoot2[] = {
     "57 70 25",
     "  0",
@@ -201,7 +218,9 @@ static const char *e_shoot2[] = {
 };
 
 
-
+/**
+ * @brief XPM data for enemy shooting animation frame 3.
+ */
 static const char *e_shoot3[] = {
     "63 70 26",
     "  0",
@@ -303,9 +322,9 @@ static const char *e_shoot3[] = {
 };
 
 
-
-
-
+/**
+ * @brief XPM data for enemy shooting animation frame 4.
+ */
 static const char *e_shoot4[] = {
     "70 70 24",
     "  0",

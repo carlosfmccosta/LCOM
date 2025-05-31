@@ -1,6 +1,21 @@
+/**
+ * @file idle.h
+ * @brief Contains XPM data for player idle animation frames.
+ *
+ * Each array represents a different frame of the player's idle animation.
+ * These are used to create sprite animations for the player entity.
+ */
+
+
 #ifndef __PLAYER_IDLE_H
 #define __PLAYER_IDLE_H
 
+
+
+
+/**
+ * @brief XPM data for player idle animation frame 1.
+ */
 static const char *idle1[] = {
 "29 69 11",
 "  0",
@@ -85,6 +100,9 @@ static const char *idle1[] = {
 "&&& ..... &&&&&&&&& ........ "
 };
 
+/**
+ * @brief XPM data for player idle animation frame 2.
+ */
 static const char *idle2[] = {
 "29 69 11",
 "  0",
@@ -169,6 +187,9 @@ static const char *idle2[] = {
 "&&& ..... &&&&&&&&& ........ "
 };
 
+/**
+ * @brief XPM data for player idle animation frame 3.
+ */
 static const char *idle3[] = {
 "29 69 11",
 "  0",
@@ -253,6 +274,9 @@ static const char *idle3[] = {
 "&&& ..... &&&&&&&&& ........ "
 };
 
+/**
+ * @brief XPM data for player idle animation frame 4.
+ */
 static const char *idle4[] = {
 "29 70 11",
 "  0",
@@ -338,6 +362,9 @@ static const char *idle4[] = {
 "&&& ..... &&&&&&&&& ........ "
 };
 
+/**
+ * @brief XPM data for player idle animation frame 5.
+ */
 static const char *idle5[] = {
 "29 71 11",
 "  0",
@@ -424,6 +451,10 @@ static const char *idle5[] = {
 "&&& ..... &&&&&&&&& ........ "
 };
 
+
+/**
+ * @brief XPM data for player idle animation frame 6.
+ */
 static const char *idle6[] = {
 "29 71 11",
 "  0",
@@ -510,6 +541,10 @@ static const char *idle6[] = {
 "&&& ..... &&&&&&&&& ........ "
 };
 
+
+/**
+ * @brief XPM data for player idle animation frame 7.
+ */
 static const char *idle7[] = {
 "29 70 11",
 "  0",

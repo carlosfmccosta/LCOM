@@ -1,19 +1,19 @@
 #include "write_name.h"
 
 struct write_name {
-  text_t *text;             // For rendering text
-  position_t *pos;          // Position for the title text
-  char *name;               // The name typed by the player
-  char *title;              // Page title
-  char *cue;                // Write your name:
-  bool writing;             // flag that marks if the use is writing or not
-  sprite_t *option;         // Options sprite
-  char **options;           // Options strings
-  void (**callbacks)(void); // Corresponding callback functions for options
-  unsigned int size;        // Number of options
-  int opt;                  // Currently selected option index
-  position_t *cur_pos;      // Position to place the cursor
-  unsigned int name_len;    // Stores the lenght of the name
+  text_t *text;             /**< Text object for rendering. */
+  position_t *pos;          /**< Position for the title text. */
+  char *name;               /**< The name typed by the player. */
+  char *title;              /**< Page title string. */
+  char *cue;                /**< Prompt string ("Write your name:"). */
+  bool writing;             /**< Flag indicating if the user is currently writing. */
+  sprite_t *option;         /**< Sprite for menu options. */
+  char **options;           /**< Array of option strings. */
+  void (**callbacks)(void); /**< Array of callback functions for options. */
+  unsigned int size;        /**< Number of options. */
+  int opt;                  /**< Currently selected option index. */
+  position_t *cur_pos;      /**< Position to place the cursor. */
+  unsigned int name_len;    /**< Length of the player's name. */
 };
 
 write_name_t *create_write_name_page(const char *title, const char *cue, const char **options, void (**callbacks)(void), unsigned int size, unsigned h_res, unsigned v_res) {

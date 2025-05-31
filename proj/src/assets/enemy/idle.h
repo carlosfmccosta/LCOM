@@ -1,7 +1,24 @@
+/**
+ * @file idle.h
+ * @brief Contains XPM data for enemy idle animation frames.
+ *
+ * Each array represents a different frame of the enemy's idle animation.
+ * These are used to create sprite animations for the enemy entity.
+ */
+
+
+
 #ifndef __ENEMY_IDLE_H
 #define __ENEMY_IDLE_H
 
 
+
+
+
+
+/**
+ * @brief XPM data for enemy idle animation frame 1.
+ */
 static const char *e_idle1[] = {
     "44 70 23",
     "  0",  //feito
@@ -99,6 +116,10 @@ static const char *e_idle1[] = {
     "    .ooooo.         .ooooooo.               "
 };
 
+
+/**
+ * @brief XPM data for enemy idle animation frame 2.
+ */
 static const char *e_idle2[] = {
     "44 70 23",
     "  0",  //feito
@@ -197,6 +218,9 @@ static const char *e_idle2[] = {
 };
 
 
+/**
+ * @brief XPM data for enemy idle animation frame 3.
+ */
 static const char *e_idle3[] = {
     "44 70 23",
     "  0",  //feito
@@ -295,6 +319,10 @@ static const char *e_idle3[] = {
 };
 
 
+
+/**
+ * @brief XPM data for enemy idle animation frame 4.
+ */
 static const char *e_idle4[] = {
     "44 71 23",
     "  0",  //feito
@@ -394,8 +422,9 @@ static const char *e_idle4[] = {
 };
 
 
-
-
+/**
+ * @brief XPM data for enemy idle animation frame 5.
+ */
 static const char *e_idle5[] = {
     "44 72 23",
     "  0",  //feito
@@ -497,6 +526,10 @@ static const char *e_idle5[] = {
 };
 
 
+
+/**
+ * @brief XPM data for enemy idle animation frame 6.
+ */
 static const char *e_idle6[] = {
     "44 71 23",
     "  0",  //feito
@@ -594,14 +627,6 @@ static const char *e_idle6[] = {
     "    ..ooo.          .ooooo..                ",
     "    .ooooo.         .ooooooo.               "
 };
-
-
-
-
-
-
-
-
 
 
 
