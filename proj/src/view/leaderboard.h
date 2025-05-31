@@ -5,7 +5,7 @@
 #include "assets/letters.h"
 #include "write_name.h"
 
-/** @def the max number of player's scores that can go to the leaderboard */
+/** @def The max number of player's scores that can go to the leaderboard */
 
 #define MAX_TOP 10
 
@@ -27,7 +27,7 @@ extern leaderboard_t entries[MAX_TOP+1];
  * 
  * @param filename Path to the file storing the leaderboard
  * @param entries Array to store the read entries
- * @return int Returns 0 on success, 1 if file opening fails
+ * @return Returns 0 on success, 1 if file opening fails
  */
 int get_info_lb(const char* filename, leaderboard_t* entries);
 
