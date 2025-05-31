@@ -7,15 +7,21 @@
 #include "position.h"
 #include "assets/bullet_asset.h"
 
+/** @def Bullet's speed if they're shot from a player*/
 #define BULLET_SPEED_PLAYER 5 
 
+/** @def Bullet's speed if they're shot from a enemy*/
 #define BULLET_SPEED_ENEMY 2
 
+/**
+ * @brief Structure representing a bullet entity
+ */
 typedef struct {
-  sprite_t *sprite;
-  int16_t vx, vy;   
-  bool active;    
-  bool is_from_player;  
+    sprite_t *sprite;            /**< Sprite for bullet visualization */
+    int16_t vx;                  /**< Velocity in x direction */
+    int16_t vy;                  /**< Velocity in y direction */
+    bool active;                 /**< Whether the bullet is active */
+    bool is_from_player;         /**< Whether the bullet was fired by player (true) or enemy (false) */  
 } bullet_t;
 
 /**

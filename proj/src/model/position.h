@@ -3,8 +3,12 @@
 
 #include <stdint.h>
 
+/**
+ * @brief Represents a 2D position with x and y coordinates.
+ */
 typedef struct {
-  int16_t x, y;
+  int16_t x;              /**< X coordinate */
+  int16_t y;             /**< Y coordinate */
 } position_t;
 
 #endif //__POSITION_H
