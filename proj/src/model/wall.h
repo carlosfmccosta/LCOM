@@ -8,7 +8,7 @@
 #include "assets/wall_sprite.h"
 
 /**
- * @brief Sprite of the wall.
+ * @brief Struct of the wall,containing functions to check collisions,to draw it and the level's xpm
  */
 struct wall;
 typedef struct wall wall_t;
